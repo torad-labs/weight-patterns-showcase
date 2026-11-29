@@ -7,6 +7,8 @@
 > - This standalone repository packages all four working papers (plus the Nov 15 bridge proposal), formal specifications, the C++ `llama.cpp` stream recorder, the complete `code/signal-trace/` Python/PyTorch engine, runnable CPU verification tests, primary JSON declarations and results across all **226 Round-2 runs** ([`RUN-CATALOG.md`](studies/04-round-2-overlap/RUN-CATALOG.md)), all **40 lab journal memos**, and offline interactive HTML visualizers—with zero symlinks, zero broken relative links, and every shipped file verified via `sha256sum -c MANIFEST.sha256` (which lists every file except itself).
 > - Multi-GB raw `.f32` activation streams, `.gguf` checkpoints in Cloudflare R2, and the unedited working bench (`torad-labs/weight-patterns`, holding the `reserved-40b` evaluation folder; see [Nov 21 audit](journal/2026-11-21-consolidation-takeover.md) for an unresolved automated directory-walk check on that folder) remain outside public git.
 
+This showcase is built by [Torad Labs](https://torad.ai/). See the [research index](https://torad.ai/research) and the [trace-repair write-up](https://torad.ai/posts/fixing-a-broken-capability/).
+
 ---
 
 ## 30-Second CPU Verification
