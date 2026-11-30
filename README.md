@@ -55,8 +55,35 @@ PYTHONPATH=code/signal-trace CUDA_VISIBLE_DEVICES="" python3 -m unittest \
 # Full 35-block synthetic Gemma 4 E2B learner, DTW overlap, and group-contrast tests via uv:
 CUDA_VISIBLE_DEVICES="" uv run --project code/signal-trace python -m unittest \
   tests.test_final_experiment tests.test_full_graph tests.test_complete_overlap tests.test_group_contrast
+
+# Core Lean 4 verification & kernel `#print axioms` audit (requires Lean 4 from lean-toolchain):
+lean spec/lean/ComputationalTraining.lean
+python3 code/signal-trace/pipeline/research_guard/lean_spec.py
+PYTHONPATH=code/signal-trace REQUIRE_LEAN=1 python3 -m unittest tests.test_lean_spec
 ```
 </details>
+
+---
+
+## Formal Lean 4 Specification, Equations & Kernel Verification
+
+The core mathematics of computational training is formalized in **[`spec/lean/ComputationalTraining.lean`](spec/lean/ComputationalTraining.lean)** (pinned to `leanprover/lean4:v4.36.0` in [`lean-toolchain`](lean-toolchain)) with the full LaTeX equation reference and theorem map in **[`spec/lean/EQUATIONS.md`](spec/lean/EQUATIONS.md)**.
+
+- **Zero dependencies & zero escapes:** Self-contained core Lean 4 (`0` `import`, zero Mathlib, zero `sorry`, zero `admit`, zero user `axiom`, zero `native_decide`).
+- **Kernel-audited proofs:** **49 theorems** in exact rational arithmetic (`Rat`), including **28 named domain theorems** audited directly by Lean's kernel via `#print axioms` in [`lean_spec.py`](code/signal-trace/pipeline/research_guard/lean_spec.py) (permitting only Lean's standard logic axioms: `propext`, `Classical.choice`, `Quot.sound`).
+- **Frozen mathematical hash:** Normalized code SHA-256 `5b6781c3a3793e651e484a4df70f186020b4f479be7eae2ce6ba5acb940e6e0e`, verified automatically by both `make test-lean` and `make test-guard` ([`tests/test_lean_spec.py`](code/signal-trace/tests/test_lean_spec.py)).
+
+### Five Formalized Pillars (`spec/lean/ComputationalTraining.lean`)
+
+| Part | Governing Equations | Audited Theorems (`#print axioms`) |
+| :--- | :--- | :--- |
+| **(a) MergeIO tangent, adjoint & weight pullback** | $d = g \odot k_r(dy - s(k_d\langle s,dy\rangle))$, $A_\perp dy = k_s(d - t\langle t,d\rangle)$, $A_\parallel dy = k_s\langle t,d\rangle$, $\langle A_\perp dy, v_\perp\rangle + (A_\parallel dy)v_\parallel = \langle dy, A^*(v_\perp, v_\parallel)\rangle$, $\sum_r\langle x_r\,dW, U_r\rangle = \langle dW, x^\top U\rangle_F$ | `merge_tangent_orthogonal_to_unit`, `merge_adjoint_exact`, `weight_pullback_exact`, `merge_weight_gradient_exact`, `adjoint_zero` |
+| **(b) Unified reference-anchored loss & symmetry** | $L(w,e) = \sum_i w_i\|e_i\|_2^2$, $\nabla_{e_i} L = 2w_i e_i$, zero discrepancy $\Rightarrow L = 0,\; x^\top A^*(0,0) = 0$, transposition invariance | `unifiedLoss_expansion`, `unified_zero_discrepancy`, `unified_zero_weight_gradient`, `unified_label_free` |
+| **(c) Coupled Gauss-Newton self-healing & shared drift** | $(J^\top W J + \lambda I)s = -J^\top W e \Rightarrow \sum_r w_r(e_r + (Js)_r)^2 = \sum_r w_r e_r^2 - \sum_r w_r(Js)_r^2 - 2\lambda\|s\|_2^2$; $L(w,e+\delta)$ detects shared drift where $L_{\mathrm{diff}}(t_w+\delta,t_c+\delta,\tau)$ is blind | `unified_positive_of_discrepancy`, `unified_restoring_force`, `unified_self_heals`, `realizable_drift_has_nonzero_gradient`, `unified_shared_shift_expansion`, `unified_sees_shared_drift`, `difference_blind_to_shared_drift` |
+| **(d) Curvature PSD/PD, descent & BF16 quantization gap** | $c_\perp\|z\|_2^2 + (c_\parallel - c_\perp)\langle t,z\rangle^2 \ge 0$ (even for $c_\parallel < c_\perp$); Kronecker preconditioner $G_{ij}/(\lambda_{\mathrm{in},i}\lambda_{\mathrm{out},j} + \mathrm{ridge})$ strictly PD; stationary BF16 excess $q_{\mathrm{round}} = \sum_k w_k(J\delta_{\mathrm{bf16}})_k^2 + \lambda\|\delta_{\mathrm{bf16}}\|_2^2 \ge 0$ | `combined_output_psd`, `kronecker_preconditioner_pd`, `gn_quadratic_form`, `gn_positive_definite`, `gn_step_strictly_downhill`, `gn_exact_step_model_decrease`, `gn_quantization_excess_at_optimum` |
+| **(e) Non-cancelling per-answer LOO resolution gate** | $L(w,e)=0 \iff \forall i,j,\,e_{ij}=0$; opposite-sign $\pm e$ outside $R^2$ passes pooled mean $0 \le R^2$ yet fails $\mathrm{perAnswerResolved}$; $\sum_j(x_j - \bar{x}_{-j})^2 = \left(\frac{n}{n-1}\right)^2\sum_j(x_j - \bar{x})^2$ | `per_answer_signal_noncancelling`, `pooled_signed_error_cancels`, `per_answer_loo_gate_rejects_cancelling_errors`, `leave_one_out_identity`, `leave_one_out_spread` |
+
+> **Formal Scope Boundary:** The Lean 4 proofs establish exact algebraic, geometric, curvature, symmetry, and non-cancellation invariants over exact rationals (`Rat`). They do **not** by themselves prove floating-point rounding behavior away from stationarity, nonlinear multi-layer convergence, or empirical held-out transfer—those remain verified separately by numerical differential checks and native model evaluation.
 
 ---
 
@@ -110,7 +137,7 @@ All counts below keep their population denominators, collateral regressions, and
 1. **Native C++ stream recorders** ([`observe_stream.cpp`](code/signal-trace/recorder/observe_stream.cpp), [`signal_trace.hpp`](code/signal-trace/recorder/signal_trace.hpp), [`STREAM-RECORDER.md`](code/signal-trace/recorder/STREAM-RECORDER.md)): Hooks `llama.cpp`'s GGML graph scheduler (`f089c9cb`) to stream all `105` residual merges and projection operands in native BF16/FP32 without per-op `cudaDeviceSynchronize`, with `stop_after_last_label` early graph termination (`35×` layer-0 speedup) and `late_start` subgraph seeding (`207/207` bitwise-exact passes). Bitwise inference equivalence was verified on `12,023` BF16 and `13,462` Q4 decisions for `observe`, and `480` residual + `480` projection + `265` trace-excerpt decisions for `observe_stream` on GPU0.
 2. **Differentiable 538-tensor native-anchored graph** ([`torch_forward.py`](records/development/2026-11-12-path-forward/torch_forward.py), [`full_parameters.py`](code/signal-trace/pipeline/weight_edit/full_parameters.py), [`full_graph.py`](code/signal-trace/pipeline/weight_edit/full_graph.py), [`native_key_anchor.py`](code/signal-trace/pipeline/weight_edit/native_key_anchor.py), [`ARCHITECTURE.md`](code/signal-trace/ARCHITECTURE.md)): Reconstructs Gemma 4 E2B's GGML forward path (windowed vs. global RoPE, producer blocks `13/14` KV caches reused by blocks `15–34`, GeGLU, per-layer-input gates) over all `538` eligible parameters (`601` GGUF tensors minus `63` fixed/unused late-KV buffers) for VJP ($\nabla_W L$) and JVP ($J_r S$) step sizing ($\Delta W = \eta \alpha S$, $\alpha = -\langle r,q\rangle/\langle q,q\rangle$). Anchoring pre-cache FP32->FP16 keys across all 15 KV producers corrected the finite forecast's sign and cut error by **90.66%** on the primary displacement (`-9.94%` on a second archived displacement).
 3. **BF16/FP32 remainder installer and streamed memory engine** ([`full_state.py`](code/signal-trace/pipeline/weight_edit/full_state.py), [`group_disk_state.py`](code/signal-trace/pipeline/weight_edit/group_disk_state.py), [`2026-11-19-streamed-working-state`](records/development/2026-11-19-streamed-working-state/README.md)): Accumulates updates in `float64` (`W + E + ΔW`), writes native `BF16` (`278` tensors) and `FP32` (`260` tensors) via 4 KiB changed-page `pwrite` with `FP32` rounding remainders `E` carried forward rather than discarded, and streams leaf gradients within `~15.6 GB` peak host RSS (down from `63.4 GB`).
-4. **Automated research hygiene checks** ([`verify_round2.py`](code/signal-trace/pipeline/research_guard/verify_round2.py), [`round-2-method.json`](studies/04-round-2-overlap/round-2-method.json)): Enforces prospective `declaration.json` fields (`why_this_direction`, `repeating_pattern_check`, `hypothesis`, `prediction`, `would_weaken_it`), parameter provenance (`measured_from`, `derivation`, `scales_with`), and token-supervision bans (`forbidden_bytes.py`) across the full bench (standalone unit tests run via `make test-guard`).
+4. **Automated research hygiene & Lean kernel checks** ([`verify_round2.py`](code/signal-trace/pipeline/research_guard/verify_round2.py), [`lean_spec.py`](code/signal-trace/pipeline/research_guard/lean_spec.py), [`round-2-method.json`](studies/04-round-2-overlap/round-2-method.json)): Enforces prospective `declaration.json` fields (`why_this_direction`, `repeating_pattern_check`, `hypothesis`, `prediction`, `would_weaken_it`), parameter provenance (`measured_from`, `derivation`, `scales_with`), token-supervision bans (`forbidden_bytes.py`), and core Lean 4 lexical + kernel `#print axioms` verification (`make test-guard` / `make test-lean`).
 
 ---
 
