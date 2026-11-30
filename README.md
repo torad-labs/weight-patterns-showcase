@@ -4,7 +4,7 @@
 *Mechanistic interpretability, native BF16 weight editing, and computational-trace training on Gemma 4 E2B*
 
 > **Public Research Showcase (`torad-labs/weight-patterns-showcase`)**
-> - This standalone repository packages all four working papers (plus the Nov 15 bridge proposal), formal specifications, the C++ `llama.cpp` stream recorder, the complete `code/signal-trace/` Python/PyTorch engine, runnable CPU verification tests, primary JSON declarations and results across all **226 Round-2 runs** ([`RUN-CATALOG.md`](studies/04-round-2-overlap/RUN-CATALOG.md)), all **40 lab journal memos**, and offline interactive HTML visualizers—with zero symlinks, zero broken relative links, and every shipped file verified via `sha256sum -c MANIFEST.sha256` (which lists every file except itself).
+> - This standalone repository packages all four working papers (plus the Nov 15 bridge proposal), the self-contained **core Lean 4 mathematical specification & equations** ([`spec/lean/ComputationalTraining.lean`](spec/lean/ComputationalTraining.lean), [`spec/lean/EQUATIONS.md`](spec/lean/EQUATIONS.md)), the C++ `llama.cpp` stream recorder, the complete `code/signal-trace/` Python/PyTorch engine, runnable CPU verification tests, primary JSON declarations and results across all **226 Round-2 runs** ([`RUN-CATALOG.md`](studies/04-round-2-overlap/RUN-CATALOG.md)), all **40 lab journal memos**, and offline interactive HTML visualizers—with zero symlinks, zero broken relative links, and every shipped file verified via `sha256sum -c MANIFEST.sha256` (which lists every file except itself).
 > - Multi-GB raw `.f32` activation streams, `.gguf` checkpoints in Cloudflare R2, and the unedited working bench (`torad-labs/weight-patterns`, holding the `reserved-40b` evaluation folder; see [Nov 21 audit](journal/2026-11-21-consolidation-takeover.md) for an unresolved automated directory-walk check on that folder) remain outside public git.
 
 ---
@@ -36,6 +36,11 @@ make test-guard
 ```bash
 # 5. Run the synthetic 35-block, 538-tensor CPU training & overlap suite (PyTorch + NumPy + Matplotlib)
 make test-cpu
+```
+
+```bash
+# 6. Verify all 49 core Lean 4 theorems & 28 `#print axioms` kernel audits (requires Lean 4 from lean-toolchain)
+make test-lean
 ```
 
 <details>
@@ -119,6 +124,7 @@ I led this 18-day research program solo—owning the hypotheses, mathematical fo
 
 | Directory / File | What to Read & Inspect |
 | :--- | :--- |
+| **[`spec/lean/`](spec/lean/EQUATIONS.md)** | Self-contained core Lean 4 specification ([`ComputationalTraining.lean`](spec/lean/ComputationalTraining.lean), [`lean-toolchain`](lean-toolchain)), formal equations & theorem map ([`EQUATIONS.md`](spec/lean/EQUATIONS.md)), and kernel axiom auditor ([`lean_spec.py`](code/signal-trace/pipeline/research_guard/lean_spec.py)): **49 theorems** (**28 named domain results** audited via `#print axioms`, zero Mathlib, zero `sorry`, zero custom axioms) governing MergeIO tangent/adjoint/pullback, unified reference-anchored loss, coupled Gauss-Newton self-healing, Kronecker preconditioner PD, stationary BF16 quantization energy, and non-cancelling per-answer leave-one-out resolution. |
 | **[`JOURNEY.md`](JOURNEY.md)** | Start here for the 6-chapter chronological narrative (Nov 5–22, 2026) and the closing retrospective on conducting empirical research with frontier coding agents. |
 | **[`reports/`](reports/README.md)** | Four working papers + Nov 15 bridge proposal: [Paper 1 (Single-Pair BF16 Edits)](reports/fixing-a-reasoning-mistake-by-editing-the-weights.pdf), [Paper 2 (Contextual Multi-Trace Guide)](reports/how-the-trace-derived-edit-works.pdf), [Paper 3 (60-Trace Path Overlap)](reports/how-the-path-edit-works.pdf), [Bridge Proposal & Assessment (DOCX)](reports/Iterative_Learning_from_Computational_Traces.docx), and **[Paper 4 (`descent-trace-repair/paper.pdf`)](reports/descent-trace-repair/paper.pdf)** plus [`milestone.md`](reports/descent-trace-repair/milestone.md) and [`transfer-protocol.md`](reports/descent-trace-repair/transfer-protocol.md). |
 | **[`FINAL-EXPERIMENT.md`](FINAL-EXPERIMENT.md)** & **[`final-experiment/`](final-experiment/README.md)** | Equations for the 35-block / 105-merge learner plus mechanism dossiers ([`operand-identity.md`](final-experiment/operand-identity.md), [`descent-sign-mechanism.md`](final-experiment/descent-sign-mechanism.md), [`accumulating-repairs.md`](final-experiment/accumulating-repairs.md), [`joint-fit-and-transfer.md`](final-experiment/joint-fit-and-transfer.md)). |

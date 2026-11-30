@@ -54,6 +54,7 @@ CORE_TEST_MODULES := \
 MODULES ?= $(CORE_TEST_MODULES)
 
 GUARD_TEST_MODULES := \
+	tests.test_lean_spec \
 	tests.test_recorded_losses \
 	tests.test_forbidden_scan \
 	tests.test_forbidden_bytes \
@@ -65,7 +66,7 @@ GUARD_TEST_MODULES := \
 	tests.test_round2_verifier.Round2Verifier.test_bare_or_underived_parameter_fails \
 	tests.test_round2_verifier.Round2Verifier.test_first_attempt_reference_and_unlisted_run_fail
 
-.PHONY: help verify checksums test test-cpu test-guard score-protocol figures paper
+.PHONY: help verify checksums test test-cpu test-guard test-lean score-protocol figures paper
 
 help: ## Show available standalone verification targets
 	@printf "Weight Patterns Showcase — Standalone Verification Targets\n"
@@ -96,8 +97,12 @@ libc = ctypes.CDLL("libc.so.6", use_errno=True) if sys.platform == "linux" else 
 (not hasattr(os, "memfd_create") and libc is not None) and setattr(os, "memfd_create", lambda name, flags=1: (lambda fd: (_ for _ in ()).throw(OSError(ctypes.get_errno(), "memfd_create")) if fd < 0 else fd)(libc.syscall(319, name.encode() if isinstance(name, str) else name, flags))); \
 unittest.main(module=None, argv=["unittest", *sys.argv[1:]])' $(MODULES)
 
-test-guard: ## Run stdlib-only preregistration, parameter provenance, and archive guard tests (<1s)
+test-guard: ## Run stdlib-only preregistration, parameter provenance, Lean lexical, and archive guard tests (<1s)
 	@cd code/signal-trace && $(CPU_ENV) PYTHONPATH=. python3 -m unittest $(GUARD_TEST_MODULES)
+
+test-lean: ## Compile spec/lean/ComputationalTraining.lean with Lean 4 and audit kernel `#print axioms`
+	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) python3 code/signal-trace/pipeline/research_guard/lean_spec.py
+	@cd code/signal-trace && PATH="$$HOME/.elan/bin:$$PATH" REQUIRE_LEAN=1 $(CPU_ENV) PYTHONPATH=. python3 -m unittest tests.test_lean_spec
 
 score-protocol: ## Verify prospective operation-forecast scorer (pass FORECAST=... OUTCOMES=... SHA256=... or run built-in check)
 	@if [ -n "$(FORECAST)" ] && [ -n "$(OUTCOMES)" ] && [ -n "$(SHA256)" ]; then \
