@@ -100,8 +100,9 @@ unittest.main(module=None, argv=["unittest", *sys.argv[1:]])' $(MODULES)
 test-guard: ## Run stdlib-only preregistration, parameter provenance, Lean lexical, and archive guard tests (<1s)
 	@cd code/signal-trace && $(CPU_ENV) PYTHONPATH=. python3 -m unittest $(GUARD_TEST_MODULES)
 
-test-lean: ## Compile spec/lean/ComputationalTraining.lean with Lean 4 and audit kernel `#print axioms`
+test-lean: ## Compile both core Lean 4 specifications with Lean 4, audit kernel `#print axioms`, and verify exact-Rat simulation
 	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) python3 code/signal-trace/pipeline/research_guard/lean_spec.py
+	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) python3 code/signal-trace/pipeline/research_guard/capability_relationships_spec.py
 	@cd code/signal-trace && PATH="$$HOME/.elan/bin:$$PATH" REQUIRE_LEAN=1 $(CPU_ENV) PYTHONPATH=. python3 -m unittest tests.test_lean_spec
 
 score-protocol: ## Verify prospective operation-forecast scorer (pass FORECAST=... OUTCOMES=... SHA256=... or run built-in check)
