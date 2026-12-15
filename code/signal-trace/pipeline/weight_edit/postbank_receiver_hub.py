@@ -58,7 +58,7 @@ class HeadBlock:
         return (self.heads*self.d,self.width)
 
 
-def grouped_folds(templates, squares, n_folds=2):
+def split_grouped_families(templates, squares, n_folds=2):
     """Connected components of two incidence relations, not parity of examples."""
     if len(templates) != len(squares) or n_folds < 2:
         raise ValueError("invalid grouping")
@@ -87,6 +87,10 @@ def grouped_folds(templates, squares, n_folds=2):
         yield np.setdiff1d(all_rows,fold), np.array(sorted(fold))
 
 
+# Preserve the original diagnostic API.
+grouped_folds = split_grouped_families
+
+
 def finite(*values):
     if not all(np.isfinite(x).all() for x in values):
         raise ValueError("non-finite observation")
@@ -101,6 +105,8 @@ def balanced_fit(rows, signs, train):
         raise ValueError("both orientations required in training")
     pos,neg = x[y==1],x[y==-1]
     a,b = pos.mean(0),neg.mean(0)
+    if np.linalg.norm(a-b) == 0:
+        raise ValueError("unidentified class contrast")
     center = (a+b)/2
     gram = sum((g-center).T @ (g-center)/(2*len(g)) for g in (pos,neg))
     scale = gram.trace()/gram.shape[0]
@@ -120,9 +126,16 @@ def regularized_action(base, proposal, fit, covariance, tau, dose, mode):
     if not np.array_equal(w,from_bf16(to_bf16(w))):
         raise ValueError("base not BF16")
     gram = x.T @ x / len(x)
-    if sigma.shape != gram.shape or not np.allclose(sigma,sigma.T):
-        raise ValueError("invalid covariance")
     d = gram.shape[0]
+    if sigma.shape != gram.shape:
+        raise ValueError("invalid covariance shape")
+    # Allow only roundoff relative to the covariance's own scale.
+    tol = d * np.finfo(sigma.dtype).eps * np.linalg.norm(sigma, ord=np.inf)
+    if np.max(np.abs(sigma-sigma.T)) > tol:
+        raise ValueError("asymmetric covariance")
+    sigma = (sigma+sigma.T)/2
+    if np.linalg.eigvalsh(sigma)[0] < -tol:
+        raise ValueError("indefinite covariance")
     s = max(gram.trace()/d,1e-12)
     beta = s/max(sigma.trace()/d,1e-12)
     ridge = tau*s
@@ -142,15 +155,20 @@ def regularized_action(base, proposal, fit, covariance, tau, dose, mode):
                 changed=int(np.count_nonzero(bits != to_bf16(w))))
 
 
-def classify_iterative_stop(*, control, closer, resolved, improved, changed, stale, exhausted=False):
-    """Exhaustion describes historical fixed-dose comparisons only; not a training limit."""
+def classify_iterative_stop(*, control, closer, resolved, improved_over_initial,
+                            improved_over_best, changed, stale, exhausted=False):
+    """Stale counts consecutive misses through this step; a new best resets it.
+    Exhaustion describes historical fixed-dose comparisons only, not a training limit.
+    """
     if control != 0 or changed < 0 or stale < 0:
         raise ValueError("invalid control or counters")
-    if closer and resolved and improved:
+    if improved_over_best and not improved_over_initial:
+        raise ValueError("best must include the initial observation")
+    if closer and resolved and improved_over_initial:
         return "wrong_trace_approximated_correct_trace"
     if not changed:
         return "weights_reached_fixed_point_toward_correct_trace"
-    if stale >= 2:
+    if not improved_over_best and stale >= 2:
         return "wrong_trace_stopped_getting_closer_to_correct_trace"
     return "step_budget_exhausted" if exhausted else "continuing_toward_correct_trace"
 
@@ -219,12 +237,18 @@ class RotationPlan:
         if (not 0 <= self.head < block.heads or self.frame != "pre_norm_pre_rope"
                 or self.side != "left" or weight.shape != block.shape or self.rank != block.d):
             raise ValueError("unidentified or mistyped rotation")
-        check_so(self.rotation,block.d)
         finite(weight)
-        bits = to_bf16(weight)
+        original = to_bf16(weight)
+        if not np.array_equal(weight,from_bf16(original)):
+            raise ValueError("expected BF16 source")
+        check_so(self.rotation,block.d)
         section = slice(self.head*block.d,(self.head+1)*block.d)
+        bits = original.copy()
         bits[section] = to_bf16(self.rotation @ weight[section])
-        finite(from_bf16(bits))
+        finite(from_bf16(bits[section]))
+        if (not np.array_equal(bits[:section.start],original[:section.start]) or
+                not np.array_equal(bits[section.stop:],original[section.stop:])):
+            raise ValueError("outside-head BF16 bits changed")
         return {f"blk.{self.layer}.attn_q.weight":bits}
 
 
@@ -317,9 +341,6 @@ def rotation_diagnostics(plan, architecture, weight):
     """Compare exact head geometry to the realized proposal; not proof of a disk install."""
     block = architecture.hub()[plan.layer]
     source = np.asarray(weight,dtype=float)
-    finite(source)
-    if not np.array_equal(source,from_bf16(to_bf16(source))):
-        raise ValueError("expected BF16 source")
     bits, = plan.install_proposal(architecture,source).values()
     section = slice(plan.head*block.d,(plan.head+1)*block.d)
     w = source[section]

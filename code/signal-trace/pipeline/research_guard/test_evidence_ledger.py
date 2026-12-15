@@ -1,3 +1,4 @@
+import runpy
 import unittest
 
 from pipeline.research_guard import evidence_ledger as ledger
@@ -13,9 +14,23 @@ class Replay(unittest.TestCase):
         with self.assertRaises(ValueError):
             ledger.pairs({str(i)+"n":True for i in range(24)})
 
+    def test_missing_tools_binding_even_if_count_preserved(self):
+        from pipeline.research_guard.release_bindings import check_bindings
+        from tempfile import TemporaryDirectory
+        import json
+        from pathlib import Path
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"studies/04-round-2-overlap/runs/example/declaration.json"
+            path.parent.mkdir(parents=True)
+            names = ["tools/example.py","code/example.py"]
+            path.write_text(json.dumps({"implementation":[dict(record=n,sha256="a"*64) for n in names]}))
+            row = dict(run="example",record=names[1],bound_sha256="a"*64,status="match")
+            with self.assertRaisesRegex(ValueError, "1 missing, 1 extra"):
+                check_bindings(Path(tmp),dict.fromkeys(names,"a"*64),[row,row])
+
     def test_packet_endpoints(self):
         data = ledger.build()
-        self.assertEqual(len(data["arms"]), 47)
+        self.assertEqual(len(data["arms"]), 49)
         runs = data["registry"]["runs"]
         self.assertEqual(len(runs),274)
         self.assertEqual(sum(r["result_sha256"] is not None for r in runs.values()),194)
@@ -24,7 +39,35 @@ class Replay(unittest.TestCase):
             for m in row["metrics"].values():
                 k,g,l = m["kgl"]
                 self.assertEqual((m["stock"], m["score"], m["net"]), (k+l,k+g,g-l))
-        arms = {a["tag"]:a for a in data["arms"].values()}
+        # Stock repeats across shards, but each (shard, arm) and non-stock tag must be unique.
+        keyed = ledger.unique(((a["shard"],a["arm"]),a) for a in data["arms"].values())
+        arms = ledger.unique((a["tag"],a) for a in keyed.values() if a["arm"] != "samecard_stock")
+        overrides = ledger.read(ledger.INVENTORY)["overrides"]
+        for tag,parent in (("samecard_armV2","V2"), ("samecard_armV1b","V1b")):
+            row = arms[tag]
+            self.assertEqual(row["parent_override"],parent)
+            self.assertEqual(row["parent_sha256"],overrides[parent]["sha256"])
+            self.assertEqual(row["override"],arms[parent]["override"])
+            self.assertEqual(row["stop"],"comparator")
+        aliases = data["registry"]["aliases"]
+        self.assertEqual(len(aliases),2)
+        for name,alias in aliases.items():
+            target = alias["historical_alias_of"]
+            self.assertNotEqual(name,target)
+            self.assertEqual(ledger.digest((ledger.ROOT/name).read_bytes()),data["source_hashes"][target])
+        self.assertEqual(data["harmony_v1"],dict(inside=66,total=66,stock=7,score=0,n=30))
+        catalog = runpy.run_path(str(ledger.ROOT/"studies/04-round-2-overlap/make_catalog.py"))
+        table = catalog["packet_table"]()
+        for tag,role,closure,drift,clean,p2 in (
+            ("P7","selected",36.62,.05796,[5,14,2],[3,3,6]),
+            ("P9","terminal",37.819,.05777,[5,11,2],[4,4,5])):
+            row = data["arms"]["v6/"+tag]
+            self.assertEqual((row["role"],row["closure_pct"],row["right_drift"]),(role,closure,drift))
+            self.assertEqual(row["metrics"]["clean"]["kgl"],clean)
+            self.assertEqual(row["metrics"]["p2"]["kgl"],p2)
+            self.assertIn(f"{tag} ({role}): {closure:.2f}% closure, {drift:.4f} drift, "
+                          f"{sum(clean[:2])}/30 Clean, {sum(p2[:2])}/16 P2.", "\n".join(table))
+        self.assertEqual(ledger.read(ledger.OUT.with_suffix(".json")), data)
         for tag, kgl, raw, adjusted, symbolic, pairs in (
             ("S4",[6,15,1],12,[8,5,1],[3,4,3],1),
             ("S5",[5,16,2],12,[8,5,1],[3,2,3],1),

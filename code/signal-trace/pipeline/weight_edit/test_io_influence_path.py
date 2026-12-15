@@ -1078,6 +1078,32 @@ class TestIOInfluencePath(unittest.TestCase):
                         self.assertFalse(follow['step_moved_closer_to_correct_trace'])
                         self.assertEqual(follow['stop_reason'], 'wrong_trace_stopped_getting_closer_to_correct_trace')
 
+    def test_positive_stop_requires_two_finite_control_measurements(self):
+        clean = dict(mean_distance_to_correct_answer_trace=.1, mean_distance_to_original_wrong_trace=1.,
+                     wrong_trace_is_closer_to_correct_than_wrong=True,
+                     wrong_trace_reached_correct_trace_resolution=True, mean_true_distance_closed_fraction=.9,
+                     wrong_answers_total=1, wrong_answers_with_support=1,
+                     fraction_of_blocks_closer_to_correct_than_wrong=1.,
+                     fraction_of_diverging_blocks_closer_to_correct_than_wrong=1.,
+                     fraction_of_diverging_blocks_inside_correct_resolution=1.,
+                     max_diverging_remaining_gap_over_correct_resolution=.1,
+                     control_0a_max_abs_turn=0., control_0a_max_abs_gain=0.)
+        def stop(summary):
+            return exp.evaluate_wrong_to_correct_trace_stop_signal(
+                step_trace_summary=summary, initial_distance_to_correct_answer_trace=1.,
+                best_distance_to_correct_answer_trace=.05, consecutive_steps_without_getting_closer=0,
+                matrices_written=1, total_changed_values=1, weights_changed=True)
+        self.assertEqual(stop(clean)['stop_reason'], exp.CANONICAL_TRACE_STOP_SIGNAL)
+        for key in ('control_0a_max_abs_turn','control_0a_max_abs_gain'):
+            for value in (None, float('nan'), float('inf'), False):
+                invalid = clean.copy()
+                if value is None:
+                    del invalid[key]
+                else:
+                    invalid[key] = value
+                with self.subTest(key=key,value=value), self.assertRaisesRegex(ValueError,key):
+                    stop(invalid)
+
     def test_wrong_to_correct_trace_stop_signal_open_ended_and_geometry(self) -> None:
         """Canonical open-ended stop signal (`wrong_trace_approximated_correct_trace`):
         - Zero arbitrary pass limit; runs until wrong trace approximates correct trace, hits BF16 fixed point, or stalls for 2 causal steps.
@@ -1097,6 +1123,7 @@ class TestIOInfluencePath(unittest.TestCase):
         ) -> dict:
             return dict(
                 protected_traces_preserved=True, wrong_answers_with_support=3, wrong_answers_total=3,
+                control_0a_max_abs_turn=0.0, control_0a_max_abs_gain=0.0,
                 j_total=dist_corr * dist_corr,
                 mean_distance_to_correct_answer_trace=dist_corr,
                 mean_distance_to_original_wrong_trace=dist_wrong,

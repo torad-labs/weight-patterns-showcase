@@ -1,6 +1,6 @@
 # Formal Equations & Lean 4 Specifications of Computational Training & Capability Coupling
 
-**Inventory:** [38 source bindings](lean_inventory.json), 12 core files, 241 core declarations (222 non-private + 19 private), 440 total including private helpers. Pinned [Lean 4.36.0](../../lean-toolchain).
+**Inventory:** [Source bindings](lean_inventory.json): 12 core files (241 declarations), 38 files overall (440 declarations), 11 pinned witnesses. Counts include private helpers (19 in core). Pinned [Lean 4.36.0](../../lean-toolchain).
 **Kernel & lexical auditors:** [`lean_spec.py`](../../code/signal-trace/pipeline/research_guard/lean_spec.py) · [`capability_relationships_spec.py`](../../code/signal-trace/pipeline/research_guard/capability_relationships_spec.py) · [`all_lean_specs.py`](../../code/signal-trace/pipeline/research_guard/all_lean_specs.py)  
 **Frozen `ComputationalTraining.lean` normalized SHA-256:** `7d220434ff0d75be6eb2fc9356cc96d67efa00d38cdd0c5f43553b664c51e8f7` (`48` named domain theorems, `77` total theorems/lemmas across Sections `(a)–(j)`)
 
@@ -96,5 +96,5 @@ $$H_{\mathrm{nat}} = J_w^\top J_w + \beta_{\mathrm{eff}}\, J_c^\top J_c + \lambd
 
 ## Formal Scope & Boundaries
 
-- **What these specifications prove:** Exact algebraic, geometric, curvature, invariance, shared-KV bank conservation (`0`-ULP when $l > 15$), and non-cancellation theorems over exact rationals (`Rat`), verified directly by the Lean 4 kernel with zero external libraries and zero custom axioms.
+- **What these specifications prove:** Exact algebraic, geometric, curvature, invariance, shared-KV bank conservation (exact equality over ℚ when $l > 15$), and non-cancellation theorems over exact rationals (`Rat`), verified directly by the Lean 4 kernel with zero external libraries and zero custom axioms.
 - **What they do not prove on their own:** Floating-point / BF16 rounding dynamics away from stationarity, global nonlinear multi-layer convergence, or empirical out-of-distribution capability transfer. Those are established separately via numerical autograd parity checks, coupled BF16 simulations, and native `llama.cpp` greedy evaluations on unseen cohorts.

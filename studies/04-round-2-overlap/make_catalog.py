@@ -255,10 +255,17 @@ def packet_table():
     ledger = "records/retrospectives/2026-12-14-unified-paired-evidence-ledger"
     data = json.loads((ROOT / (ledger+".json")).read_text())
     packets = data["registry"]["packets"]
+    v1 = data["harmony_v1"]
+    def comparison(key):
+        row = data["arms"][key]
+        clean, p2 = (row["metrics"][x] for x in ("clean","p2"))
+        return (f'{row["tag"]} ({row["role"]}): {row["closure_pct"]:.2f}% closure, '
+                f'{row["right_drift"]:.4f} drift, {clean["score"]}/{clean["n"]} Clean, '
+                f'{p2["score"]}/{p2["n"]} P2.')
     lines = ["## December 14 landmarks and development packets", "",
-             "Harmony v1 reached 66/66 by its state criterion but physics fell 7/30 → 0/30. "
-             "v6 P7: 36.62% closure, 0.0580 drift, 19/30 Clean, 6/16 P2. "
-             "P9: 37.82%, 0.0578, 16/30, 8/16. v7 prepared only.", "",
+             f'Harmony v1 reached {v1["inside"]}/{v1["total"]} by its state criterion but physics fell '
+             f'{v1["stock"]}/{v1["n"]} → {v1["score"]}/{v1["n"]}. '
+             f'v6 {comparison("v6/P7")} {comparison("v6/P9")} v7 prepared only.', "",
              f"[Paired evidence](../../{ledger}.md) · same-shard Stock, supplied decisions, kept/gained/lost. "
              "Repeatedly inspected fit-withheld panels, not external confirmation.", "",
              "|Arm|Clean /30|P2 raw → adjusted /16|Symbolic /24|Both /12|", "|---|---|---|---|---|"]

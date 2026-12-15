@@ -10,10 +10,13 @@ def remote():
     status=json.loads(subprocess.check_output(['remote_runner','cloudrift','status','--box',rid,'--json']))
     box,=[x['box'] for x in status['boxes'] if x['box']['instanceId']==rid]
     assert box['owner']=='cpu-replay' and box['market']=='cloudrift'
-    keys=Path.home()/'.local/share/remote_runner/local/rented-box/boxes/cloudrift'/rid/'known_hosts'
-    assert keys.is_file()
+    # Both paths are supplied by the operator; no machine conventions ship here.
+    hosts=Path(os.environ['REPLAY_HOST_KEYS'])
+    identity=Path(os.environ['REPLAY_IDENTITY'])
+    if not hosts.is_file() or not identity.is_file():
+        raise FileNotFoundError("Operator inputs required")
     return ['ssh','-T','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','ForwardAgent=no','-o','StrictHostKeyChecking=yes',
-        '-o','UserKnownHostsFile='+str(keys),'-o','ServerAliveInterval=30','-i',str(Path.home()/'.ssh/id_ed25519'),
+        '-o','UserKnownHostsFile='+str(hosts),'-o','ServerAliveInterval=30','-i',str(identity),
         '-p',str(box['sshPort']),box['sshUser']+'@'+box['sshHost']]
 
 def fetch(ssh,name):

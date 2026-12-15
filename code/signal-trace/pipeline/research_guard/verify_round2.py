@@ -297,8 +297,11 @@ def check_forbidden(root, method, problems):
 
 def check_status_page(root, method, runs, problems):
     page = (root / method['status_page']).read_text()
+    # Run IDs allow internal dots, underscores and hyphens. A retry cannot
+    # stand in for the shorter parent, even inside a Markdown path.
+    mentions = set(re.findall(r'[\w-]+(?:\.[\w-]+)*', page))
     for name in runs:
-        if name not in page:
+        if name not in mentions:
             problems.append(f'{method["status_page"]}: does not mention run {name}; update the status page')
 
 

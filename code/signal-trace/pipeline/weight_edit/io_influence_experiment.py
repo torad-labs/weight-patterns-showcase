@@ -1033,10 +1033,13 @@ def evaluate_wrong_to_correct_trace_stop_signal(
         )
 
     effective_best = min(float(best_distance_to_correct_answer_trace), init_dist)
-    control_0a_exact = (
-        float(step_trace_summary.get('control_0a_max_abs_turn', 0.0)) == 0.0
-        and float(step_trace_summary.get('control_0a_max_abs_gain', 0.0)) == 0.0
-    )
+    controls = ('control_0a_max_abs_turn', 'control_0a_max_abs_gain')
+    for key in controls:
+        value = step_trace_summary.get(key)
+        if (isinstance(value, bool) or not isinstance(value, (int, float, np.floating))
+                or not math.isfinite(value) or value < 0):
+            raise ValueError(f'Missing or invalid 0a measurement: {key}')
+    control_0a_exact = all(step_trace_summary[key] == 0.0 for key in controls)
     preserved_diag = bool(step_trace_summary.get('protected_traces_preserved', True))
     observed_best = effective_best if best_observed_distance is None else min(best_observed_distance, effective_best)
     step_moved_closer = bool(dist_to_correct < observed_best)
@@ -2865,7 +2868,7 @@ def run_experiment(
                         f"(distance_to_correct={sel_d_corr} vs distance_to_original_wrong={sel_d_wrong})"
                     )
                 if best_ph is not None:
-                    if best_ph.get('control_0a_max_abs_turn', 0.0) != 0.0 or best_ph.get('control_0a_max_abs_gain', 0.0) != 0.0:
+                    if best_ph.get('control_0a_max_abs_turn') != 0.0 or best_ph.get('control_0a_max_abs_gain') != 0.0:
                         failures_only.append(
                             f"Selected pass {edit_doc.get('best_pass')} Control C1 failed at 0a: "
                             f"{best_ph.get('control_0a_max_abs_turn')}, {best_ph.get('control_0a_max_abs_gain')}"

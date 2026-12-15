@@ -92,14 +92,16 @@ def _december_checkpoints() -> list[dict]:
     dev = records / "development"
     corrections = dev / "2026-12-14-second-domain-symbolic-postbank/solve_summary_erratum.json"
     stop = json.loads(corrections.read_text())["corrections"]["B3"]
-    v6 = json.loads((dev / "2026-12-13-track1d-v6-stock-zero-dz-eval/summary.json").read_text())
+    status = stop["corrected"]
+    if status != b3["stop"]:
+        raise ValueError("B3 stop disagrees with the ledger")
+    if status != "step_budget_exhausted" or stop["time_deficit_sq"] <= stop["spread"]:
+        raise ValueError("unsupported B3 correction")
 
-    def harmony(which: str) -> str:
-        step = v6[f"{which}_step"]
-        clean = v6[f"clean60_greedy_diagnostic_{which}"]["half1_unseen_all_30"]
-        panel = v6["cross_domain_90_prompts"][f"{which}_pass{step}"]
-        p2 = panel["physics_p2_1792"]["exact_of_16"]
-        return f"P{step}: Clean {clean['edited_greedy_complete']}/{clean['n']}, P2 {p2}/16"
+    def harmony(tag: str) -> str:
+        metrics = arms["v6/"+tag]["metrics"]
+        clean, p2 = metrics["clean"], metrics["p2_raw"]
+        return f"{tag}: Clean {clean['score']}/{clean['n']}, P2 {p2['score']}/{p2['n']}"
 
     def outcomes(row: dict) -> str:
         metrics = row["metrics"]
@@ -116,7 +118,7 @@ def _december_checkpoints() -> list[dict]:
         {
             "name": "Harmony v6",
             "method": "Track I-D",
-            "detail": f"Selected {harmony('best')} · Terminal {harmony('final')}",
+            "detail": f"Selected {harmony('P7')} · Terminal {harmony('P9')}",
             "status": "Registered comparison",
         },
         {
@@ -130,7 +132,8 @@ def _december_checkpoints() -> list[dict]:
             "name": "Symbolic post-bank (B3)",
             "method": "Operator and time constraints on Q20–26",
             "detail": f"{outcomes(b3)} · Both correct in {twins['score']}/{twins['n']} pairs",
-            "note": f"Phase IV · {stop['steps']}-step budget exhausted, not convergence",
+            "stop": status,
+            "note": f"Phase IV · {stop['steps']}-{status.replace('_', ' ')}, not convergence",
             "status": "Exploratory",
         },
     ]

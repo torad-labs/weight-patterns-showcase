@@ -12,6 +12,25 @@ ROOT = Path(__file__).resolve().parents[4]
 
 
 class TestLeanSpec(unittest.TestCase):
+    def test_documented_inventory_matches_bound_sources(self):
+        from pipeline.research_guard import all_lean_specs as specs
+        inventory = specs.inventory(ROOT)
+        counts = {}
+        for path in specs.discover_lean_files(ROOT):
+            code, unclosed = lean_spec._strip_comments(path.read_text())
+            self.assertFalse(unclosed)
+            counts[path.relative_to(ROOT).as_posix()] = len(specs._extract_qualified_theorems(code))
+        core = [n for name,n in counts.items() if name.startswith("spec/lean/")]
+        witnesses = sum(r["expected_stdout"] is not None for r in inventory.values())
+        card = (f"{len(core)} core files ({sum(core)} declarations), "
+                f"{len(inventory)} files overall ({sum(counts.values())} declarations), "
+                f"{witnesses} pinned witnesses")
+        guides = ["spec/lean/EQUATIONS.md"]
+        if (ROOT/"EDITION-MATRIX.md").exists():
+            guides.extend(["reports/README.md","code/signal-trace/ARCHITECTURE.md"])
+        for guide in guides:
+            self.assertIn(card,(ROOT/guide).read_text(),guide)
+
     def _copy(self, folder, text):
         path = Path(folder) / lean_spec.SPEC
         path.parent.mkdir(parents=True)
