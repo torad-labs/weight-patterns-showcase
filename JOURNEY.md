@@ -19,7 +19,7 @@
 | 7. Identical histories | Old Cohort 60 and the new Clean-60-v2 population are distinct. |
 | 8. Harmony | State proximity did not guarantee execution. |
 | 9. Receiver interventions | Compare same-card gains and losses by endpoint. |
-| 10. Rotation hypothesis | Phase VI remains a gate. |
+| 10. Rotation hypothesis | [Phase VI is held](STATE.md): no independent split or rank-sufficient fit. |
 
 ---
 

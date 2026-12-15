@@ -10,7 +10,7 @@ Structured guide to all Round 2 multi-trace overlap, native BF16 weight-editing,
 
 ## December 14 landmarks and development packets
 
-Harmony v1 reached 66/66 by its state criterion but physics fell 7/30 → 0/30. v6 P7: 36.62% closure, 0.0580 drift, 19/30 Clean, 6/16 P2. P9: 37.82%, 0.0578, 16/30, 8/16. v7 prepared only.
+Harmony v1 reached 66/66 by its state criterion but physics fell 7/30 → 0/30. v6 P7 (selected): 36.62% closure, 0.0580 drift, 19/30 Clean, 6/16 P2. P9 (terminal): 37.82% closure, 0.0578 drift, 16/30 Clean, 8/16 P2. v7 prepared only.
 
 [Paired evidence](../../records/retrospectives/2026-12-14-unified-paired-evidence-ledger.md) · same-shard Stock, supplied decisions, kept/gained/lost. Repeatedly inspected fit-withheld panels, not external confirmation.
 

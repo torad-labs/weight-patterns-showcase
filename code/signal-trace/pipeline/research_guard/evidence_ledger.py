@@ -19,6 +19,13 @@ PACKETS = {
 }
 
 
+# Replay labels describe the evaluation, not a new intervention.
+COMPARATORS = {
+    "samecard_armV2_Q13to26_NoRAnchor": "V2",
+    "samecard_armV1b_Retain": "V1b",
+}
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -135,7 +142,7 @@ def raw_panel(folder, stem, shard, names, universe, hashes):
 
 
 def stop_for(doc, tag, folder):
-    if tag == "samecard":
+    if tag.startswith("samecard_"):
         return "comparator"
     if tag == "S2a":
         return "step_1_readout"
@@ -153,7 +160,8 @@ def stop_for(doc, tag, folder):
                     and row["time_deficit_sq"] == meta["steps"][-1]["time_deficit_sq"]
                     and row["spread"] == doc["solve_summary"]["symbolic_half0_axis_metrics"]["live_time_natural_var"]
                     and row["time_deficit_sq"] > row["spread"], "erratum mismatch")
-            return "step_budget_exhausted"
+            require(row["corrected"] == "step_budget_exhausted", "unexpected correction")
+            return row["corrected"]
         reason = meta.get("stop_reason", "fixed intervention / no iterative receipt")
         if reason == "bf16_nonlinear_objective_converged":
             return "historical_objective_plateau"
@@ -192,7 +200,64 @@ def registry():
                 "retrospective_exploratory"), f"declaration inventory: {name}")
         packet["artifact_sha256"] = digest(file.read_bytes())
         packet["declaration_sha256"] = digest(decl.read_bytes()) if decl.exists() else None
-    return dict(runs=runs, packets=packets)
+    aliases = {}
+    for group in ("C", "B"):
+        folder = DEV / ("2026-12-" + PACKETS[group][0])
+        primary = folder / packets[folder.name]["artifact"]
+        alias = folder / "dual_four_mate_and_hub3_graded_summary.json"
+        sha = digest(alias.read_bytes())
+        require(sha == packets[folder.name]["artifact_sha256"], f"alias drift: {alias}")
+        aliases[str(alias.relative_to(ROOT))] = dict(
+            historical_alias_of=str(primary.relative_to(ROOT)), sha256=sha)
+    return dict(runs=runs, packets=packets, aliases=aliases)
+
+
+def harmony(specs, cohort, cross, hashes):
+    """Registered comparisons, distinct from the exploratory 150-case shards."""
+    def source(path):
+        hashes[str(path.relative_to(ROOT))] = digest(path.read_bytes())
+        return read(path)
+
+    run = source(ROOT / "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v1/result.json")
+    step, = [r for r in run["steps"] if r["pass_idx"] == run["best_step"]]
+    baseline = source(DEV / "2026-12-01-layerwise-harmony-v1-eval/summary.json")
+    h1 = baseline["clean60_greedy_diagnostic"]["half1_unseen_all_30"]
+    v1 = dict(inside=step["res_inside"], total=step["res_total"], stock=h1["stock_greedy_complete"],
+              score=h1["edited_greedy_complete"], n=h1["n"])
+    doc = source(specs / "summary.json")
+    panels = doc["cross_domain_90_prompts"]
+
+    def p2(name):
+        panel = panels[name]["physics_p2_1792"]
+        cases = indexed(panel["problems"], 16)
+        require({"p2__"+k for k in cases} <= cross.keys(), "v6 P2 ID mismatch")
+        flags = {k:r["exact"] for k,r in cases.items()}
+        require(sum(flags.values()) == panel["exact_of_16"], "v6 P2 total")
+        return flags
+
+    rows = {}
+    stock_p2 = p2("samecard_stock")
+    for which, role in (("best","selected"), ("final","terminal")):
+        step = doc[which+"_step"]
+        label = f"{which}_pass{step}"
+        tag = f"P{step}"
+        clean = indexed([r for r in doc["clean60_per_case_"+which] if r["half"] == 1], 30)
+        require(clean.keys() == cohort.keys(), "v6 Clean ID mismatch")
+        comparison = paired(*({k:r[kind+"_grade"]["complete_ok"] for k,r in clean.items()}
+                              for kind in ("stock","edited")))
+        summary = doc["clean60_greedy_diagnostic_"+which]["half1_unseen_all_30"]
+        require((comparison["stock"], comparison["score"]) ==
+                (summary["stock_greedy_complete"], summary["edited_greedy_complete"]), "v6 Clean total")
+        tube = doc["unseen_clean60_half1_manifold_tube"][doc["arm_prefix"]+"_"+label]
+        raw = paired(stock_p2, p2(label))
+        key = "v6/"+tag
+        require(key not in rows, f"duplicate arm: {key}")
+        rows[key] = dict(group="v6", shard="v6", tag=tag, arm=label, stock="samecard_stock",
+                         role=role, closure_pct=tube["unseen_half1_median_tube_excess_closed_pct"],
+                         right_drift=tube["unseen_half1_right_step_rms_over_turn"],
+                         metrics=dict(clean=comparison, p2_raw=raw, p2=raw), rescued_ids=[],
+                         override=None, stop=role+" pass", clean_total=comparison["score"])
+    return v1, rows
 
 
 def build():
@@ -205,7 +270,8 @@ def build():
     ref = read(DEV/"2026-12-14-dual-four-mate-and-hub3/eval_cr_shard1_summary.json")
     cohort = indexed(ref["clean60_unseen_h1"]["samecard_stock"]["clean60_unseen_h1"]["per_case"], 30)
     inventory = read(INVENTORY)
-    rows, stocks, hashes = {}, {}, {}
+    stocks, hashes = {}, {}
+    v1, rows = harmony(specs, cohort, cross, hashes)
     for group, (packet, stem) in PACKETS.items():
         folder = DEV / ("2026-12-"+packet)
         path = folder / (stem+"_graded_summary.json")
@@ -225,19 +291,27 @@ def build():
             universe["ordinary"] = verifiable
             stock, _ = endpoints(base, universe)
             for name, grade in subset.items():
-                tag = name.removeprefix("arm").split("_")[0]
+                parent = COMPARATORS.get(name)
+                if name.startswith("samecard_"):
+                    require(parent or name == "samecard_stock", f"unbound comparator: {name}")
+                    tag = "samecard_arm"+parent if parent else name
+                else:
+                    tag = name.removeprefix("arm").split("_")[0]
                 if "_fixed_" in name:
                     tag += "_fixed"
                 key = shard+"/"+name
                 metric, rescue = endpoints(grade, universe)
                 clean = metric.get("clean", {})
                 require(all(k in stock or (stem == "xray" and k == "clean") for k in metric), name)
-                checkpoint = inventory["overrides"].get(tag)
+                require(key not in rows, f"duplicate arm: {key}")
+                overrides = inventory["overrides"]
+                checkpoint = overrides[parent] if parent else overrides.get(tag)
                 rows[key] = dict(group=group, shard=shard, stock=control, arm=name, tag=tag,
                     metrics={k:paired(stock[k],v) for k,v in metric.items() if k in stock},
                     clean_total=sum(clean.values()) if clean else None,
                     original_right=sum(v and cohort[k]["cohort_correct"] for k,v in clean.items()) if clean else None,
                     original_wrong=sum(v and not cohort[k]["cohort_correct"] for k,v in clean.items()) if clean else None,
+                    parent_override=parent, parent_sha256=checkpoint["sha256"] if parent else None,
                     rescued_ids=rescue, cutoffs=cutoffs[name], stop=stop_for(doc, tag, folder),
                     override=None if not checkpoint else dict(sha256=checkpoint["sha256"],
                         tensors=len(checkpoint["tensors"]), eligible=checkpoint["eligible"], changed=checkpoint["changed"]))
@@ -249,28 +323,33 @@ def build():
         require(mapping.keys() <= reference.keys(), sid)
         parity[sid] = dict(n=len(mapping), equal=sum(v == reference[k] for k,v in mapping.items()),
                            ordered_content_sha256=digest(canonical(mapping).encode()), token_ids="not recorded")
-    return dict(schema="paired-evidence/1", registry=registry(), source_hashes=hashes, stock_vs_cr_shard1=parity, arms=rows,
+    return dict(schema="paired-evidence/2", harmony_v1=v1, registry=registry(), source_hashes=hashes, stock_vs_cr_shard1=parity, arms=rows,
                 stock_model=inventory["stock_sha256"], inventory_sha256=digest(INVENTORY.read_bytes()),
                 panel_sha256=digest((specs/"cross90_cases.json").read_bytes()))
 
 
 def markdown(data):
-    lines = ["# December 14 · Same-card evidence replay", "",
+    lines = ["# December 14 · Paired evidence replay", "",
         "Supplied decisions, not new grading. k/g/l = kept/gained/lost; Stock = k+l, arm = k+g, net = g−l.",
         "Fit-withheld but repeatedly inspected development panels. Clean is final-field exact, not whole-chain repair. "
         "X-Ray Clean has no same-card baseline; V uses the complement of recorded misses. Ordinary checks 18/30. "
         "P2 adjustment rescues dollar formatting only; IDs, cutoffs, per-case transitions and source hashes are in the companion JSON.",
+        "Harmony v6 uses its own supplied Stock and raw P2 decisions (no rescues); dashes are unreported.",
         "", "| Shard / arm | Clean /30 [k/g/l] | P2 raw → adjusted /16 [k/g/l] | Symbolic /24 [k/g/l] | Both /12 | DNA /10 | Time /24 | Tensors · changed/eligible BF16 | Stop |",
         "|---|---|---|---|---|---|---|---|---|"]
     for key, row in sorted(data["arms"].items()):
         m, o = row["metrics"], row["override"]
         def cell(k):
             if k not in m:
-                return str(row["clean_total"]) if row["clean_total"] is not None else "—"
+                return str(row["clean_total"]) if k == "clean" and row["clean_total"] is not None else "—"
             return str(m[k]["score"])+" ["+"/".join(map(str,m[k]["kgl"]))+"]"
         scope = f'{o["tensors"]} · {o["changed"]:,}/{o["eligible"]:,}' if o else "—"
         lines.append(f'| {key} | {cell("clean")} | {m["p2_raw"]["score"]} → {cell("p2")} | {cell("symbolic")} | '
-                     f'{m["both_correct"]["score"]} | {cell("dna")} | {cell("time")} | {scope} | {row["stop"]} |')
+                     f'{m["both_correct"]["score"] if "both_correct" in m else "—"} | {cell("dna")} | {cell("time")} | {scope} | {row["stop"]} |')
+    lines += ["", "Replay parents (SHA-256 of BF16 override, not an installed checkpoint):", ""]
+    for key,row in sorted(data["arms"].items()):
+        if row.get("parent_override"):
+            lines.append(f'- {key} → {row["parent_override"]}: {row["parent_sha256"]}')
     lines += ["", "Stock vs cr_shard1, exact decoded content only (no token IDs): " +
               ", ".join(f'{k} {v["equal"]}/{v["n"]}' for k,v in sorted(data["stock_vs_cr_shard1"].items()))+".",
               "", "S5: 3/538 tensors; 10,191,937/≈5.1B changed values (≈0.20%). "

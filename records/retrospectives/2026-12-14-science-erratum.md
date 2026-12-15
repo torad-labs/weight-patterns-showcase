@@ -28,6 +28,20 @@ Brackets are kept/gained/lost. Stock = k+l, candidate = k+g, net = g−l. Clean 
 
 [Exact witnesses](../../spec/lean/MixedWidthHubAndRotationGate.lean) and [CPU diagnostics](../../code/signal-trace/pipeline/weight_edit/postbank_receiver_hub.py) distinguish left SO(256), SO(512), SO(256) per head at 23,24,25. A right input rotation is different. Norm preservation before rounding does not guarantee correct retrieval, commuting RMSNorm gain/epsilon, RoPE or BF16. Record rank per head; below full rank O(d) is unidentified, SO(d) can still have freedom if at least two directions are missing. Reject deficient fits for installation.
 
+**Phase VI entry is blocked.** Applying the historical [site filter](../development/2026-12-14-second-domain-symbolic-postbank/run_second_domain_symbolic_postbank.py) (ended, nonnegative fork, op2 and op4) to the [Half 0 manifest](../development/2026-12-14-second-domain-symbolic-postbank/symbolic_half0_fit_manifest.json) retains 23 of 24 rows:
+
+| Square ID | b1y | b1n | b2y | b2n | Usable |
+|---|---:|---:|---:|---:|---:|
+| dd3-run-h0-g1 | 1 | 1 | 1 | 1 | 4 |
+| dd3-run-h0-g2 | 1 | 1 | 1 | 1 | 4 |
+| dd3-vol-h0-g1 | 1 | 1 | 1 | 1 | 4 |
+| dd3-vol-h0-g2 | 1 | 1 | 1 | 1 | 4 |
+| dd3-ves-h0-g1 | 1 | 1 | 1 | 1 | 4 |
+| dd3-ves-h0-g2 | 1 | 1 | 0 | 1 | 3 |
+| Total | 6 | 6 | 5 | 6 | 23 |
+
+Sharing either square or template joins all rows into **one connected component**: no disjoint two-fold split. With one vector pair per row, per-head cross-moment rank ≤ 23 ≪ 256 or 512. Require a new disjoint-family manifest and a specified low-rank subspace/Cayley rotation with explicit action on the unobserved complement, train-only scales and per-head rank/spectrum checks. Relabeling twins cannot create independent evidence.
+
 Before any launch: obtain method-owner approval and a prospective declaration. Bind Stock, /6, S5, C2, B3, B4 and input hashes; split whole rosters, templates, history twins and squares before fitting axes or scales. Test fixed inputs with identity, shuffled matches, wrong-head, query-only and co-rotated-key-view controls. Compare additive, left, right and nulls at matched effective change and order. Audit every declared prefix after reload for finite bit-identical banks and 0a with a detectable upstream positive control. Use new independent disambiguated histories (mover × relation × ordinal), reporting all arms and uncertainty by roster. Reject the mechanism if a null matches it, gains vanish, or only the proxy improves. No protected-trace veto is added to canonical stopping.
 
 Cross-model transfer additionally requires recipient-only and donor-shuffled controls, documented width bridge, tokenizer/model identities and independent recipient reload without hooks or donor. No such result or permanent installed rotation is demonstrated here.

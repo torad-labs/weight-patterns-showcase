@@ -45,6 +45,16 @@ class Round2Verifier(unittest.TestCase):
             (folder / 'result.json').write_text(json.dumps(result))
         return folder
 
+    def test_status_page_exact_run_id(self):
+        from pipeline.research_guard.verify_round2 import check_status_page
+        page = "studies/04-round-2-overlap/ROUND-2.md"
+        for reference, ok in (("overlap-retry",False),("pre-overlap",False),("overlap.v2",False),
+                              ("overlap_extra",False),("runs/overlap/declaration.json",True),("overlap.",True)):
+            (self.tmp/page).write_text(reference)
+            problems = []
+            check_status_page(self.tmp, {"status_page":page}, ["overlap"], problems)
+            self.assertEqual(not problems,ok,reference)
+
     def test_complete_overlap_declaration_passes(self):
         self.run_folder('overlap', full_declaration())
         self.assertEqual(verify(self.tmp), [])

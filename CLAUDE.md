@@ -9,7 +9,6 @@ The export contains four historical papers, 274 run declarations (194 with a top
 See [methods and limitations](METHODS-AND-LIMITATIONS.md), [edition matrix](EDITION-MATRIX.md), [journey](JOURNEY.md) and [public provenance](EXPORT-PROVENANCE.json). B3 and B4 exhausted the two-step budget. No transfer result.
 
 ## Checking claims
-## Checking claims
 
 Use reports/README.md and reports/descent-trace-repair/milestone.md for claims, FINAL-EXPERIMENT.md for equations, code/signal-trace/ARCHITECTURE.md for implementation, and spec/lean for formal statements. Trace specific claims to their experiment records. Keep dates and populations separate; later methods do not retroactively describe earlier papers.
 

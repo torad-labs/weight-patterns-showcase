@@ -1078,6 +1078,80 @@ class TestIOInfluencePath(unittest.TestCase):
                         self.assertFalse(follow['step_moved_closer_to_correct_trace'])
                         self.assertEqual(follow['stop_reason'], 'wrong_trace_stopped_getting_closer_to_correct_trace')
 
+    def test_control_rejects_nonfinite_component_before_merging(self):
+        turn = np.zeros((2, 3))
+        gain = np.zeros(2)
+        for source in ('half0', 'background'):
+            for channel in ('turn', 'gain'):
+                for value in (np.nan, np.inf, -np.inf):
+                    with self.subTest(source=source, channel=channel, value=value):
+                        half = [turn.copy(), gain.copy()]
+                        bg = [turn.copy(), gain.copy()]
+                        changed = half if source == 'half0' else bg
+                        component = changed[0] if channel == 'turn' else changed[1]
+                        component.flat[:2] = [0.5, value]
+                        with self.assertRaisesRegex(ValueError, 'Non-finite ' + channel):
+                            core.evaluate_localized_half0_objective_matrix(
+                                turn, gain, *half, 2, {}, exclude_merge=True,
+                                bg_orig_turn=turn, bg_orig_gain=gain, bg_cur_turn=bg[0], bg_cur_gain=bg[1])
+        row = core.evaluate_localized_half0_objective_matrix(
+            turn, gain, turn, gain, 2, {}, exclude_merge=True,
+            bg_orig_turn=turn, bg_orig_gain=gain, bg_cur_turn=turn + .25, bg_cur_gain=gain - .5)
+        self.assertEqual((row['max_abs_turn_diff'], row['max_abs_gain_diff']), (.25, .5))
+
+    def test_background_only_nonfinite_0a_cannot_reach_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stock, edited = Path(tmp) / 'stock', Path(tmp) / 'background'
+            stock.mkdir()
+            edited.mkdir()
+            arrays = {'turn': np.zeros((2, 1536), dtype='<f4'), 'gain': np.zeros(2, dtype='<f4')}
+            for channel, data in arrays.items():
+                data.tofile(stock / f'{channel}-attention-0.f32')
+            for channel in arrays:
+                for value in (np.nan, np.inf, -np.inf):
+                    with self.subTest(channel=channel, value=value):
+                        for name, data in arrays.items():
+                            current = data.copy()
+                            if name == channel:
+                                current.flat[1] = value
+                            current.tofile(edited / f'{name}-attention-0.f32')
+                        with self.assertRaisesRegex(ValueError, 'Non-finite ' + channel):
+                            exp._evaluate_localized_half0_dirs(
+                                stock, stock, [(0, 0, 'attention')], 2, {},
+                                stock_bg_dir=stock, cur_bg_dir=edited)
+                        control = dict(max_abs_turn_diff=0., max_abs_gain_diff=0.)
+                        control[f'max_abs_{channel}_diff'] = value
+                        with self.assertRaisesRegex(ValueError, 'invalid 0a measurement'):
+                            exp.summarize_localized_trace_blocks([control], {})
+
+    def test_positive_stop_requires_two_finite_control_measurements(self):
+        clean = dict(mean_distance_to_correct_answer_trace=.1, mean_distance_to_original_wrong_trace=1.,
+                     wrong_trace_is_closer_to_correct_than_wrong=True,
+                     wrong_trace_reached_correct_trace_resolution=True, mean_true_distance_closed_fraction=.9,
+                     wrong_answers_total=1, wrong_answers_with_support=1,
+                     fraction_of_blocks_closer_to_correct_than_wrong=1.,
+                     fraction_of_diverging_blocks_closer_to_correct_than_wrong=1.,
+                     fraction_of_diverging_blocks_inside_correct_resolution=1.,
+                     max_diverging_remaining_gap_over_correct_resolution=.1,
+                     control_0a_max_abs_turn=0., control_0a_max_abs_gain=0.)
+        def stop(summary):
+            return exp.evaluate_wrong_to_correct_trace_stop_signal(
+                step_trace_summary=summary, initial_distance_to_correct_answer_trace=1.,
+                best_distance_to_correct_answer_trace=.05, consecutive_steps_without_getting_closer=0,
+                matrices_written=1, total_changed_values=1, weights_changed=True)
+        self.assertEqual(stop(clean)['stop_reason'], exp.CANONICAL_TRACE_STOP_SIGNAL)
+        for key in ('control_0a_max_abs_turn','control_0a_max_abs_gain'):
+            drift = dict(clean, **{key: np.nextafter(0., 1.)})
+            self.assertFalse(stop(drift)['control_0a_exact'])
+            for value in (None, float('nan'), float('inf'), -float('inf'), -1., False):
+                invalid = clean.copy()
+                if value is None:
+                    del invalid[key]
+                else:
+                    invalid[key] = value
+                with self.subTest(key=key,value=value), self.assertRaisesRegex(ValueError,key):
+                    stop(invalid)
+
     def test_wrong_to_correct_trace_stop_signal_open_ended_and_geometry(self) -> None:
         """Canonical open-ended stop signal (`wrong_trace_approximated_correct_trace`):
         - Zero arbitrary pass limit; runs until wrong trace approximates correct trace, hits BF16 fixed point, or stalls for 2 causal steps.
@@ -1097,6 +1171,7 @@ class TestIOInfluencePath(unittest.TestCase):
         ) -> dict:
             return dict(
                 protected_traces_preserved=True, wrong_answers_with_support=3, wrong_answers_total=3,
+                control_0a_max_abs_turn=0.0, control_0a_max_abs_gain=0.0,
                 j_total=dist_corr * dist_corr,
                 mean_distance_to_correct_answer_trace=dist_corr,
                 mean_distance_to_original_wrong_trace=dist_wrong,

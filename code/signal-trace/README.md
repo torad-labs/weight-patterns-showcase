@@ -2,9 +2,8 @@
 
 > **Historical reproduction only.** These instructions describe earlier experiments, not the active algorithm or an authorization to train. See [December 14 science correction](../../records/retrospectives/2026-12-14-science-erratum.md).
 
-The recorder and the analysis pipeline for round two. Read the repository
-Read the [edition contract](../../METHODS-AND-LIMITATIONS.md).
-current computational loss/gradient/native helpers as well as historical capture,
+See the [edition matrix](../../EDITION-MATRIX.md) and [methods and limitations](../../METHODS-AND-LIMITATIONS.md) for the scope of this export.
+The round-two pipeline includes computational loss, gradient and native helpers as well as historical capture,
 overlap and path-edit helpers. The documented one-pair trainer is available
 through `python -m pipeline.weight_edit.final_experiment`. Its run declaration
 selects the source-bound controller, the fixed original reference and the one

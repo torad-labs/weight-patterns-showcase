@@ -30,6 +30,44 @@ class Gate(unittest.TestCase):
         copy = plan.install_proposal(self.arch,np.ones((4096,1536),np.float32))
         self.assertTrue((copy["blk.24.attn_q.weight"] == 0x3f80).all())
 
+    def test_rotation_preserves_outside_head_bits(self):
+        plan = hub.RotationPlan(23,1,256,np.eye(256))
+        weight = np.ones((2048,1536),np.float32)
+        weight[0,0] = 1.001
+        with self.assertRaisesRegex(ValueError,"BF16 source"):
+            plan.install_proposal(self.arch,weight)
+        weight[0,0] = weight[-1,-1] = -0.
+        original = hub.to_bf16(weight)
+        rotation = hub.RotationPlan(23,1,256,-np.eye(256))
+        bits, = rotation.install_proposal(self.arch,weight).values()
+        self.assertEqual(bits.dtype,np.uint16)
+        np.testing.assert_array_equal(bits[:256],original[:256])
+        np.testing.assert_array_equal(bits[512:],original[512:])
+        self.assertTrue(np.all(bits[256:512] != original[256:512]))
+
+    def test_symmetric_indefinite_covariance_is_not_a_gram(self):
+        eye = np.eye(2)
+        with self.assertRaisesRegex(ValueError,"indefinite"):
+            hub.regularized_action(eye,eye,eye,[[1.,2.],[2.,1.]],.2,1.,"zero")
+
+    def test_identical_class_means_with_positive_variance(self):
+        with self.assertRaisesRegex(ValueError,"unidentified"):
+            hub.balanced_fit([[-1.],[1.],[-2.],[2.]],[1,1,-1,-1],np.arange(4))
+
+    def test_real_symbolic_fitting_manifest_is_one_component(self):
+        root = Path(__file__).resolve().parents[4]
+        folder = root/"records/development/2026-12-14-second-domain-symbolic-postbank"
+        rows = json.loads((folder/"symbolic_half0_fit_manifest.json").read_text())["half0_records"]
+        usable = [r for r in rows if r["scores"]["ended"] and int(r["t_m3_fork"]) >= 0
+                  and int(r["events"]["op2"]) >= 0 and int(r["events"]["op4"]) >= 0]
+        templates = [r["template"] for r in usable]
+        squares = [r["square_id"] for r in usable]
+        self.assertEqual((len(usable),len(set(squares)),len(set(templates))),(23,6,4))
+        full = {(s,t) for s in squares for t in templates}
+        self.assertEqual(full-set(zip(squares,templates)),{("dd3-ves-h0-g2","b2y")})
+        with self.assertRaisesRegex(ValueError,"no disjoint partition"):
+            list(hub.split_grouped_families(templates,squares,n_folds=2))
+
     def test_commutators(self):
         gen = np.zeros((4,4))
         gen[0,1],gen[1,0] = .3,-.3
@@ -84,15 +122,22 @@ class Gate(unittest.TestCase):
 
     def test_terminal_states(self):
         def stop(**kwargs):
-            args = dict(closer=True, resolved=False, improved=True, changed=1, stale=1, control=0)
+            args = dict(closer=True, resolved=False, improved_over_initial=True, improved_over_best=False, changed=1, stale=1, control=0)
             return hub.classify_iterative_stop(**(args|kwargs))
         self.assertEqual(stop(exhausted=True),"step_budget_exhausted")
         self.assertEqual(stop(resolved=True,exhausted=True),"wrong_trace_approximated_correct_trace")
         self.assertIn("fixed_point",stop(changed=0))
-        self.assertIn("stopped_getting",stop(stale=2,improved=False))
+        self.assertIn("stopped_getting",stop(stale=2,improved_over_initial=False))
         self.assertIn("continuing",stop())
         with self.assertRaises(ValueError):
             stop(control=1e-16)
+
+    def test_initial_improvement_is_not_a_new_best(self):
+        args = dict(control=0, closer=True, improved_over_initial=True, changed=1, stale=2)
+        stop = hub.classify_iterative_stop
+        self.assertIn("approximated",stop(**args,resolved=True,improved_over_best=False))
+        self.assertIn("stopped_getting",stop(**args,resolved=False,improved_over_best=False))
+        self.assertIn("continuing",stop(**args,resolved=False,improved_over_best=True))
 
     def test_task_gram_held_observations_cannot_change_fit(self):
         x = np.arange(18,dtype=float).reshape(9,2)+1

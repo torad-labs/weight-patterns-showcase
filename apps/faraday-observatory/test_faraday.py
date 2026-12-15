@@ -2,6 +2,7 @@ import json
 import re
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -23,6 +24,18 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(data["real_transplants"]["n_events"], 73)
         self.assertEqual(sum("Phase IV" in c.get("note", "") for c in data["checkpoints"]), 2)
 
+    def test_stale_card_stop_is_rejected(self):
+        read = Path.read_text
+        def stale(path, *args, **kwargs):
+            raw = read(path,*args,**kwargs)
+            if path.name == "solve_summary_erratum.json":
+                doc = json.loads(raw)
+                doc["corrections"]["B3"]["corrected"] = "converged"
+                return json.dumps(doc)
+            return raw
+        with patch.object(Path,"read_text",stale), self.assertRaisesRegex(ValueError,"B3 stop"):
+            rebuild.render()
+
     def test_december_tradeoffs(self):
         rows = rebuild.load_real_archive_bundle()["checkpoints"]
         harmony, s5, b3 = rows[-3:]
@@ -34,6 +47,7 @@ class ArchiveTest(unittest.TestCase):
                                       "Symbolic 5/24 [3/2/3]")
         self.assertEqual(b3["detail"], "Clean 11/30 [5/6/2] · P2 4/16 [4/0/5] · Symbolic 15/24 [6/9/0] · "
                                       "Both correct in 6/12 pairs")
+        self.assertEqual(b3["stop"], "step_budget_exhausted")
         self.assertIn("2-step budget exhausted", b3["note"])
         self.assertEqual(s5["status"], "Exploratory")
         self.assertEqual(b3["status"], "Exploratory")

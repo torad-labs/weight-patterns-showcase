@@ -123,10 +123,10 @@ Promoting 538 dense weight tensors to `FP32` requires **7.51 GB** (**15.02 GB** 
 
 ## 4. Scientific Guardrails (`pipeline/research_guard/`)
 
-Every commit (`.git/hooks/pre-commit` / `tools/git-hooks/pre-commit`) and every native training invocation (`run_declaration.check_native_run`) executes automated invariants to prevent silent methodological drift, uncalibrated hyperparameters, or test-set leakage:
+This public edition ships no Git hook. See the [edition matrix](../../EDITION-MATRIX.md) and [methods and limitations](../../METHODS-AND-LIMITATIONS.md). The [Makefile](../../Makefile) distinguishes offline replay and CPU checks (make verify), kernel and witness checks added by make verify-all, and app plus provenance checks added by make verify-release. These do not restore or authorize private runs.
 
-- **`verify_round2.py` & `forbidden_bytes.py`:**
-  Validates all 220+ run directories under `studies/04-round-2-overlap/runs/` against `studies/04-round-2-overlap/round-2-method.json`:
+- **Private run contract (verify_round2.py and forbidden_bytes.py):**
+  The bench checks declarations against the method before native work. Here the 274 declarations are a historical record; some private dependencies are unavailable.
   1. *Prospective reasoning:* Every `declaration.json` must record `why_this_direction`, `repeating_pattern_check`, `hypothesis`, and `prediction` prior to execution.
   2. *Zero magic numbers:* Every entry in `parameters` must be a structured record citing `measured_from` (an existing repository path), `derivation`, and `scales_with`. Bare numeric literals fail verification.
   3. *Input & output containment:* Declared inputs must resolve inside read-only original-model data, the SHA-256-pinned base GGUF, or valid Round-2 runs; outputs must stay strictly inside the run's own directory; every run must be registered in `ROUND-2.md`.
@@ -147,4 +147,4 @@ Every commit (`.git/hooks/pre-commit` / `tools/git-hooks/pre-commit`) and every 
   AST-level token-purity and anti-drift verifier (zero exemptions) scanning active computation-only solvers and every transitive `pipeline.*` dependency to forbid GGUF vocabulary decoding, text/verdict parsing, token cross-entropy, DTW re-imports, dynamic code execution, and arbitrary pass limits (`max_passes`), while verifying SHA-256 immutability of `Clean-60-v2`.
 
 - **`lean_spec.py`, `capability_relationships_spec.py` & `all_lean_specs.py`:**
-  Lexical, Lean 4 compiler, `#print axioms` kernel-axiom (`⊆ {propext, Classical.choice, Quot.sound}`), and `lean --run` exact-`Rat` witness verifiers across all **11** core `spec/lean/*.lean` specifications (`210` core theorems) and all **26** companion study/record `.lean` files (**`428` kernel-audited theorems & lemmas** total).
+  Lean compiler, kernel axiom audit and exact rational executable checks: 12 core files (241 declarations), 38 files overall (440 declarations), 11 pinned witnesses.

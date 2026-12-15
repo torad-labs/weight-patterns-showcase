@@ -5,7 +5,7 @@
 
 ## December 14 research edition
 
-[Methods and limitations](METHODS-AND-LIMITATIONS.md) · [Edition matrix](EDITION-MATRIX.md) · [Run and packet registry](studies/04-round-2-overlap/RUN-CATALOG.md) · [Paired evidence](records/retrospectives/2026-12-14-unified-paired-evidence-ledger.md)
+[Current state and launch hold](STATE.md) · [Methods and limitations](METHODS-AND-LIMITATIONS.md) · [Edition matrix](EDITION-MATRIX.md) · [Run and packet registry](studies/04-round-2-overlap/RUN-CATALOG.md) · [Paired evidence](records/retrospectives/2026-12-14-unified-paired-evidence-ledger.md)
 
 [December 14 science correction](records/retrospectives/2026-12-14-science-erratum.md) · [Audit follow-through and boundaries](records/retrospectives/2026-12-14-audit-remediation.md) · /6 with Clean-60-v2 remains the reference. Harmony compares methods; X-Ray/V/Q/S/C/B are exploratory. H1 and P2 are repeatedly inspected development panels, not external confirmation. Brackets mean kept/gained/lost.
 
@@ -27,6 +27,8 @@ B3 and B4 exhausted their two-step budgets. The mixed-width rotation gate is pro
 Start with `make checksums` and `make replay-evidence` (standard library, Python 3.12+). The replay joins saved case decisions, checks supplied response IDs and hashes, and compares the rebuilt catalog. It does not execute model output, rejudge all answers or run the model. `make score-protocol` with no arguments is a synthetic example.
 
 `make verify-all` also requires preinstalled CPU dependencies and Lean 4.36.0. It checks 38 proofs (12 core, 440 declarations including private helpers), 11 executable outputs and the [formal contracts](spec/lean/EQUATIONS.md). Figures rebuild from public snapshots; refreshing history requires private material. The historical manuscript and interactive apps are separate from the paired replay. No GGUF weights or activation streams are distributed.
+
+Run `make verify-release` for the full offline tier, including app tests and declaration provenance. See the [reference environment](EDITION-MATRIX.md) and [component notices](THIRD-PARTY-NOTICES.md).
 
 ## Historical findings through November 22
 
@@ -69,7 +71,7 @@ All counts below keep their population denominators, collateral regressions, and
 
 ## Research Process & Multi-Agent Engineering
 
-I led this 18-day research program solo—owning the hypotheses, mathematical formulations, experimental designs, and every scientific pivot—while heavily using **frontier models from Anthropic and OpenAI as a coordinated engineering and verification team** (parallel implementation peers for C++/PyTorch infrastructure, an independent source-bound reviewer auditing code and empirical claims directly against Papers 1–4, and automated repository guards). Working at high velocity with frontier coding agents surfaced recurring failure modes—**proxy regression** back toward surface tokens or unpenalized matcher-dropout metrics, **precision shortcuts** like FP32 upcasting, and **sycophancy / defensive over-engineering**—which directly motivated `forbidden_bytes.py`, `verify_round2.py`, and carried-loss accounting. See **[`JOURNEY.md` § Retrospective](JOURNEY.md#retrospective-conducting-empirical-research-with-coding-agents)** for lessons learned and **[`journal/README.md`](journal/README.md#3-lab-roles-verification-workflow--multi-agent-glossary)** for the lab role glossary.
+I led this November–December 2026 research program solo—owning the hypotheses, mathematical formulations, experimental designs, and every scientific pivot—while heavily using **frontier models from Anthropic and OpenAI as a coordinated engineering and verification team** (parallel implementation peers for C++/PyTorch infrastructure, an independent source-bound reviewer auditing code and empirical claims directly against Papers 1–4, and automated repository guards). Working at high velocity with frontier coding agents surfaced recurring failure modes—**proxy regression** back toward surface tokens or unpenalized matcher-dropout metrics, **precision shortcuts** like FP32 upcasting, and **sycophancy / defensive over-engineering**—which directly motivated `forbidden_bytes.py`, `verify_round2.py`, and carried-loss accounting. See **[`JOURNEY.md` § Retrospective](JOURNEY.md#retrospective-conducting-empirical-research-with-coding-agents)** for lessons learned and **[`journal/README.md`](journal/README.md#3-lab-roles-verification-workflow--multi-agent-glossary)** for the lab role glossary.
 
 ---
 
@@ -85,6 +87,6 @@ I led this 18-day research program solo—owning the hypotheses, mathematical fo
 | **[`studies/`](studies/README.md)** | Study reports and primary JSON declarations/results across [`01-early-exploration`](studies/01-early-exploration/README.md), [`02-physics-trace-observation`](studies/02-physics-trace-observation/README.md), [`03-round-1-single-pair-edits`](studies/03-round-1-single-pair-edits/README.md), and all **274 runs** in [`04-round-2-overlap`](studies/04-round-2-overlap/RUN-CATALOG.md) (including [interactive 105-merge trace explorer](studies/04-round-2-overlap/runs/one-pair-landscape-and-traces/explorer.html)). |
 | **[`hypothesis/`](hypothesis/RESIDUAL-TRACE-THEORY.md)** & **[`journal/`](journal/README.md)** | Theoretical framework ([`RESIDUAL-TRACE-THEORY.md`](hypothesis/RESIDUAL-TRACE-THEORY.md), [`TWO-RESEARCH-FRONTS.md`](hypothesis/TWO-RESEARCH-FRONTS.md)) and all 45 dated lab memos + role glossary. |
 | **[`records/`](records/README.md)** & **[`publications/findings/`](publications/findings/FINDINGS.md)** | Master empirical ledger ([`KNOWN.md`](records/KNOWN.md)), mechanistic retrospectives, causal transplant readbacks, [`2026-11-22-joint-loss-recheck`](records/development/2026-11-22-joint-loss-recheck/README.md), and unpooled score tables. |
-| **[`apps/decode-machine/`](apps/decode-machine/README.md)** | Interactive 3D/2D Gemma 4 E2B execution & trace visualizer (TypeScript / Vite / WebGL, `48/48` tests passing). |
-| **[`apps/faraday-observatory/`](apps/faraday-observatory/README.md)** | Standalone offline 3D Faraday Observatory ([`index.html`](apps/faraday-observatory/index.html), [`rebuild.py`](apps/faraday-observatory/rebuild.py)) combining the Lean 4 exact-`Rat` vector-field simulation, clickable proof cards (`k1`–`k6b`), and real archived Gemma 4 E2B measurements. |
+| **[`apps/decode-machine/`](apps/decode-machine/README.md)** | Interactive 3D/2D Gemma 4 E2B execution & trace visualizer (TypeScript / Vite / WebGL, `bun test` suite). |
+| **[`apps/faraday-observatory/`](apps/faraday-observatory/README.md)** | Standalone offline 3D Faraday Observatory ([`index.html`](apps/faraday-observatory/index.html), [`rebuild.py`](apps/faraday-observatory/rebuild.py)) combining the Lean 4 exact-`Rat` vector-field simulation, clickable proof cards (`k1`–`k8`), and real archived Gemma 4 E2B measurements. |
 | **[`LICENSE`](LICENSE)** & **[`CITATION.cff`](CITATION.cff)** | MIT License, third-party open-source notices, and machine-readable citation metadata. |

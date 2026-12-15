@@ -58,6 +58,7 @@ WEIGHT_EDIT_TEST_MODULES := $(addprefix pipeline.weight_edit.,test_io_influence_
 MODULES ?= $(CORE_TEST_MODULES) $(WEIGHT_EDIT_TEST_MODULES)
 
 GUARD_TEST_MODULES := \
+	tests.test_round2_verifier.Round2Verifier.test_status_page_exact_run_id \
 	pipeline.research_guard.test_evidence_ledger pipeline.research_guard.test_offline_coding \
 	pipeline.research_guard.test_purity_guard \
 	tests.test_recorded_losses \
@@ -71,9 +72,10 @@ GUARD_TEST_MODULES := \
 	tests.test_round2_verifier.Round2Verifier.test_bare_or_underived_parameter_fails \
 	tests.test_round2_verifier.Round2Verifier.test_first_attempt_reference_and_unlisted_run_fail
 
-.PHONY: help verify verify-all checksums test test-cpu test-guard test-lean score-protocol figures catalog replay-evidence paper
+.PHONY: help test-apps verify-release verify verify-all checksums test test-cpu test-guard test-lean score-protocol figures catalog replay-evidence paper
 
 help:
+	@echo "Additional checks: make test-apps verify-release"
 	@echo 'Offline: make checksums test-guard test-lean replay-evidence score-protocol figures test-cpu verify-all'
 
 checksums:
@@ -122,3 +124,13 @@ paper:
 
 verify: checksums test-guard score-protocol replay-evidence figures test-cpu
 verify-all: verify test-lean
+
+test-apps:
+	@set -e; for dir in faraday-observatory influence-observatory run-monitor trace-path-card shared; do \
+		$(CPU_ENV) $(PYTHON) -B -m unittest discover -s "apps/$$dir"; done
+	@node --test apps/decode-replay/*.test.js
+	@bun run --cwd apps/decode-machine test
+
+verify-release: verify-all test-apps
+	@$(CPU_ENV) $(PYTHON) -I -B $(GUARD)/release_bindings.py
+	@$(OFFLINE) checksums
