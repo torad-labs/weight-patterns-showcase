@@ -608,6 +608,13 @@ def _matched_trace_resolution(
     return wrong, clean, np.mean(budgets, axis=0)
 
 
+def finite_max(label: str, *values: float) -> float:
+    """Validate each component first: max(0.0, nan) would silently report zero."""
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError(f'Non-finite {label} measurement')
+    return float(max(values))
+
+
 def evaluate_localized_half0_objective_matrix(
     orig_turn: np.ndarray,
     orig_gain: np.ndarray,
@@ -652,11 +659,13 @@ def evaluate_localized_half0_objective_matrix(
     o_l = np.asarray(orig_gain, dtype=np.float64)
     c_t = np.asarray(cur_turn, dtype=np.float64)
     c_l = np.asarray(cur_gain, dtype=np.float64)
-    max_abs_t = float(np.abs(c_t - o_t).max())
-    max_abs_l = float(np.abs(c_l - o_l).max())
+    turn_maxima = [np.abs(c_t - o_t).max()]
+    gain_maxima = [np.abs(c_l - o_l).max()]
     if bg_orig_turn is not None and bg_cur_turn is not None and len(bg_orig_turn) > 0:
-        max_abs_t = max(max_abs_t, float(np.abs(np.asarray(bg_cur_turn, dtype=np.float64) - np.asarray(bg_orig_turn, dtype=np.float64)).max()))
-        max_abs_l = max(max_abs_l, float(np.abs(np.asarray(bg_cur_gain, dtype=np.float64) - np.asarray(bg_orig_gain, dtype=np.float64)).max()))
+        turn_maxima.append(np.abs(np.subtract(bg_cur_turn, bg_orig_turn, dtype=np.float64)).max())
+        gain_maxima.append(np.abs(np.subtract(bg_cur_gain, bg_orig_gain, dtype=np.float64)).max())
+    max_abs_t = finite_max('turn difference', *turn_maxima)
+    max_abs_l = finite_max('gain difference', *gain_maxima)
 
     if exclude_merge:
         return dict(
@@ -944,7 +953,7 @@ def evaluate_localized_half0_objective_matrix(
                     active_res_gaps.append(remaining_group_gap_over_correct_resolution_turn)
                 if gain_diverged:
                     active_res_gaps.append(remaining_group_gap_over_correct_resolution_gain)
-                remaining_group_gap_over_correct_resolution = float(max(active_res_gaps))
+                remaining_group_gap_over_correct_resolution = finite_max('resolution gap', *active_res_gaps)
             else:
                 remaining_group_gap_over_correct_resolution = float(
                     remaining_group_gap_over_correct_resolution_turn
@@ -3540,7 +3549,7 @@ def solve_matrix_bf16(
                 cv_corr_drift_rms=float(np.mean(corr_drifts)),
                 cv_corr_mean_drift_rms=float(np.mean(corr_mean_drifts)),
                 cv_wrong_rem_rms=float(np.mean(rem_rms_list)),
-                unchanged=max(norms) == 0.0,
+                unchanged=finite_max('fold change norm', *norms) == 0.0,
             )
             del near_changes, deltas
         return tried[k_exp]['ratio']

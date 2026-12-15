@@ -26,6 +26,6 @@ The same four measured F32 inputs are replayed locally through the stored Stock 
 
 ## Records and reproduction
 
-- [Declaration](declaration.json), [exact algebra checked by Lean](Coordination.lean), native endpoint callback, [capture and crosses](read_native.py), [length-only forecast and precision readback](analyze.py).
+- [Declaration](declaration.json), [exact algebra checked by Lean](Coordination.lean), [native endpoint callback](endpoint.cpp), [capture and crosses](read_native.py), [length-only forecast and precision readback](analyze.py).
 - Native baseline, native response Grams at all subsequent blocks, [four-corner native measurements](fixed-pairs.json), exact receiver inputs, four native receiver writes, [precision comparison per case](fixed-pair-precision.json).
 - Use the library and headers identified in the declaration. The native wrapper links against the existing local Linux engine; it does not rebuild or modify it. Run the project verifier, then invoke the capture and analysis scripts with the verified frozen archive member root, trusted gguf-py directory and a fresh output directory. Four CPU worker threads were specified for the native run, one BLAS thread for each Python read. The output files are exclusive-create. The old measurement and the original model are never overwritten.

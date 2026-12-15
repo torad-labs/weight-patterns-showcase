@@ -986,6 +986,14 @@ def _format_trace_summary_for_json(summary: dict) -> dict:
     return out
 
 
+def _control_measurement(row: dict, key: str) -> int | float | np.floating:
+    value = row.get(key)
+    if (isinstance(value, bool) or not isinstance(value, (int, float, np.floating))
+            or not math.isfinite(value) or value < 0):
+        raise ValueError(f'Missing or invalid 0a measurement: {key}')
+    return value
+
+
 def evaluate_wrong_to_correct_trace_stop_signal(
     *,
     step_trace_summary: dict,
@@ -1034,12 +1042,8 @@ def evaluate_wrong_to_correct_trace_stop_signal(
 
     effective_best = min(float(best_distance_to_correct_answer_trace), init_dist)
     controls = ('control_0a_max_abs_turn', 'control_0a_max_abs_gain')
-    for key in controls:
-        value = step_trace_summary.get(key)
-        if (isinstance(value, bool) or not isinstance(value, (int, float, np.floating))
-                or not math.isfinite(value) or value < 0):
-            raise ValueError(f'Missing or invalid 0a measurement: {key}')
-    control_0a_exact = all(step_trace_summary[key] == 0.0 for key in controls)
+    turn, gain = (_control_measurement(step_trace_summary, key) for key in controls)
+    control_0a_exact = turn == gain == 0.0
     preserved_diag = bool(step_trace_summary.get('protected_traces_preserved', True))
     observed_best = effective_best if best_observed_distance is None else min(best_observed_distance, effective_best)
     step_moved_closer = bool(dist_to_correct < observed_best)
@@ -1314,6 +1318,8 @@ def summarize_localized_trace_blocks(per_mat: list[dict], loc_full: dict) -> dic
     """
     tail = per_mat[1:]
     c0 = per_mat[0]
+    turn = _control_measurement(c0, 'max_abs_turn_diff')
+    gain = _control_measurement(c0, 'max_abs_gain_diff')
     diverging_tail = [m for m in tail if bool(m['block_has_significant_wrong_correct_divergence'])]
     checked_tail = diverging_tail if diverging_tail else tail
 
@@ -1332,7 +1338,7 @@ def summarize_localized_trace_blocks(per_mat: list[dict], loc_full: dict) -> dic
     frac_div_inside_res = float(div_blocks_inside_res) / float(max(len(checked_tail), 1))
 
     div_rem_gaps = [float(m['remaining_group_gap_over_correct_resolution']) for m in checked_tail]
-    max_div_rem_gap = float(max(div_rem_gaps)) if div_rem_gaps else 0.0
+    max_div_rem_gap = core.finite_max('diverging resolution gap', *div_rem_gaps) if div_rem_gaps else 0.0
     med_div_rem_gap = float(np.median(div_rem_gaps)) if div_rem_gaps else 0.0
 
     wrong_closer_than_wrong = bool(
@@ -1347,13 +1353,13 @@ def summarize_localized_trace_blocks(per_mat: list[dict], loc_full: dict) -> dic
     return dict(
         trace_resolution_version=TRACE_RESOLUTION_VERSION,
         background_preservation_measured=all('background' in m['protected_group_preservation'] for m in tail),
-        protected_traces_preserved=(c0['max_abs_turn_diff'] == c0['max_abs_gain_diff'] == 0.0
+        protected_traces_preserved=(turn == gain == 0.0
                                     and all(m['protected_traces_preserved'] for m in tail)),
         blocks_outside_preservation_count=sum(not m['protected_traces_preserved'] for m in tail),
         wrong_answers_with_support=sum(a['active_steps'] > 0 for a in tail[0]['wrong_answer_resolution']),
         wrong_answers_total=len(loc_full['w_m']),
-        control_0a_max_abs_turn=float(c0['max_abs_turn_diff']),
-        control_0a_max_abs_gain=float(c0['max_abs_gain_diff']),
+        control_0a_max_abs_turn=turn,
+        control_0a_max_abs_gain=gain,
         j_total=float(np.mean([m['j_total'] for m in tail])),
         j_active=float(np.mean([m['j_active'] for m in tail])),
         j_stay=float(np.mean([m['j_stay'] for m in tail])),
@@ -2261,8 +2267,10 @@ def compare_identical_token_dirs(
         og = {h: _read_arr('original', h, 'gain', layer, kind) for h in ('half0', 'half1')}
         eg = {h: _read_arr('edited', h, 'gain', layer, kind) for h in ('half0', 'half1')}
 
-        rec['max_abs_turn_diff'] = float(max(np.abs(e[h] - o[h]).max() for h in ('half0', 'half1')))
-        rec['max_abs_gain_diff'] = float(max(np.abs(eg[h] - og[h]).max() for h in ('half0', 'half1')))
+        rec['max_abs_turn_diff'] = core.finite_max(
+            'turn difference', *(np.abs(e[h] - o[h]).max() for h in ('half0', 'half1')))
+        rec['max_abs_gain_diff'] = core.finite_max(
+            'gain difference', *(np.abs(eg[h] - og[h]).max() for h in ('half0', 'half1')))
 
         mo = {h: _ans_means(o[h], h) for h in ('half0', 'half1')}
         me = {h: _ans_means(e[h], h) for h in ('half0', 'half1')}

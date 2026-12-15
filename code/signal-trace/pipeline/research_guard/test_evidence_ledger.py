@@ -26,7 +26,31 @@ class Replay(unittest.TestCase):
             path.write_text(json.dumps({"implementation":[dict(record=n,sha256="a"*64) for n in names]}))
             row = dict(run="example",record=names[1],bound_sha256="a"*64,status="match")
             with self.assertRaisesRegex(ValueError, "1 missing, 1 extra"):
-                check_bindings(Path(tmp),dict.fromkeys(names,"a"*64),[row,row])
+                check_bindings(Path(tmp),dict.fromkeys(names,"a"*64),[row,row],[])
+
+    def test_native_and_source_receipts_are_separate_multisets(self):
+        from pipeline.research_guard.release_bindings import check_bindings
+        from tempfile import TemporaryDirectory
+        import json
+        from pathlib import Path
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root/"studies/04-round-2-overlap/runs/example/declaration.json"
+            path.parent.mkdir(parents=True)
+            records = ["tools/check.ts", "dependencies/worker", "code/instrument.cpp"]
+            entries = [dict(record=n, sha256="a"*64) for n in records]
+            path.write_text(json.dumps({"implementation": entries + entries[:1],
+                                        "source_bindings": entries[-1:]}))
+            hashes = {records[0]: "b"*64, records[2]: "a"*64}
+            rows = [dict(run="example", record=n, bound_sha256="a"*64, status=status)
+                    for n, status in zip(records, ("different bytes", "unavailable", "match"))]
+            implementation = rows + rows[:1]
+            with self.assertRaisesRegex(ValueError, "implementation multiset: 1 missing, 1 extra"):
+                check_bindings(root, hashes, rows + rows[1:2], rows[-1:])
+            with self.assertRaisesRegex(ValueError, "source_bindings multiset: 1 missing, 1 extra"):
+                check_bindings(root, hashes, implementation, [dict(rows[-1], status="unavailable")])
+            with self.assertRaisesRegex(ValueError, "source_bindings multiset: 1 missing, 0 extra"):
+                check_bindings(root, hashes, implementation, [])
 
     def test_packet_endpoints(self):
         data = ledger.build()

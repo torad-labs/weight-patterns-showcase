@@ -5,7 +5,7 @@
 
 ## December 14 research edition
 
-[Methods and limitations](METHODS-AND-LIMITATIONS.md) · [Edition matrix](EDITION-MATRIX.md) · [Run and packet registry](studies/04-round-2-overlap/RUN-CATALOG.md) · [Paired evidence](records/retrospectives/2026-12-14-unified-paired-evidence-ledger.md)
+[Current state and launch hold](STATE.md) · [Methods and limitations](METHODS-AND-LIMITATIONS.md) · [Edition matrix](EDITION-MATRIX.md) · [Run and packet registry](studies/04-round-2-overlap/RUN-CATALOG.md) · [Paired evidence](records/retrospectives/2026-12-14-unified-paired-evidence-ledger.md)
 
 [December 14 science correction](records/retrospectives/2026-12-14-science-erratum.md) · [Audit follow-through and boundaries](records/retrospectives/2026-12-14-audit-remediation.md) · /6 with Clean-60-v2 remains the reference. Harmony compares methods; X-Ray/V/Q/S/C/B are exploratory. H1 and P2 are repeatedly inspected development panels, not external confirmation. Brackets mean kept/gained/lost.
 
