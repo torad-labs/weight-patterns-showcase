@@ -4,13 +4,16 @@ A local, offline 3D inspector for the real production composition and recorded e
 
 ## Use
 
-This library now lives in the weight-patterns research repository. For the current observer, run the [Decode Machine](../decode-machine/README.md). Existing replay inputs are local at `runs/legs/internal-decode-replay/`; preparing them requires no QGRE checkout:
+Start the [workspace server](../README.md) and open Decode Replay. It reads
+the bundled [Gemma recording](../decode-machine/public/replay/gemma4-e2b.json)
+and [source assembly](../decode-machine/public/replay/anatomy.json). Recorded
+block windows are preserved; cycle counts and separate profiler events are not
+in this compact export. Use **Open recording** for a local full bundle.
+The viewer runs on the loopback server, not by opening the module page directly.
 
-```sh
-# From the repository root:
-bun apps/decode-machine/tools/prepare-replay.mjs runs/legs/internal-decode-replay/lifecycle-ready/bundle.json /tmp/replay-preview
-bun test apps/decode-replay/*.test.js
-```
+~~~bash
+node --test apps/decode-replay/*.test.js
+~~~
 
 The following commands document the original QGRE acquisition/export path. They are historical engine commands, not the entry point for ongoing weight-pattern research.
 
@@ -25,7 +28,7 @@ target/debug/qgre dev decode-replay \
   --ncu path/to/capture.ncu-rep
 ```
 
-Open the generated `index.html` directly in a browser. It is self-contained. `bundle.json` can be loaded with **Open bundle**. Output directories must be new; existing captures/artifacts are never overwritten. `--repo` selects the source checkout; the default discovers the Git root from the current directory.
+In the original workflow, the generated `index.html` was self-contained. `bundle.json` can be loaded with **Open bundle**. Output directories must be new; existing captures/artifacts are never overwritten. `--repo` selects the source checkout; the default discovers the Git root from the current directory.
 
 - **Mechanism world:** a full-viewport scene with connected layer mechanisms, not a scrolling report. Drag to pan, wheel to zoom, Shift-drag to orbit, or use the minimap/area selectors to travel. **Parts** lists selectable machinery for keyboard access and close-up framing. Double-click a part to enter; Escape returns. **World** frames the complete recorded stack.
 - **Token lifecycle:** **Intake** and **Output** travel to embedding/PLE preparation and final norm/readout/selection/stop machinery. The logical return wire closes the world without inventing a next execution. Playback ends at the layer tape boundary and shows the untimed output station.

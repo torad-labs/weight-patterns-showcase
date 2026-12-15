@@ -1,3 +1,4 @@
+import { day, temple } from "./palette";
 import {readTraceStudy,tracePercent,traceScale,decisionAlternatives,type TraceStudy,type TraceCase} from './trace-model';
 import {appUrl} from './replay-model';
 import './trace-panel.css';
@@ -47,17 +48,17 @@ class TracePanel {
   this.boundary.textContent=c.boundary.divergence===null?`All ${c.boundary.common} generated tokens stay identical. The recorded internal signals still change.`:`Same incoming tokens through prediction ${c.boundary.divergence}. At that decision the continuations separate; later internals are not paired here.`;
   const svg=svgNode('svg',{viewBox:'0 0 1100 340',role:'img','aria-label':`Connected measured changes at prediction ${this.step}. ${p.measures.map((m,i)=>stageLabels[i]+' '+tracePercent(m.relative)).join('; ')}`});
   const ceiling=this.ceiling,baseline=205,range=105,xs=p.measures.map((_,i)=>80+i*155);
-  for(const tick of [0,.5,1]){const y=baseline-tick*range;svg.append(svgNode('path',{d:`M60 ${y}H1050`,stroke:'#b7c0b8','stroke-width':1,'stroke-dasharray':'3 5',fill:'none'}),svgNode('text',{x:8,y:y-6,'font-size':13,fill:'#53645f'},tracePercent(tick*ceiling)));}
-  svg.append(svgNode('path',{d:`M${xs[0]} ${baseline}H${xs.at(-1)}`,stroke:'#567875','stroke-width':3,fill:'none'}));
+  for(const tick of [0,.5,1]){const y=baseline-tick*range;svg.append(svgNode('path',{d:`M60 ${y}H1050`,stroke:day["rule"],'stroke-width':1,'stroke-dasharray':'3 5',fill:'none'}),svgNode('text',{x:8,y:y-6,'font-size':13,fill:day["ink-quiet"]},tracePercent(tick*ceiling)));}
+  svg.append(svgNode('path',{d:`M${xs[0]} ${baseline}H${xs.at(-1)}`,stroke:day["die-edge"],'stroke-width':3,fill:'none'}));
   const points=p.measures.map((m,i)=>`${xs[i]},${baseline-(m.relative??0)/ceiling*range}`);
-  svg.append(svgNode('polyline',{points:points.join(' '),fill:'none',stroke:'#896029','stroke-width':4,'stroke-linejoin':'round'}));
+  svg.append(svgNode('polyline',{points:points.join(' '),fill:'none',stroke:day["pig-ormolu"],'stroke-width':4,'stroke-linejoin':'round'}));
   for(const [i,m]of p.measures.entries()){
    const x=xs[i],y=baseline-(m.relative??0)/ceiling*range;
-   if(i===1){svg.append(svgNode('rect',{x:x-33,y:27,width:66,height:36,rx:3,fill:'#e1c181',stroke:'#896029','stroke-width':1.5}));for(let j=0;j<5;j++)svg.append(svgNode('circle',{cx:x-23+j*11.5,cy:40,r:3.7,fill:'#dc9c4a',stroke:'#896029'}));svg.append(svgNode('path',{d:`M${x-21} 63V76H${x+21}V63`,fill:'none',stroke:'#896029','stroke-width':2}));}
-   else svg.append(svgNode('rect',{x:x-23,y:40,width:46,height:18,rx:3,fill:'#c6ceca',stroke:'#567875'}));
-   svg.append(svgNode('path',{d:`M${x} 78V${Math.min(y,baseline)-12}`,stroke:'#a8bcb3','stroke-width':1,fill:'none'}),svgNode('circle',{cx:x,cy:baseline,r:5,fill:'#567875'}),svgNode('rect',{x:x-5,y:y-5,width:10,height:10,fill:'#e1c181',stroke:'#896029','stroke-width':2}),svgNode('text',{x,y:255,'text-anchor':'middle','font-size':15,fill:'#263e3d'},stageLabels[i]),svgNode('text',{x,y:279,'text-anchor':'middle','font-size':16,'font-weight':650,fill:'#896029'},tracePercent(m.relative)));
+   if(i===1){svg.append(svgNode('rect',{x:x-33,y:27,width:66,height:36,rx:3,fill:temple["pig-ormolu"],stroke:day["pig-ormolu"],'stroke-width':1.5}));for(let j=0;j<5;j++)svg.append(svgNode('circle',{cx:x-23+j*11.5,cy:40,r:3.7,fill:temple["pig-ormolu"],stroke:day["pig-ormolu"]}));svg.append(svgNode('path',{d:`M${x-21} 63V76H${x+21}V63`,fill:'none',stroke:day["pig-ormolu"],'stroke-width':2}));}
+   else svg.append(svgNode('rect',{x:x-23,y:40,width:46,height:18,rx:3,fill:day["rule"],stroke:day["die-edge"]}));
+   svg.append(svgNode('path',{d:`M${x} 78V${Math.min(y,baseline)-12}`,stroke:day["rule"],'stroke-width':1,fill:'none'}),svgNode('circle',{cx:x,cy:baseline,r:5,fill:day["die-edge"]}),svgNode('rect',{x:x-5,y:y-5,width:10,height:10,fill:temple["pig-ormolu"],stroke:day["pig-ormolu"],'stroke-width':2}),svgNode('text',{x,y:255,'text-anchor':'middle','font-size':15,fill:day["ink-strong"]},stageLabels[i]),svgNode('text',{x,y:279,'text-anchor':'middle','font-size':16,'font-weight':650,fill:day["pig-ormolu"]},tracePercent(m.relative)));
   }
-  svg.append(svgNode('circle',{cx:80,cy:315,r:4,fill:'#567875'}),svgNode('text',{x:92,y:320,'font-size':14,fill:'#53645f'},'Original baseline'),svgNode('rect',{x:229,y:311,width:8,height:8,fill:'#e1c181',stroke:'#896029'}),svgNode('text',{x:245,y:320,'font-size':14,fill:'#53645f'},'Edited signal · change / original norm at each boundary'));
+  svg.append(svgNode('circle',{cx:80,cy:315,r:4,fill:day["die-edge"]}),svgNode('text',{x:92,y:320,'font-size':14,fill:day["ink-quiet"]},'Original baseline'),svgNode('rect',{x:229,y:311,width:8,height:8,fill:temple["pig-ormolu"],stroke:day["pig-ormolu"]}),svgNode('text',{x:245,y:320,'font-size':14,fill:day["ink-quiet"]},'Edited signal · change / original norm at each boundary'));
   this.plot.replaceChildren(el('p','Scroll the route sideways to follow every measured boundary.','trace-scroll-hint'),svg);const input=el('p',`Incoming signal: ${p.measures[0].absolute===0?'byte-verified unchanged':'different'} · ${this.study!.checkpoint.changedValues.toLocaleString()} BF16 values changed in the layer 16 projection.`,'trace-caption');this.plot.append(input);
   const before=c.original.steps.slice(Math.max(0,this.step-28),this.step).map(s=>s.piece).join('');const context=el('div','','trace-context');context.append(el('h3','Same incoming passage'),el('pre',before||'The prompt has been read. This is the first output decision.'));
   const decisions=el('div','','trace-decisions');for(const [name,decision]of [['Original',p.original],['Edited',p.edited]] as const){const d=el('div');d.append(el('span',name),el('strong',JSON.stringify(decision.piece)));decisions.append(d);}

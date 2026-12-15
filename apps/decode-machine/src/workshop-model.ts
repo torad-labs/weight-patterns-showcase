@@ -649,14 +649,14 @@ export function workshopParts(
               l.kind === "F"
                 ? "Full-context capacity"
                 : "512-position sliding window",
-              "Eligible K / V positions",
+              "Valid K / V positions",
               "A selector opens the positions this layer is allowed to read; it never opens future positions.",
               "attention",
             ],
             [
               "Read forks",
               "gather",
-              "Eligible K and V",
+              "Valid K and V",
               "Eight query heads sharing one K/V head",
               "K to score; V to weighted sum",
               "Independent read paths feed the comparison press and value mill. Reading leaves the stored data intact.",
@@ -680,7 +680,7 @@ export function workshopParts(
               l.kind === "F"
                 ? "Full-context capacity"
                 : "512-position sliding window",
-              "Eligible owner positions",
+              "Valid owner positions",
               "Only the positions allowed for this attention layer are selected.",
               "attention",
             ],

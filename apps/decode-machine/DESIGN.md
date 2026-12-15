@@ -1,150 +1,7 @@
 ---
 name: Decode machine
 description: A cel-shaded connected question-to-answer machine with optional measured Gemma replay.
-colors:
-  ink: "#263e3d"
-  muted: "#576864"
-  line: "#b7c0b8"
-  paper: "#f4f3eb"
-  ground: "#e8e8e1"
-  brass: "#9a6a29"
-  token-teal: "#378b82"
-  weight-amber: "#dc9c4a"
-  structure-slate: "#91a4a7"
-  structure-ivory: "#e4e3d5"
-  structure-base: "#c6ceca"
-  outline: "#33494c"
-  residual: "#6c9e95"
-  replay-muted: "#53645f"
-  replay-teal: "#28796f"
-  replay-brass: "#896029"
-  machine-ink: "#344c4b"
-  machine-base: "#b9c5bd"
-  machine-paper: "#e9e9dd"
-  machine-brass: "#c59854"
-  machine-residual: "#729e92"
-  machine-wait: "#8a78a6"
-  machine-dark: "#567875"
-  diagnostic-work: "#387e75"
-  profile-teal-light: "#6d9e91"
-  profile-amber-light: "#e1c181"
-  profile-case-light: "#e7ece3"
-  profile-teal: "#45877b"
-  profile-teal-edge: "#2a675d"
-  profile-amber: "#d2aa5d"
-  profile-amber-edge: "#a2762c"
-  profile-wait: "#9585ae"
-  profile-wait-edge: "#786591"
-  profile-paper: "#e7e8df"
-  profile-case: "#d6ded5"
-  profile-route: "#a8bcb3"
-  profile-last-input: "#b4802c"
-typography:
-  profile-diagram:
-    fontFamily: "Manrope, sans-serif"
-    fontSize: "17px"
-  profile-diagram-small:
-    fontFamily: "Manrope, sans-serif"
-    fontSize: "14px"
-  diagnostic-title:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "21px"
-    fontWeight: 650
-    letterSpacing: "-.4px"
-  replay-display:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "32px"
-    fontWeight: 450
-    lineHeight: 1.15
-    letterSpacing: "-1px"
-  replay-title:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "24px"
-    fontWeight: 500
-    lineHeight: 1.25
-    letterSpacing: "-.6px"
-  replay-body:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "14px"
-    lineHeight: 1.7
-  display:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "30px"
-    fontWeight: 450
-    lineHeight: 1.2
-    letterSpacing: "-1px"
-  title:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "23px"
-    fontWeight: 500
-  body:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "13px"
-    lineHeight: 1.7
-  label:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "12px"
-rounded:
-  profile-compact: "3px"
-  profile-plot: "8px"
-  track: "2px"
-  control: "4px"
-  panel: "6px"
-spacing:
-  compact: "8px"
-  small: "12px"
-  standard: "20px"
-  panel: "24px"
-components:
-  trace-case-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    padding: "20px 16px"
-  trace-playback:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "12px 16px"
-  profile-action:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
-  profile-piece-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "7px 12px"
-  diagnostic-action:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "9px 12px"
-  replay-field:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "9px 10px"
-  action-filled:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "12px 20px"
-  navigation-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "10px 15px"
-  equipment-open:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "10px 12px"
-    width: "100%"
-  transport:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.panel}"
-    padding: "18px 20px"
+design-system: ../shared/torad-kit/tokens.json
 ---
 
 # Design System: Decode machine
@@ -155,7 +12,7 @@ components:
 
 Simple roller mechanisms, broad slate surfaces and outlined carriers make computation tangible. Three bands of cel shading describe depth; spherical amber weights and angular teal carriers communicate different roles through color and shape. Stored material remains in place while read copies move.
 
-Quiet Manrope text and pale controls surround a full-width machine. The default illustrated France journey retains its input, current location and output through layer, equipment, worker, Cart & supplies, SM/warp and tile-machinery views. Fine machinery explains the relationships inside a representative SM while remaining explicitly illustrative. Measured recordings preserve their evidence boundaries. A synchronized worker timeline and evidence stories extend the same workbench for recorded diagnosis, using one page scroll with full-width evidence below the machine and timeline. Connected operations, chronological spans and observation dots expose relationships while preserving the distinction between captured evidence and proposed explanations. Eight profiling lenses extend the evidence inspector with one large relationship drawing and its connected facts, preserving the selected operation and distinguishing imported observations from an authored example. Connected weight-edit comparisons extend the same visual vocabulary with a measured boundary route, paired decisions and visible repaired, preserved and damaged outcomes. The separate `teaching.html` retains its numerical illustration and established material vocabulary. This system belongs to the local Decode machine viewer, not QGRE's overall identity.
+Quiet sans text and pale controls surround a full-width machine. The default illustrated France journey retains its input, current location and output through layer, equipment, worker, Cart & supplies, SM/warp and tile-machinery views. Fine machinery explains the relationships inside a representative SM while remaining explicitly illustrative. Measured recordings preserve their evidence boundaries. A synchronized worker timeline and evidence stories extend the same workbench for recorded diagnosis, using one page scroll with full-width evidence below the machine and timeline. Connected operations, chronological spans and observation dots expose relationships while preserving the distinction between captured evidence and proposed explanations. Eight profiling lenses extend the evidence inspector with one large relationship drawing and its connected facts, preserving the selected operation and distinguishing imported observations from an authored example. Connected weight-edit comparisons extend the same visual vocabulary with a measured boundary route, paired decisions and visible repaired, preserved and damaged outcomes. The separate `teaching.html` retains its numerical illustration and established material vocabulary. This system belongs to the local Decode machine viewer, not QGRE's overall identity.
 
 **Key Characteristics:**
 - Three-band shading, broad functional forms and restrained outlines.
@@ -166,50 +23,19 @@ Quiet Manrope text and pale controls surround a full-width machine. The default 
 - Recorded work, source anatomy and authored teaching remain distinguishable.
 - The same selected record and worker remain identifiable in the machine, timeline and evidence inspector.
 
-## Colors
+## Shared appearance
 
-Muted green-grey structure sits on a pale ground; amber and teal distinguish the moving material.
+Use the [Torad kit](../shared/README.md), not a second palette or type scale.
+The Day workspace uses `ground`, `ink-strong`, `ink-quiet` and `rule`; controls
+use `control-fill`, `cta-fill` and `focus-ring`. The page uses the Torad sans
+stack and the equipment readouts use the mono stack. The mounted Wordmark and
+TextLink come from the same runtime as the research consoles.
 
-### Primary
-- **Token teal:** changing information carriers, branch hubs, legend square and timeline progress.
-- **Weight amber:** reusable sample balls and the circular legend key.
-
-Recorded replay uses darker replay-teal for progress, evidence text and field accents, replay-brass for hover/focus, and replay-muted for supporting text. Token teal remains the scene information material and legend key. The original muted, brass and residual tokens remain specific to teaching mode.
-
-Diagnostic work spans use diagnostic-work, wait spans reuse machine-wait and mixed spans reuse structure-slate. The timeline legend repeats these interval colors with text. Ink outlines identify the selected operation independently of span color; the ink cursor identifies time.
-
-The profiling drawings use their own muted teal, amber and violet material fills with darker matching edges. Teal denotes useful work, in-use material and one comparison population; amber denotes delivery, the last recorded prerequisite and another population; violet denotes a lens-specific wait, retained interval, bookkeeping or limit. Local captions establish the meaning. Pale profile-paper and profile-case surfaces house these relationships; profile-route joins them, while profile-last-input emphasizes the last recorded prerequisite. These SVG materials extend the scene palette rather than replacing it. Selected marks use an ink stroke, independent of their material fill.
-
-The weight-edit route reuses machine-dark for the original baseline and round markers, replay-brass for the edited line and profile-amber-light for its square markers. Amber balls identify the edited weight projection; pale structure-base blocks identify the other boundaries. The labels and distinct marker shapes carry the comparison alongside color. Selection remains an ink surface with paper text, independent of whether the response was repaired, preserved or damaged.
-
-### Secondary
-- **Residual green:** preserved-information carrier and route, with matching route-label borders.
-- **Brass:** teaching focus rings and the follow-state indicator, distinct from the brighter weight material.
-- **Machine brass:** mechanical rollers and press chambers. **Machine wait:** violet recorded latches, legend key and waiting status markers.
-- **Machine residual / dark:** replay bypass routes and side-input parts / cache drums and chassis.
-
-### Neutral
-- **Ink:** text, active navigation, active layer labels and filled controls.
-- **Muted / line:** explanatory copy and quiet labels / field and annotation borders.
-- **Paper / ground:** interface backing / scene backdrop.
-- **Structure slate / ivory / base:** repeated module surfaces.
-- **Outline:** teaching scene contours. Machine ink supplies replay crossbars, posts and drawer beds; machine base and paper supply replay foundations and reader channels. Material colors are shader inputs, not promises of identical rendered pixels.
-
-**The Carrier Distinction Rule.** Keep weights spherical and amber, token information angular and teal, and the preserved residual route a quieter green.
-
-## Typography
-
-Locally bundled variable Manrope supplies headings, controls and body copy, with system-ui and sans-serif fallbacks. The compact ramp uses regular explanation, medium titles and stronger operation names; labels remain sentence case. Tabular numerals keep positions and time stable. Source paths, diagnostic tap names and provenance hashes use monospace.
-
-The connected viewer uses a 32px heading, 24px inspector title, 14px body and controls, and 12px supporting text. At 2400px and above these become 42px, 30px, 18px and 16px. At 650px and below the heading is 23px; body and title remain 14px and 24px. Projected equipment labels wrap and center, at 12px normally, 18px on large desks and 13px on phones. Source paths use 12px/1.6, rising to 14px on large desks.
-
-The frontmatter display/title/body roles retain teaching's 30px heading, 23px title and 13px copy; replay roles describe the connected viewer. Teaching headings step to 40px on large desks and 23px on phones; its inspector titles step to 30px and 22px respectively (20px in phone overview). Teaching retains its separate stylesheet.
-
-Diagnostic panel and timeline headings share a compact 650-weight title, rising to 28px on large desks. Inspector subsection titles are 17px, rising to 23px at the same breakpoint; body and supporting copy inherit the replay ramp. Evidence paragraphs use 1.55 line height and a 70ch maximum. These remain functional headings, not display typography.
-
-The profiling inspector retains Manrope and the inherited body/supporting ramp. Its section title is fluid (`clamp(26px, 1.6vw, 48px)`, tracking `-.035em`); lens headings use `clamp(22px, 1.1vw, 32px)`. These are local hierarchy roles, not new global display sizes. Repeated diagram labels use profile-diagram and profile-diagram-small; below 700px they become 15px and 13px respectively, while axis labels remain 14px. SVG text sizes are viewBox units and scale with the drawing. Large quantitative callouts use 38px at weight 650, reducing to 27px on phones. At 2400px and above, base labels use 11px, small and axis labels 9px, and quantitative callouts 26px in SVG viewBox units. The full-width SVG scales these values up in the rendered page; the smaller source sizes keep labels subordinate to the lens heading rather than establishing 9px body copy.
-
-Weight-edit comparisons inherit the replay body ramp and Manrope family. Their heading uses 32px at weight 500, 42px on large desks and 25px on phones, with -.8px tracking. Outcome labels use weight 650; compact energy labels and phone controls use 12px. Paired decisions use 1.4em at weight 550. Passage and continuation text preserve line breaks but retain the body font; raw provenance alone uses the inherited monospace treatment.
+[Scene paint](src/palette.ts) reads the token manifest. The weight stream
+uses Ormolu and token carriers use Jade; a separate Prussian mark distinguishes
+recorded waits. Lighting modifies the material faces, never the control or text
+colors. Intrinsic model geometry, camera coordinates and trace units are not
+typography or spacing roles.
 
 ## Layout
 
@@ -287,7 +113,7 @@ Three brightness bands (1.0, 0.81, 0.62), dark structural members and physical o
 
 Profiling brings the same banded material language into SVG machine housings and dependency trays. Discrete vertical gradients hold a light top band for 15% of the shape, the base material through 85%, and a dark lower band for the rest, with hard boundaries. Teal and amber reuse their profile base and edge colors with their light variants; housings use profile-case-light, profile-case and profile-route. Statistical marks retain flat fills so shading does not suggest another measured quantity. These bands create material depth without adding shadows.
 
-Teaching retains a transport shadow (`0 6px 20px #263e3d0c`) and a floating guide shadow (`0 10px 35px #1b31241f`).
+Teaching uses the kit’s shadow roles on its transport and floating guide.
 
 **The Banded Depth Rule.** Use broad lighting bands, outlines and physical overlap to describe machinery; keep interface elevation soft and sparse.
 
@@ -425,7 +251,7 @@ The plot uses alternating pale worker rows, darker backing for the selected work
 
 Architecture areas form a branching selector with open circular markers; an ink ring identifies the selected area without filling its missing-evidence marker. Each architecture area has a conceptual checkpoint route, drawn with open dashed circles joined by dashed lines and explicitly labeled as missing event timings. The investigation path connects an observed statement, alternative explanations, required evidence and a conditional experiment. Known evidence uses a teal-filled circle; a hypothesis uses an outlined diamond; missing evidence has a dashed connection; a conditional experiment has a dashed circular marker. Alternative explanations branch from the same stem. Prediction, companion metrics and refutation remain in a native disclosure under the experiment.
 
-The provenance disclosure repeats the same distinction: filled squares for the capture and tape/table evidence, dashed squares for absent exact-build and causal-producer bindings. Raw record identity, taps and hashes remain available in wrapping monospace text. Charts keep the existing Manrope family, with SVG text enlarged in phone viewBox coordinates rather than introducing a new display family. Stories use three columns on large desks and two at intermediate widths; phones retain the connected operation rail, wrap the location trail and use two-column duration and architecture groups. One-off SVG geometry is not a typography or spacing scale.
+The provenance disclosure repeats the same distinction: filled squares for the capture and tape/table evidence, dashed squares for absent exact-build and causal-producer bindings. Raw record identity, taps and hashes remain available in wrapping monospace text. Charts keep the shared sans family, with SVG text enlarged in phone viewBox coordinates rather than introducing a new display family. Stories use three columns on large desks and two at intermediate widths; phones retain the connected operation rail, wrap the location trail and use two-column duration and architecture groups. One-off SVG geometry is not a typography or spacing scale.
 
 **The Evidence Shape Rule.** Use filled markers for present evidence, open or dashed markers for missing evidence, and a diamond for a proposed explanation. Keep the textual state beside the shape; selection does not turn a missing measurement into an observed fact.
 

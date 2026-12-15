@@ -1,3 +1,4 @@
+import { day, temple } from "./palette";
 import { fmtNs } from "./replay-model";
 import { lifetime, readiness, sampleGroups, usefulFraction, type LensId, type ProfilingBundle } from "./profiling-model";
 
@@ -13,7 +14,7 @@ export function drawEvidence(lens: LensId, b: ProfilingBundle, selection: string
   const W = compact ? 400 : 920, H = compact ? 470 : 430;
   const svg = mark("svg", { viewBox: `0 0 ${W} ${H}`, class: "profile-drawing", role: "group", "aria-label": `${lens} relationships` }) as SVGElement;
   const defs = mark("defs");
-  for (const [name, light, base, dark] of [["teal", "#6d9e91", "#45877b", "#2a675d"], ["amber", "#e1c181", "#d2aa5d", "#a2762c"], ["case", "#e7ece3", "#d6ded5", "#a8bcb3"]]) {
+  for (const [name, light, base, dark] of [["teal", day["die-edge"], day["cta-fill"], day["cta-fill"]], ["amber", temple["pig-ormolu"], temple["pig-ormolu"], day["pig-ormolu"]], ["case", day["terminal-fill"], day["rule"], day["rule"]]]) {
     const shade = mark("linearGradient", { id: `profile-${name}-shade`, x1: "0", y1: "0", x2: "0", y2: "1" });
     for (const [offset, color] of [["0", light], [".15", light], [".15", base], [".85", base], [".85", dark], ["1", dark]]) shade.append(mark("stop", { offset, "stop-color": color }));
     defs.append(shade);

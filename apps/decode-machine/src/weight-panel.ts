@@ -1,3 +1,4 @@
+import { day, temple } from "./palette";
 import { capturesInSpan, exportWeightCase, initialCase, readWeightStudy, validateCase, validateSpan, type ActivationSummary, type WeightCase, type WeightStudy } from "./weight-study";
 import { appUrl } from "./replay-model";
 import { mark } from "./profiling-drawings";
@@ -145,9 +146,9 @@ export class WeightPanel {
     const box = el("div", "", "ws-distribution"); box.append(el("strong", `${boundaryLabel(a.stage)} · ${a.activeWidth.toLocaleString()} elements`));
     const svg = mark("svg", { viewBox: "0 0 390 114", role: "img", "aria-label": `${a.stage}: stored code exponent distribution${other ? ", with comparison passage" : ""}` });
     const populations = [a, ...(other ? [other] : [])], max = Math.max(...populations.flatMap(x => x.counts.map(n => n / (x.activeWidth / 32))), .001);
-    svg.append(mark("line", {x1:40,x2:380,y1:82,y2:82,stroke:"#a5b7a5"}),mark("text",{x:2,y:14,"font-size":15,fill:"#53695e"},`${Math.round(max*100)}%`));
-    for (const [x,t,anchor] of [[47,"zero","end"],[67,"0","middle"],[207,"7","middle"],[367,"15","middle"]] as const) svg.append(mark("text",{x,y:104,"font-size":15,"text-anchor":anchor,fill:"#53695e"},t));
-    populations.forEach((p, j) => p.counts.forEach((n, i) => { const h = n / (p.activeWidth / 32) / max * 76; const b = mark("rect", { x: 40 + i * 20 + j * 8, y: 82 - h, width: other ? 7 : 14, height: h, fill: j ? "#ac772f" : "#397b70" }); b.append(mark("title", {}, `${i === 0 ? "Zero pair" : `Exponent bin ${i - 1}`}: ${n} blocks`)); svg.append(b); })); box.append(svg);
+    svg.append(mark("line", {x1:40,x2:380,y1:82,y2:82,stroke:day["rule"]}),mark("text",{x:2,y:14,"font-size":15,fill:day["ink-quiet"]},`${Math.round(max*100)}%`));
+    for (const [x,t,anchor] of [[47,"zero","end"],[67,"0","middle"],[207,"7","middle"],[367,"15","middle"]] as const) svg.append(mark("text",{x,y:104,"font-size":15,"text-anchor":anchor,fill:day["ink-quiet"]},t));
+    populations.forEach((p, j) => p.counts.forEach((n, i) => { const h = n / (p.activeWidth / 32) / max * 76; const b = mark("rect", { x: 40 + i * 20 + j * 8, y: 82 - h, width: other ? 7 : 14, height: h, fill: j ? day["pig-ormolu"] : day["cta-fill"] }); b.append(mark("title", {}, `${i === 0 ? "Zero pair" : `Exponent bin ${i - 1}`}: ${n} blocks`)); svg.append(b); })); box.append(svg);
     box.append(el("p", `${other ? "Teal: selected · amber: comparison · " : "Stored block fractions · "}${a.nanBlocks} invalid blocks`, "ws-caption"));
     const raw = el("div", "", "ws-raw-activation"), read = button("Read first recorded block", () => { void this.readActivation(a, raw); }); box.append(read, raw); return box;
   }
@@ -174,10 +175,10 @@ export class WeightPanel {
     if (m.sharedFrom) { const owner = s.matrices.find(x => x.id === m.sharedFrom)!; const shared = el("div", "", "ws-alert"); shared.append(el("p", `This schedule reuses K/V from layer ${owner.layer! + 1}. These local weights are stored, but their projection is not scheduled here.`), button("Inspect the K/V owner's weights", () => { c.matrixId = owner.id; c.row = c.block = 0; this.save(); })); section.append(shared); }
     const flow = el("div", "", "ws-matrix-flow"); flow.append(el("span", m.input ? boundaryLabel(m.input) : "Input unmapped", "ws-boundary"), el("span", "→"));
     const svg = mark("svg", { viewBox: "0 0 200 130", role: "img", "aria-label": `${m.rows} output rows by ${m.columns} input columns; selected row ${c.row}, block ${c.block}` });
-    svg.append(mark("rect", { x: 12, y: 8, width: 176, height: 112, rx: 4, fill: "#e8c685", stroke: "#95703b" }));
-    for (let i = 1; i < 8; i++) svg.append(mark("line", { x1: 12, x2: 188, y1: 8 + i * 14, y2: 8 + i * 14, stroke: "#c6a26c" }));
-    for (let i = 1; i < 12; i++) svg.append(mark("line", { y1: 8, y2: 120, x1: 12 + i * 176 / 12, x2: 12 + i * 176 / 12, stroke: "#c6a26c" }));
-    svg.append(mark("rect", { x: 12 + c.block * 32 / m.columns * 168, y: 8 + c.row / m.rows * 106, width: 8, height: 6, fill: "#263e3d" })); flow.append(svg, el("span", "→"), el("span", m.output ? boundaryLabel(m.output) : "Output unmapped", "ws-boundary")); section.append(flow);
+    svg.append(mark("rect", { x: 12, y: 8, width: 176, height: 112, rx: 4, fill: temple["pig-ormolu"], stroke: day["pig-ormolu"] }));
+    for (let i = 1; i < 8; i++) svg.append(mark("line", { x1: 12, x2: 188, y1: 8 + i * 14, y2: 8 + i * 14, stroke: day["pig-ormolu"] }));
+    for (let i = 1; i < 12; i++) svg.append(mark("line", { y1: 8, y2: 120, x1: 12 + i * 176 / 12, x2: 12 + i * 176 / 12, stroke: day["pig-ormolu"] }));
+    svg.append(mark("rect", { x: 12 + c.block * 32 / m.columns * 168, y: 8 + c.row / m.rows * 106, width: 8, height: 6, fill: day["ink-strong"] })); flow.append(svg, el("span", "→"), el("span", m.output ? boundaryLabel(m.output) : "Output unmapped", "ws-boundary")); section.append(flow);
     section.append(el("strong", `${m.rows.toLocaleString()} rows × ${m.columns.toLocaleString()} columns`, "ws-shape"), el("p", m.name, "ws-path"));
     const fields = el("div", "", "ws-fields"); fields.append(field("Output row", number(c.row, m.rows - 1, x => { const old = c.row; c.row = x; try { this.save(); } catch { c.row = old; this.render(); } })), field("32-column block", number(c.block, Math.floor(m.columns / 32) - 1, x => { const old = c.block; c.block = x; try { this.save(); } catch { c.block = old; this.render(); } }))); section.append(fields);
     section.append(el("p", `Selected columns ${c.block * 32}–${c.block * 32 + 31}. ${m.basis}`, "ws-caption"));

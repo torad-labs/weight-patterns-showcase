@@ -1,4 +1,9 @@
-// UI state stays in this offline page. No network requests or profiler uploads.
+import {paper} from "./paint.mjs";
+import {normalizeBundle, activeEvents, filteredEvents, seekEvent, advancePlayback, formatTime} from "./model.mjs";
+import {AssemblyScene} from "./scene.mjs";
+import {mountInternal} from "./internal-app.mjs";
+import {publicBundle} from "./public-capture.mjs";
+
 const $=id=>document.getElementById(id);
 let data, model=null, timeline=null, time=0, playing=false, lastFrame=0, page=0, selectedEvent=null, selectedNode=null, focusNode=null, nodePage=0;
 let rangeStart=0, rangeEnd=1;
@@ -79,7 +84,7 @@ function selectNode(node){
   const bindings=node.bindings??[];if(bindings.length){$("inspection").append(el("h3","Typed ports"));const ul=el("ul");for(const b of bindings)ul.append(el("li",typeof b==="string"?b:`${b.direction} ${b.port}: ${b.type} ← ${b.value}`));$("inspection").append(ul);}
   const children=model.nodes.filter(n=>n.parent===node.id);if(children.length){const b=el("button",`Open composition · ${children.length} pieces`);b.onclick=()=>{focusNode=node;nodePage=0;refreshScene();};$("inspection").append(b);}
 }
-function chooseTimeline(){pause();timeline=data.timelines[Number($("capture").value)]??null;time=0;page=0;selectedEvent=null;rangeStart=0;rangeEnd=timeline?.duration||1;timelinePaintKey="";recordedEvents=timeline?.events.filter(e=>!["api","driver"].includes(e.kind))??[];
+function chooseTimeline(){pause();timeline=data.timelines[Number($("capture").value)]??null;if(!timeline?.events.length)timeline=null;time=0;page=0;selectedEvent=null;rangeStart=0;rangeEnd=timeline?.duration||1;timelinePaintKey="";recordedEvents=timeline?.events.filter(e=>!["api","driver"].includes(e.kind))??[];
   $("clock-note").textContent=timeline?`${timeline.evidence} · independent ${timeline.unit==="ns"?"nanosecond":timeline.unit} clock`:"No measured timeline. Source composition remains inspectable; NCU counters, if imported, are available below.";
   $("event-count").textContent=timeline?`${timeline.events.length.toLocaleString()} recorded events`:"No events";
   $("duration").textContent=timeline?formatTime(timeline.duration,timeline.unit):"—";
@@ -113,16 +118,16 @@ function renderTime(){
 }
 function drawTimeline(){
   const canvas=$("timeline"),rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*ratio;canvas.height=rect.height*ratio;const c=canvas.getContext("2d");c.scale(ratio,ratio);const w=rect.width,h=rect.height;const left=Math.min(130,w*.22);
-  c.fillStyle="#ebe7dc";c.fillRect(0,0,w,h);c.font="12px system-ui";c.fillStyle="#596466";
+  c.fillStyle=paper["terminal-fill"];c.fillRect(0,0,w,h);c.font="12px " + paper["font-sans"];c.fillStyle=paper["ink-quiet"];
   if(!timeline?.events.length){c.fillText("No recorded time axis",16,h/2);return;}
   const kinds=[...new Set(timeline.events.map(e=>e.kind))],lane=(h-14)/kinds.length,span=Math.max(1,rangeEnd-rangeStart);
   const key=[timeline.id,rangeStart,rangeEnd,w,h,ratio,selectedEvent?.id].join("|");
   if(timelinePaintKey===key&&timelinePaint){c.drawImage(timelinePaint,0,0,w,h);}else{
-    for(const [i,kind] of kinds.entries()){c.fillStyle="#252d31";c.fillText(kind,12,12+lane*i+lane/2);c.strokeStyle="#d6d3c8";c.beginPath();c.moveTo(left,lane*(i+1)+6);c.lineTo(w,lane*(i+1)+6);c.stroke();}
-    for(const e of timeline.events){if(e.end<rangeStart||e.start>rangeEnd)continue;const i=kinds.indexOf(e.kind),x=left+(w-left-8)*(Math.max(rangeStart,e.start)-rangeStart)/span,width=Math.max(1,(w-left-8)*(Math.min(rangeEnd,e.end)-Math.max(rangeStart,e.start))/span);const isApi=["api","driver"].includes(e.kind);c.fillStyle=e.id===selectedEvent?.id?"#a7442c":isApi?"#7f9eae":"#286b9c";c.fillRect(x,9+i*lane+(isApi?lane*.2:0),width,Math.max(8,lane*(isApi?.45:1)-10));}
+    for(const [i,kind] of kinds.entries()){c.fillStyle=paper["ink-strong"];c.fillText(kind,12,12+lane*i+lane/2);c.strokeStyle=paper["lab-paper"];c.beginPath();c.moveTo(left,lane*(i+1)+6);c.lineTo(w,lane*(i+1)+6);c.stroke();}
+    for(const e of timeline.events){if(e.end<rangeStart||e.start>rangeEnd)continue;const i=kinds.indexOf(e.kind),x=left+(w-left-8)*(Math.max(rangeStart,e.start)-rangeStart)/span,width=Math.max(1,(w-left-8)*(Math.min(rangeEnd,e.end)-Math.max(rangeStart,e.start))/span);const isApi=["api","driver"].includes(e.kind);c.fillStyle=e.id===selectedEvent?.id?paper["pig-vermilion"]:isApi?paper["cta-fill"]:paper["pig-prussian"];c.fillRect(x,9+i*lane+(isApi?lane*.2:0),width,Math.max(8,lane*(isApi?.45:1)-10));}
     timelinePaint=document.createElement("canvas");timelinePaint.width=canvas.width;timelinePaint.height=canvas.height;timelinePaint.getContext("2d").drawImage(canvas,0,0);timelinePaintKey=key;
   }
-  const x=left+(w-left-8)*(time-rangeStart)/span;c.strokeStyle="#a7442c";c.lineWidth=2;c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();
+  const x=left+(w-left-8)*(time-rangeStart)/span;c.strokeStyle=paper["pig-vermilion"];c.lineWidth=2;c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();
 }
 function frame(now){if(playing&&timeline){if(lastFrame){const next=advancePlayback(time,now-lastFrame,Number($("speed").value),rangeStart,rangeEnd);time=next.time;if(next.ended)pause();}renderTime();}lastFrame=now;if(playing)requestAnimationFrame(frame);}
 $("play").onclick=()=>{if(playing)pause();else if(timeline){$("view").value="recorded";if(time<rangeStart||time>=rangeEnd)time=rangeStart;playing=true;lastFrame=0;$("play").textContent="Pause";requestAnimationFrame(frame);}};
@@ -144,4 +149,14 @@ for(const id of ["events","counters","limits"])$(id+"-tab").onclick=()=>{for(con
 $("open-bundle").onclick=()=>$("file").click();
 $("file").onchange=async()=>{try{const f=$("file").files[0];if(!f)return;if(f.size>100*1024*1024)throw new Error("Bundle exceeds 100 MiB. Export a shorter capture.");load(JSON.parse(await f.text()));}catch(e){explainError(e);}finally{$("file").value="";}};
 new ResizeObserver(()=>{drawTimeline();if(data)refreshScene();}).observe($("timeline"));
-try{load(JSON.parse($("bundle").textContent));}catch(e){explainError(e);}
+ReactDOM.createRoot($("brand")).render(React.createElement(Torad.Wordmark, {href: "../"}));
+async function openArchive() {
+  const read = async name => {
+    const res = await fetch("../decode-machine/public/replay/" + name + ".json");
+    if (!res.ok) throw new Error("Recording unavailable. Open a local bundle instead.");
+    return res.json();
+  };
+  const [recording, anatomy] = await Promise.all([read("gemma4-e2b"), read("anatomy")]);
+  if (!data) load(publicBundle(recording, anatomy));
+}
+openArchive().catch(e => { if (!data) explainError(e); });

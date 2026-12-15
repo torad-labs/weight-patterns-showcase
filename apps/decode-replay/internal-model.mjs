@@ -18,7 +18,8 @@ export function normalizeInternalReplay(raw) {
     ids.add(s.id);const blocks=new Set();
     const observations=s.observations.map(o=>{
       if(typeof o.block!=="string"||blocks.has(o.block)||typeof o.participating!=="boolean")throw new Error("Invalid block observation.");
-      blocks.add(o.block);integer(o.cycles);
+      blocks.add(o.block);
+      if(o.cycles!==null)integer(o.cycles); // Compact exports omit this counter.
       return {...o,start:number(o.startNs),end:number(o.endNs),anomaly:integer(o.endNs)<integer(o.startNs)};
     });
     return {...s,name:String(s.name),description:String(s.description??""),observations};

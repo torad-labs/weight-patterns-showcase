@@ -2,7 +2,7 @@
 
 This extension joins the existing Decode Machine through **Weight edit traces** in its masthead. It uses the existing pale ground, slate structure, amber stored-weight marks and Manrope type. It is a local extension, not a replacement visual identity.
 
-Purpose: let Marcos and an inspecting model see the same recorded before/after transformation, trace it to its source, and keep repaired, preserved and damaged responses visible together. The source is a separate native llama.cpp BF16 experiment, explicitly identified; it is not the QGRE replay or the illustrated France simulation.
+Purpose: let a researcher and an inspecting model see the same recorded before/after transformation, trace it to its source, and keep repaired, preserved and damaged responses visible together. The source is a separate native llama.cpp BF16 experiment, explicitly identified; it is not the QGRE replay or the illustrated France simulation.
 
 The first view contains four outcome selectors, the physical calculation and reference-point expectation, a shared-history scrubber, and one connected boundary plot. The plot uses a fixed vertical scale across all four cases: relative change of the recorded vector, not an inferred probability or a recovered latent shape. The first projection's graph operands are verified; later plotted boundaries summarize the intervening computation. The original trace is the zero-change baseline and the edited trace shows the measured displacement from it.
 

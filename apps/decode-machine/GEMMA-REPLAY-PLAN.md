@@ -1,6 +1,6 @@
 # Gemma 4 E2B mechanical replay
 
-Purpose: let Marcos follow the actual recorded work of QGRE's Gemma 4 E2B decode through tangible mechanisms, then inspect how the same work uses the megakernel's parallel worker blocks. Keep the approved slate, brass, amber and teal cel-shaded world.
+Purpose: let a researcher follow the actual recorded work of QGRE's Gemma 4 E2B decode through tangible mechanisms, then inspect how the same work uses the megakernel's parallel worker blocks. Keep the approved slate, brass, amber and teal cel-shaded world.
 
 ## Evidence and boundaries
 
