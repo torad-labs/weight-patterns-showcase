@@ -80,6 +80,62 @@ def _load_p2_cross_checkpoint_summary() -> dict[str, dict]:
     return summary
 
 
+def _december_checkpoints() -> list[dict]:
+    """Keep development scores bound to the same shard, arm and pass as the records."""
+    records = REPO / "records"
+    ledger = records / "retrospectives/2026-12-14-unified-paired-evidence-ledger.json"
+    arms = json.loads(ledger.read_text())["arms"]
+    s5 = arms["cr_shard2/armS5_Hub3_Q23to25_DualStarRA"]
+    b3 = arms["cr_frontB/armB3_Sym_PostBank_Q20to26_CoupledOpTime_FourMate"]
+    scope = s5["override"]
+    twins = b3["metrics"]["both_correct"]
+    dev = records / "development"
+    corrections = dev / "2026-12-14-second-domain-symbolic-postbank/solve_summary_erratum.json"
+    stop = json.loads(corrections.read_text())["corrections"]["B3"]
+    v6 = json.loads((dev / "2026-12-13-track1d-v6-stock-zero-dz-eval/summary.json").read_text())
+
+    def harmony(which: str) -> str:
+        step = v6[f"{which}_step"]
+        clean = v6[f"clean60_greedy_diagnostic_{which}"]["half1_unseen_all_30"]
+        panel = v6["cross_domain_90_prompts"][f"{which}_pass{step}"]
+        p2 = panel["physics_p2_1792"]["exact_of_16"]
+        return f"P{step}: Clean {clean['edited_greedy_complete']}/{clean['n']}, P2 {p2}/16"
+
+    def outcomes(row: dict) -> str:
+        metrics = row["metrics"]
+        def paired(key: str) -> str:
+            m = metrics[key]
+            return f"{m['score']}/{m['n']} [{'/'.join(map(str, m['kgl']))}]"
+
+        p2 = paired("p2")
+        if metrics["p2_raw"]["score"] != metrics["p2"]["score"]:
+            p2 = f"{metrics['p2_raw']['score']} raw → {p2} format-adjusted"
+        return f"Clean {paired('clean')} · P2 {p2} · Symbolic {paired('symbolic')}"
+
+    return [
+        {
+            "name": "Harmony v6",
+            "method": "Track I-D",
+            "detail": f"Selected {harmony('best')} · Terminal {harmony('final')}",
+            "status": "Registered comparison",
+        },
+        {
+            "name": "Three-matrix hub Q23–25 + Dual R+A (S5)",
+            "method": f"{scope['tensors']}/538 tensors ({scope['tensors']/538:.2%})",
+            "detail": outcomes(s5),
+            "note": f"Phase IV · {scope['changed']:,} BF16 values changed (≈{scope['changed']/5.1e9:.2%} of 5.1B)",
+            "status": "Exploratory",
+        },
+        {
+            "name": "Symbolic post-bank (B3)",
+            "method": "Operator and time constraints on Q20–26",
+            "detail": f"{outcomes(b3)} · Both correct in {twins['score']}/{twins['n']} pairs",
+            "note": f"Phase IV · {stop['steps']}-step budget exhausted, not convergence",
+            "status": "Exploratory",
+        },
+    ]
+
+
 def load_real_archive_bundle(sim_json: Path = LEAN_SIM_PATH) -> dict:
     """Load real, source-cited empirical measurements directly from repo archives."""
     pe = json.loads((REPO / "studies/04-round-2-overlap/runs/same-input-operation-comparison/prefix-effects.json").read_text())
@@ -136,7 +192,7 @@ def load_real_archive_bundle(sim_json: Path = LEAN_SIM_PATH) -> dict:
             "dir_flagged": bool(r["midpoint_flags_wrong"]),
         })
 
-    # Real generalized checkpoints scoreboard (source-cited)
+    # Historical records and development-panel comparisons use different populations.
     checkpoints = [
         {
             "name": "Stock Gemma 4 E2B",
@@ -211,26 +267,7 @@ def load_real_archive_bundle(sim_json: Path = LEAN_SIM_PATH) -> dict:
             "status": "generalized",
             "note": "Best single-pass surgical selectivity; stiff staying brake stalled multi-pass at ~20%."
         },
-        {
-            "name": "3-Matrix Hub Q23..25 + Dual R+A (Arm S5)",
-            "method": "3/538 tensors (0.16% of 5.1B), 0-ULP Bank 13/14",
-            "dev_wrong": "21 / 30 C60-H1 (3.0x Stock)",
-            "dev_right": "req 26/30, climb_add 0/30",
-            "novel_unseen": "13 / 16 P2 (8/8 Tier A)",
-            "general": "30/30 Cond · 18/18 Ord",
-            "status": "generalized",
-            "note": "Phase IV · 2026-12-14-dual-four-mate-and-hub3"
-        },
-        {
-            "name": "Second-Domain Symbolic Post-Bank (Arm B3)",
-            "method": "100% vocab-free Op+Time+FourMate on Q20..26",
-            "dev_wrong": "15 / 24 SymH1 (6k+9g-0l)",
-            "dev_right": "M_op 16 / 24 (8k+8g-0l)",
-            "novel_unseen": "Hub3 B2 → 14/30 physics",
-            "general": "0 losses · 18/18 Ord",
-            "status": "generalized",
-            "note": "Phase IV · 2026-12-14-second-domain-symbolic-postbank"
-        }
+        *_december_checkpoints(),
     ]
 
     theorems = [
@@ -2124,7 +2161,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         h("i", { className: "fo-p2-dot", "data-exact": String(Boolean(pt.exact)), "aria-hidden": "true" })
       );
     }
-    const problemCells = h("div", { className: "fo-p2-cells", role: "group", "aria-label": "16 unseen Faraday P2 problems" },
+    const problemCells = h("div", { className: "fo-p2-cells", role: "group", "aria-label": "16 Faraday P2 problems" },
       ["A", "B", "C"].map((tier, i) => h("div", { key: tier, className: "fo-tier" },
         h("span", { className: "t-body" }, ["Numeric", "Paraphrase", "Narrative"][i]),
         h("div", { className: "fo-tier-points" }, pm.points.filter(pt => pt.tier === tier).map(problemCell))
@@ -2272,12 +2309,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
       )
     );
 
-    /* Single authoritative 7-Checkpoint Unseen Faraday P2 Compare matrix (true fractions!) */
+    /* Single authoritative 7-Checkpoint Faraday P2 Compare matrix (true fractions!) */
     const compareOrder = MODEL_ORDER.filter(function(k) { return Boolean(models[k]); });
     const compareColumns = compareOrder.map(function(k) { return MODEL_LABELS[k]; });
     const compareRows = [
       {
-        label: "Unseen P2",
+        label: "P2 development",
         values: compareOrder.map(function(k) { return models[k].base_exact + " / 16"; }),
         fractions: compareOrder.map(function(k) { return models[k].base_exact / 16; })
       },
@@ -2337,11 +2374,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     const compareSection = h(T.Section, {
       kind: "figure",
-      asks: "How do the 7 archived Gemma 4 E2B checkpoints compare on unseen Faraday P2?",
-      title: "7-checkpoint unseen Faraday P2 matrix"
+      asks: "How do the 7 archived Gemma 4 E2B checkpoints compare on Faraday P2?",
+      title: "7-checkpoint Faraday P2 matrix"
     },
       h(T.Compare, {
-        label: "7-checkpoint unseen Faraday P2 matrix",
+        label: "7-checkpoint Faraday P2 matrix",
         columns: compareColumns,
         rows: compareRows,
         value: MODEL_LABELS[p2Ckpt],
@@ -2465,7 +2502,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       ? [
           "checkpoint : " + MODEL_LABELS[p2Ckpt] + " (" + p2Ckpt + ")",
           "problem_id : " + activeProblem.id + " (" + formatTierName(activeProblem.tier) + ")",
-          "verdict    : " + (activeProblem.exact ? "EXACT unseen answer" : "BROKEN unseen answer"),
+          "verdict    : " + (activeProblem.exact ? "EXACT P2 answer" : "INCORRECT P2 answer"),
           "z0_pca3    : [" + activeProblem.pos3.map(function(v) { return v.toFixed(4); }).join(", ") + "]",
           "R_d_pca3   : [" + activeProblem.rd3.map(function(v) { return v.toFixed(5); }).join(", ") + "]",
           "R_Q_pca3   : [" + activeProblem.rq3.map(function(v) { return v.toFixed(5); }).join(", ") + "]",
@@ -2476,7 +2513,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       : "";
 
     const scenarioNotesDump = [
-      "1. P2 probe         : R_θ(x; +Δd) = z_θ(x + Δd) - z_θ(x) across 16 unseen problems (Tiers A/B/C) in 1,536-D FFN20 space.",
+      "1. P2 probe         : R_θ(x; +Δd) = z_θ(x + Δd) - z_θ(x) across 16 development problems (Tiers A/B/C) in 1,536-D FFN20 space.",
       "2. Star vs hull     : dist_hull(z_θ) = 0 does not imply R_θ(x; δ) = R*(x; δ) (k2); hull leaves " + hullOverStar + "x higher unseen error than Equivariant Star.",
       "3. Diff-of-diffs    : C_e(x; δ) = R_{θ1,e}(x; δ) - R_{θ0,e}(x; δ) cancels arbitrary problem-trail offsets b_1(x), b_0(x) (k4a).",
       "4. Nuisance         : R(x; δ_d + δ_Q) = R(x; δ_d) + R(x; δ_Q) with R(x; δ_nuisance) = 0 (k4b); Safeguard 2 wording ratio = 12.7x on Stock.",
@@ -2529,7 +2566,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         title: "16-cell P2 factorial breakdown · " + MODEL_LABELS[p2Ckpt] + " (" + pm.base_exact + " / 16)"
       },
         h("div", { className: "fo-disclosure-body" },
-          h("p", { className: "t-meta" }, "Select any unseen problem cell (A01–A08 numeric, B01–B04 paraphrase, C01–C04 narrative) to highlight that traveler in the 3D field."),
+          h("p", { className: "t-meta" }, "Select any P2 problem cell (A01–A08 numeric, B01–B04 paraphrase, C01–C04 narrative) to highlight that traveler in the 3D field."),
           !isGemmaActive && problemCells,
           activeProblem && h(T.Code, {
             label: formatPointLabel(activeProblem.id) + " · 1,536-D FFN20 relational vector readout"
@@ -2538,16 +2575,18 @@ HTML_PAGE = r"""<!DOCTYPE html>
       ),
 
       h(T.Disclosure, {
-        title: "Archived Gemma 4 E2B Round-2 generalization ledger (" + data.checkpoints.length + " records)"
+        title: "Archived Gemma 4 E2B Round-2 evidence ledger (" + data.checkpoints.length + " records)"
       },
         h("div", { className: "fo-disclosure-body" },
+          h("p", { className: "t-meta" }, "Clean H1 and P2 were withheld from fitting but inspected repeatedly. Brackets show kept/gained/lost against the same shard’s Stock model."),
           data.checkpoints.map(function(c) {
             const toneMap = { generalized: "live", contrast: "danger", live: "waiting", baseline: "info" };
             const wordMap = { generalized: "Generalized", contrast: "Contrast", live: "Hull tube", baseline: "Baseline" };
             return h(T.Row, {
               key: c.name,
               title: c.name + " · " + c.method,
-              detail: "Dev wrong: " + c.dev_wrong + " · Right/drift: " + c.dev_right + " · Transfer: " + c.novel_unseen + " · Ordinary: " + c.general + (c.note ? " — " + c.note : ""),
+              detail: (c.detail || ("Dev wrong: " + c.dev_wrong + " · Right/drift: " + c.dev_right +
+                " · Transfer: " + c.novel_unseen + " · Ordinary: " + c.general)) + (c.note ? " — " + c.note : ""),
               end: h(T.Status, { tone: toneMap[c.status] || "info" }, wordMap[c.status] || c.status)
             });
           })
