@@ -2,7 +2,7 @@
 
 ## Goal
 
-Marcos and an AI can follow the same selected operation through dependency readiness,
+A researcher and an AI can follow the same selected operation through dependency readiness,
 instruction supply, useful work, buffer lifetimes, time-resolved activity, numerical
 distributions, successive tokens, and measurement conditions. Each view shows relationships
 and relative quantities before explanation. Selection, recorded time, and export agree.

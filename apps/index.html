@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight patterns · Torad Labs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/torad-kit/tokens.css">
+<link rel="stylesheet" href="shared/torad-kit/components/bundle.css">
+<script src="shared/torad-kit/react-globals.js"></script>
+<script src="shared/torad-kit/components/bundle.js"></script>
+<style>
+  :root { --frame-max: 100%; --layout-wide: 100%; }
+  body { margin: 0; background: var(--ground); color: var(--ink-strong); }
+  .intro { display: grid; gap: var(--gap-heading); align-content: start; }
+  .intro :is(h1, p) { margin: 0; }
+  .intro p { max-width: var(--measure-read); color: var(--ink-quiet); }
+  .tools { display: grid; gap: var(--layout-columns); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .intro figure { margin-top: var(--layout-panel); }
+  .secondary { display: grid; gap: var(--gap-hug); }
+  @media (min-width: 120rem) {
+    .intro { gap:var(--layout-gap); --fold-max:min(100%, 60vh); }
+    .tools { grid-template-columns:minmax(0, 3fr) minmax(0, 4fr); }
+    .secondary { --gap-text:var(--gap-heading); --step-4:var(--step-6); }
+  }
+  @media (max-width: 60rem) { .tools { grid-template-columns: minmax(0, 1fr); } .material { display: none; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+const T = window.Torad, h = React.createElement;
+const file = location.protocol === "file:";
+const tools = [
+  ["faraday-observatory", "Faraday observatory", "Compare measured checkpoint responses with a 3D simulation and Lean proofs.", "Relationships", "P2"],
+  ["influence-observatory", "Influence observatory", "Inspect the selected pass, compare receiver paths and rotate the carrier field.", "Relationships", "69 matrices"],
+  ["trace-path-card", "Trace paths", "Follow the original, edited and correct paths across the same input history.", "Training", "70 merges"],
+  ["run-monitor", "Run monitor", "Find a declaration, read the result or follow local progress logs.", "Training", "Archive"],
+  ["decode-replay", "Decode replay", "Inspect participating blocks and compare recorded layers on the same clock.", "Execution", "Timing"],
+  ["decode-machine", "Decode machine", "Explore the recorded Gemma assembly or step through the teaching example.", "Execution", "3D model"],
+].map(([id,title,credit,topic,meta]) => ({id, title, credit, topic, meta, summary:credit,
+  href:file && id !== "faraday-observatory" ? "http://127.0.0.1:8090/" + id + "/" : id + "/" + (file ? "index.html" : "")}));
+
+function Launcher() {
+  const [theme, set] = React.useState(() => {
+    try { return localStorage.getItem("torad-theme") || "day"; } catch { return "day"; }
+  });
+  React.useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("torad-theme", theme); } catch {}
+  }, [theme]);
+  const choice = h(T.Choice, {label:"Theme", options:["Day","Night","Temple"],
+    value:theme[0].toUpperCase() + theme.slice(1), onChange:name=>set(name.toLowerCase())});
+  return h(T.Page, {kind:"catalog", bar:h(T.Bar,{home:"./index.html",links:[],tools:choice})},
+    h("div", {className:"tools"},
+      h("header", {className:"intro"},
+        h("h1", {className:"t-headline"}, "Weight patterns"),
+        h("p", {className:"t-lead"}, "Inspect how a signal changes through a model, where answer paths diverge and what a weight edit changes."),
+        h("div", {className:"material"}, h(T.Fold,{assetRoot:"shared/torad-kit/assets/Fold"}))),
+      h("div", {className:"secondary"},
+        file && h(T.Code, {label:"For all tools except the offline Faraday page, start the workspace server"}, "python3 apps/serve.py"),
+        h(T.PublicationList,{items:tools, label:"Research tools"}))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Launcher));
+})();
+</script>
+</body>
+</html>

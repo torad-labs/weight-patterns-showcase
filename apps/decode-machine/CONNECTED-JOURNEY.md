@@ -1,6 +1,6 @@
 # Restore the connected machine
 
-Marcos's correction: after the Gemma adaptation the input, weights and movement no longer made sense together. The code had replaced the illustrated question with an isolated recorded token, left weight feeds static, and allowed an inspected layer to diverge from the playback layer. The follow-up equipment views further separated the story from its parts.
+After the Gemma adaptation the input, weights and movement no longer made sense together. The code had replaced the illustrated question with an isolated recorded token, left weight feeds static, and allowed an inspected layer to diverge from the playback layer. The follow-up equipment views further separated the story from its parts.
 
 Goal: watch the question enter, follow its information and reusable weight reads through the Gemma assembly, see the answer emerge, and open any housing without losing that context. One visible playback control drives the current view. Opening a layer or housing magnifies its time window in the same story; returning continues from that position.
 
@@ -40,7 +40,7 @@ Validation: `bun run test` exits 0 (18 tests); `bun run build` exits 0 with the 
 
 ## Layer completion and cart departure
 
-Marcos observed a layer receiving weights after its cart had passed. The cart's constant speed over the combined machine-and-connector path implied completion too early. Both captures were checked: no represented weight-consuming interval ends after the next layer's journey arrival, but the old cart could already be outside its machine while those intervals were still active.
+A viewer observed a layer receiving weights after its cart had passed. The cart's constant speed over the combined machine-and-connector path implied completion too early. Both captures were checked: no represented weight-consuming interval ends after the next layer's journey arrival, but the old cart could already be outside its machine while those intervals were still active.
 
 The cart now traverses only the machine until that layer's recorded completion, then crosses the connector during the gap before the next journey arrival. The authored France story uses its readiness-latch phase for that transfer. Weight observations and recorded timestamps are unchanged. This fixes the visual implication; the symbolic weight paths do not establish measured transfer timing or engine inefficiency.
 

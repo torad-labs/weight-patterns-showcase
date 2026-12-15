@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Decode Machine · Torad Labs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/torad-kit/tokens.css">
+<link rel="stylesheet" href="/torad-kit/components/bundle.css">
+<script src="/torad-kit/react-globals.js"></script>
+<script src="/torad-kit/components/bundle.js"></script>
+<style>body { margin: 0; color: var(--ink-strong); background: var(--ground); }</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+const T = window.Torad, h = React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(T.Page, {kind:"story", bar:h(T.Bar, {home:"/",links:[{label:"Research tools",href:"/"}]})},
+    h("h1", {className:"t-page"}, "Decode machine"),
+    h("p", {className:"t-ui"}, "Build both 3D views once, then reload this page. Use Bun and Node 22.12 or newer."),
+    h(T.Code, {label:"From the repository root"}, "cd apps/decode-machine\nbun install --frozen-lockfile\nbun run build:torad"),
+    h(T.TextLink, {href:"/decode-replay/"}, "Inspect recorded timings without a build")));
+})();
+</script>
+</body>
+</html>

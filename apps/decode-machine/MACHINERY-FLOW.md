@@ -1,6 +1,6 @@
 # Through the working machinery
 
-Goal: Marcos can follow a retained weight's read copy into a calculation, see why work waits or takes a turn, and follow the result into its dependent consumer. The question, answer, selected block and shared playback remain connected at every depth.
+Goal: a researcher can follow a retained weight's read copy into a calculation, see why work waits or takes a turn, and follow the result into its dependent consumer. The question, answer, selected block and shared playback remain connected at every depth.
 
 Extend the accepted cel-shaded world. Inside the representative SM, **Follow a tile** opens a connected storage cupboard, automatic loading crane, three reusable trays, layout sorter, private register holders, scheduling clutch, four kinds of execution equipment, result encoder and producer counter. Finite resource drawers explain residency limits. Authored cache-hit, supply-delay and resource-pressure examples are controls, never claims about a capture. Register/shared-memory budgets are teaching units, not GPU capacities. Captured work/wait envelopes may drive the representative pose; missing transfer, issue and wait-cause telemetry stays unknown.
 

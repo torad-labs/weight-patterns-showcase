@@ -2,7 +2,7 @@
 
 ## Goal
 
-Let Marcos open a layer operation and see physical machinery for its transformations: what arrives, what the equipment uses, what changes, and what leaves. Preserve the approved simple cel-shaded world and measured replay clock.
+Let a researcher open a layer operation and see physical machinery for its transformations: what arrives, what the equipment uses, what changes, and what leaves. Preserve the approved simple cel-shaded world and measured replay clock.
 
 ## Direction contract
 
@@ -18,7 +18,7 @@ FORM: Code-led extension of the approved illustrated machine. Signature interact
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Inherited direction provenance: `.impeccable/surface.md` records Marcos's explicit correction from reflective watchmaking to simple cel-shaded machinery, and the subsequent accepted extensions. That source explicitly says no new direction roll was needed; no concept-roll seed exists to carry forward. Its Quality bar paragraph and the shipped `DESIGN.md` are the retained standard. This extension does not invent a seed or a new reference card.
+Inherited direction provenance: `.impeccable/surface.md` records the direction change from reflective watchmaking to simple cel-shaded machinery, and the subsequent accepted extensions. That source explicitly says no new direction roll was needed; no concept-roll seed exists to carry forward. Its Quality bar paragraph and the shipped `DESIGN.md` are the retained standard. This extension does not invent a seed or a new reference card.
 
 ## Coverage
 

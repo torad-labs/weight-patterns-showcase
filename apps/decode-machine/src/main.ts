@@ -1,3 +1,5 @@
+import { day, temple } from "./palette";
+import "./chrome.js";
 import './style.css';
 import {Engine} from '@babylonjs/core/Engines/engine';
 import {Scene} from '@babylonjs/core/scene';
@@ -60,7 +62,7 @@ function cel(name:string,color:string){
  const m=new ShaderMaterial(name,scene,{vertexSource,fragmentSource},{attributes:['position','normal'],uniforms:['world','viewProjection','baseColor']});
  m.setColor3('baseColor',Color3.FromHexString(color));return m;
 }
-function outline(mesh:Mesh,width=.012){mesh.renderOutline=true;mesh.outlineColor=Color3.FromHexString('#33494c');mesh.outlineWidth=width;}
+function outline(mesh:Mesh,width=.012){mesh.renderOutline=true;mesh.outlineColor=Color3.FromHexString(day["ink-strong"]);mesh.outlineWidth=width;}
 function polyline(name:string,points:Vector3[],material:ShaderMaterial|StandardMaterial,radius=.035){
  const tube=MeshBuilder.CreateTube(name,{path:points,radius,tessellation:8,cap:Mesh.CAP_ALL},scene);tube.material=material;tube.isPickable=false;return tube;
 }
@@ -75,9 +77,13 @@ function fitOverview(){
  workbench.dataset.detail='false';
  camera.setTarget(B(-4,0,.6));camera.radius=overviewRadius();camera.alpha=1.48;camera.beta=.56;
  const rect=canvas.getBoundingClientRect();
- const top=innerWidth<=650?14:210,bottom=innerWidth<=650?rect.height-14:$('lower-interface').getBoundingClientRect().top-rect.top-28;
+ const caption=document.querySelector<HTMLElement>('.scene-caption')!.getBoundingClientRect();
+ const inspector=$('inspector').getBoundingClientRect();
+ const top=innerWidth<=650?14:caption.bottom-rect.top+16;
+ const bottom=innerWidth<=650?rect.height-14:$('lower-interface').getBoundingClientRect().top-rect.top-28;
  if(prevDetail===undefined)delete workbench.dataset.detail;else workbench.dataset.detail=prevDetail;
- const left=innerWidth<=650?16:50,right=rect.width-left;
+ const left=innerWidth<=650?16:50;
+ const right=innerWidth<=650||!inspector.width?rect.width-left:inspector.left-rect.left-16;
  const corners:number[][]=[];for(const x of [-25,17.5])for(const y of [-8.2,8.2])for(const z of [.1,2.5])corners.push([x,y,z]);
  for(let iteration=0;iteration<4;iteration++){
   camera.getViewMatrix(true);scene.updateTransformMatrix(true);
@@ -146,15 +152,15 @@ function arrangeOverviewLabels(elements:HTMLElement[]){
 
 async function start(){
  engine=new Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true},false);
- scene=new Scene(engine);scene.useRightHandedSystem=true;scene.clearColor=Color4.FromHexString('#e8e8e1ff');
+ scene=new Scene(engine);scene.useRightHandedSystem=true;scene.clearColor=Color4.FromHexString(day["ground"] + "ff");
  camera=new ArcRotateCamera('Observer',1.35,.56,overviewRadius(),B(-1.3,0,.6),scene);
  camera.fov=.68;camera.minZ=.05;camera.maxZ=250;camera.lowerRadiusLimit=2.6;camera.upperRadiusLimit=120;camera.lowerBetaLimit=.15;camera.upperBetaLimit=1.4;
  camera.wheelDeltaPercentage=.014;camera.pinchDeltaPercentage=.014;camera.panningSensibility=100;camera.inertia=.7;camera.attachControl(canvas,true);
  const materials:Record<string,ShaderMaterial|StandardMaterial>={};
- for(const [name,color]of Object.entries({steel:'#91a4a7',brass:'#c59854',ink:'#344b50',ivory:'#e4e3d5',base:'#c6ceca',amber:'#dc9c4a'}))materials[name]=cel(name,color);
- const glass=new StandardMaterial('clear hopper',scene);glass.diffuseColor=Color3.FromHexString('#bdd3d0');glass.emissiveColor=Color3.FromHexString('#bdd3d0');glass.alpha=.09;glass.disableLighting=true;glass.backFaceCulling=false;materials.glass=glass;
- const active=cel('Active layer','#94b6ae'),complete=cel('Complete layer','#acbcb5');
- const pipe=cel('Carrier rails','#8da29d'),weightPipe=cel('Weight feed','#bca779'),teal=cel('Token information','#378b82'),preserved=cel('Preserved information','#6c9e95');
+ for(const [name,color]of Object.entries({steel:day["boundary"],brass:day["pig-ormolu"],ink:day["ink-strong"],ivory:day["lab-sun"],base:day["rule"],amber:temple["pig-ormolu"]}))materials[name]=cel(name,color);
+ const glass=new StandardMaterial('clear hopper',scene);glass.diffuseColor=Color3.FromHexString(day["lab-paper"]);glass.emissiveColor=Color3.FromHexString(day["lab-paper"]);glass.alpha=.09;glass.disableLighting=true;glass.backFaceCulling=false;materials.glass=glass;
+ const active=cel('Active layer',day["die-face"]),complete=cel('Complete layer',day["rule"]);
+ const pipe=cel('Carrier rails',day["boundary"]),weightPipe=cel('Weight feed',temple["pig-ormolu"]),teal=cel('Token information',day["cta-fill"]),preserved=cel('Preserved information',day["die-face"]);
  const assetBase=(import.meta.env?.BASE_URL??'/').replace(/\/?$/,'/');
  async function load(group:string){
   const result=await ImportMeshAsync(`${assetBase}assets/${group}.glb`,scene);

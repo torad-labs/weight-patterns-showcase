@@ -1,3 +1,4 @@
+import "./chrome.js";
 import "./replay.css";
 import "./trace-panel";
 import { MaterialPanel } from "./material-panel";

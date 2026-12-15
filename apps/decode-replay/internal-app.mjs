@@ -1,17 +1,25 @@
+import {bench} from "./paint.mjs";
+import {formatTime} from "./model.mjs";
+import {normalizeInternalCapture} from "./internal-model.mjs";
+import {decodePosition, seekDecodeStep} from "./decode-sequence.mjs";
+import {mechanismEvidence} from "./mechanism.mjs";
+import {worldPlan, worldView, worldBounds} from "./world-model.mjs";
+import {DecodeWorldScene} from "./world-scene.mjs";
+
 // One navigable world over recorded observations. Evidence opens only on request.
 let internalController=null;
-function mountInternal(bundle){
+export function mountInternal(bundle){
   const captures=bundle.timelines.filter(t=>t.internalReplay).map(normalizeInternalCapture);
   const plans=captures.map(c=>{if(c.captureTopology&&c.launchBinding?.launch_tables_sha256&&c.captureTopology.bindingSha!==c.launchBinding.launch_tables_sha256)throw new Error("Captured topology does not match the launch binding.");return worldPlan(c.replay,c.captureTopology);});
   internalController?.stop();
-  const host=document.getElementById("internal");host.replaceChildren();document.body.classList.add("decode-world");
+  const host=document.getElementById("internal");host.replaceChildren();document.body.classList.toggle("decode-world", plans.length > 0);
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
   if(!plans.length){const empty=el("div","No internal recording. Source and launch evidence is available below.","world-empty"),open=el("button","Open recording");open.onclick=()=>document.getElementById("file").click();empty.append(open);host.append(empty);document.querySelector(".supporting").open=true;return;}
   let plan=plans[0],replay=plan.replay,time=plan.sequence.start,layer=replay.layers[0].id,other=replay.layers[1]?.id??layer;
   let playing=false,raf=0,last=0,comparison=false,follow=true,overview=false,pane=0,focus=[null,null],history=[[],[]];
   const abort=new AbortController();
   host.innerHTML=`
-  <div class="world-bar"><div class="world-brand">QGRE <span>Decode world</span></div><label class="world-recording"><span class="sr-only">Recording</span><select id="world-recording"></select></label><div class="world-bar-actions"><button id="world-evidence">Evidence</button><button id="world-import">Open recording</button></div></div>
+  <div class="world-bar"><div id="world-brand"></div><h1 class="t-page">Decode replay</h1><label class="world-recording"><span class="sr-only">Recording</span><select id="world-recording"></select></label><div class="world-bar-actions"><div id="world-actions"></div></div></div>
   <div class="world-tools"><nav aria-label="Scene path" id="world-path"></nav><div class="world-view-tools"><button id="world-entry">Intake</button><button id="world-home">World</button><button id="world-exit">Output</button><button id="world-snapshots">Snapshots</button><button id="world-follow" aria-pressed="true">Follow token</button><button id="world-compare" aria-pressed="false">Compare layers</button><button id="world-minus" aria-label="Zoom out">−</button><button id="world-plus" aria-label="Zoom in">+</button><label class="world-explode">Explode<input id="world-explode" type="range" min="0" max="2" step=".05" value="1"></label><button id="world-help" aria-label="Scene controls">Controls</button></div></div>
   <div class="world-viewport" id="world-viewport">
     <section class="world-pane" id="world-pane-a"><div class="world-pane-label"><label>Area <select id="world-layer-a" aria-label="Left layer"></select></label><output id="world-pane-time-a"></output><button id="world-parts-a">Parts</button></div><canvas id="world-canvas-a" tabindex="0" aria-label="Decode world. Drag to pan, wheel to zoom, Shift-drag to orbit, double-click to enter."></canvas><div class="world-phase-line" id="world-phases-a"></div></section>
@@ -81,12 +89,12 @@ function mountInternal(bundle){
     for(const node of area.nodes.filter(n=>!n.parentPart))body.append(btn(node.name,()=>{$w("drawer").hidden=true;choosePart({layer:area.id,node},i);scenes[i].frame(worldBounds([{...area,origin:comparison||focus[i]?[0,0,0]:plan.areas.find(l=>l.id===area.id).origin,nodes:[node]}]));},"world-step-row"));
   };
   function showSteps(){const area=plan.areas.find(l=>l.id===selectedLayer(pane)),body=showDrawer(area.timing?"Layer "+area.id+" · recorded steps":area.title+" · untimed parts");if(!area.timing)for(const node of area.nodes)body.append(btn(node.name,()=>choosePart({layer:area.id,node},pane),"world-step-row"));for(const {step,metrics:m} of area.steps){const b=btn("",()=>{stop();time=m.end-m.critical;chooseStep(step,pane);});b.className="world-step-row"+(step.parent?" child":"");b.append(el("span",step.name),el("code",formatTime(m.critical)));body.append(b);}}
-  function showEvidence(n){const e=n.evidence,body=showDrawer(n.name);body.append(el("p",n.description??e.step?.description??"Logical structure; this tape has no separate timing for this part."));if(n.cacheWindow)body.append(el("p","Captured window: "+n.cacheWindow+" positions · snapshot position "+n.tokenPosition+". Contents and earlier updates are not recorded."));if(!e.step)return;body.append(el("p",e.kind==="shared"?"These operations share the enclosing span.":"Duration is latest exit minus latest entry; not an exclusive cost."));if(n.equation)body.append(el("code",n.equation));const table=el("table"),head=el("tr");for(const t of ["Block / SM","Start","End","Cycles"])head.append(el("th",t));table.append(head);for(const o of e.metrics?.observations??[]){const row=el("tr");for(const t of [o.block+" / "+(o.sm??"—"),o.startNs,o.endNs,o.cycles])row.append(el("td",t));table.append(row);}body.append(table);}
+  function showEvidence(n){const e=n.evidence,body=showDrawer(n.name);body.append(el("p",n.description??e.step?.description??"Logical structure; this tape has no separate timing for this part."));if(n.cacheWindow)body.append(el("p","Captured window: "+n.cacheWindow+" positions · snapshot position "+n.tokenPosition+". Contents and earlier updates are not recorded."));if(!e.step)return;body.append(el("p",e.kind==="shared"?"These operations share the enclosing span.":"Duration is latest exit minus latest entry; not an exclusive cost."));if(n.equation)body.append(el("code",n.equation));const table=el("table"),head=el("tr");for(const t of ["Block / SM","Start","End","Cycles"])head.append(el("th",t));table.append(head);for(const o of e.metrics?.observations??[]){const row=el("tr");for(const t of [o.block+" / "+(o.sm??"—"),o.startNs,o.endNs,o.cycles??"—"])row.append(el("td",t));table.append(row);}body.append(table);}
   function renderStrip(){const strip=$w("layer-strip");strip.replaceChildren();for(const l of plan.layers){const b=btn(l.id,()=>chooseLayer(l.id));b.dataset.layer=l.id;b.title="Layer "+l.id+" · "+formatTime(l.timing.end-l.timing.start);b.setAttribute("aria-label",b.title);b.style.flexGrow=String(Math.max(.25,(l.timing.end-l.timing.start)/plan.sequence.duration*plan.layers.length));strip.append(b);}}
   function paintMap(){
-    mc.clearRect(0,0,250,160);mapHits.length=0;const bounds=worldBounds(plan.areas),scale=Math.min(225/(bounds[2]-bounds[0]),130/(bounds[3]-bounds[1])),point=(x,y)=>[12+(x-bounds[0])*scale,12+(y-bounds[1])*scale];mc.strokeStyle="#435e69";mc.beginPath();for(const [i,l] of plan.areas.entries()){const p=point(...l.origin);if(i)mc.lineTo(...p);else mc.moveTo(...p);}mc.stroke();
-    for(const l of plan.areas){const b=worldBounds([l]),[x,y]=point(b[0],b[1]),w=(b[2]-b[0])*scale,h=(b[3]-b[1])*scale;mc.fillStyle=l.id===layer?"#259f9d":comparison&&l.id===other?"#bf8134":"#3d535e";mc.fillRect(x,y,w,h);mc.fillStyle="#fff";mc.font="10px system-ui";mc.textAlign="center";mc.fillText(l.id==="entry"?"IN":l.id==="exit"?"OUT":l.id,x+w/2,y+h/2+3);mapHits.push({x,y,w,h,id:l.id});}
-    if(!comparison&&!focus[0]){const a=scenes[0],points=[[0,0],[a.w,0],[a.w,a.h],[0,a.h]].map(p=>point(...a.unproject(...p)));mc.beginPath();points.forEach((p,i)=>i?mc.lineTo(...p):mc.moveTo(...p));mc.closePath();mc.strokeStyle="#e1edf1";mc.stroke();}
+    mc.clearRect(0,0,250,160);mapHits.length=0;const bounds=worldBounds(plan.areas),scale=Math.min(225/(bounds[2]-bounds[0]),130/(bounds[3]-bounds[1])),point=(x,y)=>[12+(x-bounds[0])*scale,12+(y-bounds[1])*scale];mc.strokeStyle=bench["die-edge"];mc.beginPath();for(const [i,l] of plan.areas.entries()){const p=point(...l.origin);if(i)mc.lineTo(...p);else mc.moveTo(...p);}mc.stroke();
+    for(const l of plan.areas){const b=worldBounds([l]),[x,y]=point(b[0],b[1]),w=(b[2]-b[0])*scale,h=(b[3]-b[1])*scale;mc.fillStyle=l.id===layer?bench["cta-fill"]:comparison&&l.id===other?bench["pig-ormolu"]:bench["die-edge"];mc.fillRect(x,y,w,h);mc.fillStyle=bench["bench-light"];mc.font="10px " + bench["font-sans"];mc.textAlign="center";mc.fillText(l.id==="entry"?"IN":l.id==="exit"?"OUT":l.id,x+w/2,y+h/2+3);mapHits.push({x,y,w,h,id:l.id});}
+    if(!comparison&&!focus[0]){const a=scenes[0],points=[[0,0],[a.w,0],[a.w,a.h],[0,a.h]].map(p=>point(...a.unproject(...p)));mc.beginPath();points.forEach((p,i)=>i?mc.lineTo(...p):mc.moveTo(...p));mc.closePath();mc.strokeStyle=bench["bench-light"];mc.stroke();}
   }
   map.onclick=e=>{const r=map.getBoundingClientRect(),x=(e.clientX-r.left)*250/r.width,y=(e.clientY-r.top)*160/r.height,h=mapHits.find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(h)chooseLayer(h.id);};
   function followClock(){const p=decodePosition(plan.sequence,time),target=p.complete?"exit":p.layer;if(follow&&!comparison&&target!==layer){layer=target;focus[0]=null;history[0]=[];$w("part").hidden=true;renderScenes();}}
@@ -102,10 +110,17 @@ function mountInternal(bundle){
   $w("minus").onclick=()=>{follow=false;syncTools();scenes[pane].zoom(.8);};$w("plus").onclick=()=>{follow=false;syncTools();scenes[pane].zoom(1.25);};
   $w("explode").oninput=()=>{for(const scene of scenes){scene.explode=Number($w("explode").value);scene.draw();}};
   $w("help").onclick=()=>{$w("help-panel").hidden=!$w("help-panel").hidden;};$w("steps").onclick=showSteps;$w("drawer-close").onclick=()=>{$w("drawer").hidden=true;};
-  $w("import").onclick=()=>document.getElementById("file").click();$w("evidence").onclick=()=>{const support=document.querySelector(".supporting");support.open=!support.open;};
+  const brand = ReactDOM.createRoot($w("brand"));
+  const actions = ReactDOM.createRoot($w("actions"));
+  const h = React.createElement;
+  brand.render(h(Torad.Wordmark, {href:"../"}));
+  actions.render(h(React.Fragment, null,
+    h(Torad.InlineAction, {onClick:()=>{document.querySelector(".supporting").open=true;}}, "Evidence"),
+    h(Torad.Button, {tone:"soft", onClick:()=>document.getElementById("file").click()}, "Open recording")
+  ));
   $w("recording").onchange=()=>{stop();plan=plans[Number($w("recording").value)];replay=plan.replay;time=plan.sequence.start;layer=replay.layers[0].id;other=replay.layers[1]?.id??layer;focus=[null,null];history=[[],[]];comparison=false;overview=false;follow=true;pane=0;$w("part").hidden=true;$w("drawer").hidden=true;fillSelectors();renderStrip();renderScenes();};
   document.addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA","BUTTON"].includes(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();play();}else if(e.key==="Escape"){if(!$w("drawer").hidden)$w("drawer").hidden=true;else if(document.querySelector(".supporting").open)document.querySelector(".supporting").open=false;else back();}},{signal:abort.signal});
   window.addEventListener("resize",()=>{if(scenes[0].frameBounds)frameScene(0);if(comparison&&scenes[1].frameBounds)frameScene(1);},{signal:abort.signal});
-  for(const scene of scenes)scene.onDraw=paintMap;internalController={stop:()=>{stop();abort.abort();for(const scene of scenes)scene.dispose();}};
+  for(const scene of scenes)scene.onDraw=paintMap;internalController={stop:()=>{stop();brand.unmount();actions.unmount();abort.abort();for(const scene of scenes)scene.dispose();}};
   fillSelectors();renderStrip();renderScenes();
 }

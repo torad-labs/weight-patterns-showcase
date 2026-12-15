@@ -1,6 +1,6 @@
 # Recorded decode inspection
 
-Goal: Marcos and an AI inspect the same recorded operation, worker and moment, follow the recorded order of work, and find intervals worth investigating without mistaking illustrative motion for telemetry.
+Goal: A researcher and an AI inspect the same recorded operation, worker and moment, follow the recorded order of work, and find intervals worth investigating without mistaking illustrative motion for telemetry.
 
 The diagnostic workspace extends the existing mechanical world. A chronological worker strip shows how recorded time is occupied; connected operation nodes show before/inside/after relationships; an arrival plot exposes worker exit clusters and outliers. Matching-operation ranges compare median-to-last exit spreads on a common duration scale, without claiming a controlled A/B. Selecting evidence selects the same worker and layer in the machine. Scrubbing and seeking use the existing clock; selecting a worker, operation or architecture area preserves time. Opening the other recording explicitly seeks to the selected worker's entry; clicking the active recording does nothing.
 

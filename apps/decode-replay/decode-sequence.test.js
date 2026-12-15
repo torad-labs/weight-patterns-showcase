@@ -1,4 +1,6 @@
-import {test,expect} from "bun:test";
+import {assertFields} from "./assert-fields.mjs";
+import {test} from "node:test";
+import assert from "node:assert/strict";
 import {normalizeInternalReplay} from "./internal-model.mjs";
 import {decodeSequence,decodePosition,seekDecodeStep} from "./decode-sequence.mjs";
 const fixture=(count=3,shift=0)=>{
@@ -9,35 +11,35 @@ const fixture=(count=3,shift=0)=>{
 };
 test("whole decode includes every layer and uses one capture clock, not summed envelopes",()=>{
   const s=decodeSequence(fixture());
-  expect(s.layers.map(l=>l.id)).toEqual(["0","1","2"]);
-  expect([s.start,s.end,s.duration]).toEqual([0,800,800]);
-  expect(s.steps.length).toBe(6);
-  expect(s.layers[0].substeps.length).toBe(3);
-  expect(s.layers[1].start).toBe(300);
-  expect(decodePosition(s,250)).toMatchObject({layer:"1",gap:true,complete:false});
+  assert.deepEqual(s.layers.map(l=>l.id), ["0","1","2"]);
+  assert.deepEqual([s.start,s.end,s.duration], [0,800,800]);
+  assert.equal(s.steps.length, 6);
+  assert.equal(s.layers[0].substeps.length, 3);
+  assert.equal(s.layers[1].start, 300);
+  assertFields(decodePosition(s,250), {layer:"1",gap:true,complete:false});
 });
 test("playback crosses layers, follows internal steps, and stops at the final layer",()=>{
   const s=decodeSequence(fixture());
-  expect(decodePosition(s,50)).toMatchObject({layer:"0",stepId:"l0:s0",complete:false});
-  expect(decodePosition(s,350)).toMatchObject({layer:"1",stepId:"l1:s0",complete:false});
-  expect(decodePosition(s,750)).toMatchObject({layer:"2",stepId:"l2:s1",complete:false});
-  expect(decodePosition(s,800)).toMatchObject({layer:"2",complete:true});
-  expect(seekDecodeStep(s,100,1)).toBe(300);
-  expect(seekDecodeStep(s,300,-1)).toBe(100);
+  assertFields(decodePosition(s,50), {layer:"0",stepId:"l0:s0",complete:false});
+  assertFields(decodePosition(s,350), {layer:"1",stepId:"l1:s0",complete:false});
+  assertFields(decodePosition(s,750), {layer:"2",stepId:"l2:s1",complete:false});
+  assertFields(decodePosition(s,800), {layer:"2",complete:true});
+  assert.equal(seekDecodeStep(s,100,1), 300);
+  assert.equal(seekDecodeStep(s,300,-1), 100);
 });
 test("generated token lengths visit every declared layer without resetting the clock",()=>{
   for(let count=1;count<=48;count++){
     const shift=count*10003,s=decodeSequence(fixture(count,shift));
-    expect(s.layers.length).toBe(count);
-    for(let i=0;i<count;i++)expect(decodePosition(s,shift+i*300+50).layer).toBe(String(i));
-    expect(s.end-s.start).toBe((count-1)*300+200);
-    expect(decodePosition(s,s.end).complete).toBe(true);
+    assert.equal(s.layers.length, count);
+    for(let i=0;i<count;i++)assert.equal(decodePosition(s,shift+i*300+50).layer, String(i));
+    assert.equal(s.end-s.start, (count-1)*300+200);
+    assert.equal(decodePosition(s,s.end).complete, true);
   }
 });
 test("bystander early arrival does not jump the followed layer ahead of its completion",()=>{
   const r=fixture();r.steps[2].observations.push({...r.steps[2].observations[0],block:"1",start:50,end:70,startNs:"50",endNs:"70"});
   const s=decodeSequence(r);
-  expect(decodePosition(s,60).layer).toBe("0");
-  expect(s.layers[1].start).toBe(300);
-  expect(s.layers[1].earliest).toBe(50);
+  assert.equal(decodePosition(s,60).layer, "0");
+  assert.equal(s.layers[1].start, 300);
+  assert.equal(s.layers[1].earliest, 50);
 });

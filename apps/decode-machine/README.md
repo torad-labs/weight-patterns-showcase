@@ -1,12 +1,14 @@
 # Decode machine — inside Gemma 4
 
+The [workspace launcher](../README.md) serves the production build and both 3D pages. The [shared Torad runtime](../shared/README.md) supplies page type, action and surface roles. Babylon reads the same token manifest for scene pigments; the mechanical geometry and shading remain independent of the controls.
+
 > **Research home:** This application lives in `apps/decode-machine` at the repository root. Start with the [repository guide](../../README.md) for the theory, studies, code, figures, and manuscripts.
 
 For the current research direction, start with [`JOURNEY.md`](../../JOURNEY.md) at the repository
 root and the method in [`studies/04-round-2-overlap/ROUND-2.md`](../../studies/04-round-2-overlap/ROUND-2.md); the journal
 pages of November 7 and later hold wherever an older page disagrees.
 [The residual-trace handoff](../../hypothesis/RESIDUAL-TRACE-HANDOFF.md) and
-[the full theory reference](../../hypothesis/RESIDUAL-TRACE-THEORY.md) record Marcos's
+[the full theory reference](../../hypothesis/RESIDUAL-TRACE-THEORY.md) record the
 November 6 clarification as it was understood then: seek recurring portions of
 the connected changes in computation across capability-focused executions; a
 useful partial trace does not require recovery of the complete mechanism. They

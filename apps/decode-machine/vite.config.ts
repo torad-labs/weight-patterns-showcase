@@ -24,4 +24,6 @@ function learningRoute():Plugin{
  };
 }
 
-export default defineConfig({base,plugins:[weightApi(),learningRoute()],build:{rollupOptions:{input:{replay:resolve(import.meta.dirname,'index.html'),teaching:resolve(import.meta.dirname,'teaching.html')}}}});
+export default defineConfig({base,
+ server: { fs: { allow: [import.meta.dirname, resolve(import.meta.dirname, '../shared/torad-kit')] } },
+ plugins:[weightApi(),learningRoute()],build:{rollupOptions:{input:{replay:resolve(import.meta.dirname,'index.html'),teaching:resolve(import.meta.dirname,'teaching.html')}}}});

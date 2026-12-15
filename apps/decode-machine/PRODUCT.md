@@ -4,7 +4,7 @@
 
 ## Shared diagnosis of recorded decode
 
-The purpose is to let Marcos and an AI investigate the same recorded events and discover performance opportunities. The mechanical world supplies spatial context; a synchronized worker timeline and evidence inspector supply measured intervals, record identity and their limits. Diagnosis is an operating mode within the existing visual world.
+The purpose is to let a researcher and an AI investigate the same recorded events and discover performance opportunities. The mechanical world supplies spatial context; a synchronized worker timeline and evidence inspector supply measured intervals, record identity and their limits. Diagnosis is an operating mode within the existing visual world.
 
 **Diagnose recording** opens the worker timeline beside the machine. Choose a worker, operation or recorded-order link to inspect the same selection at every depth. Time-window controls magnify the recording, layer or operation without changing playback time. Observed exit distributions suggest places to investigate; they never claim saved time or a complete critical path. Share links restore the exact inspection, and evidence JSON plus `window.decodeInspection.snapshot()` expose the same selection to an AI. See `DIAGNOSTICS.md` for scope and evidence semantics.
 
@@ -24,10 +24,10 @@ Entering and leaving the floor, SM, warp, tile route, layer journey, layer and r
 web
 
 ## Stack
-Babylon.js, TypeScript, Blender and GLB, proposed in this chat and accepted by Marcos. Build a functioning assembly and its browser viewer together before expanding the mechanical kit.
+Babylon.js, TypeScript, Blender and GLB. Build a functioning assembly and its browser viewer together before expanding the mechanical kit.
 
 ## Users
-Marcos, exploring how the transformations of LLM decode can be understood as tangible material moving through mechanical devices.
+Researchers exploring how the transformations of LLM decode can be understood as tangible material moving through mechanical devices.
 
 ## Product Purpose
 An observable 3D machine, with no game objectives. Follow material through pipes and see each device visibly change it. Zoom from a complete assembly into its moving parts.
@@ -39,7 +39,7 @@ The default experience follows the illustrated France question through the local
 Local web preview, primary viewport 3840 × 2050, with smaller screens supported. Existing decode-replay work is independent and is not modified. The inspection hierarchy runs from megakernel floor to layer journey to inside a layer and its equipment. Opening or returning from an inspection preserves play/pause state. The floor opens as a stable overview with explicit worker following; other views offer tray or equipment following. Duration names the whole animation or current inspection window, and changing it preserves the current position.
 
 ## Brand Commitments
-Marcos initially selected watchmaking, then judged its detail and reflections too toyish. The current direction simplifies the mechanisms with cel shading, broad material colors and fewer pieces. Preserve tangible moving devices, not an abstract network of boxes. Warm weight balls and cool token carriers have distinct roles.
+The early watchmaking treatment used too much reflective detail. The current direction simplifies the mechanisms with cel shading, broad material colors and fewer pieces. Preserve tangible moving devices, not an abstract network of boxes. Warm weight balls and cool token carriers have distinct roles.
 
 ## Evidence on Hand
 The chat establishes the mechanical metaphor and approved cel-shaded world. `GEMMA-REPLAY-PLAN.md` records the local evidence, physical mapping and interactions. `runs/legs/internal-decode-replay/lifecycle-ready/bundle.json` supplies two independently recorded positions, 1067 and 1015. The importer reuses the existing replay reader, verifies raw tape and launch-table hashes, and preserves all 1435 records per capture. Source anatomy is a separate snapshot; it is not asserted to be the capture's build. No prompt, answer, tensor values, weight values or physical SM placement are attributed to the capture. The default France question, answer and timings are explicitly authored illustration.
@@ -54,7 +54,7 @@ The chat establishes the mechanical metaphor and approved cel-shaded world. `GEM
 Make the fixed question “What’s the capital of France?” visibly become “Paris.” through a scripted, reversible demonstration. Show paper cutting, token-to-vector assembly, prompt prefill, persistent per-layer K/V racks, normalization, concurrent attention paths, a feed-forward press, candidate scoring, token selection, feedback and an end signal. Prefill predicts the first answer token; feeding each selected token back predicts the next. The final state stops and retains the answer. Scrubbing reconstructs the answer and cache, and total viewing seconds scales every stage together. Token boundaries, candidate scores, dimensions and timings are authored teaching examples, not output from a real tokenizer or inference engine. No input field promises arbitrary question answering.
 
 ## Weight and carrier inspection
-Give each layer its own numbered drawer of twelve illustrative weight balls. Reading sends copies to the operation while the stored balls and their values remain unchanged across passes. Let Marcos select a token carrier, retain its identity, and compare its four example pin values entering the layer with their current values. Selection alone does not move the clock; an explicit inspection action can seek to that carrier. Scrubbing and changing duration reconstruct the same values. The small numerical example demonstrates transformations, not a real model embedding or an explanation of why Paris wins.
+Give each layer its own numbered drawer of twelve illustrative weight balls. Reading sends copies to the operation while the stored balls and their values remain unchanged across passes. Let a researcher select a token carrier, retain its identity, and compare its four example pin values entering the layer with their current values. Selection alone does not move the clock; an explicit inspection action can seek to that carrier. Scrubbing and changing duration reconstruct the same values. The small numerical example demonstrates transformations, not a real model embedding or an explanation of why Paris wins.
 
 This numerical inspection remains in the teaching example. The recorded mode instead uses fixed, equal-size symbolic weight balls and an unvalued carrier. A recorded interval drives its housing's movement; untimed storage and input-normalization parts remain static. Layer navigation follows the original replay's last-participating-arrival sequence, while worker benches retain every participating block's interval, including early waits. Intake, final readout and output token selection remain unrecorded endpoints.
 
@@ -68,12 +68,12 @@ Each of the twelve layer housings opens into physical equipment with explicit in
 
 ## Inside the cart and its supplies
 
-Let Marcos see what a cart carries, how its work splits and rejoins, and how context, weights and worker roles support that work. A connected cutaway shares the existing playback position and opens from the cart, a layer or the worker floor. It shows illustrative channel pins, separate retained K/V slots, weight loading and reusable staging slots, a controller/loader/consumer assembly, partial-result cups and a readiness arm, a rounding gauge, final candidate selection and an optional second independent France request sharing the equipment. Each request keeps its own context and answer. Pausing, reverse seeking and duration changes reconstruct the same state everywhere. The complete question-to-answer story remains present.
+Let a researcher see what a cart carries, how its work splits and rejoins, and how context, weights and worker roles support that work. A connected cutaway shares the existing playback position and opens from the cart, a layer or the worker floor. It shows illustrative channel pins, separate retained K/V slots, weight loading and reusable staging slots, a controller/loader/consumer assembly, partial-result cups and a readiness arm, a rounding gauge, final candidate selection and an optional second independent France request sharing the equipment. Each request keeps its own context and answer. Pausing, reverse seeking and duration changes reconstruct the same state everywhere. The complete question-to-answer story remains present.
 
 Captured work and waits may drive the cutaway, but absent values, transfer timing, occupancy, cache contents, output selection and wait causes stay unknown. Numerical examples, the short-window comparison and the overlapping two-request schedule are explicitly authored demonstrations. No new measurement is claimed and no inference engine is changed. Success means every listed relationship is visible as connected machinery and inspectable from the same journey, rather than a separate diagram or unrelated animation.
 
 ## SM and warp inspection
 
-Let Marcos locate a worker inside the hardware hierarchy: GPU, SM, block, warp and lane. From the existing worker floor, open the selected block in a representative fixed SM housing with shared execution hardware and local storage. Inside the block, the separately loaded source snapshot supplies one controller, one loader and six consumer warp groups; each opens into 32 selectable lanes. Selection and returning preserve time and play/pause state. The same worker activity drives the cutaway, and pause, reverse scrub and duration changes reproduce its pose. The input/current position/output and existing transport stay present.
+Let a researcher locate a worker inside the hardware hierarchy: GPU, SM, block, warp and lane. From the existing worker floor, open the selected block in a representative fixed SM housing with shared execution hardware and local storage. Inside the block, the separately loaded source snapshot supplies one controller, one loader and six consumer warp groups; each opens into 32 selectable lanes. Selection and returning preserve time and play/pause state. The same worker activity drives the cutaway, and pause, reverse scrub and duration changes reproduce its pose. The input/current position/output and existing transport stay present.
 
 The 63 logical blocks are never presented as a measured count of physical SMs. Physical placement, other resident blocks, individual warp timing, lane activity masks, register values and role-to-thread bindings remain unknown. The representative housing and warp movements are visibly illustrative. Success means a user can reach the SM, a warp and an individual lane from a worker, understand the containment and shared resources, and return to that same worker without losing the journey.

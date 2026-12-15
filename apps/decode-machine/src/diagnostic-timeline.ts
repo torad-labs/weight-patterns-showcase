@@ -1,3 +1,4 @@
+import { day, temple } from "./palette";
 import { DiagnosticModel } from "./diagnostic-model";
 import { fmtNs } from "./replay-model";
 
@@ -55,7 +56,7 @@ export class DiagnosticTimeline {
     const bounds = m.bounds(), span = bounds.end - bounds.start || 1;
     const x = (time: number) => (time - bounds.start) / span * this.width;
     for (let b = 0; b < m.capture.grid; b++) {
-      ctx.fillStyle = b === m.block ? "#d5dfd8" : b % 2 ? "#e1e4dc" : "#ecece5";
+      ctx.fillStyle = b === m.block ? day["selected-fill"] : b % 2 ? day["rule"] : day["terminal-fill"];
       ctx.fillRect(0, b * this.rowHeight, this.width, this.rowHeight);
       const segments = m.window === "operation"
         ? m.step.observations.filter(o => o[0] === b && o[2] > o[1]).map(o => ({ start: o[1], end: o[2], step: m.step }))
@@ -63,17 +64,17 @@ export class DiagnosticTimeline {
       for (const r of segments) {
         if (r.end <= bounds.start || r.start >= bounds.end) continue;
         const left = Math.max(0, x(r.start)), right = Math.min(this.width, x(r.end));
-        ctx.fillStyle = r.step.kind === "wait" ? "#8a78a6" : r.step.kind === "work" ? "#387e75" : "#91a4a7";
+        ctx.fillStyle = r.step.kind === "wait" ? temple["pig-prussian"] : r.step.kind === "work" ? day["cta-fill"] : day["boundary"];
         ctx.fillRect(left, b * this.rowHeight + this.rowHeight * .2, Math.max(1, right - left), this.rowHeight * .6);
       }
       // Outline the selected raw observation even where a nested interval is drawn.
       const o = m.step.observations.find(o => o[0] === b && o[2] > o[1]);
       if (o && o[2] > bounds.start && o[1] < bounds.end) {
-        ctx.strokeStyle = "#263e3d"; ctx.lineWidth = b === m.block ? 2 : 1;
+        ctx.strokeStyle = day["ink-strong"]; ctx.lineWidth = b === m.block ? 2 : 1;
         ctx.strokeRect(Math.max(0, x(o[1])), b * this.rowHeight + this.rowHeight * .1, Math.max(1, Math.min(this.width, x(o[2])) - Math.max(0, x(o[1]))), this.rowHeight * .8);
       }
     }
-    ctx.strokeStyle = "#a5b3a766"; ctx.lineWidth = 1;
+    ctx.strokeStyle = day["rule"]; ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       ctx.beginPath(); ctx.moveTo(this.width * i / 4, 0); ctx.lineTo(this.width * i / 4, height); ctx.stroke();
     }

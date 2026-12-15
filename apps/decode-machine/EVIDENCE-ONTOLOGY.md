@@ -1,6 +1,6 @@
 # From a recorded decode to an investigation
 
-Purpose: let Marcos and an AI point to the same operation, inspect its relationships, distinguish competing explanations, and propose a measured change. The output is an investigation plan with evidence requirements, not an automatic bottleneck verdict.
+Purpose: let a researcher and an AI point to the same operation, inspect its relationships, distinguish competing explanations, and propose a measured change. The output is an investigation plan with evidence requirements, not an automatic bottleneck verdict.
 
 ## Behavioral and weight relationships
 

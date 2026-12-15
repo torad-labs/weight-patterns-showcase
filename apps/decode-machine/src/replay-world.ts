@@ -1,3 +1,4 @@
+import { day, temple } from "./palette";
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
 import { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
@@ -39,16 +40,16 @@ type Label = {
   internal?: string;
 };
 const palette = {
-  ink: "#344c4b",
-  steel: "#91a4a7",
-  base: "#b9c5bd",
-  paper: "#e9e9dd",
-  brass: "#c59854",
-  amber: "#dc9c4a",
-  teal: "#378b82",
-  green: "#729e92",
-  wait: "#8a78a6",
-  dark: "#567875",
+  ink: day["ink-quiet"],
+  steel: day["boundary"],
+  base: day["rule"],
+  paper: day["lab-sun"],
+  brass: day["pig-ormolu"],
+  amber: temple["pig-ormolu"],
+  teal: day["cta-fill"],
+  green: day["die-face"],
+  wait: temple["pig-prussian"],
+  dark: day["die-edge"],
 };
 const B = (x: number, y: number, z = 0) => new Vector3(-x, z, -y);
 export class MechanicalWorld {
@@ -122,7 +123,7 @@ export class MechanicalWorld {
     });
     this.engine.setHardwareScalingLevel(1);
     this.scene = new Scene(this.engine);
-    this.scene.clearColor = Color4.FromHexString("#e8e8e1ff");
+    this.scene.clearColor = Color4.FromHexString(day["ground"] + "ff");
     this.camera = new ArcRotateCamera(
       "observer",
       Math.PI / 2,

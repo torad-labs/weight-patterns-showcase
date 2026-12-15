@@ -1,11 +1,12 @@
 import { expect, test } from "bun:test";
 import { mkdtemp, writeFile, rm, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sha256, tensorHeader, readWeightBlock } from "../tools/weight-storage";
 import { readWeightStudy, initialCase, exportWeightCase, type WeightStudy } from "./weight-study";
 
 test("a weight block reader returns exact original bytes without altering the checkpoint", async () => {
-  const dir = await mkdtemp("/tmp/weight-reader-test-");
+  const dir = await mkdtemp(join(tmpdir(), "weight-reader-test-"));
   try {
     const file = join(dir, "fixture.safetensors");
     const header = { "m.indices": { dtype: "U8", shape: [2, 16], data_offsets: [0, 32] }, "m.absmax_e8m0": { dtype: "U8", shape: [2], data_offsets: [32, 34] } };

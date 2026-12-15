@@ -1,3 +1,4 @@
+import { day, temple } from "./palette";
 import { readRunEvidence, turnMeanMs, type RunEvidence, type RunTurn } from "./run-evidence";
 import { mark } from "./profiling-drawings";
 import "./run.css";
@@ -44,7 +45,7 @@ export class RunPanel {
       detail.append(stats, cache);
       if(t.prefillNs !== undefined && t.gpuNs !== null) {
         const times=el("div","","run-time-split"), rail=el("div","","run-rail");
-        for(const [name,ns,color] of [["Prefill",t.prefillNs,"#bc9f61"],["Decode",t.gpuNs,"#536f65"],["Other",Math.max(0,t.hostNs-t.prefillNs-t.gpuNs),"#b9c4b7"]] as const) {
+        for(const [name,ns,color] of [["Prefill",t.prefillNs,temple["pig-ormolu"]],["Decode",t.gpuNs,day["ink-quiet"]],["Other",Math.max(0,t.hostNs-t.prefillNs-t.gpuNs),day["rule"]]] as const) {
           const segment=el("i"); segment.style.width=`${100*ns/t.hostNs}%`; segment.style.background=color; segment.title=`${name}: ${(ns/1e9).toFixed(2)} s`; rail.append(segment);
         }
         times.append(rail,el("span",`Prefill ${(t.prefillNs/1e9).toFixed(2)} s · decode ${(t.gpuNs/1e9).toFixed(2)} s · request ${(t.hostNs/1e9).toFixed(2)} s`)); detail.append(times);
@@ -96,7 +97,7 @@ export class RunPanel {
       const ceiling = Math.max(1,...r.captures.map(c=>c.fullTailNs)), right = Math.max(...r.captures.map(c=>c.position));
       const x = (p:number)=>58+p/right*790, y=(ns:number)=>264-ns/ceiling*210;
       chart.append(mark("line",{x1:58,y1:264,x2:848,y2:264,class:"run-axis"}),mark("text",{x:58,y:30},`${(ceiling/1000).toFixed(0)} µs tail`),mark("text",{x:58,y:302},"Context position →"));
-      for(const [field,color,record] of [["fullTailNs","#bc9f61","l4:mixer:2"],["slidingTailNs","#628b7a","l0:mixer:2"]] as const) {
+      for(const [field,color,record] of [["fullTailNs",temple["pig-ormolu"],"l4:mixer:2"],["slidingTailNs",day["die-edge"],"l0:mixer:2"]] as const) {
         for(const source of new Set(r.captures.map(c=>c.sourceId))) chart.append(mark("polyline",{points:r.captures.filter(c=>c.sourceId===source).map(c=>`${x(c.position)},${y(c[field])}`).join(" "),fill:"none",stroke:color,"stroke-width":3,"stroke-dasharray":"5 4"}));
         for(const c of r.captures) { const dot=mark("circle",{cx:x(c.position),cy:y(c[field]),r:6,fill:color,tabindex:0,role:"button","aria-label":`${field==="fullTailNs"?"Full":"Sliding"} attention at position ${c.position}: ${(c[field]/1000).toFixed(1)} microseconds; inspect`}); dot.append(mark("title",{},`Position ${c.position}: ${(c[field]/1000).toFixed(1)} µs`)); const select=()=>this.selectCapture(c.id,c.profiling,record); dot.addEventListener("click",select); dot.addEventListener("keydown",e=>{if((e as KeyboardEvent).key==="Enter")select();}); chart.append(dot); }
       }
