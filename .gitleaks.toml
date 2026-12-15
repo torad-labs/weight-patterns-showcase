@@ -1,0 +1,99 @@
+# ---
+# MANAGED FILE — do not edit here.
+# Source: torad-labs/github-operator policy/gitleaks/weight-patterns-showcase.toml
+# Synced by `operator sync`; local edits are overwritten on the next sync.
+# ---
+#
+# All 179 historical matches through 99cae81 were reproduced from source.
+# Match only these 17 fixed SHA-256 values in their evidence files. A new
+# digest, another field value on the same line or a different rule still scans.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Frozen panel: eight framed prompts encoded as little-endian int32 token IDs"
+condition = "AND"
+paths = ['^records/development/2026-12-02-frozen-panel-relationships/geometry\.json$']
+regexTarget = "secret"
+regexes = [
+  '^e90f8cd52967c03e990f5f1ccb63abcf99d21f0f015a273b45bbb22a61cfd12b$',
+  '^14daebbb77f64ade9eed396e9dc290c3a519f7a22d65367f026bcf1bfaf02dbd$',
+  '^6b60a99ef2f2e4eed25a59f5570697f3f53c0c7d3ef1331c1e2b5bf45452d103$',
+  '^155c2e08d4d5b05e820bb939a71abbe8818fb586d3c7809beca8d17c4c3b7b8d$',
+  '^aa4acebbaa842f66a2fb448524aee2c613612893c7f1b06ad3f62730f9754c71$',
+  '^87f9558bc5e29204e2fad6a8982600db3f6f634d1c7af36520b2495caae0cf1d$',
+  '^0499b75b96fa277cd62bedf8fafe377ca0cdebff60d65187f8377f8f702bfc0c$',
+  '^e9a7aaea19f563a5d5e1bfe479d8e5f62186f144860ac6f2f6cf58c5038117f9$',
+]
+
+[[rules.allowlists]]
+description = "Original tokenizer file bytes, not authentication tokens"
+condition = "AND"
+paths = ['^records/development/[^/]+/.*\.json$']
+regexTarget = "secret"
+regexes = [
+  '^cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f$',
+]
+
+[[rules.allowlists]]
+description = "Clean-60-v2 observe-tokens JSON file bytes"
+condition = "AND"
+paths = ['^records/development/2026-12-12-joint-deliberation-and-proposal/challenger_test2_bindings\.json$', '^records/development/2026-12-14-v2-query-selectivity/(internal|transfer|transfer/initial)/bindings\.json$', '^studies/04-round-2-overlap/runs/[^/]+/result\.json$']
+regexTarget = "secret"
+regexes = [
+  '^37120cb82bde0d8e8a1544a576c9bbc5287b30d93852ee039e6002f0f407a1ff$',
+]
+
+[[rules.allowlists]]
+description = "Canonical sorted fit histories: prompt and all but the last recorded token"
+condition = "AND"
+paths = ['^records/development/2026-12-13-track1b-polarity-audit/evidence\.json$', '^studies/04-round-2-overlap/runs/[^/]+/(.*/)?(half0-jloc|step-harmony|result)\.json$']
+regexTarget = "secret"
+regexes = [
+  '^6f8e052ff2d91d512ec6a951948ce64e8f68029d1739e1cdd52960d8f2abcd7d$',
+]
+
+[[rules.allowlists]]
+description = "Canonical background anchor histories, same framing as fit histories"
+condition = "AND"
+paths = ['^studies/04-round-2-overlap/runs/[^/]+/result\.json$']
+regexTarget = "secret"
+regexes = [
+  '^454c00caa72920d82e68cb87e9bc1b4cad8e539a4aaca55249383be17875bb5a$',
+]
+
+[[rules.allowlists]]
+description = "Ordered physics and symbolic sequence IDs and token arrays"
+condition = "AND"
+paths = ['^records/development/2026-12-13-track1d-and-relational-stars/half0_relational_star_manifest\.json$']
+regexTarget = "secret"
+regexes = [
+  '^aeda13b04c11964d03cacbcad7d076bfc657b8b755a0101575f1947329b65e65$',
+  '^76572e3da0829affb47a1f5ea37a9f92a2d69840d5a6d08f7566926b40aaf5ea$',
+]
+
+[[rules.allowlists]]
+description = "Producer-keys declaration file digest in the loss receipt"
+condition = "AND"
+paths = ['^records/maintenance-runs/2026-11-19-evening-studies-deletion/recorded-losses\.json$']
+regexTarget = "secret"
+regexes = [
+  '^5e419150e78109fa0c39c35c15aa7c87d1975b5a38332a224283573cac032827$',
+]
+
+[[rules]]
+id = "jfrog-identity-token"
+
+[[rules.allowlists]]
+description = "X-Ray graded summary and receiver coupling summary file bytes"
+condition = "AND"
+paths = ['^records/development/2026-12-14-conditional-unblocking-design/evidence\.json$', '^records/retrospectives/2026-12-14-unified-paired-evidence-ledger\.json$']
+regexTarget = "secret"
+regexes = [
+  '^1137ec712cb7f9262090f810c79263914eeeca5acdf9a21967baf5535b404f3c$',
+  '^cbb9c1cd6fc6efa4e556d46a55bb9fcfaf4a6a1928edfc739db0c088543a8bdf$',
+]
