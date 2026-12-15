@@ -10,7 +10,7 @@
   "prediction": "Fresh native stock generation corroborates reference position 312 at merge 61, achieves exact STE-vs-native parity on L_amp + L_shape, connects all 538/538 eligible tensors in g_amp, yields admissible dual-descent cones for both lambda_shape and lambda_pre, and emits a frozen policy.json for Stage A proportional-ratio/1.",
   "would_weaken_it": "Failure to corroborate (312, 61) at stock, STE-vs-native origin mismatch, any disconnected eligible tensor in g_amp, or antiparallel gradients (admissible == False) would block Stage A proportional-ratio/1 launch.",
   "whole_build_review": {
-    "record": "records/retrospectives/2026-11-23-review-prechoice-trace-loop-review.md",
+    "record": "records/retrospectives/2026-11-23-independent-prechoice-trace-loop-review.md",
     "sha256": "0c3714d3f5b8eb555003e32d5bc129c93bf56ba792d03b29baf9c70138ec3641"
   },
   "program": {
@@ -74,8 +74,8 @@
     "limits": "Existing FFN grouping remains. Attention and third projection products now use the separately qualified explicit operand/JVP/VJP adapter; this is an experimental surrogate, not the derivative of discrete native rounding."
   },
   "hardware": {
-    "native_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82",
-    "gradient_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82"
+    "native_gpu_uuid": "GPU-opaque-038",
+    "gradient_gpu_uuid": "GPU-opaque-038"
   },
   "storage": {
     "free_floor_bytes": 40000000000,

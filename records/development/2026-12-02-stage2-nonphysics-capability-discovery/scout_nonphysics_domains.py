@@ -23,7 +23,7 @@ import subprocess
 import time
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = ROOT / "records/development/2026-12-02-stage2-nonphysics-capability-discovery"
 RECORDER = ROOT / "code/signal-trace/recorder/observe-stream"
 LIB_DIR = ROOT / "dependencies/llama-cpp-build"

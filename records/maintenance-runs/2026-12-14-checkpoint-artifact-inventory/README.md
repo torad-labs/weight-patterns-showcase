@@ -1,0 +1,5 @@
+# December 14 · Checkpoint inventory
+
+SHA-256 of the immutable local receipt: `81ce80317229d8b9d89e55069f8a7053267c3aa1ade8277320e778dd34a9589e`. Owner: research bench. The 23 local archives are **complete BF16 replacements for named tensors**, not additive floats. Counts compare uint16 payloads directly with the pinned Stock tensor offsets and dimensions. The local builder reads each with pickle disabled, checks shapes, hashes all files and refuses to replace a different receipt. A local copy is not a verified remote restore.
+
+The run-root hashes are original private-edition bytes, not authentication of sanitized files. The seven R2 manifest hashes describe historical receipts only (329.28 GB historical payload, 32.38 GB disposable scratch); no remote readback or independent installed-model hash is available here. No deletion, transfer, or relocation is authorized. The public edition provides hashes and counts, not model files. Preserve all local copies pending an independently checked restore.

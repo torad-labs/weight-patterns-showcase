@@ -40,7 +40,7 @@ import torch
 import torch.nn.functional as F
 
 _HERE = Path(__file__).resolve()
-ROOT = _HERE.parents[3] if (len(_HERE.parents) > 3 and (_HERE.parents[3] / "code/signal-trace").exists()) else Path("/workspace/wp")
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "code/signal-trace"))
 
 V_PREV_DIR = (
@@ -565,7 +565,7 @@ def run_symbolic_postbank_gn(
     stock_q_np = {tname: model.w(tname).detach().cpu().numpy().astype(np.float64) for tname, _, _ in active_specs}
     scales = (0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0)
     step_logs = []
-    stop_reason = "converged"
+    stop_reason = "step_budget_exhausted"
     u_op = sym_ref["u_sym_op"]
     u_tm = sym_ref["u_sym_time"]
 
@@ -669,13 +669,13 @@ def run_symbolic_postbank_gn(
             cur_obj = best_step_obj
             cur_eval = best_ev
 
-        if best_sc == 0.0 or improv < 0.01 * init_op_def:
-            stop_reason = "bf16_nonlinear_objective_converged"
-            break
         if cur_eval["op_deficit_sq"] <= sym_ref["clean_op_natural_var"] and (
             not coupled_op_time_fourmate or cur_eval["time_deficit_sq"] <= sym_ref["live_time_natural_var"]
         ):
             stop_reason = "symbolic_deficits_inside_clean_natural_spread"
+            break
+        if best_sc == 0.0 or improv < 0.01 * init_op_def:
+            stop_reason = "no_step_or_small_objective_improvement"
             break
 
     return cur_arrays, dict(

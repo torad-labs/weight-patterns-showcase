@@ -1,7 +1,7 @@
 # A weight derivative followed by a fresh computational path
 
 Marcos's later November 16 correction, conveyed directly in the execution chat
-and through the authorized oversight chat `01a1e317-adbf-7983-bb8b-3df59ef44c23`,
+and through the authorized oversight chat `opaque-003`,
 supersedes the earlier requirement to finish a joint inverse before applying
 an update. Compute the computational discrepancy, differentiate through the
 functions producing it into the weights, apply the update, generate from the
@@ -53,7 +53,7 @@ uses the existing native-anchored differentiable graph; it is not a derivative
 through discrete generation or BF16 rounding.
 
 The implementation peer owns the sole controller. Weight-research reviews instrumentation and
-the graph fixture; the independent reviewer reviews the mathematics and actual native
+the graph fixture; independent reviews the mathematics and actual native
 write-to-fresh-generation route. A source review or fixture is not a native
 result. The prospective run's declaration, execution and reached-state records
 will name the actual implementation and installation status.

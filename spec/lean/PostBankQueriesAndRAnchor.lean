@@ -4,8 +4,8 @@
   formalization for Post-Bank Query Coupling (`Q20..26` vs `Q13..26`) & Section-4 Required-Energy
   (`R`) Anchoring / Equivariant Drop-Invariance:
 
-    (q1) Shared-KV Post-Bank Query Scope (`l >= 20`) Exact Invariance of `Bank 13` (`18a`) and
-         `Bank 14` (`19a`) Keys/Values vs Pre-Bank (`Q13`) Upstream Drift.
+    (q1) Shared-KV Post-Bank Query Scope (`l >= 20`) Exact Invariance of `Bank 13` (`13a`) and
+         `Bank 14` (`14a`) Keys/Values vs Pre-Bank (`Q13`) Upstream Drift.
     (q2) Section-4 Required-Energy (`R`) Input-Subspace Covariance Whitening: Suppressing Shared
          Height-Coordinate Spill (`+m g h_drop` into `R`) While Preserving Role-Conditioned
          Descent Retrieval (`A`).
@@ -43,27 +43,27 @@ private theorem div_pos_q {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := b
   rw [heq]; exact hp
 
 /-- Theorem (q1): In Gemma 4 E2B's shared-KV causal graph (`layersSharingKeys = 20`),
-    `Bank 13` (`l = 18`) and `Bank 14` (`l = 19`) depend strictly on upstream transitions `0..18`
-    and `0..19` (with frozen `W_K, W_V`). Any query/output perturbation supported solely on
+    `Bank 13` (`l = 13`) and `Bank 14` (`l = 14`) depend strictly on upstream transitions `0..13`
+    and `0..14` (with frozen `W_K, W_V`). Any query/output perturbation supported solely on
     post-bank layers `l >= 20` (`deltaPreBank = 0`) induces identically ZERO change in both
     `Bank 13` and `Bank 14` keys/values, whereas nonzero pre-bank `Q13` (`deltaPreBank != 0`)
-    perturbs `Bank 14` whenever `kvGain19 != 0`. -/
+    perturbs `Bank 14` whenever `kvGain14 != 0`. -/
 theorem q1_post_bank_query_scope_preserves_bank13_and_bank14_kv_exact
-    (x18Stock x19Stock kvGain18 kvGain19 deltaPreBank deltaPostBank : Rat)
+    (x13Stock x14Stock kvGain13 kvGain14 deltaPreBank deltaPostBank : Rat)
     (hPostOnly : deltaPreBank = 0)
-    (hPreWitness : kvGain19 ≠ 0) :
-    let bank13Edit := kvGain18 * (x18Stock + deltaPreBank)
-    let bank13Stock := kvGain18 * x18Stock
-    let bank14Edit := kvGain19 * (x19Stock + deltaPreBank)
-    let bank14Stock := kvGain19 * x19Stock
+    (hPreWitness : kvGain14 ≠ 0) :
+    let bank13Edit := kvGain13 * (x13Stock + deltaPreBank)
+    let bank13Stock := kvGain13 * x13Stock
+    let bank14Edit := kvGain14 * (x14Stock + deltaPreBank)
+    let bank14Stock := kvGain14 * x14Stock
     let _postDownstream := deltaPostBank
     bank13Edit - bank13Stock = 0 ∧
     bank14Edit - bank14Stock = 0 ∧
-    (∀ d13 : Rat, d13 ≠ 0 → kvGain19 * (x19Stock + d13) - bank14Stock ≠ 0) := by
+    (∀ d13 : Rat, d13 ≠ 0 → kvGain14 * (x14Stock + d13) - bank14Stock ≠ 0) := by
   dsimp
   refine ⟨by grind, by grind, ?_⟩
   intro d13 hd13 hEq
-  have hDiff : kvGain19 * (x19Stock + d13) - kvGain19 * x19Stock = kvGain19 * d13 := by grind
+  have hDiff : kvGain14 * (x14Stock + d13) - kvGain14 * x14Stock = kvGain14 * d13 := by grind
   rw [hDiff] at hEq
   rcases (Rat.mul_eq_zero.mp hEq) with hG | hD
   · exact hPreWitness hG

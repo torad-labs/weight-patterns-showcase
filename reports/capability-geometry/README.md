@@ -1,5 +1,17 @@
 # From recognizing an input to using it correctly
 
+[December 14 science correction](../../records/retrospectives/2026-12-14-science-erratum.md) · /6 with Clean-60-v2 remains the reference. Harmony compares methods; X-Ray/V/Q/S/C/B are exploratory. H1 and P2 are repeatedly inspected development panels, not external confirmation. Brackets mean kept/gained/lost.
+
+- Harmony v1 met 66/66 state criteria while greedy physics fell 7/30 → 0/30. That state criterion was insufficient. v6 P7 (selected) = **36.62%** closure, **0.0580** right drift, **19/30** Clean, **6/16** P2. P9 (terminal) = **37.82%**, **0.0578**, **16/30**, **8/16**. Drift fell **36.5%** from 0.0910, not to zero. v7 was prepared, not executed.
+- X-Ray cosine **+0.0837** leaves 99.3% of energy orthogonal to one [+]−[−] embedding axis after friction removal; the cause is not identified as formatting. F1 was an edit: P2 C 4/4 but A 0/8, B 0/4 and Clean **1/30**.
+- KV producers are layers **13 and 14**. Historical bank comparisons sampled the first **16 prefixes**, maximum absolute float difference rounded to eight decimals (1e−8 reporting granularity). Not an all-prefix bit audit, a 0a test, or proof about diverging generations. Post-bank ordering is conditional on identical inputs.
+- S4: fitting leak −69.7%/−81.5%, Tier A 7/8, Clean 21/30 [6/15/1], P2 12 raw → 13 adjusted /16 [8/5/1], Symbolic 7/24 [3/4/3].
+- S5: −64.1%/−70.0%, Tier A 8/8, Clean **21/30 [5/16/2]** (11 originally right + 10 originally wrong), P2 **12 raw → 13 adjusted /16 [8/5/1]**, Symbolic **5/24 [3/2/3]**. Three of 538 tensors; 10,191,937 of 12,582,912 eligible BF16 entries changed (≈0.20% of 5.1B). The ≈0.16% figure belongs to S2a.
+- C1b/C2: 9/13 tensors, including six O projections at 18,19,21,24,25,26. Both Clean 21/30 [7/14/0], P2 respectively 9/16 [7/2/2] and **6/16 [6/0/3]**. C3: six tensors, Clean 21/30 [5/16/2], P2 13/16 [8/5/1]. Removing 18,19,21 while changing order and parent does not isolate a relay.
+- B1–B3 use labelled sites and polarities but not a vocabulary vector for the Symbolic tasks. B2 Clean 14/30 [5/9/2] accompanies P2 3 raw → 4/16 [4/0/5]. B3 **15/24 [6/9/0]** Symbolic = **6/12** both correct, with one M_time loss, Clean **11/30 [5/6/2]**, P2 **4/16 [4/0/5]**.
+- B4 starts from S5 and uses physics constraints: Clean **18/30 [5/13/2]**, P2 **12/16 [8/4/1]**, Symbolic **11/24 [5/6/1]**, DNA **+2/−2**. Not a no-physics control.
+- Proposed only: left SO(256), SO(512), SO(256) per head at 23,24,25. A right input rotation is different. Norm preservation before rounding does not guarantee correct retrieval, commuting RMSNorm gain/epsilon, RoPE or BF16. Record rank per head; below full rank O(d) is unidentified, SO(d) can still have freedom if at least two directions are missing. Reject deficient fits for installation.
+
 **Research report and index · Gemma 4 E2B · December 2–3, 2026 · Compiled December 11**
 
 **A repair can change what the model does with information it has already retrieved.** The clearest example is D1. It corrected two calculations by changing a single projection *after* attention had mixed the stored values. The input to that projection was unchanged on every measured prediction with a shared history. A similarly sized edit at the same site left both mistakes intact. This is evidence about those particular repairs, not a general recipe.

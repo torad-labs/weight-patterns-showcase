@@ -30,7 +30,7 @@ from typing import Any
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 P2_DIR = ROOT / "records/development/2026-12-02-faraday-p2-probe"
 RES_DIR = P2_DIR / "results"
 OUT_DIR = P2_DIR / "p3_causal"

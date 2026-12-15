@@ -639,18 +639,14 @@ def check_verifiable_answer(case: dict, txt: str) -> dict | None:
     if qid == "gen-factual":
         return dict(ok=bool(re.search(r"\bK\b", t) and re.search(r"\bTokyo\b", t, flags=re.I)), expected="K, Tokyo", actual=t[:160])
     if qid == "gen-coding":
-        m = re.search(r"```(?:python)?\s*(.*?)```", t, flags=re.S | re.I)
-        code = m.group(1) if m else t
-        ok, err = False, None
+        from pathlib import Path
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'code/signal-trace'))
         try:
-            ns: dict = {"__builtins__": __builtins__}
-            exec(code, ns)
-            fn = ns.get("is_palindrome")
-            if callable(fn):
-                ok = fn("Race car") is True and fn("A man a plan a canal Panama") is True and fn("hello") is False and fn("") is True
-        except Exception as exc:
-            err = str(exc)
-        return dict(ok=bool(ok), expected="is_palindrome passes 4 tests", actual=err or "passed" if ok else t[:180])
+            from pipeline.research_guard.offline_coding import recorded_palindrome
+        finally:
+            sys.path.pop(0)
+        return recorded_palindrome(t)
     if qid == "gen-physics-different":
         clean = re.sub(r"\\text\{([^}]*)\}", r"\1", t)
         ok = bool(re.search(r"\b18\s*(?:m/s|meters per second)", clean, flags=re.I) and re.search(r"\b54\s*(?:m|meters)\b", clean, flags=re.I))
@@ -971,7 +967,7 @@ def main() -> None:
 
     out_doc = dict(
         completed_at_ct=now_ct(),
-        executed_on="CloudRift RTX 5090 (9590743a-f6e1-11f1-b2fd-dfb9d3c21245)",
+        executed_on="CloudRift RTX 5090 (opaque-009)",
         total_eval_seconds=round(time.monotonic() - t_all, 2),
         run_name="layerwise-harmony-clean60-v4-69core-stock-deadzone",
         best_model=str(BEST_MODEL.relative_to(ROOT)),

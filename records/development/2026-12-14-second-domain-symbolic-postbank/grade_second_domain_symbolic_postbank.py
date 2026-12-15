@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -19,8 +18,8 @@ DUAL_GRADER = ROOT / "records/development/2026-12-14-dual-four-mate-and-hub3/gra
 
 
 def main() -> None:
-    subprocess.run([sys.executable, str(DUAL_GRADER), "--dir", str(HERE)], check=True)
-    gpath = HERE / "dual_four_mate_and_hub3_graded_summary.json"
+    gpath = HERE / "second_domain_symbolic_postbank_graded_summary.json"
+    subprocess.run([sys.executable, str(DUAL_GRADER), "--dir", str(HERE), "--output", str(gpath)], check=True)
     gdoc = json.loads(gpath.read_text())
 
     # Add detailed Unseen Symbolic Half-1 (n=24) primitive M_op / M_time / unshifted_bug / stale_op2 breakdown:
@@ -62,7 +61,6 @@ def main() -> None:
     gdoc["symbolic_unseen_half1_primitive_detail"] = sym_detail
     out_p = HERE / "second_domain_symbolic_postbank_graded_summary.json"
     out_p.write_text(json.dumps(gdoc, indent=2) + "\n")
-    shutil.copy2(out_p, gpath)
 
 
 if __name__ == "__main__":

@@ -39,10 +39,10 @@ existing allowed disk survey every two hours; its output is in the user service
 journal, and it removes no data.
 
 The remaining peer is the peer task `weight-research`, thread
-`01a1e2c0-a08b-7fb0-9167-ea2b9dfe3f1e`. The native recent-task list omitted the
+`opaque-001`. The native recent-task list omitted the
 new empty task; its ID was recovered from the agent session index and opened
 with native `read_thread`. Coordination uses native peer messaging. The execution-controller root
-is `01a1e25c-8821-7af1-a113-cda924500ebd`.
+is `opaque-002`.
 
 The implementation peer is implementing the narrow recovery entrypoint and its tests;
 weight-research independently reviews it and consults the independent reviewer on that delta using

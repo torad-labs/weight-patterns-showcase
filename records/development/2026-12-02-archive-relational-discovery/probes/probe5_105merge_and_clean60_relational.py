@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 GLOBAL_LAYERS = {4, 9, 14, 19, 24, 29, 34}
 
 

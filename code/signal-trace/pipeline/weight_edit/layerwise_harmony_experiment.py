@@ -237,15 +237,12 @@ def evaluate_layerwise_stop_signal(
 def run_layerwise_harmony_experiment(
     run_dir: Path,
     *,
-    skip_verify: bool = False,
     resume: bool = False,
 ) -> dict[str, Any]:
     """Execute a declared open-ended Layer-by-Layer Full-Block Harmony training run."""
     run = Path(run_dir).resolve()
     decl_path = run / 'declaration.json'
-    if not skip_verify:
-        check_native_run(run, decl_path)
-    decl = json.loads(decl_path.read_text(encoding='utf-8'))
+    decl = check_native_run(run, decl_path)
     rule = decl.get('rule') or {}
 
     tensor_scope = str(rule.get('tensor_scope', 'full_block_523'))

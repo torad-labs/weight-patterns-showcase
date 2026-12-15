@@ -19,7 +19,7 @@ Fourteen checkpoint files of finished runs were not in the bucket. Each got a mo
 
 The eight `final-checkpoint` hashes are also in each run's untracked `final-checkpoint/state.json`, and the hashes in the provenance file match them. The records do not cite `state.json`. The pre-commit gate re-checks every run that has a staged file inside its folder. Those four runs' declarations cite historical inputs that were never in git, so committing `state.json` failed the gate with 148–190 violations. The provenance file sits inside the archive registry, which the snapshot exports without re-checking any run.
 
-Four of the released files were restored the same night: iter1's and iter3's model and the two harmony `best.gguf`. `ro-checkpoint-fs-weightspace.service`, the researcher-weightspace study's read-only checkpoint view, lists them in `<home>/.local/share/weightspace-study-ops/manifests/checkpoints.tsv` and still held the deleted files open. Check that manifest before releasing a model file. Their records and bucket copies stay.
+Four of the released files were restored the same night: iter1's and iter3's model and the two harmony `best.gguf`. `ro-checkpoint-fs-weightspace.service`, the researcher-weightspace study's read-only checkpoint view, lists them in `<private-checkpoint-store>/manifests/checkpoints.tsv` and still held the deleted files open. Check that manifest before releasing a model file. Their records and bucket copies stay.
 
 `/tmp/r2-d1` was a download of the bucket checkpoint `gguf-bf16-physics-background-edit-2026-11-07`, made for the Faraday P2 probe. Its three files matched the hashes in `records/checkpoints.json`, so it was deleted.
 

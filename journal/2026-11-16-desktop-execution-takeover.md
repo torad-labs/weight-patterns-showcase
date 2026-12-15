@@ -2,7 +2,7 @@
 
 On November16 Marcos assigned execution to the desktop chat after both research CLI
 sessions reached their usage limits. Desktop root chat
-`01a1e317-adbf-7983-bb8b-3df59ef44c23` is now the sole controller. The prior owners
+`opaque-003` is now the sole controller. The prior owners
 were notified; neither CLI is resumed.
 
 The FFN precision experiment failed at14:54:03CT during fresh acquisition174 after

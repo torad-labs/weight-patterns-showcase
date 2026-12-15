@@ -107,7 +107,7 @@ Before treating a future signature as a candidate for that stronger goal, the an
 - Model: `<qgre-workspace>/models/gemma4/gemma4-e2b/gguf-q4_k_m-bartowski/google_gemma-4-E2B-it-Q4_K_M.gguf`.
 - Verified source SHA256: `923c4c86177d2ee173a7f5b4fa3d0ac65f5962ab15e6d6a5bc250aec4fd7bf7e`.
 - Local llama.cpp checkout: `f089c9cb4bc285a11e510e1c4336b95aca449b08`; engine directory `<external-engine-workspace>/local/engine-builds/f089c9c-sm120/`.
-- Device 0: RTX 5080, UUID `GPU-b6d3869b-4794-4ff4-0398-47df517a8c82`, under `gpu_card_run 0`. No clock or power changes. The owned server exited; its port 17583 is no longer listening. Device 0 had no remaining compute process at cleanup.
+- Device 0: RTX 5080, UUID `GPU-device-alias-01`, under `gpu_card_run 0`. No clock or power changes. The owned server exited; its port 17583 is no longer listening. Device 0 had no remaining compute process at cleanup.
 - Plan, all prepared cases, and input hashes.
 - Discovery raw records and derived observations: `<qgre-workspace>/runs/legs/gemma4-e2b/lookup-pattern-observation-2026-11-06/discovery/`.
 - Confirmation raw records and derived observations: `<qgre-workspace>/runs/legs/gemma4-e2b/lookup-pattern-observation-2026-11-06/confirmation/`.

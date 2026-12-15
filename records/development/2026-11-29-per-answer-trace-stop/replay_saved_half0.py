@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'code/signal-trace'))
 
 from pipeline.weight_edit import io_influence_experiment as exp  # noqa: E402

@@ -1,5 +1,7 @@
 # Running the installed-weight baseline
 
+> **Historical reproduction only.** These instructions describe earlier experiments, not the active algorithm or an authorization to train. See [December 14 science correction](../../records/retrospectives/2026-12-14-science-erratum.md).
+
 The Gemma 4 E2B experiment edits the weights to bring one regenerated case closer to one fixed original reference trace. Local generations 0–42 in the [recorded continuation](../../studies/04-round-2-overlap/runs/vector-chance-final-experiment-installed-348-recovery/declaration.json) correspond to historical steps 348–390. The [experiment document](../../FINAL-EXPERIMENT.md) and [paper](../../reports/descent-trace-repair/) describe the research.
 
 ## What an update does

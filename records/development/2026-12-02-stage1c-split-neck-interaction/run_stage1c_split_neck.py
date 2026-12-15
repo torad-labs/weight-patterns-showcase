@@ -48,7 +48,7 @@ import numpy as np
 import torch
 from tokenizers import Tokenizer
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "code/signal-trace"))
 sys.path.insert(0, str(ROOT / "records/development/2026-11-28-token-dependence-audit"))
 

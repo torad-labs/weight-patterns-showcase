@@ -40,7 +40,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-ROOT = Path("/workspace/wp") if Path("/workspace/wp").exists() else Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[3]
 V_DIR = (
     Path("/workspace/v_prev")
     if Path("/workspace/v_prev").exists()

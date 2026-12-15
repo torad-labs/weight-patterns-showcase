@@ -1,10 +1,10 @@
 # Formal Equations & Lean 4 Specifications of Computational Training & Capability Coupling
 
-**Core specifications (`spec/lean/`):** `11` self-contained Lean 4 files (`leanprover/lean4:v4.36.0`, pinned in [`lean-toolchain`](../../lean-toolchain)) proving **`210` core theorems & lemmas** (`428` total across all `37` repository `.lean` files, `0` `import`, `0` Mathlib, `0` `sorry`, `0` custom axioms)  
+**Inventory:** [38 source bindings](lean_inventory.json), 12 core files, 241 core declarations (222 non-private + 19 private), 440 total including private helpers. Pinned [Lean 4.36.0](../../lean-toolchain).
 **Kernel & lexical auditors:** [`lean_spec.py`](../../code/signal-trace/pipeline/research_guard/lean_spec.py) · [`capability_relationships_spec.py`](../../code/signal-trace/pipeline/research_guard/capability_relationships_spec.py) · [`all_lean_specs.py`](../../code/signal-trace/pipeline/research_guard/all_lean_specs.py)  
 **Frozen `ComputationalTraining.lean` normalized SHA-256:** `7d220434ff0d75be6eb2fc9356cc96d67efa00d38cdd0c5f43553b664c51e8f7` (`48` named domain theorems, `77` total theorems/lemmas across Sections `(a)–(j)`)
 
-This document indexes the exact equations formalized and machine-checked across [`spec/lean/`](.) in self-contained core Lean 4 over exact rational arithmetic (`Rat`). Every theorem and lemma is audited directly by Lean's kernel via `#print axioms` (permitting only Lean's standard logic axioms: `propext`, `Classical.choice`, `Quot.sound`), and `10` of the `11` core specifications also execute exact-`Rat` simulation witnesses via `lean --run`.
+This document indexes the exact equations formalized and machine-checked across [`spec/lean/`](.) in self-contained core Lean 4 over exact rational arithmetic (`Rat`). Every theorem and lemma is audited directly by Lean's kernel via `#print axioms` (permitting only Lean's standard logic axioms: `propext`, `Classical.choice`, `Quot.sound`), and `11` of the `12` core specifications also execute exact-`Rat` simulation witnesses via `lean --run`.
 
 ---
 
@@ -21,13 +21,13 @@ PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/c
 ```
 
 ```bash
-# 3. Verify all 11 core specs (210 theorems) + all companion study/record proofs (428 theorems total)
+# 3. Verify all 38 sources and 11 executable witnesses
 PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/all_lean_specs.py
 ```
 
 ---
 
-## 1. Master Index of the 11 Core Lean 4 Specifications (`spec/lean/`)
+## 1. Master Index of the 12 Core Lean 4 Specifications (`spec/lean/`)
 
 | Specification File | Theorems / Lemmas | Executable `lean --run` | Core Mathematical Scope |
 | :--- | ---: | :---: | :--- |
@@ -37,11 +37,14 @@ PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/a
 | **[`EquivariantRelayAndExecution.lean`](EquivariantRelayAndExecution.lean)** | `26` (`r1–r9`) | Yes | Prospective block-19→24 address relay, query-key rotational frame invariance vs. fixed-key value selectivity, bidirectional attention-output polarity (`+` downhill / `-` friction / `-` ascent) vs. common-mode FFN pressure. |
 | **[`StockZeroDzAndReceiverStars.lean`](StockZeroDzAndReceiverStars.lean)** | `16` (`t1–t7`) | Yes | Proof that positive dead-zone slack (`r_dz > 0`) permits unpenalized clean-manifold boundary drift while `r_dz = 0` (`stock_zero_deadzone`) restores exact zero clean-drift stationary point and couples to four-mate receiver stars. |
 | **[`VSubspaceUnblockingAndCoupling.lean`](VSubspaceUnblockingAndCoupling.lean)** | `7` | Yes | Contrastive `W_O` blocker subspace projection, `Zero` vs. `Retain` (`P + L(Y - JP)`) nullspace preservation on unseen inputs, and multi-context Woodbury `W_Q` receiver coupling. |
-| **[`PostBankQueriesAndRAnchor.lean`](PostBankQueriesAndRAnchor.lean)** | `6` (`q1–q5`) | Yes | Exact `0.0`-ULP shared-KV bank invariance (`Bank 13`, `Bank 14`) whenever edited query layers satisfy `l > keys_from = 15` (`Q20..26`), fixed-action `Retain` vs. `Zero` dominance, and `R`-readout drop-invariance anchoring (`10_R - 00_R → 0`). |
+| [PostBankQueriesAndRAnchor.lean](PostBankQueriesAndRAnchor.lean) | 6 | Yes | Conditional scalar upstream identity at banks 13/14, not installed byte equality. |
 | **[`DeadZoneCvAndRelationalStars.lean`](DeadZoneCvAndRelationalStars.lean)** | `4` (`s1–s4`) | Yes | Dead-zone cross-validation attenuation bound, derived single-answer curvature-share ridge floor `λ_min = 1 / N_W`, and conditional margin stability. |
-| **[`DualFourMateAndThreeMatrixHub.lean`](DualFourMateAndThreeMatrixHub.lean)** | `4` (`u1–u4`) | Yes | Symmetric vocabulary-free Dual Four-Mate Equivariance (`R` drop-invariance `[10_R - 00_R → 0]` + `A` rise-invariance `[01_A - 00_A → 0]`), eliminating `climb_add` cross-talk and concentrating receiver coupling in the `3`-Matrix Hub `Q23, Q24, Q25`. |
-| **[`ComposeHub3AndRetainUnblocking.lean`](ComposeHub3AndRetainUnblocking.lean)** | `4` (`w1–w4`) | Yes | Sequential & order-reversed composition of soft `W_O` `Retain` unblocking with `3`-Matrix Hub `Q23..25` Dual Four-Mate coupling, isolating the block-`18a/19a` relay boundary from post-20 receiver layers. |
-| **[`SecondDomainSymbolicPostBank.lean`](SecondDomainSymbolicPostBank.lean)** | `4` (`z1–z4`) | Yes | 100% vocabulary-free second-domain (`Symbolic Queue-Ordering`) 3-task coupled post-bank `W_Q` equivariance (`OpFork + TimeFork + SymFourMate`) and multi-domain (`Physics + Symbolic`) coexistence in shared post-bank queries. |
+| [DualFourMateAndThreeMatrixHub.lean](DualFourMateAndThreeMatrixHub.lean) | 4 | Yes | Regularized scalar model; contraction is an assumption, not an optimizer guarantee. |
+| [ComposeHub3AndRetainUnblocking.lean](ComposeHub3AndRetainUnblocking.lean) | 4 | Yes | Conditional dose, gain and disjointness comparisons. |
+| [SecondDomainSymbolicPostBank.lean](SecondDomainSymbolicPostBank.lean) | 4 | Yes | Balanced pair identity, not cancellation in 6:12 pooled observations. |
+| [MixedWidthHubAndRotationGate.lean](MixedWidthHubAndRotationGate.lean) | 12 | Yes | Head typing, determinant, anisotropic gain, live bias, rank ambiguity, ridge residual, budget and common prefix. |
+
+Counts in this table exclude private helpers. See the [numerical fixtures](../../code/signal-trace/pipeline/weight_edit/test_postbank_receiver_hub.py) and [measurement limits](../../records/retrospectives/2026-12-14-science-erratum.md).
 
 ---
 

@@ -76,7 +76,7 @@ Promoting 538 dense weight tensors to `FP32` requires **7.51 GB** (**15.02 GB** 
 
 ## 3. Complete Module Map: Active Core vs. Preserved Historical Solvers
 
-> **Why historical modules are preserved byte-for-byte:** Every executed experiment under `studies/04-round-2-overlap/runs/` and `records/development/` records a `declaration.json` containing the exact `sha256` digest of every Python file in its `implementation` closure (enforced at launch by `final_experiment.sources()` and `run_declaration.check_native_run()`). Retired Round-2 solvers are retained untouched so historical declarations, provenance chains, and paper artifacts remain cryptographically verifiable.
+> Historical source is not guaranteed to match a declaration byte for byte. Dated witnesses include edited paths, anonymized records and unavailable private dependencies. See [export provenance](../../EXPORT-PROVENANCE.json) for original bindings, current public digests and missing sources; only the documented offline targets are supported. The proposed mixed-width diagnostic is in `pipeline/weight_edit/postbank_receiver_hub.py`, not an active training method.
 
 ### 3.1 Top-Level Subpackages (`pipeline/`)
 

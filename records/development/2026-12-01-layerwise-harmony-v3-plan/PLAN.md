@@ -1,7 +1,7 @@
 # Layer-by-Layer Full-Block Harmony `v3` (`layerwise-harmony/3`) — Complete Plan
 
 **Date:** December 1, 2026 (late evening CT)
-**Author:** `weight-research` peer (incorporating Inkling 2 Small's MAX-reasoning frontier audit [`records/retrospectives/2026-12-01-inkling2-frontier-audit-and-hypotheses.md`], the independent reviewer's launch review [`records/retrospectives/2026-12-01-review-layerwise-harmony-v2-launch-review.md`], and Marcos's architectural clarity direction)
+**Author:** `weight-research` peer (incorporating Inkling 2 Small's MAX-reasoning frontier audit [`records/retrospectives/2026-12-01-inkling2-frontier-audit-and-hypotheses.md`], the independent reviewer's launch review [`records/retrospectives/2026-12-01-independent-layerwise-harmony-v2-launch-review.md`], and Marcos's architectural clarity direction)
 **Status:** Draft plan for thorough review by Inkling 2 Small (MAX reasoning) while `layerwise-harmony-clean60-v2` completes on local RTX 5080 (GPU 0). **No production code is touched until `v2` completes, is evaluated, and this plan passes review.**
 
 ---

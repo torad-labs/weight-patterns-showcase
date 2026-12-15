@@ -148,7 +148,11 @@ CLEAN60_V2_IMMUTABLE_SHAS = {
         'c9009a10fd18d5e810671c50b3cdbec70c4324cc8b7658df1d4ba8aadaf0c1fe',
 }
 
+ACTIVE_MODULES = ('io_influence_*.py', 'harmony_*.py', 'layerwise_harmony_*.py',
+                  'gemma4_trace_graph.py', 'postbank_receiver_hub.py')
+
 REQUIRED_CORE_MODULES = (
+    'code/signal-trace/pipeline/weight_edit/postbank_receiver_hub.py',
     'code/signal-trace/pipeline/weight_edit/io_influence_path.py',
     'code/signal-trace/pipeline/weight_edit/io_influence_experiment.py',
     'code/signal-trace/pipeline/weight_edit/io_influence_ops.py',
@@ -331,7 +335,7 @@ def active_io_influence_modules(root: Path) -> list[Path]:
         return []
     seen: set[Path] = set()
     out: list[Path] = []
-    for pattern in ('io_influence_*.py', 'harmony_*.py', 'layerwise_harmony_*.py', 'gemma4_trace_graph.py'):
+    for pattern in ACTIVE_MODULES:
         for path in sorted(folder.glob(pattern)):
             if path.name in HISTORICAL_EXEMPT_FILES or path in seen:
                 continue

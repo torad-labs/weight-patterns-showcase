@@ -123,7 +123,7 @@
       "scales_with": "Recorded stage and event inventory."
     },
     "device": {
-      "value": "1, NVIDIA GeForce RTX 5070 Ti, GPU-b5795c82-5cf3-03e8-f92c-9289c133dedb, 12.0",
+      "value": "1, NVIDIA GeForce RTX 5070 Ti, GPU-opaque-037, 12.0",
       "measured_from": "studies/04-round-2-overlap/runs/vector-chance-native-first-ffn-replay/declaration.json",
       "derivation": "Reuse the independently locked and UUID-bound GPU1 from the branch-exact native replay; GPU0 current learner uses a nonblocking lock.",
       "scales_with": "Explicit diagnostic hardware identity and available separate device."
@@ -351,8 +351,8 @@
     "sha256": "c4850aaf892619e6186af1e61e11dad6a136ed21790404187e3e816bdc9bf267"
   },
   "physical_gpu": 1,
-  "gpu_uuid": "GPU-b5795c82-5cf3-03e8-f92c-9289c133dedb",
-  "hardware": "1, NVIDIA GeForce RTX 5070 Ti, GPU-b5795c82-5cf3-03e8-f92c-9289c133dedb, 12.0",
+  "gpu_uuid": "GPU-opaque-037",
+  "hardware": "1, NVIDIA GeForce RTX 5070 Ti, GPU-opaque-037, 12.0",
   "commands": [
     "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=code/signal-trace uv run --offline --python 3.12 --with torch==2.15.0 --with numpy==2.5.5 python records/development/2026-11-16-native-operand-attribution/compare.py studies/04-round-2-overlap/runs/vector-chance-native-operand-attribution"
   ],

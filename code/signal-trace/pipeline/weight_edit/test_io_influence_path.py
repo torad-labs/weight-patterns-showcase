@@ -2828,8 +2828,8 @@ class TestIOInfluencePath(unittest.TestCase):
                     bdir, fit_members, order, expected_model_sha256=model_sha, manifest_path=man_path, require_manifest=True,
                 )
 
-        # Also verify the real frozen Clean-60-v2 baseline manifest on disk passes all 140 .f32 SHA-256 checks
-        # and that omitting `stock_half0_baseline_manifest` is refused!
+        # Public edition: the streams are private. Verify the actual manifest
+        # and that absence of the payload cannot be reported as a verified baseline.
         clean_decl = dict(
             model_sha256='6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c',
             rule=dict(
@@ -2843,11 +2843,20 @@ class TestIOInfluencePath(unittest.TestCase):
         c_mem, c_idx = exp.load_cohort(clean_decl)
         c_fit, _ = exp.split_halves(c_mem)
         from pipeline.weight_edit.io_influence_ops import matrices
-        _, b_sha, c_integ = exp._resolve_reused_stock_half0_baseline(clean_decl, c_fit, list(matrices(c_idx['layers'])))
-        self.assertTrue(c_integ['manifest_verified'])
-        self.assertFalse(c_integ['independent_reproduction'])
-        self.assertEqual(c_integ['files'], 140)
-        self.assertEqual(b_sha, 'a86589f27f14316351f2d9da4b2d591ab1942c420161d96c590264493bb7159c')
+        receipt = json.loads((ROOT / clean_decl["rule"]["stock_half0_baseline_manifest"]).read_text())
+        self.assertEqual(receipt["file_count"], 140)
+        self.assertEqual(len(receipt["files_sha256"]), 140)
+        self.assertEqual(set(receipt["files_sha256"]), set(receipt["files_bytes"]))
+        self.assertEqual(receipt["index_sha256"], "a86589f27f14316351f2d9da4b2d591ab1942c420161d96c590264493bb7159c")
+        if not (ROOT / receipt["baseline_dir"] / "index.json").exists():
+            with self.assertRaisesRegex(ValueError, "Missing Stock baseline index"):
+                exp._resolve_reused_stock_half0_baseline(clean_decl, c_fit, list(matrices(c_idx["layers"])))
+        else:
+            _, b_sha, c_integ = exp._resolve_reused_stock_half0_baseline(clean_decl, c_fit, list(matrices(c_idx['layers'])))
+            self.assertTrue(c_integ["manifest_verified"])
+            self.assertFalse(c_integ["independent_reproduction"])
+            self.assertEqual(c_integ["files"], 140)
+            self.assertEqual(b_sha, receipt["index_sha256"])
         decl_no_man = dict(clean_decl, rule={k: v for k, v in clean_decl['rule'].items() if k != 'stock_half0_baseline_manifest'})
         with self.assertRaises(ValueError):
             exp._resolve_reused_stock_half0_baseline(decl_no_man, c_fit, list(matrices(c_idx['layers'])))
@@ -2936,9 +2945,10 @@ class TestIOInfluencePath(unittest.TestCase):
 
         # Confirm MLflow exporter promotes cohort & baseline hashes distinctly alongside reference_sha256
         exporter_path = Path(__file__).resolve().parents[4] / 'tools/box-image/bin/wp_trace_export.py'
-        exp_text = exporter_path.read_text(encoding='utf-8')
+        import runpy
+        tags = runpy.run_path(str(exporter_path))["trace_tags"](mat_start, {"attributes": {}})
         for field in ('reference_sha256', 'target_source_sha256', 'cohort_source_sha256', 'cohort_tokens_source_sha256', 'baseline_index_sha256'):
-            self.assertIn(f"'{field}'", exp_text)
+            self.assertEqual(tags["wp_"+field], attrs[field])
 
     def test_localized_three_line_path_telemetry_invariants(self) -> None:
         """Pure-computation 3-line path telemetry (Wrong Stock, Live Edited, Correct Stock) satisfies exact geometric invariants."""

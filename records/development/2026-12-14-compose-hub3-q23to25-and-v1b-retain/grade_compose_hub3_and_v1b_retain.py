@@ -5,7 +5,6 @@ Reuses `grade_dual_four_mate_and_hub3.py` directly on `records/development/2026-
 from __future__ import annotations
 
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -15,14 +14,8 @@ DUAL_GRADER = ROOT / "records/development/2026-12-14-dual-four-mate-and-hub3/gra
 
 
 def main() -> None:
-    if (HERE / "compose_solve_summary.json").exists() and not (HERE / "solve_summary.json").exists():
-        shutil.copy2(HERE / "compose_solve_summary.json", HERE / "solve_summary.json")
-    subprocess.run([sys.executable, str(DUAL_GRADER), "--dir", str(HERE)], check=True)
-    if (HERE / "dual_four_mate_and_hub3_graded_summary.json").exists():
-        shutil.copy2(
-            HERE / "dual_four_mate_and_hub3_graded_summary.json",
-            HERE / "compose_hub3_and_v1b_retain_graded_summary.json",
-        )
+    out = HERE / "compose_hub3_and_v1b_retain_graded_summary.json"
+    subprocess.run([sys.executable, str(DUAL_GRADER), "--dir", str(HERE), "--output", str(out)], check=True)
 
 
 if __name__ == "__main__":

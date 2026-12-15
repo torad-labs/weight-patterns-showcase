@@ -1,5 +1,7 @@
 # Training on Local Divergence Between Computational Traces
 
+This is the earlier public edition with six figures. The audit edition uses a deterministic decimal logarithm for fitted-history.svg; this changes only subpixel coordinates, not the snapshot measurements, PDF, HTML or manuscript. `make figures` compares isolated renders from snapshot inputs, not a raw-history refresh. See [edition matrix](../../EDITION-MATRIX.md).
+
 [Read the PDF](paper.pdf) · [Read on a phone](paper.html) · [Edit the manuscript](paper.typ) · [Editorial review](review.md) · [All manuscripts](../README.md)
 
 This November 18, 2026 working paper follows one repaired descent in Gemma 4 E2B, the separate operations it changed and preserved, and the tests in which a candidate detector missed the error or would have moved correct computation. The paper includes six figures, all 74 consecutive fitted observations from updates 317 through 390, and the eleven-update prospective continuation to 401. The 35 recordings used to audit friction include repeat observations of the same prompt.

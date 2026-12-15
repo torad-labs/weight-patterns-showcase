@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Comprehensive lexical, kernel-axiom, and executable-witness auditor across all Lean 4 specifications.
 
-Audits:
-  1. All 11 core specifications in `spec/lean/*.lean` (210 theorems/lemmas).
-  2. All companion study and development `.lean` proofs across `studies/` and `records/` when present.
-
-For every `.lean` file in the repository (excluding `.git/` and `.claude/`), verifies:
+Only positively inventoried, source-hashed proofs. Core executable output must match
+the complete recorded witness, not merely a zero exit status.
   - Single-pass lexical scan: zero `import` (self-contained core Lean 4), zero `sorry`, `admit`,
     `axiom`, `opaque`, `partial`, `noncomputable`, `native_decide`, `implemented_by`, `extern`,
     `unsafe`, `sorryAx`, `ofReduceBool`, `trustCompiler`, zero guillemet escapes, zero unclosed comments.
@@ -15,6 +12,8 @@ For every `.lean` file in the repository (excluding `.git/` and `.claude/`), ver
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -33,6 +32,7 @@ from pipeline.research_guard.lean_spec import (
 REPO = Path(__file__).resolve().parents[4]
 
 CORE_SPECS = (
+    "spec/lean/MixedWidthHubAndRotationGate.lean",
     "spec/lean/ComputationalTraining.lean",
     "spec/lean/CapabilityRelationships.lean",
     "spec/lean/InfluenceOrganization.lean",
@@ -80,14 +80,29 @@ def _extract_qualified_theorems(stripped_code: str) -> list[str]:
     return qualified
 
 
+def inventory(root):
+    return json.loads((root / "spec/lean/lean_inventory.json").read_text())
+
+
 def discover_lean_files(root: Path) -> list[Path]:
-    found: list[Path] = []
-    for p in sorted(root.rglob("*.lean")):
-        rel = p.relative_to(root).as_posix()
-        if any(part.startswith(".") for part in p.relative_to(root).parts):
-            continue
-        found.append(p)
-    return found
+    records = inventory(root)
+    if len(records) != 38 or not set(CORE_SPECS) <= records.keys():
+        raise ValueError("expected all 38 proofs including the 12 core specifications")
+    allowed = ("spec/lean/", "records/development/", "studies/04-round-2-overlap/runs/")
+    files = []
+    for rel, entry in records.items():
+        if (not rel.startswith(allowed) or not rel.endswith(".lean") or
+                any(p.startswith(".") or not p for p in rel.split("/"))):
+            raise ValueError(f"outside approved proof roots: {rel}")
+        path = root
+        for component in rel.split("/"):
+            path = path / component
+            if path.is_symlink():
+                raise ValueError(f"symlink in proof path: {rel}")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+            raise ValueError(f"proof hash mismatch: {rel}")
+        files.append(path)
+    return files
 
 
 def audit_one_file(lean_bin: str, root: Path, path: Path) -> tuple[int, bool, list[str]]:
@@ -164,10 +179,15 @@ def audit_one_file(lean_bin: str, root: Path, path: Path) -> tuple[int, bool, li
     ran_exec = False
     is_core = rel.startswith("spec/lean/")
     has_top_main = bool(re.search(r"(?m)^\s*def\s+main\s*:\s*IO\s+Unit\b", code))
+    expected = inventory(root)[rel]["expected_stdout"]
+    if (is_core and has_top_main) != (expected is not None):
+        problems.append(f"{rel}: missing or unexpected witness")
     if is_core and has_top_main and not problems:
         sim = subprocess.run([lean_bin, "--run", str(path)], capture_output=True, text=True, cwd=str(root))
         if sim.returncode != 0:
             problems.append(f"{rel}: `lean --run` failed (exit {sim.returncode}): {sim.stderr.strip()}")
+        elif sim.stdout != expected:
+            problems.append(f"{rel}: witness differs from pinned output")
         else:
             ran_exec = True
 
@@ -183,7 +203,10 @@ def check_all(root: Path | None = None) -> tuple[int, int, int, list[str]]:
     lean_bin = lean_binary()
     if lean_bin is None:
         return 0, 0, 0, ["`lean` compiler not found in PATH or $HOME/.elan/bin/lean"]
-    files = discover_lean_files(repo)
+    try:
+        files = discover_lean_files(repo)
+    except (OSError, ValueError) as exc:
+        return 0, 0, 0, [str(exc)]
     total_thms = 0
     total_exec = 0
     for f in files:

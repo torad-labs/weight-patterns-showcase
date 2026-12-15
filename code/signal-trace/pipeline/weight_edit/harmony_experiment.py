@@ -421,13 +421,11 @@ def evaluate_harmony_stop_signal(
     )
 
 
-def run_harmony_experiment(run_dir: Path, *, skip_verify: bool = False) -> dict[str, Any]:
+def run_harmony_experiment(run_dir: Path) -> dict[str, Any]:
     """Execute a declared open-ended all-538-tensor harmony training run."""
     run = Path(run_dir).resolve()
     decl_path = run / 'declaration.json'
-    if not skip_verify:
-        check_native_run(run, decl_path)
-    decl = json.loads(decl_path.read_text(encoding='utf-8'))
+    decl = check_native_run(run, decl_path)
     rule = decl.get('rule') or {}
 
     if rule.get('freeze_any_participating_weight', False):

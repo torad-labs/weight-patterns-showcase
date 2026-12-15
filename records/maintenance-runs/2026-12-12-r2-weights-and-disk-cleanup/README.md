@@ -1,10 +1,12 @@
 # Cloudflare R2 Weights & Bulk Data Archival and Disk Cleanup — December 12–13, 2026
 
+**Accounting correction:** 329.28 GB historical R2 payload + 32.38 GB disposable scratch = 361.66 GB freed. Only the first category represents archive claims. No new remote restore check.
+
 ## Summary
 
 Track I-B (`layerwise-harmony-clean60-v4-69core-stock-deadzone`) hit `ENOSPC` during its first `Pass 0` `observe-stream` capture on December 12 at `22:47 CT` when `/` (`/dev/nvme0n1p2`, `1.8 TiB`) reached `100%` (`0 B` non-root available).
 
-Across eight verified categories, **`361.66 GB` (`336.83 GiB`)** was archived to Cloudflare R2 (`torad-research` bucket), verified byte-for-byte via full remote SHA-256 readback (`torad-research verify` / `traces verify`), and released locally — keeping `/` healthy while passing `purity_guard.py --strict` (`0` violations) and `verify_round2.py` (`round-2 verifier: no drift`).
+Across eight categories 361.66 GB was freed, not all recoverable; see the accounting correction above.
 
 ---
 

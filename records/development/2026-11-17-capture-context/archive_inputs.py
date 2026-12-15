@@ -509,7 +509,7 @@ def refine(root, declaration, parameter, stated):
 
 
 def main(arguments):
-    root = Path(__file__).resolve().parents[4]
+    root = Path(__file__).resolve().parents[3]
     if arguments == ['check']:
         problems = archives.registry(root)[1] + refinements(root, deep=True)[1]
     elif arguments[:1] == ['citations'] and len(arguments) == 2:

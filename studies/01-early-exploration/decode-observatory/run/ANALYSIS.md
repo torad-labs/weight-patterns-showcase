@@ -113,7 +113,7 @@ NVIDIA's current [CUDA driver attribute documentation](https://docs.nvidia.com/c
 - first-turn-tapes: instrumented positions 86, 511, 512, 1,023, 1,024, 1,085 and 2,183. All seven sampled input/output token pairs match the corresponding positions in the normal first reply. This is a sampled correspondence, not a full-trajectory comparison.
 - checkpoint.sha256, device.xml, saved binaries under bin, and the capture plan.
 
-The checkpoint is `models/gemma4/gemma4-e2b/tq4-e2m1-nvme`. The emitted policy SHA is `09663b7f7fe5695c5bad0390cc3e82d64334d2792263ad2ec5eadc76fab65d2b`. Observed geometry is 63 blocks, 256 threads per block, controller/loader/consumer roles 1/1/6 warps, 51,200 bytes of dynamic shared memory and ring depth 4. Static and driver shared allocations are listed above. The early trace reports 242 registers per thread. Device identity is `GPU-b6d3869b-4794-4ff4-0398-47df517a8c82`.
+The checkpoint is `models/gemma4/gemma4-e2b/tq4-e2m1-nvme`. The emitted policy SHA is `09663b7f7fe5695c5bad0390cc3e82d64334d2792263ad2ec5eadc76fab65d2b`. Observed geometry is 63 blocks, 256 threads per block, controller/loader/consumer roles 1/1/6 warps, 51,200 bytes of dynamic shared memory and ring depth 4. Static and driver shared allocations are listed above. The early trace reports 242 registers per thread. Device identity is `GPU-device-alias-01`.
 
 Saved executable hashes:
 

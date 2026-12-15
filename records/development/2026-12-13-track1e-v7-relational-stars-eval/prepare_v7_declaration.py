@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 V6_DECL = ROOT / "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/declaration.json"
 V7_RUN = ROOT / "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v7-69core-relational-stars"
 STAR_MANIFEST_REL = "records/development/2026-12-13-track1d-and-relational-stars/half0_relational_star_manifest.json"
-ELI_REVIEW_REL = "records/retrospectives/2026-12-13-review-harmony-69core-relational-stars-launch-review.md"
+ELI_REVIEW_REL = "records/retrospectives/2026-12-13-independent-harmony-69core-relational-stars-launch-review.md"
 
 
 def sha256_file(path: Path) -> str:

@@ -36,7 +36,7 @@ import numpy as np
 import torch
 
 _HERE = Path(__file__).resolve()
-ROOT = _HERE.parents[3] if (len(_HERE.parents) > 3 and (_HERE.parents[3] / "code/signal-trace").exists()) else Path("/workspace/wp")
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "code/signal-trace"))
 
 V_PREV_DIR = (

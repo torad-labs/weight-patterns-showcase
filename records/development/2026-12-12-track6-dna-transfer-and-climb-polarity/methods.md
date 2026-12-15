@@ -312,7 +312,7 @@ No storage secrets are needed to read the numerical summary.
 
 The external workspace confirmed destruction of the one [dedicated rental](rental.json),
 and its ID was absent from the active inventory. Last observed usage:
-6.84 hours × $0.65/hour ≈ **$4.45** before release, not an invoice.
+6.84 hours × [rental cost withheld]/hour ≈ **[rental cost withheld]** before release, not an invoice.
 The [separate pre-fix simulator note](remote/review-design.md) is historical
 correspondence, not part of these observations.
 

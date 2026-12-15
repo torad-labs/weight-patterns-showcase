@@ -47,7 +47,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-ROOT = Path("/workspace/wp")
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "code/signal-trace"))
 sys.path.insert(0, "/workspace/eval_shared")
 

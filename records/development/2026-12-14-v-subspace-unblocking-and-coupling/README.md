@@ -1,6 +1,8 @@
 # Input-Subspace (`V`-Conditioned) Blocker Removal & Pure Receiver (`13..26 W_Q`) Capability Coupling (`Arms V1a, V1b, V2, V3, V4a/b`)
 
-**Completed:** December 14, 2026, 03:17 AM CT (executed 100% off `local-workstation` on dedicated `RTX 5090` Vast box `65787938`, retired immediately after `2.12 h` / `$1.56` via `the remote runner vast down`, zero active rentals remaining, zero writes to `studies/`).
+[December 14 science correction](../../../records/retrospectives/2026-12-14-science-erratum.md) · /6 with Clean-60-v2 remains the reference. Harmony compares methods; X-Ray/V/Q/S/C/B are exploratory. H1 and P2 are repeatedly inspected development panels, not external confirmation. Brackets mean kept/gained/lost. P2 totals in the historical tables use the recorded adjustment unless explicitly labelled raw; see the ledger for both.
+
+**Completed:** December 14, 2026 · exploratory intervention
 
 **Formal Specification & Artifacts:**
 - Lean 4 kernel-audited proofs (`5` theorems `u1–u5`, `0 sorry`, `#print axioms` clean; lifting repository total to **`105` verified theorems**): [`spec/lean/VSubspaceUnblockingAndCoupling.lean`](../../../spec/lean/VSubspaceUnblockingAndCoupling.lean)
@@ -26,11 +28,11 @@ Following Marcos's December 13–14 direction — *the goal is not to teach Gemm
 
 ---
 
-## 2. Complete 150-Prompt Unseen & Cross-Domain Evaluation Summary
+## 2. Complete 150-Prompt fit-withheld & Cross-Domain Evaluation Summary
 
-Every arm was evaluated natively in BF16 via `observe-stream` on the identical `RTX 5090` (`65787938`) across **150 unseen & collateral prompts**: `30` strictly unseen `Clean-60-v2` Half-1 (`15W + 15C`), `16` `$-safe` Faraday P2 (`8` Tier A + `4` Tier B + `4` Tier C), `10` zero-shot Antiparallel DNA Indel, `10` 3-Digit Alternating Arithmetic, `24` Unseen Symbolic Half-1, `30` Prospective Conditional-30, and `30` Ordinary tasks (`18` verifiable math/code/logic/factual/physics + `12` prose).
+Panel: 30 Clean, 90 cross-domain, 30 ordinary (18 checked).
 
-| Arm | Edited Tensors (`FFN`s) | Median `dW/W` | Clean-60-v2 Unseen H1 (`avail / req`, `sub / clb / ke`) | Unseen H1 `W` Repaired (`avail` / `verd`) | Faraday P2 `16` (`Tier A/B/C`, `sub / clb / req`) | Noun Pairs Both Solved | DNA `10` | Arith `10` | Symbolic H1 (`task / op`) | Cond `30` | Ord `18` |
+| Arm | Edited Tensors (`FFN`s) | Median `dW/W` | Clean-60-v2 fit-withheld H1 (`avail / req`, `sub / clb / ke`) | fit-withheld H1 `W` Repaired (`avail` / `verd`) | Faraday P2 `16` (`Tier A/B/C`, `sub / clb / req`) | Noun Pairs Both Solved | DNA `10` | Arith `10` | Symbolic H1 (`task / op`) | Cond `30` | Ord `18` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Same-Card Stock** | `0` (`0`) | `0.000%` | `7/30` (`11 / 22`, `13 / 0 / 0`) | `3/15` (`5/15` av) | `9/16` (`5A, 3B, 1C`, `2 / 0 / 3`) | `2/4` | `4/10` | `6/10` | `6/24` (`8/24`) | `30/30` | `18/18` |
 | *Ref: Full `v6` Pass 7 (`best.gguf`)* | `53` (`~27`) | `~1.8%` | `19/30` | — | `6/16` (`4A, 1B, 1C`, `3 / 0 / 5`) | — | `3/10` | `5/10` | `8/24` (`10/24`) | `30/30` | `18/18` |
@@ -50,28 +52,21 @@ Every arm was evaluated natively in BF16 via `observe-stream` on the identical `
 
 ## 3. Four Principal Findings
 
-### 3.1 `Arm V2` (`13..26 W_Q`-Only on Pure Stock, `0.2226%` Median `dW/W`, `0` `W_O`, `0` `FFN`) Proves the Capability Already Exists Intact and Generalizes Best via Pure Query Coupling
+### 3.1 Query-only intervention on Stock
 Editing **only the `14` attention query matrices `blk.13..26.attn_q.weight`** by a median **`0.2226%`** (`0` `FFN` matrices, `0` `W_O` matrices, `0` `W_K / W_V` matrices, `0` early `0..12` or late `27..34` layers touched anywhere in the 9B model):
 - Converged in **1 Gauss-Newton step** (`lam = 0.1`, `scale = 4.0`, `< 2s` solve after Jacobian capture), driving Half-0 BF16 nonlinear `wrong_deficit_sq` from `279.879` down to **`14.387 < clean_natural_var` (`18.563`, `-94.86%`)** with `14/15` wrong endpoints past midpoint and virtually zero `KE_i` drift (`ke_drift_sq = 0.01782`).
-- Set the **all-time project record `13/16` (`81.25%`) on unseen `$-safe` Faraday P2** (`7/8` Tier A, **`4/4` [`100%`] Tier B**, `2/4` Tier C, **`0` `sub_err`**, **`0` `climb_add`**), beating every 69-core multi-pass Harmony run (`v3` `8–9/16`, `v4` `8–9/16`, `v5` `10/16`, `v6` `6–8/16`) and every prior X-ray arm (`Arm B` `10/16`, `Arm F5` `10/16`).
+- Set the **all-time project record `13/16` (`81.25%`) on fit-withheld `$-safe` Faraday P2** (`7/8` Tier A, **`4/4` [`100%`] Tier B**, `2/4` Tier C, **`0` `sub_err`**, **`0` `climb_add`**), beating every 69-core multi-pass Harmony run (`v3` `8–9/16`, `v4` `8–9/16`, `v5` `10/16`, `v6` `6–8/16`) and every prior X-ray arm (`Arm B` `10/16`, `Arm F5` `10/16`).
 - Solved **both sides of all `4 / 4` (`100%`, `8/8` prompts) `block` ↔ `cart/sled` noun-swap pairs** (`p2a-01 + p2b-01`, `p2a-03 + p2b-02`, `p2a-06 + p2b-03`, `p2a-08 + p2b-04`), keeping **`9/9` (`100%`)** of Same-Card Stock's Faraday P2 successes and adding **`+4` (`0` lost)**.
-- On the **15 strictly unseen prompts originally curated as Wrong (`W`)** in `Clean-60-v2` Half-1 (where Same-Card Stock on `RTX 5090` already got `3/15` complete, `5/15` `avail_ok`, `11/15` `req_ok`, and `8/15` explicit `sub_err` [`13/30` across all 30 H1 prompts]; question-by-question ledger in [`2026-12-14-v2-query-selectivity/paired.json`](../2026-12-14-v2-query-selectivity/paired.json)):
+- On the **15 fit-withheld prompts originally curated as Wrong (`W`)** in `Clean-60-v2` Half-1 (where Same-Card Stock on `RTX 5090` already got `3/15` complete, `5/15` `avail_ok`, `11/15` `req_ok`, and `8/15` explicit `sub_err` [`13/30` across all 30 H1 prompts]; question-by-question ledger in [`2026-12-14-v2-query-selectivity/paired.json`](../2026-12-14-v2-query-selectivity/paired.json)):
   * Cut same-card `W` descent-subtraction errors **`8/15 → 0/15`** (and full-panel H1 `sub_err` **`13/30 → 1/30`**);
   * Kept **`5/5` (`0` lost)** of Same-Card Stock's `W` `Available energy` successes and gained **`+9` → `14/15` (`93.3%`) exact `Available energy` to the Joule** (the 15th, `stylew-d4-8m-12v-25q-5r`, reported `755.8 J` vs `871 J` — not explained by `g = 9.8` alone, which gives `864.6 J`) alongside **`15/15` (`100.0%`) exact final `YES / NO` verdicts**;
   * Scored `10/15` strict complete on `W` (`19/30` overall `Clean-60-v2` H1: kept `5/7`, gained `+14`, lost `-2`; `25/30` `avail_ok`, `23/30` `req_ok`, `0` `climb_add`, `0` `ke_corrupt`). On `R` (`requiredJ`) within `W` (`11/15 → 11/15`), `Arm V2` kept `9`, gained `+2`, and **induced `2` new `req_dpr` (`+m g h_drop`) errors on previously complete Same-Card Stock cases** (`83/120 → 83/160` and `146/80 → 146/120`), while `2` other `req_dpr` errors persisted from Stock (`190/280`, `294/420`).
-- Held net aggregate bystander/cross-domain totals at or above Same-Card Stock across the remaining panels (`DNA = 4/10` [kept `3`, `+1` gained, `-1` lost], `3D Arith = 6/10`, `Unseen Symbolic H1 = 8/24` / `10/24` `M_op_ok` [kept `3`, `+5` gained, `-3` lost], `Conditional-30 = 30/30`, and `Ordinary-18 = 18/18` verifiable passed [`1` length-limit cutoff on `gen-coding`]).
+- Held net aggregate bystander/cross-domain totals at or above Same-Card Stock across the remaining panels (`DNA = 4/10` [kept `3`, `+1` gained, `-1` lost], `3D Arith = 6/10`, `fit-withheld Symbolic H1 = 8/24` / `10/24` `M_op_ok` [kept `3`, `+5` gained, `-3` lost], `Conditional-30 = 30/30`, and `Ordinary-18 = 18/18` verifiable passed [`1` length-limit cutoff on `gen-coding`]).
 - **Weight-energy & memory-formation audit ([`2026-12-14-v2-query-selectivity/README.md`](../2026-12-14-v2-query-selectivity/README.md)):** **`Q25–Q26` carry `48.25%` of `Arm V2`'s squared Frobenius update (`Q25` alone `46.93%`)** and `Q13` carries `26.99%` — directly explaining why yesterday's `13..24 W_Q` (`Arm F2`, `6/16` P2, `0/4` noun pairs) jumped to `13/16` P2 and `4/4` noun pairs once `L25–L26` were included. Because `Q13` sits upstream of `blk.19` (`Bank 14` global K/V formation), editing `Q13` also shifted `Bank 14` keys (max `0.0239`) and values (max `0.5840`) despite frozen `W_K, W_V` (`Bank 13` stayed bit-identical); only `Q20..26` act strictly downstream of both shared K/V banks.
 
-### 3.2 `Retain` (`V1b`) Reverses `Zero` (`V1a`)'s Cross-Domain Transfer Penalty Across Every Out-of-Distribution Panel on Real 9B Weights
-Testing `researcher-challenger`'s `P + L(Y - JP)` (`Retain`) against `LY` (`Zero`) on identical `18..26 W_O` rank-1 simultaneous-QR blocker proposals (`19a H6, 24a H4, 18a H3, 26a H0, 25a H4, 24a H2, 21a H6`):
-- First, `12,338`-token All-Intact `V`-subspace conditioning fixed unconditional `Arm F1`'s short-format `Clean-60-v2` collapse (`1/30 → 17/30` in `V1a` and `16/30` [`20/30` `avail`] in `V1b`).
-- Second, compared head-to-head against `Zero` (`V1a`, `0.0%` unobserved retain share, `ke_drift_sq = 1.335`), **`Retain` (`V1b`, `25.12%` median unobserved retain share, `ke_drift_sq = 0.631` [`-52.7%`], `fric_drift_sq = 0.0349` [`-53.5%`])** improved **every single out-of-distribution & preservation panel**:
-  * **Zero-Shot Antiparallel DNA Indel:** `1/10` (`Zero`) → **`6/10` (`Retain`, `+2` above Stock `4/10`!)**
-  * **Unseen Symbolic Half-1:** `7/24` (`Zero`) → **`11/24` (`Retain`, nearly `2×` Stock `6/24`!)**
-  * **3-Digit Alternating Arithmetic:** `4/10` (`Zero`) → **`6/10` (`Retain`, `100%` Stock preserved)**
-  * **`Clean-60-v2` H1 `Available energy` & `KE_i` integrity:** `18/30` (`ke = 1`, `17/30` complete) → **`20/30` (`ke = 0`, `req = 22/30`, `16/30` complete)**
-  * **Faraday P2:** `5/16` (`climb_add = 1`) → **`6/16` (`climb_add = 0`)**
-  * *(Methodological note per [`2026-12-14-v2-query-selectivity/README.md`](../2026-12-14-v2-query-selectivity/README.md): `V1a` [`tau = 0.05, scale = 2.0`] and `V1b` [`tau = 0.02, scale = 1.5`] solve two soft regularized systems and select `(tau, scale)` independently on Half-0 `joint_obj`, so `V1b`'s cross-domain advantage reflects the joint `Retain` + soft-ridge selection rather than an exact fixed-action nullspace isolation.)*
+### 3.2 Unmatched dose and extension
+
+- V1a Zero (τ=.05, scale=2) vs V1b Retain (.02, 1.5) changed dose too: Clean 17→16 and original-wrong 7→6, despite DNA 1→6. V1b replayed at 14 in Front A; V2 P2 13 originally, 12 in Q. At fixed settings, Retain−Zero before dose and rounding is τs P M⁻¹, not generally null on fit directions.
 
 ### 3.3 Why Pure `W_Q`-Only (`Arm V2`) Out-Generalizes Joint `W_Q + W_O` (`Arm V3`) Across Unrelated Domains
 In `Arm V3`, Theorem `u3` `1:1` Block-Jacobi balancing of the `103.33 : 1` whitened `W_O / W_Q` trace ratio converged in 1 step at **`0.0775%` median `dW/W`** (`wrong_deficit_sq = 11.711`, `15/15` Half-0 wrong past midpoint, `fric_drift_sq = 0.6847` [`4.8×` below `V2`], `ke_drift_sq = 0.00814`, **`24/30` `Clean-60-v2` H1 `req_ok`**, `18/30` complete, `11/16` Faraday P2). Yet `Arm V2` (`W_Q`-only) beat `Arm V3` on Faraday P2 (`13/16` vs `11/16`), noun pairs (`4/4` vs `3/4`), DNA Indel (`4/10` vs `2/10`), and Symbolic H1 (`8/24` vs `6/24`).
@@ -82,7 +77,7 @@ In `Arm V4`, an initial unit mismatch in `solve_pure_stock_13to19_zero_dz_tube` 
 
 ---
 
-## 4. Exact Verbatim Remaining Gap (`3/16` Faraday P2 & `4/15` Unseen-Wrong `req_dpr`)
+## 4. Exact Verbatim Remaining Gap (`3/16` Faraday P2 & `4/15` fit-withheld-Wrong `req_dpr`)
 
 Inspecting every remaining miss of `Arm V2` (`13..26 W_Q`-only) alongside `researcher-challenger`'s CPU Four-Mate & internal-subspace audit ([`2026-12-14-v2-query-selectivity/README.md`](../2026-12-14-v2-query-selectivity/README.md)) sharpens what comes next:
 1. **When to Invoke (`pos_descent` vs `pos_required`) & Role-Binding Under Equal-Height Coincidence (`4/15` `W` `req_dpr` cases: `2` persistent + `2` newly induced on complete Stock successes):**

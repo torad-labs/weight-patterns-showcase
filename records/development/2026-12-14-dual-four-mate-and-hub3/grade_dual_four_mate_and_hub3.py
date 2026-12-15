@@ -50,10 +50,14 @@ def main() -> None:
         "--dir",
         default=str(ROOT / "records/development/2026-12-14-dual-four-mate-and-hub3"),
     )
+    ap.add_argument("--output", type=Path)
     args = ap.parse_args()
     xdir = Path(args.dir).resolve()
 
-    solve_doc = json.loads((xdir / "solve_summary.json").read_text()) if (xdir / "solve_summary.json").exists() else {}
+    solve = xdir / "compose_solve_summary.json"
+    if not solve.exists():
+        solve = xdir / "solve_summary.json"
+    solve_doc = json.loads(solve.read_text()) if solve.exists() else {}
     ord_specs = json.loads(ORD30_CASES_JSON.read_text())
 
     sym_panel = build_bystander_48_panel()
@@ -178,7 +182,7 @@ def main() -> None:
         graded_150_panel_arms=graded_arms,
         paired_ledger_vs_samegpu_stock=paired_vs_samegpu_stock,
     )
-    save(xdir / "dual_four_mate_and_hub3_graded_summary.json", merged_out)
+    save(args.output or xdir / "dual_four_mate_and_hub3_graded_summary.json", merged_out)
 
     print("=== CROSS-SHARD STOCK PARITY ===")
     print(" ", cross_shard_stock_parity)

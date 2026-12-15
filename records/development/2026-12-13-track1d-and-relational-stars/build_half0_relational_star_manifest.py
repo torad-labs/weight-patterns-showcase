@@ -21,7 +21,7 @@ from typing import Any
 
 from tokenizers import Tokenizer
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 OUT_PATH = ROOT / 'records/development/2026-12-13-track1d-and-relational-stars/half0_relational_star_manifest.json'
 TOK_PATH = ROOT / 'models/gemma4/gemma4-e2b/tq4-e2m1-nvme/tokenizer.json'
 COHORT_PATH = ROOT / 'studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json'

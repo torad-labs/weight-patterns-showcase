@@ -6,7 +6,7 @@ and empirical outcomes from runs/*/result.json (plus tracked READMEs where
 applicable) to produce a structured two-part guide:
   1. Landmark Runs (Start Here) — 16 pivotal runs across Round 2.
   2. Complete Thematic Index — every run directory in runs/, grouped into
-     7 scientific families, plus Nov 17 transplant/context diagnostics
+     8 scientific families, plus Nov 17 transplant/context diagnostics
      documented in ROUND-2.md whose raw folders were excluded by .gitignore.
 """
 from __future__ import annotations
@@ -237,93 +237,51 @@ FAMILIES: list[tuple[str, str]] = [
 ]
 
 
-def classify_family(name: str) -> int:
-    if name in {
-        "a2",
-        "a2-diverge",
-        "a2-path",
-        "a2-path-steps",
-        "a2-pattern",
-        "a2-sent",
-        "b2-path",
-        "c2-path",
-        "c2-protected",
-        "d2-path",
-        "sign-route-a2-path",
-    }:
-        return 1
-    if (
-        name.startswith(("controlled-", "correction-", "sign-chain-", "sign-33-", "sign-request-"))
-        or name in {
-            "separable-at-17-original",
-            "mixture-at-17-original",
-            "line-chain-18-20-21-original",
-            "overlap-chain-29-34-original",
-            "terminal-rehearsal-34-original",
-            "on-policy-33-original",
-        }
-    ):
-        return 2
-    if (
-        name.startswith(
-            (
-                "whole-context-",
-                "whole-gap-",
-                "envelope-loop-",
-                "relation-",
-                "same-history-control-",
-                "success-set",
-                "functional-",
-                "turn-",
-            )
-        )
-        or name
-        in {
-            "recipient-prefix-target-original",
-            "sign-route-whole-gap-mates",
-            "plain-first-step-state",
-            "shared-relation-loop-torch",
-            "single-reference-original",
-            "signed-residual-contrast-original",
-        }
-    ):
-        return 3
-    if (
-        name.startswith(("directional-intervention-", "same-input-"))
-        or name
-        in {
-            "finite-installed-diagnostic-replay",
-            "descent-donor-on-descendants",
-            "frozen-repair-pattern",
-        }
-    ):
-        return 5
-    if (
-        name.startswith(
-            (
-                "descent-",
-                "discovered-turn-",
-                "prefix-",
-                "early-27-",
-                "unbanded-group-",
-                "joint-",
-            )
-        )
-        or name
-        in {
-            "conditional-whole-trace-stage",
-            "whole-prefix-frozen-stages",
-            "frozen-prefix-discrepancies",
-            "calibrated-descent-development-outcome",
-        }
-    ):
-        return 6
-    if (
-        name.startswith(("vector-chance-", "computational-loss-landscape-", "frozen-energy-"))
-        or name in {"projection-gradient-cuda-fixture", "one-pair-landscape-and-traces"}
-    ):
-        return 4
-    return 0
+FAMILIES.append(("8. Identical histories, Harmony and capability geometry",
+                 "Pre-choice, subspace, I/O influence, Harmony and companion mechanism probes."))
+ROOT = HERE.parents[1]
+RUN_FAMILIES = json.loads((HERE / "run-families.json").read_text())
+
+
+def classify_family(name):
+    index = RUN_FAMILIES[name]
+    if not 1 <= index <= len(FAMILIES):
+        raise ValueError(name)
+    return index - 1
+
+
+def packet_table():
+    import hashlib
+    ledger = "records/retrospectives/2026-12-14-unified-paired-evidence-ledger"
+    data = json.loads((ROOT / (ledger+".json")).read_text())
+    packets = data["registry"]["packets"]
+    lines = ["## December 14 landmarks and development packets", "",
+             "Harmony v1 reached 66/66 by its state criterion but physics fell 7/30 → 0/30. "
+             "v6 P7: 36.62% closure, 0.0580 drift, 19/30 Clean, 6/16 P2. "
+             "P9: 37.82%, 0.0578, 16/30, 8/16. v7 prepared only.", "",
+             f"[Paired evidence](../../{ledger}.md) · same-shard Stock, supplied decisions, kept/gained/lost. "
+             "Repeatedly inspected fit-withheld panels, not external confirmation.", "",
+             "|Arm|Clean /30|P2 raw → adjusted /16|Symbolic /24|Both /12|", "|---|---|---|---|---|"]
+    for row in sorted(data["arms"].values(),key=lambda r:r["tag"]):
+        if row["tag"] not in {"S4","S5","C1b","C2","C3","B2","B3","B4"}:
+            continue
+        m = row["metrics"]
+        def cell(k):
+            return str(m[k]["score"])+" ["+"/".join(map(str,m[k]["kgl"]))+"]"
+        lines.append(f'|{row["tag"]}|{cell("clean")}|{m["p2_raw"]["score"]} → {cell("p2")}|'
+                     f'{cell("symbolic")}|{m["both_correct"]["score"]}|')
+    lines += ["", "Packets are not additional registered runs. Prospective denotes a dated diagnostic declaration, "
+              "not independent verification of timing. A/B generic aliases are frozen copies, not more arms.", "",
+              "|Artifact|Kind|Parent checkpoint|Declaration timing|Stop kind|SHA-256 in this edition|",
+              "|---|---|---|---|---|---|"]
+    for name, packet in packets.items():
+        path = Path("records/development") / name / packet["artifact"]
+        sha = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+        if sha != packet["artifact_sha256"]:
+            raise ValueError(f"replay to reconcile {name}")
+        lines.append(f'|[{name}](../../{path})|{packet["kind"]}|{packet["parent_checkpoint"]}|'
+                     f'{packet["declaration_timing"]}|{packet["stop_kind"]}|`{sha}`|')
+    return lines + [""]
 
 
 def format_step(val: Any) -> str:
@@ -367,7 +325,7 @@ def clean_one_line(val: Any, limit: int = 155) -> str:
 def summarize_run(folder: Path, decl: dict[str, Any], res: dict[str, Any] | None) -> tuple[str, str]:
     has_readme = (folder / "README.md").exists()
     if res is not None:
-        status = "Completed (`result.json`)"
+        status = "Result recorded"
         pvr = res.get("prediction_vs_result")
         wtc = res.get("what_this_changes")
         summary = clean_one_line(pvr, 150)
@@ -392,20 +350,9 @@ def summarize_run(folder: Path, decl: dict[str, Any], res: dict[str, Any] | None
 
 
 def build_catalog() -> str:
-    import os as _os
-    import re as _re
-    sup_env = _os.environ.get("WP_SUPPLEMENT_DIR")
-    sup_root = Path(sup_env) if sup_env else None
-    fallback_runs = (sup_root / "studies/04-round-2-overlap/runs") if sup_root else None
-    folder_map: dict[str, Path] = {}
-    if fallback_runs is not None and fallback_runs.is_dir():
-        for p in sorted(fallback_runs.iterdir()):
-            if p.is_dir() and ((p / "declaration.json").is_file() or (p / "result.json").is_file() or (p / "README.md").is_file()):
-                folder_map[p.name] = p
-    for p in sorted(RUNS_DIR.iterdir()):
-        if p.is_dir():
-            folder_map[p.name] = p
-
+    folder_map = {p.parent.name:p.parent for p in RUNS_DIR.glob("*/declaration.json")}
+    if folder_map.keys() != RUN_FAMILIES.keys():
+        raise ValueError(f"unclassified or missing run: {folder_map.keys() ^ RUN_FAMILIES.keys()}")
     run_folders = [folder_map[k] for k in sorted(folder_map)]
     present_names = set(folder_map)
     doc_only = [r for r in NOV17_DOCUMENTED_RUNS if r["name"] not in present_names]
@@ -415,10 +362,9 @@ def build_catalog() -> str:
 
     for folder in run_folders:
         name = folder.name
-        alt_folder = (fallback_runs / name) if (fallback_runs is not None and fallback_runs.is_dir()) else folder
-        decl_path = folder / "declaration.json" if (folder / "declaration.json").is_file() else (alt_folder / "declaration.json")
-        res_path = folder / "result.json" if (folder / "result.json").is_file() else (alt_folder / "result.json")
-        readme_path = folder / "README.md" if (folder / "README.md").is_file() else (alt_folder / "README.md")
+        decl_path = folder / "declaration.json"
+        res_path = folder / "result.json"
+        readme_path = folder / "README.md"
 
         decl = json.loads(decl_path.read_text()) if decl_path.is_file() else {}
         res = json.loads(res_path.read_text()) if res_path.is_file() else None
@@ -426,7 +372,7 @@ def build_catalog() -> str:
             completed_count += 1
 
         step_str = format_step(decl.get("method_step"))
-        has_final = (folder / "final-state.json").is_file() or (alt_folder / "final-state.json").is_file()
+        has_final = (folder / "final-state.json").is_file()
         status, summary = summarize_run(folder, decl, res)
         if res is None and has_final:
             status = "Checkpoint / handoff"
@@ -455,7 +401,7 @@ def build_catalog() -> str:
     lines.append("")
     lines.append(
         f"- **Indexed runs:** **{total_indexed} total** (**{len(run_folders)}** tracked `runs/<name>/` directories "
-        f"with prospective `declaration.json` — **{completed_count}** carrying formal `result.json` verdicts and "
+        f"with `declaration.json` — **{completed_count}** carrying formal `result.json` verdicts and "
         f"**{len(run_folders) - completed_count}** checkpointed continuations, diagnostics, or superseded starts — "
         f"plus **{len(doc_only)}** November 17 transplant/context diagnostics recorded directly in "
         "[ROUND-2.md](ROUND-2.md) and `records/development/2026-11-17-*/`)."
@@ -468,17 +414,17 @@ def build_catalog() -> str:
     lines.append(
         "- **Companion documents:** [ROUND-2.md](ROUND-2.md) (chronological lab log) · "
         "[round-2-method.json](round-2-method.json) (machine-checked invariants) · "
-        "[../../JOURNEY.md](../../JOURNEY.md) (end-to-end research narrative) · "
         "[../../reports/descent-trace-repair/README.md](../../reports/descent-trace-repair/README.md) (case-study paper)."
     )
     lines.append("")
     lines.append("---")
     lines.append("")
+    lines.extend(packet_table())
     lines.append("## 1. Landmark Runs (Start Here)")
     lines.append("")
     lines.append(
-        "These **16 pivotal runs** capture every major discovery, repair milestone, negative result, "
-        "and mechanistic control in Round 2:"
+        "These 16 historical examples include repair milestones, negative results, "
+        "and mechanistic controls:"
     )
     lines.append("")
     lines.append("| # | Run & Evidence Links | Step | Prospective Hypothesis | Quantitative Outcome |")
@@ -489,8 +435,7 @@ def build_catalog() -> str:
         if name in present_names:
             links = [f"[decl](runs/{name}/declaration.json)"]
             extra = lm.get("extra_link", "")
-            alt_extra = (sup_root / "studies/04-round-2-overlap" / extra) if (extra and sup_root) else None
-            if extra and ((HERE / extra).is_file() or (alt_extra is not None and alt_extra.is_file())):
+            if extra and (HERE / extra).is_file():
                 label = Path(extra).name
                 links.append(f"[{label}]({extra})")
             run_cell = f"**`{name}`**<br>(" + " · ".join(links) + ")"
@@ -504,7 +449,7 @@ def build_catalog() -> str:
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append(f"## 2. Complete {total_indexed}-Run Thematic Index (7 Scientific Families)")
+    lines.append(f"## 2. Complete {total_indexed}-Run Thematic Index (8 Scientific Families)")
     lines.append("")
     lines.append("### Family Summary")
     lines.append("")
@@ -555,8 +500,10 @@ def build_catalog() -> str:
 
 
 def main() -> None:
-    OUT_PATH.write_text(build_catalog(), encoding="utf-8")
-    print(f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size:,} bytes)")
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=OUT_PATH)
+    parser.parse_args().output.write_text(build_catalog(), encoding="utf-8")
 
 
 if __name__ == "__main__":

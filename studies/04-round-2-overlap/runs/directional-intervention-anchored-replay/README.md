@@ -9,7 +9,7 @@
 | Anchored finite endpoint forward | $-7.43178444\times10^{-5}$ | 0.000291666883 |
 | Recorded native finite endpoint | $+1.10394653\times10^{-4}$ | 0.000291695782 |
 
-The JVP loss column squares the linearized residual with coefficient one for the complete native displacement. The recomputed signed JVP agreed with the preceding gradient contraction to $2.85\times10^{-10}$. The finite anchored forward kept the original observed and reconstructed anchors. At its origin, all incoming and outgoing residuals reproduced the original capture exactly. The replacement copied only the 31,552 changed native values into private tensors and recovered the recorded displacement norm squared, $4.24109242\times10^{-9}$. All reads used the same GPU, 578 historical input events, 584 registered pairs, and 105 merges. Implementation · Original residual map · Anchored endpoint residual map
+The JVP loss column squares the linearized residual with coefficient one for the complete native displacement. The recomputed signed JVP agreed with the preceding gradient contraction to [rental cost withheld]\times10^{-10}$. The finite anchored forward kept the original observed and reconstructed anchors. At its origin, all incoming and outgoing residuals reproduced the original capture exactly. The replacement copied only the 31,552 changed native values into private tensors and recovered the recorded displacement norm squared, $4.24109242\times10^{-9}$. All reads used the same GPU, 578 historical input events, 584 registered pairs, and 105 merges. Implementation · Original residual map · Anchored endpoint residual map
 
 ## Where the discrepancies first appear
 

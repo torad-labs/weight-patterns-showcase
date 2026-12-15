@@ -2,7 +2,7 @@
 import argparse
 import hashlib
 import json
-import math
+from decimal import Context, Decimal
 import re
 from html import escape
 from pathlib import Path
@@ -84,7 +84,13 @@ def history():
     c = Canvas("Fresh fitted trace loss and audited free arithmetic", 292)
     c.txt(5, 20, "Fresh trace loss", bold=True)
     x = lambda s: 84 + (s - rows[0]["step"]) * 687 / (rows[-1]["step"] - rows[0]["step"])
-    y = lambda v: 220 - (math.log10(v) - math.log10(0.00005)) * 178 / math.log10(20)
+    # libm log10 can differ by a final bit between macOS and Linux. Compute
+    # the projection at a fixed decimal precision before SVG serialization.
+    context = Context(prec=50)
+    def log10(v):
+        return float(Decimal(v).log10(context=context))
+    def y(v):
+        return 220 - (log10(v) - log10(0.00005)) * 178 / log10(20)
     for v, label in [(0.00005,"0.00005"),(0.0001,"0.0001"),(0.0002,"0.0002"),(0.0005,"0.0005"),(0.001,"0.001")]:
         c.line(84,y(v),771,y(v))
         c.txt(77,y(v)+5,label,13,"end",GRAY)
@@ -275,7 +281,10 @@ def prefix_transfer():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-history", action="store_true")
-    if parser.parse_args().refresh_history:
+    parser.add_argument("--output", type=Path, default=FIG)
+    args = parser.parse_args()
+    FIG = args.output
+    if args.refresh_history:
         refresh_history()
     FIG.mkdir(exist_ok=True)
     history()

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-root = Path("/workspace/wp")
+root = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(root / "code/signal-trace"))
 
 run_dir = root / "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v7-69core-relational-stars"
@@ -63,4 +63,4 @@ exp._resolve_reused_stock_half0_baseline = _resolve_samecard_verified_stock_half
 lhe.exp._resolve_reused_stock_half0_baseline = _resolve_samecard_verified_stock_half0
 lhse.exp._resolve_reused_stock_half0_baseline = _resolve_samecard_verified_stock_half0
 
-lhse.run_layerwise_harmony_stars_experiment(run_dir, skip_verify=True, resume=False)
+lhse.run_layerwise_harmony_stars_experiment(run_dir, resume=False)

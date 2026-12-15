@@ -6,7 +6,7 @@ matrices (`../2026-11-27-text-in-the-trace/README.md`). Here both models read th
 answers' prompt plus the words the original model generated, so a matrix's turn can differ only through the weights.
 Run: `studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens` (declaration, `result.json`,
 `result-measure.json`). Script: `identical_tokens.py`. Independent review before any number was read:
-`records/retrospectives/2026-11-27-review-identical-tokens-review.md` (YES with required changes, applied).
+`records/retrospectives/2026-11-27-independent-identical-tokens-review.md` (YES with required changes, applied).
 
 ## The controls held
 

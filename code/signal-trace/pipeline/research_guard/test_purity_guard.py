@@ -23,6 +23,7 @@ class TestPurityGuard(unittest.TestCase):
         self.assertIn('io_influence_path.py', names)
         self.assertIn('io_influence_experiment.py', names)
         self.assertIn('io_influence_ops.py', names)
+        self.assertIn('postbank_receiver_hub.py', names)
         self.assertNotIn('io_influence_eval_recovery.py', names)
 
         reachable = pg.resolve_transitive_active_modules(ROOT, seeds)

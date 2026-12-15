@@ -5,13 +5,13 @@
   "read_only_inputs": "studies/04-round-2-overlap/inputs",
   "canonical_active_method": {
     "since": "2026-11-28",
-    "authority": "STATE.md (Canonical Active Method & Anti-Drift Lock), AGENTS.md (Anti-Drift & Token-Purity Lock), journal/2026-11-26-approximation-not-correction.md",
+    "authority": "METHODS-AND-LIMITATIONS.md and journal/2026-11-26-approximation-not-correction.md",
     "active_baseline": "io-influence-path/6 (code/signal-trace/pipeline/weight_edit/io_influence_path.py + io_influence_experiment.py + io_influence_ops.py) on spotless Clean-60-v2 (studies/04-round-2-overlap/inputs/clean-60-v2/).",
     "capture_protocol": "Identical-token same-mode multi-token batch prefill capture (`passed()` in `io_influence_ops.py`, `max_tokens=1`) with untouched merge `0a` (`0a == 0.0` control) and zero DTW/monotonic alignment, zero vocab decoding, zero answer-text parsing, and zero free-generation word chasing.",
     "historical_note": "The `current_objective` block below (dated 2026-11-15 through 2026-11-18) and the Nov 10–14 single-token replay / free-generation clauses inside `steps` 5–6 are preserved verbatim as historical research provenance for completed runs; they do NOT supersede `canonical_active_method` for new `io-influence-path` runs."
   },
   "current_objective": {
-    "scope": "HISTORICAL (2026-11-15 to 2026-11-18, superseded for active runs by `canonical_active_method` above and `STATE.md`). Preserved intact for completed run provenance.",
+    "scope": "HISTORICAL (2026-11-15 to 2026-11-18, superseded for active runs by `canonical_active_method` above and `METHODS-AND-LIMITATIONS.md`). Preserved intact for completed run provenance.",
     "since": "2026-11-15",
     "current_experiment_scope": {
       "source": "[HISTORICAL Nov 18, superseded by canonical_active_method] Marcos, November 18, 2026. See journal/2026-11-18-trace-signal-in-the-loop.md. The historical single-reference radii hid small changes and did not isolate shared correct computation.",
@@ -19,7 +19,7 @@
       "update": "Use a signed squared residual in the identified group field. Discount directions of observed correct variation. Pull the local errors back through each freshly executed graph and combine weight gradients before updating. No ordinary or directional tolerance band.",
       "other_answers": "Keep discovery donors, active training prompts, development checks, and prospective unseen transfer questions identifiable. Missing correspondence is unresolved.",
       "stopping": "Use fresh matched loss, coverage, and the repaired and preserved physical computations. Exact restoration is unnecessary. An interval of two updates is the minimum that observes a displacement from an installation and can use that displacement in the next gradient.",
-      "status": "Historical Nov 18 scope (stopped; see STATE.md). Historical outcomes retain their declared identities."
+      "status": "Historical Nov 18 scope (stopped; see METHODS-AND-LIMITATIONS.md). Historical outcomes retain their declared identities."
     },
     "authorization": "journal/2026-11-12-correction-not-protection.md, journal/2026-11-14-whole-gap-restart.md and journal/2026-11-15-computation-not-state-values.md: direct direction and authorized relays; the latest stops state-value constructions and distinguishes each merge's input-output relation from values in the residual stream",
     "definition": "The correction objective must compare what each merge does to its own input: a context-bearing input-output relation along the computational path, not matching post-merge residual state values to other answers. Direction and size of the transformation may matter; no replacement relational observable or loss is admitted by this clarification. Agreement contributes no or minimal correction, divergence supplies correction, and there is no separate protection or bringing-back objective (Marcos, November 15; journal/2026-11-15-computation-not-state-values.md).",

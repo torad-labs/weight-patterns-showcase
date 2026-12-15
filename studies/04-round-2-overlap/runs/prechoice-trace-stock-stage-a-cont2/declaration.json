@@ -3,7 +3,7 @@
   "operation": "final-experiment-prechoice-trace-carried-training",
   "status": "prepared",
   "declared_at": "2026-11-23T23:24:06.142846-06:00",
-  "why_this_direction": "Open-ended continuation cont1 completed 8 updates cleanly (cumulative Steps 12-19, 8/8 corroborated with carried_charge = 0, reaching L_trace = 0.001004 at cumulative Steps 14-16 and ending Step 19 at L_trace = 0.001385, signed_error = +0.28393 with state_status complete in final-state.json) before stopping cleanly during consumed-trace publication wait at 9:15 PM CT. Meanwhile, the A1-A6 step-time speedups (commit 19ebbfac) passed Carbon Round 2 review (0 blockers/high/medium/low), the independent reviewer whole-build review (YES, records/retrospectives/2026-11-23-review-speedup-build-review.md), 251/251 offline unit tests, and a live RTX 5080 GPU 0 0-ULP bitwise parity check on real Step 19 Gemma 4 E2B tensors (538/538 VJP gradients, 538/538 BF16 displacements, JVP #1/#2, and all 105 turns bit-identical). Resuming from cont1 Step 8 (cumulative Step 19) on the sped-up build eliminates synchronous R2 archival stalls (~123.6s/step) and speeds up GPU/CPU phases while preserving the exact mathematical trajectory.",
+  "why_this_direction": "Open-ended continuation cont1 completed 8 updates cleanly (cumulative Steps 12-19, 8/8 corroborated with carried_charge = 0, reaching L_trace = 0.001004 at cumulative Steps 14-16 and ending Step 19 at L_trace = 0.001385, signed_error = +0.28393 with state_status complete in final-state.json) before stopping cleanly during consumed-trace publication wait at 9:15 PM CT. Meanwhile, the A1-A6 step-time speedups (commit 19ebbfac) passed Carbon Round 2 review (0 blockers/high/medium/low), the independent reviewer whole-build review (YES, records/retrospectives/2026-11-23-independent-speedup-build-review.md), 251/251 offline unit tests, and a live RTX 5080 GPU 0 0-ULP bitwise parity check on real Step 19 Gemma 4 E2B tensors (538/538 VJP gradients, 538/538 BF16 displacements, JVP #1/#2, and all 105 turns bit-identical). Resuming from cont1 Step 8 (cumulative Step 19) on the sped-up build eliminates synchronous R2 archival stalls (~123.6s/step) and speeds up GPU/CPU phases while preserving the exact mathematical trajectory.",
   "repeating_pattern_check": "Earlier optimization attempts risked changing floating-point reduction order or skipping verification. Commit 19ebbfac preserves 1-thread [pairs] scalar reductions (KNOWN.md:33), canonical math.fsum norms, exact RNE BF16 rounding with FP32 remainders, and full-byte SHA-256 remote verification, and was verified 0-ULP exact on real GPU 0 Step 19 tensors before declaration. Objective, calibrated lambda_prechoice (6.878131e-4), fixed reference, and CarriedLedger remain 100% unchanged.",
   "hypothesis": "Continued joint differentiation of L_trace and corroborated FFN20 pre-choice residual from cumulative Step 19 pulls L_trace back below stock baseline (0.00029234) and drives pre-choice signed_error monotonically toward 0 (target -0.1371) with sustained corroboration and intact physics, at faster wall-clock step time and 0-ULP identical math.",
   "what_went_wrong_before": "Update8 installed completely, then storage reserve refused its fresh capture. The measured-state-only admission cannot label its stale measurement7 as endpoint8; a distinct recovery admission is required.",
@@ -1517,8 +1517,8 @@
   "device": "cuda:0",
   "card": 0,
   "hardware": {
-    "native_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82",
-    "gradient_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82"
+    "native_gpu_uuid": "GPU-opaque-038",
+    "gradient_gpu_uuid": "GPU-opaque-038"
   },
   "parameters": {
     "eta": {
@@ -1960,7 +1960,7 @@
   "declaration_revision": 1,
   "revision_reason": "Prospective continuation from a measured complete native checkpoint.",
   "whole_build_review": {
-    "record": "records/retrospectives/2026-11-23-review-speedup-build-review.md",
+    "record": "records/retrospectives/2026-11-23-independent-speedup-build-review.md",
     "sha256": "3dba755735c04e3dd7f6c8e5182f6e3e3055093d78c615dfc43af4164767dd89"
   },
   "native_inputs": {

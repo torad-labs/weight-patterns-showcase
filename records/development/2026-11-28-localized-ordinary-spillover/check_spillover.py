@@ -134,25 +134,14 @@ def check_verifiable_answer(case: dict, txt: str) -> dict | None:
         ok = bool(re.search(r'\bK\b', t) and re.search(r'\bTokyo\b', t, flags=re.I))
         return dict(ok=ok, expected='K, Tokyo', actual=t[:160])
     if qid == 'gen-coding':
-        # Extract python code block and execute unit assertions safely in-process on string tests
-        m = re.search(r'```(?:python)?\s*(.*?)```', t, flags=re.S | re.I)
-        code = m.group(1) if m else t
-        ok = False
-        err = None
+        from pathlib import Path
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'code/signal-trace'))
         try:
-            ns: dict = {}
-            exec(code, {'__builtins__': __builtins__}, ns)
-            fn = ns.get('is_palindrome')
-            if callable(fn):
-                ok = (
-                    fn('Race car') is True
-                    and fn('A man a plan a canal Panama') is True
-                    and fn('hello') is False
-                    and fn('') is True
-                )
-        except Exception as exc:
-            err = str(exc)
-        return dict(ok=bool(ok), expected='is_palindrome passes 4 tests', actual=err or 'passed' if ok else t[:180])
+            from pipeline.research_guard.offline_coding import recorded_palindrome
+        finally:
+            sys.path.pop(0)
+        return recorded_palindrome(t)
     if qid == 'gen-physics-different':
         # v = 3*6 = 18 m/s, d = 0.5*3*36 = 54 m (strip LaTeX \text{...} wrappers)
         clean = re.sub(r'\\text\{([^}]*)\}', r'\1', t)

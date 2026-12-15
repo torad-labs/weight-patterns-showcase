@@ -142,7 +142,7 @@ class PrechoiceCalibrationAndLoopTests(unittest.TestCase):
         run = baseline.RUNS / 'prechoice-unit-test-ephemeral-do-not-create'
         prior = baseline.RUNS / 'joint-pristine-stock-origin'
         origin = prior / 'origin.json'
-        review = baseline.ROOT / 'records/retrospectives/2026-11-23-review-recorded-losses-review.md'
+        review = baseline.ROOT / 'records/retrospectives/2026-11-23-independent-recorded-losses-review.md'
         target = baseline.RUNS / 'descent-presign-witness-target/target.json'
         axis = baseline.ROOT / 'records/retrospectives/2026-11-17-native-tolerance-recurrence/axis-row312-merge61.npy'
         matcher_prog = baseline.ROOT / 'records/development/2026-11-18-downhill-operation-field/matcher.py'

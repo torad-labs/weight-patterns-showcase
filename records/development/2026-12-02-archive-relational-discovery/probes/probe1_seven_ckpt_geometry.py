@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 RES_DIR = ROOT / "records/development/2026-12-02-faraday-p2-probe/results"
 CIDS = ["stock", "stock_hint", "d1", "a2_path", "subspace_v2", "harmony_v2", "harmony_v1"]
 

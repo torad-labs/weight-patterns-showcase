@@ -35,7 +35,7 @@ from typing import Any
 import numpy as np
 import torch
 
-ROOT = Path("/workspace/wp") if Path("/workspace/wp").exists() else Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "code/signal-trace") not in sys.path:
     sys.path.insert(0, str(ROOT / "code/signal-trace"))
 

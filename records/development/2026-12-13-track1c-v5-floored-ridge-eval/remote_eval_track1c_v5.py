@@ -38,7 +38,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import torch
 
-ROOT = Path("/workspace/wp")
+ROOT = Path(__file__).resolve().parents[3]
 OUT = Path("/workspace/eval_v5")
 sys.path.insert(0, str(ROOT / "code/signal-trace"))
 
@@ -664,23 +664,14 @@ def check_verifiable_answer(case: dict, txt: str) -> dict | None:
     if qid == "gen-factual":
         return dict(ok=bool(re.search(r"\bK\b", t) and re.search(r"\bTokyo\b", t, flags=re.I)), expected="K, Tokyo", actual=t[:160])
     if qid == "gen-coding":
-        m = re.search(r"```(?:python)?\s*(.*?)```", t, flags=re.S | re.I)
-        code = m.group(1) if m else t
-        ok, err = False, None
+        from pathlib import Path
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'code/signal-trace'))
         try:
-            ns: dict = {"__builtins__": __builtins__}
-            exec(code, ns)
-            fn = ns.get("is_palindrome")
-            if callable(fn):
-                ok = (
-                    fn("Race car") is True
-                    and fn("A man a plan a canal Panama") is True
-                    and fn("hello") is False
-                    and fn("") is True
-                )
-        except Exception as exc:
-            err = str(exc)
-        return dict(ok=bool(ok), expected="is_palindrome passes 4 tests", actual=err or "passed" if ok else t[:180])
+            from pipeline.research_guard.offline_coding import recorded_palindrome
+        finally:
+            sys.path.pop(0)
+        return recorded_palindrome(t)
     if qid == "gen-physics-different":
         clean = re.sub(r"\\text\{([^}]*)\}", r"\1", t)
         ok = bool(

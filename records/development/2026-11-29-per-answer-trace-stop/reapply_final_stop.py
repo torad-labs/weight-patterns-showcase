@@ -7,7 +7,7 @@ Usage: python3 -I reapply_final_stop.py <after-fix-label.json> <out.json>
 """
 import hashlib, json, sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'code/signal-trace'))
 from pipeline.weight_edit import io_influence_experiment as exp
 src = ROOT / 'code/signal-trace/pipeline/weight_edit/io_influence_experiment.py'

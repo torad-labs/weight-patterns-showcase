@@ -3,7 +3,7 @@
   "operation": "final-experiment-prechoice-trace-carried-training",
   "status": "prepared",
   "declared_at": "2026-11-24T02:12:47.767408-06:00",
-  "why_this_direction": "Continuation cont3 ran 5 measured updates cleanly on zero-spill commit bc55da15 (confirming 0 B/step NVMe temp writes, weights.install dropping from 16-20s to 3.6-8.1s, JVP #1/#2 at 10.5s each, and 151-159s/step) before a host reboot at 2:09 AM CT terminated the transient systemd unit before final-checkpoint was written. Resuming in cont4 from cont2's complete Step 57 checkpoint (final-state.json + loop/38/carried-ledger.json, L_trace = 0.0002019, signed_error = +0.24733, exact 91 J answer) on the exact same independently reviewed zero-spill build (bc55da15, records/retrospectives/2026-11-24-review-zero-spill-review.md) continues open-ended training cleanly.",
+  "why_this_direction": "Continuation cont3 ran 5 measured updates cleanly on zero-spill commit bc55da15 (confirming 0 B/step NVMe temp writes, weights.install dropping from 16-20s to 3.6-8.1s, JVP #1/#2 at 10.5s each, and 151-159s/step) before a host reboot at 2:09 AM CT terminated the transient systemd unit before final-checkpoint was written. Resuming in cont4 from cont2's complete Step 57 checkpoint (final-state.json + loop/38/carried-ledger.json, L_trace = 0.0002019, signed_error = +0.24733, exact 91 J answer) on the exact same independently reviewed zero-spill build (bc55da15, records/retrospectives/2026-11-24-independent-zero-spill-review.md) continues open-ended training cleanly.",
   "repeating_pattern_check": "The host reboot interrupted cont3 cleanly without corrupting any earlier checkpoints because cont2's final-state.json is immutable and verified by SHA-256. Zero code, objective, calibration, or remainder-state changes are introduced between cont3 and cont4.",
   "hypothesis": "Continued joint differentiation of L_trace and corroborated FFN20 pre-choice residual from cumulative Step 57 locks into the below-stock 91 J basin (L_trace <= 0.000202) and drives both L_trace toward the historical repair regime (~0.00006-0.00010) and corroborated pre-choice signed_error monotonically toward 0 (target -0.1371) with zero NVMe spill.",
   "what_went_wrong_before": "Update8 installed completely, then storage reserve refused its fresh capture. The measured-state-only admission cannot label its stale measurement7 as endpoint8; a distinct recovery admission is required.",
@@ -1526,8 +1526,8 @@
   "device": "cuda:0",
   "card": 0,
   "hardware": {
-    "native_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82",
-    "gradient_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82"
+    "native_gpu_uuid": "GPU-opaque-038",
+    "gradient_gpu_uuid": "GPU-opaque-038"
   },
   "parameters": {
     "eta": {
@@ -1970,7 +1970,7 @@
   "declaration_revision": 1,
   "revision_reason": "Prospective continuation from a measured complete native checkpoint.",
   "whole_build_review": {
-    "record": "records/retrospectives/2026-11-24-review-zero-spill-review.md",
+    "record": "records/retrospectives/2026-11-24-independent-zero-spill-review.md",
     "sha256": "7563aa02d6b06b4b1bfd8ea926cb38d602143c0b0b3e84a041aafdf5a38589d7"
   },
   "native_inputs": {
