@@ -1,0 +1,105 @@
+{
+  "method_step": 3,
+  "operation": "subspace-signal-target-build",
+  "why_this_direction": "Live audit of prechoice-trace-stock-stage-a through cont5 (Steps 0-246) confirmed exact 538-tensor calculus alongside repeated single-reference heading oscillations caused by centering spherical L_trace on expanded-004-h1. Freezing the independent reviewer- and Carbon-reviewed subspace-signal/2 unbanded two-group field (rho_sum across all 560x105 cells, excluding the full (64 J, 40 J) physical family) plus the disk-memmapped read-only regional L_O watchdog basis prepares the parameter-free successor objective without touching live cont5.",
+  "repeating_pattern_check": "Three past failure modes are avoided directly: (1) single-reference spherical heading pull and LaTeX over-penalization are removed by unbanded two-group rho_sum; (2) Nov 18's naive within-correct projection killed 98.2% of axis-row312-merge61, avoided by keeping the between-group signal axis g_hat protected and handing cell (312, 61) cleanly to L_pre; (3) prompt 13..171 question-number imbalance (KE_init 56.8 J vs 109.7 J) and energy-family leakage are removed by masking rho[:172, :] = 0 under full R=560 weighting and excluding the full (64 J, 40 J) family.",
+  "what_went_wrong_before": "Single-witness spherical tolerance balls hid pre-choice and sign-choice cells (0/105 merges outside at ref 312/313 on Stock) and dragged valid 91 J answers back into expanded-004-h1's heading; Nov 18's unbanded group loop projected out the full within-correct span and left early operations unmonitored.",
+  "hypothesis": "Overlapping all 14 out-of-family correct and 13 out-of-family wrong full original traces via exact full-trace DTW isolates the recurring descent discrepancy with high specificity (rho_sum) across all 560x105 cells while silencing heading/setup variation and supplying a numerically exact read-only regional L_O watchdog.",
+  "rule": "Exclude the full (64 J, 40 J) physical energy family (discovery-05-channel-h1, expanded-020-h1, expanded-023-h1) leaving K_c=14, K_w=13; align all 30 full 560-row traces onto expanded-004-h1 via identical full-trace DTW; compute float64 g_hat (finite 0.0 when ||g|| <= gap_tol), alpha = mu_c^T g_hat, and rho_sum = max(1 - (C_gap + v_pool_g)/||g||^2, 0); mask prompt positions rho[:172, :] = 0 (retaining full R=560 weights) and hand cell (312, 61) cleanly to L_pre (rho[312, 61] = 0); compute Blocker 1-2 stabilized read-only u_basis.f32.npy and exact isometric full-refit LOO tau_rms/tau_max with zero borrowed factor 2.",
+  "prediction": "All 30 question.npy + decode_turns verify byte-exact, 14/14 correct witnesses match frozen correspondence.json identically, all 58,800 cells pass 64*eps64 orthonormality in full fit and LOO, Heading 2 (238..246) has 0.00% cells > 0.5 across all 105 merges, and the persisted artifact passes full SHA-256 round-trip verification.",
+  "would_weaken_it": "Any orthonormality violation (>64*eps64), non-finite value, correspondence mismatch vs frozen correspondence.json, or strong Heading-2 activation across all 105 merges would weaken this artifact before Gen-0 calibration.",
+  "coordinate_reference": "expanded-004-h1",
+  "fitting_member": "discovery-05-channel-h1",
+  "excluded_energy_family": [
+    64,
+    40
+  ],
+  "prompt_mask_len": 172,
+  "excluded_cells": [
+    [
+      312,
+      61
+    ]
+  ],
+  "witnesses": {
+    "record": "records/development/2026-11-18-original-operation-witnesses/witnesses.json",
+    "sha256": "6758040c344068d37fd24e24301f6be117be2de2b86cbc53a625f39bdf394b12"
+  },
+  "events": {
+    "record": "studies/04-round-2-overlap/runs/descent-operand-identity/annotations/events.json",
+    "sha256": "4172ea30ae1ccc77f11474735af07e3b8a316bc2f20a6a15c5aced613fe92361"
+  },
+  "reference_turns": {
+    "record": "studies/04-round-2-overlap/runs/turn-reference-original/original-turns/expanded-004-h1.npy",
+    "sha256": "1b7ccbe9996af857f98d8a213fa3461e3cdd42f57906d4518f2b2f775184b2af"
+  },
+  "correspondence": {
+    "record": "studies/04-round-2-overlap/runs/turn-reference-original/correspondence.json",
+    "sha256": "1984f939d7a969a5d69cdb602de61c18bd21fe3035275a81fe1a0e28fff5c120"
+  },
+  "reference_meta": {
+    "record": "studies/04-round-2-overlap/runs/vector-chance-original/reference.json",
+    "sha256": "26b338685cad5fe5367c8bec91693f1e2374d6f5a836b62462924c5e44b7bee4"
+  },
+  "parameters": {
+    "prompt_mask_len": {
+      "value": 172,
+      "measured_from": "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-004-h1/index.json",
+      "derivation": "First decode input position of coordinate reference expanded-004-h1; removes prompt question-number imbalance (0.08% Stock share measured in prompt gate) while preserving full R=560 weights.",
+      "scales_with": "Prompt token length of the coordinate reference."
+    },
+    "rho_sum": {
+      "value": "max(1 - (C_gap + v_pool_g) / ||mu_w - mu_c||^2, 0)",
+      "measured_from": "records/development/2026-11-18-original-operation-witnesses/witnesses.json",
+      "derivation": "Positive-part shrinkage subtracting Paper 3 Eq. 2-3 D-dimensional group-mean chance C_gap = S_c^2/K_c + S_w^2/K_w plus pooled 1-D directional variance v_pool_g from ||g||^2.",
+      "scales_with": "(K_c, K_w, D), witness cohort, and merge layer."
+    },
+    "gap_tol": {
+      "value": "max(K_c + K_w, D) * eps_f64 * max(||mu_c||_2, ||mu_w||_2, 1.0)",
+      "measured_from": "code/signal-trace/pipeline/weight_edit/subspace_signal.py",
+      "derivation": "Standard floating-point zero-gap floor so identical prefix cells emit finite 0.0 g_hat.",
+      "scales_with": "(K_c, K_w, D) and float64 machine epsilon."
+    },
+    "tau_rms_and_tau_max": {
+      "value": "sqrt(mean_a e_a^2) and max_a e_a (read-only watchdog)",
+      "measured_from": "records/development/2026-11-18-original-operation-witnesses/witnesses.json",
+      "derivation": "Exact isometric full-refit leave-one-out orthogonal complement residual norms with zero borrowed multiplier.",
+      "scales_with": "(K_c, K_w, D), witness cohort, and merge layer."
+    }
+  },
+  "program": {
+    "record": "studies/04-round-2-overlap/runs/subspace-signal-target-original/build.py",
+    "sha256": "bd91386ff3c48cac2bcbf7fdcbcd521a08d67adfcedf1925100cb15d614ed1e8"
+  },
+  "inputs": [
+    "studies/04-round-2-overlap/runs/descent-operand-identity/annotations/events.json",
+    "studies/04-round-2-overlap/runs/turn-reference-original/original-turns/expanded-004-h1.npy",
+    "studies/04-round-2-overlap/runs/turn-reference-original/correspondence.json",
+    "studies/04-round-2-overlap/runs/vector-chance-original/reference.json"
+  ],
+  "outputs": [
+    "studies/04-round-2-overlap/runs/subspace-signal-target-original/artifact/metadata.json",
+    "studies/04-round-2-overlap/runs/subspace-signal-target-original/result.json"
+  ],
+  "observability": {
+    "entrypoint": "studies/04-round-2-overlap/runs/subspace-signal-target-original/build.py",
+    "sources": [
+      {
+        "record": "studies/04-round-2-overlap/runs/subspace-signal-target-original/build.py",
+        "sha256": "bd91386ff3c48cac2bcbf7fdcbcd521a08d67adfcedf1925100cb15d614ed1e8"
+      },
+      {
+        "record": "code/signal-trace/pipeline/weight_edit/subspace_signal.py",
+        "sha256": "1837f65ccb853f1749aa1b179d2ed9505186011c0a5a3e09ed8f3a48a2abfd7e"
+      },
+      {
+        "record": "code/signal-trace/pipeline/observability/recorder.py",
+        "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+      }
+    ],
+    "local_events": "studies/04-round-2-overlap/runs/subspace-signal-target-original/observability/events.jsonl",
+    "operations": [
+      "subspace.artifact.build"
+    ]
+  }
+}

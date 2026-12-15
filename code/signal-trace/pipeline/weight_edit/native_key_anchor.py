@@ -8,43 +8,48 @@ import numpy as np
 import torch
 
 
-def load_native_keys(raw, model, events):
-    """Read packed native [position, KV head, head coordinate] with exact call coverage."""
+def load_native_keys(raw, model, events, *, stream_records=None):
+    """Read packed native keys with exact call coverage.
+
+    If supplied, stream_records must be the ordered index parsed from this raw
+    capture, whose verified payload the recorded offsets address.
+    """
     raw = Path(raw)
+    if stream_records is None:
+        with (raw/'stream.jsonl').open() as stream:
+            return load_native_keys(raw, model, events, stream_records=map(json.loads, stream))
     values = np.memmap(raw/'stream.f32', mode='r', dtype='<f4')
     layers = range(model.keys_from)
     expected = {layer: {(row['call'],row['microbatch']): tuple(row['positions'])
                         for row in model.attention_calls[layer]} for layer in layers}
     keys, seen = {}, {layer:set() for layer in layers}
-    with (raw/'stream.jsonl').open() as stream:
-        for line in stream:
-            row = json.loads(line)
-            name = row['label']
-            if not name.startswith('Kcur_pos-'):
-                continue
-            layer = int(name.removeprefix('Kcur_pos-'))
-            call = (row['call'],row['microbatch'])
-            ids = tuple(row['positions'])
-            if (layer not in expected or call in seen[layer] or expected[layer].get(call) != ids
-                    or not ids or ids != tuple(range(row['microbatch_start'],row['microbatch_start']+row['microbatch_count']))
-                    or row['position_basis']!='materialized microbatch order' or row['name'] != name
-                    or row['operation']!='ROPE' or row['native_type']!='f32' or row['token_axis']!=2):
-                raise ValueError(f'Unexpected, repeated or mismatched native K call: {name}, {call}')
-            width, heads, count, outer = row['shape']
-            if (width != model.head(layer) or heads < 1 or count != len(ids) or outer != 1
-                    or model.tensors[f'blk.{layer}.attn_k.weight']['shape'][1] != heads*width
-                    or row['values'] != count*heads*width or row['offset_bytes']%4 or row['offset_bytes']<0):
-                raise ValueError(f'Invalid native K head or payload layout: {name}, {call}')
-            start = row['offset_bytes']//4
-            block = values[start:start+row['values']]
-            if len(block)!=row['values'] or not np.isfinite(block).all():
-                raise ValueError(f'Missing or nonfinite native K payload: {name}, {call}')
-            if layer not in keys:
-                keys[layer] = np.empty((events,heads,width),dtype='<f4')
-            if keys[layer].shape != (events,heads,width) or min(ids)<0 or max(ids)>=events:
-                raise ValueError(f'Native K coordinates outside architecture: {name}, {call}')
-            keys[layer][list(ids)] = block.reshape(count,heads,width)
-            seen[layer].add(call)
+    for row in stream_records:
+        name = row['label']
+        if not name.startswith('Kcur_pos-'):
+            continue
+        layer = int(name.removeprefix('Kcur_pos-'))
+        call = (row['call'],row['microbatch'])
+        ids = tuple(row['positions'])
+        if (layer not in expected or call in seen[layer] or expected[layer].get(call) != ids
+                or not ids or ids != tuple(range(row['microbatch_start'],row['microbatch_start']+row['microbatch_count']))
+                or row['position_basis']!='materialized microbatch order' or row['name'] != name
+                or row['operation']!='ROPE' or row['native_type']!='f32' or row['token_axis']!=2):
+            raise ValueError(f'Unexpected, repeated or mismatched native K call: {name}, {call}')
+        width, heads, count, outer = row['shape']
+        if (width != model.head(layer) or heads < 1 or count != len(ids) or outer != 1
+                or model.tensors[f'blk.{layer}.attn_k.weight']['shape'][1] != heads*width
+                or row['values'] != count*heads*width or row['offset_bytes']%4 or row['offset_bytes']<0):
+            raise ValueError(f'Invalid native K head or payload layout: {name}, {call}')
+        start = row['offset_bytes']//4
+        block = values[start:start+row['values']]
+        if len(block)!=row['values'] or not np.isfinite(block).all():
+            raise ValueError(f'Missing or nonfinite native K payload: {name}, {call}')
+        if layer not in keys:
+            keys[layer] = np.empty((events,heads,width),dtype='<f4')
+        if keys[layer].shape != (events,heads,width) or min(ids)<0 or max(ids)>=events:
+            raise ValueError(f'Native K coordinates outside architecture: {name}, {call}')
+        keys[layer][list(ids)] = block.reshape(count,heads,width)
+        seen[layer].add(call)
     for layer in layers:
         if (layer not in keys or seen[layer] != set(expected[layer])
                 or sorted(i for ids in expected[layer].values() for i in ids) != list(range(events))):
@@ -112,6 +117,7 @@ class AnchoredKeys:
         return self.cache_value(corrected), self.cache_value(v)
 
 
-def wrap(model, history, native, projection_raw):
+def wrap(model, history, native, projection_raw, *, stream_records=None):
     """Wrap the fully constructed projection adapter before building full_graph.Graph."""
-    return AnchoredKeys(model, history, native, load_native_keys(projection_raw,model,len(history)))
+    return AnchoredKeys(model, history, native,
+                        load_native_keys(projection_raw, model, len(history), stream_records=stream_records))

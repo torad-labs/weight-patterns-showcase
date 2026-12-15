@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Trace Overlap Visuals — 6187e13e</title>
+<style>
+body { background:#0d1117; color:#c9d1d9; font-family:system-ui,sans-serif; max-width:1400px; margin:24px auto; padding:0 20px; }
+h1,h2 { color:#f0f6fc; }
+img { width:100%; border:1px solid #30363d; border-radius:8px; margin:12px 0 28px; }
+pre { background:#161b22; padding:14px; border-radius:6px; overflow:auto; border:1px solid #30363d; }
+</style></head><body>
+<h1>Computational Trace Overlap Visualizations (Milestone <code>6187e13e</code>)</h1>
+<p><a href="viewer.html" style="color:#58a6ff;font-weight:700;">▶ 2-Line Green/Red Animated Training Replay (viewer.html)</a> &nbsp;|&nbsp; <a href="clean-viewer.html" style="color:#4ade80;font-weight:700;">★ Single 100%-Clean Reference Viewer (clean-viewer.html)</a></p>
+<h2>Plot 3: Continuous Computational Trace Trajectories Over Time (Start → Fork → Climb → Verdict)</h2>
+<img src="plot3-trace-trajectories.png" alt="Plot 3">
+<h2>Plot 1: Unmasked 2D ρ(i, m) Overlap Map (560 × 105, Zero Hardcoded Block 20)</h2>
+<img src="plot1-rho-overlap-map.png" alt="Plot 1">
+<h2>Plot 2: Pure Computational Trace Overlap of All 27 Physics Witnesses (Zero Output-Text Scoring)</h2>
+<img src="plot2-witness-trace-overlap.png" alt="Plot 2">
+<h2>Exact Measured Summary</h2>
+<pre>{
+  "elapsed_s": 21.6,
+  "plot1": {
+    "prompt_mask_len": 172,
+    "gen_rows": 388,
+    "merges": 105,
+    "active_cells": 11902,
+    "active_pct": 29.21,
+    "mean_rho_active": 0.4732,
+    "total_rho_mass": 5631.8,
+    "rho_312_61_unmasked": 0.7116,
+    "region_opening_172_292_pct": 2.62,
+    "region_descent_friction_292_412_pct": 87.96,
+    "region_climb_412_512_pct": 1.45,
+    "region_verdict_512_560_pct": 7.97
+  },
+  "plot2": {
+    "open_pc1_var_pct": 41.06,
+    "open_pc2_var_pct": 22.33,
+    "cap_pc1_var_pct": 18.76,
+    "cap_pc2_var_pct": 14.1,
+    "cap_pc1_unsupervised_sep": "13/14 correct, 12/13 wrong",
+    "opening_pc1_order": [
+      {
+        "id": "expanded-064-h1",
+        "pc1": -4.181,
+        "pc2": -5.12,
+        "posthoc_initbot": true
+      },
+      {
+        "id": "discovery-11-channel-h3",
+        "pc1": -3.618,
+        "pc2": -4.042,
+        "posthoc_initbot": true
+      },
+      {
+        "id": "discovery-00-channel-h3",
+        "pc1": -3.54,
+        "pc2": -5.803,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "discovery-10-channel-h3",
+        "pc1": -3.258,
+        "pc2": -7.254,
+        "posthoc_initbot": true
+      },
+      {
+        "id": "discovery-08-channel-h3",
+        "pc1": -3.15,
+        "pc2": -7.01,
+        "posthoc_initbot": true
+      },
+      {
+        "id": "expanded-029-h1",
+        "pc1": -2.736,
+        "pc2": 6.28,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "discovery-01-channel-h1",
+        "pc1": -2.684,
+        "pc2": 4.922,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "expanded-004-h1",
+        "pc1": -2.682,
+        "pc2": 4.912,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "expanded-076-h1",
+        "pc1": -2.652,
+        "pc2": 6.655,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "expanded-078-h1",
+        "pc1": -2.645,
+        "pc2": 6.651,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "discovery-06-channel-h1",
+        "pc1": -2.55,
+        "pc2": -5.027,
+        "posthoc_initbot": true
+      },
+      {
+        "id": "discovery-15-channel-h1",
+        "pc1": -2.467,
+        "pc2": 6.02,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "expanded-071-h1",
+        "pc1": 18.076,
+        "pc2": -0.545,
+        "posthoc_initbot": false
+      },
+      {
+        "id": "expanded-039-h3",
+        "pc1": 18.087,
+        "pc2": -0.64,
+        "posthoc_initbot": false
+      }
+    ]
+  }
+}</pre>
+</body></html>

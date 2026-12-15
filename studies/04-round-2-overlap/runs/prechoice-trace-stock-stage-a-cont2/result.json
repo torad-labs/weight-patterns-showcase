@@ -1,0 +1,23 @@
+{
+  "prediction_vs_result": "Completed 38 updates cleanly on commit 19ebbfac (cumulative Steps 20-57, exit_code=0, state_status=complete) with bit-exact baseline resume from cont1 Step 19 (resumed_baseline=true). L_trace broke below the stock baseline (0.00029234) for the first time across multiple steps (Steps 20-21, 26-27, 40-41, 43, 57 at L_trace=0.000201-0.000203, ~31% below stock) while producing the completely correct 91 J physics answer (64 J + 40 J = 104 J, 104 J - 13 J = 91 J, 20 J required, YES), and signed_error reached a new all-time best of +0.24733 at Step 57 (13.5% closer to 0 vs +0.28586 at stock, corroborated=1, carried_charge=0). Overlapped async R2 archival cut steady step pace from 292.8s to ~145s and held cont2 loop/0..36 to 5.9-9.6 MB each.",
+  "failures_only": "Operationally, FullState._RetainedPreview in 19ebbfac wrote 7.51 GB/step of FP32 remainders to an ext4 temp file with double SHA-256 (58-98s/step in proposal.native_rounding + unnecessary NVMe write wear); fixed in bc55da15 (0 B/step SSD spill, ~0 GB net RAM). Scientifically, Steps 20-57 still oscillate between the 91 J wording (L_trace ~0.000202) and longer 131 J wordings (L_trace ~0.00108-0.00175) while grinding downward within each wording, so training continues open-ended from Step 57 in cont3.",
+  "what_this_changes": "Demonstrates sustained 0-ULP speedup parity on GPU 0, confirms first-ever below-stock L_trace (0.0002019) paired with exact 91 J physics answers and improving signed_error (+0.24733), and supplies the exact Step 57 checkpoint (final-state.json) and loop/38/carried-ledger.json for zero-disk-spill continuation prechoice-trace-stock-stage-a-cont3.",
+  "completed_updates": 38,
+  "launcher_exit": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont2/launcher-exit.json",
+    "sha256": "58b0f5a4d03de1967b4a42a3b69638755eab73bdc94c8894a790b0d180e02a74"
+  },
+  "final_state": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont2/final-state.json",
+    "sha256": "24f6dc27f0098f28d7e57ecc86ffd441d48ecc8317ecd38523cf362898900997"
+  },
+  "final_measurement": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont2/loop/38/measurement.json",
+    "sha256": "1fbe91ed9e63fa18319fe145741a9f3a2a3ed894b9c3d0def6cb53f69fe82fbd"
+  },
+  "final_carried_ledger": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont2/loop/38/carried-ledger.json",
+    "sha256": "43f4964b9fd61e922693d54760d80b16b9509556fcf734bfe2ee7f0b8e381d9e"
+  },
+  "mlflow_run_id": "40fda518928d4d95987be0611016b8ac"
+}

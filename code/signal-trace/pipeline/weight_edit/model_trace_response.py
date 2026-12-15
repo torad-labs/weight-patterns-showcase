@@ -23,7 +23,7 @@ class Model(Protocol):
 
 def measure_model(model: Model, leaves: Sequence[str], history: Sequence[int],
                   direction: Mapping[str, torch.Tensor],
-                  residual: Callable[[Mapping[str, Any]], Residual]) -> Step:
+                  residual: Callable[[Mapping[str, Any]], Residual], **measure_options: bool) -> Step:
     """Propagate ALL declared matrix directions through one held complete trace.
 
     The history is acquisition input, not a comparison, eligibility filter or
@@ -57,7 +57,7 @@ def measure_model(model: Model, leaves: Sequence[str], history: Sequence[int],
         return generator
 
     try:
-        return measure(tracked, parameters, tuple(direction[name] for name in names))
+        return measure(tracked, parameters, tuple(direction[name] for name in names), **measure_options)
     finally:
         # Reducers can retain current() while it is suspended at yield. Close
         # deterministically so a later finalizer cannot overwrite another call's

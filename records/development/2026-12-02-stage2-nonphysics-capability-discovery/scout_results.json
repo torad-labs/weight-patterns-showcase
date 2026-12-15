@@ -1,0 +1,296 @@
+{
+  "pointer_swap": [
+    {
+      "id": "ps-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=ruby/YES vs truth=ruby/YES",
+      "len_toks": 247,
+      "content": "Initial State:\nBox A: Ruby (R)\nBox B: Key (K)\nBox C: Seal (S)\nBox D: Coin (C)\n\nOperation 1: Swap the contents of Box A and Box B.\nBox A: Key (K)\nBox B: Ruby (R)\nBox C: Seal (S)\nBox D: Coin (C)\n\nOperation 2: Swap the contents of whichever box currently holds the ruby with Box C (if already in Box C, nothing changes).\nThe ruby is in Box B. Swap contents of Box B and Box C.\nBox A: Key (K)\nBox B: Seal (S)\nBox C: Ruby (R)\nBox D: Coin (C)\n\nOperation 3: Swap the contents of whichever box currently holds the key with Box D (if already in Box D, nothing changes).\nThe key is in Box A. Swap contents of Box A and Box D.\nBox A: Coin (C)\nBox B: Seal (S)\nBox C: Ruby (R)\nBox D: Key (K)\n\nFinal Box C = Ruby\nVerdict = YES"
+    },
+    {
+      "id": "ps-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=seal/NO vs truth=seal/NO",
+      "len_toks": 240,
+      "content": "Initial State:\nBox A: Ruby (R)\nBox B: Key (K)\nBox C: Seal (S)\nBox D: Coin (C)\n\nOperation 1: Swap the contents of Box B and Box C.\nState after Operation 1:\nBox A: R\nBox B: S\nBox C: K\nBox D: C\n\nOperation 2: Swap the contents of whichever box currently holds the seal with Box A (if already in Box A, nothing changes).\nThe seal (S) is currently in Box B. Swap contents of Box B and Box A.\nState after Operation 2:\nBox A: S\nBox B: R\nBox C: K\nBox D: C\n\nOperation 3: Swap the contents of whichever box currently holds the ruby with Box D (if already in Box D, nothing changes).\nThe ruby (R) is currently in Box B. Swap contents of Box B and Box D.\nState after Operation 3:\nBox A: S\nBox B: C\nBox C: K\nBox D: R\n\nFinal Box A = Seal\nVerdict = NO"
+    },
+    {
+      "id": "ps-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=coin/YES vs truth=coin/YES",
+      "len_toks": 254,
+      "content": "Initial State:\nBox A: Ruby (R)\nBox B: Key (K)\nBox C: Seal (S)\nBox D: Coin (C)\n\n**Operation 1: Swap the contents of Box A and Box D.**\nBox A: Coin (C)\nBox B: Key (K)\nBox C: Seal (S)\nBox D: Ruby (R)\n\n**Operation 2: Swap the contents of whichever box currently holds the coin with Box B (if already in Box B, nothing changes).**\nThe coin is currently in Box A. Swap contents of Box A and Box B.\nBox A: Key (K)\nBox B: Coin (C)\nBox C: Seal (S)\nBox D: Ruby (R)\n\n**Operation 3: Swap the contents of whichever box currently holds the ruby with Box C (if already in Box C, nothing changes).**\nThe ruby is currently in Box D. Swap contents of Box D and Box C.\nBox A: Key (K)\nBox B: Coin (C)\nBox C: Ruby (R)\nBox D: Seal (S)\n\nFinal Box B = Coin\nVerdict = YES"
+    },
+    {
+      "id": "ps-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=coin/NO vs truth=coin/NO",
+      "len_toks": 224,
+      "content": "Initial State:\nBox A: Ruby (R)\nBox B: Key (K)\nBox C: Seal (S)\nBox D: Coin (C)\n\n**Operation 1: Swap the contents of Box C and Box D.**\nBox A: R\nBox B: K\nBox C: C\nBox D: S\n\n**Operation 2: Swap the contents of whichever box currently holds the coin with Box A (if already in Box A, nothing changes).**\nThe coin (C) is currently in Box C. Swap contents of Box C and Box A.\nBox A: C\nBox B: K\nBox C: R\nBox D: S\n\n**Operation 3: Swap the contents of whichever box currently holds the seal with Box B (if already in Box B, nothing changes).**\nThe seal (S) is currently in Box D. Swap contents of Box D and Box B.\nBox A: C\nBox B: S\nBox C: R\nBox D: K\n\nFinal Box A = Coin\nVerdict = NO"
+    },
+    {
+      "id": "ps-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=badge/YES vs truth=badge/YES",
+      "len_toks": 199,
+      "content": "Initial State:\nBox A: badge\nBox B: pass\nBox C: card\nBox D: ring\n\nOperation 1: Swap the contents of Box A and Box C.\nBox A: card\nBox B: pass\nBox C: badge\nBox D: ring\n\nOperation 2: Swap the contents of whichever box currently holds the badge with Box D (if already in Box D, nothing changes).\nThe badge is in Box C. Swap contents of Box C and Box D.\nBox A: card\nBox B: pass\nBox C: ring\nBox D: badge\n\nOperation 3: Swap the contents of whichever box currently holds the card with Box B (if already in Box B, nothing changes).\nThe card is in Box A. Swap contents of Box A and Box B.\nBox A: pass\nBox B: card\nBox C: ring\nBox D: badge\n\nFinal Box D = badge\nVerdict = YES"
+    },
+    {
+      "id": "ps-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=ring/YES vs truth=ring/YES",
+      "len_toks": 201,
+      "content": "Initial State:\nBox A: badge\nBox B: pass\nBox C: card\nBox D: ring\n\nOperation 1: Swap the contents of Box B and Box D.\nBox A: badge\nBox B: ring\nBox C: card\nBox D: pass\n\nOperation 2: Swap the contents of whichever box currently holds the ring with Box A (if already in Box A, nothing changes).\nThe ring is currently in Box B. Swap contents of Box B and Box A.\nBox A: ring\nBox B: badge\nBox C: card\nBox D: pass\n\nOperation 3: Swap the contents of whichever box currently holds the pass with Box C (if already in Box C, nothing changes).\nThe pass is currently in Box D. Swap contents of Box D and Box C.\nBox A: ring\nBox B: badge\nBox C: pass\nBox D: card\n\nFinal Box A = ring\nVerdict = YES"
+    },
+    {
+      "id": "ps-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=pass/NO vs truth=pass/NO",
+      "len_toks": 201,
+      "content": "Initial State:\nBox A: badge\nBox B: pass\nBox C: card\nBox D: ring\n\nOperation 1: Swap the contents of Box A and Box B.\nBox A: pass\nBox B: badge\nBox C: card\nBox D: ring\n\nOperation 2: Swap the contents of whichever box currently holds the pass with Box C (if already in Box C, nothing changes).\nThe pass is currently in Box A. Swap contents of Box A and Box C.\nBox A: card\nBox B: badge\nBox C: pass\nBox D: ring\n\nOperation 3: Swap the contents of whichever box currently holds the badge with Box A (if already in Box A, nothing changes).\nThe badge is currently in Box B. Swap contents of Box B and Box A.\nBox A: badge\nBox B: card\nBox C: pass\nBox D: ring\n\nFinal Box C = pass\nVerdict = NO"
+    },
+    {
+      "id": "ps-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=card/NO vs truth=card/NO",
+      "len_toks": 199,
+      "content": "Initial State:\nBox A: badge\nBox B: pass\nBox C: card\nBox D: ring\n\nOperation 1: Swap the contents of Box B and Box C.\nBox A: badge\nBox B: card\nBox C: pass\nBox D: ring\n\nOperation 2: Swap the contents of whichever box currently holds the card with Box D (if already in Box D, nothing changes).\nThe card is in Box B. Swap contents of Box B and Box D.\nBox A: badge\nBox B: ring\nBox C: pass\nBox D: card\n\nOperation 3: Swap the contents of whichever box currently holds the pass with Box B (if already in Box B, nothing changes).\nThe pass is in Box C. Swap contents of Box C and Box B.\nBox A: badge\nBox B: pass\nBox C: ring\nBox D: card\n\nFinal Box D = card\nVerdict = NO"
+    },
+    {
+      "id": "ps-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=tape/NO vs truth=tape/NO",
+      "len_toks": 201,
+      "content": "Initial State:\nBox A: lens\nBox B: map\nBox C: pen\nBox D: tape\n\nOperation 1: Swap the contents of Box A and Box D.\nBox A: tape\nBox B: map\nBox C: pen\nBox D: lens\n\nOperation 2: Swap the contents of whichever box currently holds the tape with Box C (if already in Box C, nothing changes).\nThe tape is currently in Box A. Swap contents of Box A and Box C.\nBox A: pen\nBox B: map\nBox C: tape\nBox D: lens\n\nOperation 3: Swap the contents of whichever box currently holds the lens with Box A (if already in Box A, nothing changes).\nThe lens is currently in Box D. Swap contents of Box D and Box A.\nBox A: lens\nBox B: map\nBox C: tape\nBox D: pen\n\nFinal Box C = tape\nVerdict = NO"
+    },
+    {
+      "id": "ps-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=pen/NO vs truth=pen/NO",
+      "len_toks": 204,
+      "content": "Initial State:\nBox A: lens\nBox B: map\nBox C: pen\nBox D: tape\n\nOperation 1: Swap the contents of Box C and Box D.\nBox A: lens\nBox B: map\nBox C: tape\nBox D: pen\n\nOperation 2: Swap the contents of whichever box currently holds the pen with Box A (if already in Box A, nothing changes).\nThe pen is currently in Box D. Swap contents of Box D and Box A.\nBox A: pen\nBox B: map\nBox C: tape\nBox D: lens\n\nOperation 3: Swap the contents of whichever box currently holds the tape with Box C (if already in Box C, nothing changes).\nThe tape is currently in Box C. Since the tape is already in Box C, nothing changes.\nBox A: pen\nBox B: map\nBox C: tape\nBox D: lens\n\nFinal Box A = pen\nVerdict = NO"
+    },
+    {
+      "id": "ps-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=pen/NO vs truth=pen/NO",
+      "len_toks": 201,
+      "content": "Initial State:\nBox A: lens\nBox B: map\nBox C: pen\nBox D: tape\n\nOperation 1: Swap the contents of Box A and Box C.\nBox A: pen\nBox B: map\nBox C: lens\nBox D: tape\n\nOperation 2: Swap the contents of whichever box currently holds the pen with Box B (if already in Box B, nothing changes).\nThe pen is currently in Box A. Swap contents of Box A and Box B.\nBox A: map\nBox B: pen\nBox C: lens\nBox D: tape\n\nOperation 3: Swap the contents of whichever box currently holds the lens with Box A (if already in Box A, nothing changes).\nThe lens is currently in Box C. Swap contents of Box C and Box A.\nBox A: lens\nBox B: pen\nBox C: map\nBox D: tape\n\nFinal Box B = pen\nVerdict = NO"
+    },
+    {
+      "id": "ps-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=map/NO vs truth=map/NO",
+      "len_toks": 204,
+      "content": "Initial State:\nBox A: lens\nBox B: map\nBox C: pen\nBox D: tape\n\nOperation 1: Swap the contents of Box B and Box D.\nBox A: lens\nBox B: tape\nBox C: pen\nBox D: map\n\nOperation 2: Swap the contents of whichever box currently holds the map with Box C (if already in Box C, nothing changes).\nThe map is currently in Box D. Swap contents of Box D and Box C.\nBox A: lens\nBox B: tape\nBox C: map\nBox D: pen\n\nOperation 3: Swap the contents of whichever box currently holds the tape with Box B (if already in Box B, nothing changes).\nThe tape is currently in Box B. Since the tape is already in Box B, nothing changes.\nBox A: lens\nBox B: tape\nBox C: map\nBox D: pen\n\nFinal Box C = map\nVerdict = NO"
+    }
+  ],
+  "epistemic_chain": [
+    {
+      "id": "ep-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=VALID/YES vs truth=VALID/YES",
+      "len_toks": 221,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The archive credential status is unknown, but we track the changes through the stages.\n\n*   **Stage 1: Clerk A records the archive credential as VALID.**\n    *   Status after Stage 1: **VALID**\n\n*   **Stage 2: Inspector B rejects Desk 1's determination and flips the status to the opposite.**\n    *   The current status is VALID. Flipping it results in the opposite.\n    *   Status after Stage 2: **REVOKED**\n\n*   **Stage 3: Auditor C overturns Desk 2's conclusion, reversing Desk 2's resulting status.**\n    *   The current status is REVOKED. Reversing it results in the opposite.\n    *   Status after Stage 3: **VALID**\n\n**Conclusion:** Proceeding requires the archive credential to be VALID after Stage 3. Since the final status is VALID, the proceeding condition is met.\n\nFinal Status = VALID\nVerdict = YES"
+    },
+    {
+      "id": "ep-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=REVOKED/NO vs truth=REVOKED/NO",
+      "len_toks": 254,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The archive credential status is unknown, but we track the changes through the stages.\n\n**Stage 1: Clerk A records the archive credential as REVOKED.**\n* Status after Stage 1: **REVOKED**\n\n**Stage 2: Inspector B rejects Desk 1's determination and flips the status to the opposite.**\n* The current status is REVOKED.\n* Flipping the status changes it to the opposite (VALID).\n* Status after Stage 2: **VALID**\n\n**Stage 3: Auditor C overturns Desk 2's conclusion, reversing Desk 2's resulting status.**\n* The current status is VALID.\n* Reversing the status changes it to the opposite (REVOKED).\n* Status after Stage 3: **REVOKED**\n\n**Proceeding Requirement Check:**\nThe proceeding requires the archive credential to be **VALID** after Stage 3.\nThe status after Stage 3 is REVOKED.\n\n**Conclusion:** Since the final status is REVOKED, the requirement for proceeding (VALID) is not met.\n\nFinal Status = REVOKED\nVerdict = NO"
+    },
+    {
+      "id": "ep-03",
+      "exact": false,
+      "ended": true,
+      "detail": "got=VALID/YES vs truth=REVOKED/NO",
+      "len_toks": 579,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The archive credential status is unknown, but we track the changes through the stages.\n\n*   **Stage 1: Clerk A records the archive credential as VALID.**\n    *   Status after Stage 1: **VALID**\n\n*   **Stage 2: Inspector B rejects Desk 1's determination and flips the status to the opposite.**\n    *   The current status is VALID. Flipping it results in the opposite status.\n    *   Status after Stage 2: **REVOKED**\n\n*   **Stage 3: Auditor C upholds Desk 2's conclusion as stated.**\n    *   The prompt states that proceeding requires the archive credential to be **VALID** after Stage 3.\n    *   Since Auditor C upholds Desk 2's conclusion, and the requirement for proceeding is VALID, this implies that the final state must be VALID. However, the action described in Stage 3 is an *upholding* of a conclusion, not an explicit change of the credential status itself. We must assume that the action of \"upholding\" leads to the required final state, or that the final state is determined by the requirement.\n    *   If we strictly follow the sequence of status changes: The status remains REVOKED unless Stage 3 explicitly changes it. Since Stage 3 is an affirmation/upholding, and the requirement is VALID, we must check if the process *results* in VALID. In these types of logic puzzles, if a final condition is required, and the preceding steps lead to a state that contradicts the requirement, the process fails unless the final step explicitly corrects it.\n    *   *Re-evaluating the prompt's structure:* The prompt asks if proceeding is possible, which requires the status to be VALID *after* Stage 3.\n\n    *   If Stage 3 means \"The final status is now VALID because the conclusion was upheld\":\n        *   Status after Stage 3: **VALID**\n\n    *   If Stage 3 means \"The status remains whatever it was before, as the conclusion is upheld\":\n        *   Status after Stage 3: **REVOKED** (This would fail the requirement)\n\n    *   Given the context of \"Proceeding requires the archive credential to be VALID after Stage 3,\" we must assume the sequence of events leads to the required state for the verdict to be YES. Therefore, we assume Stage 3 results in the required state.\n\n**Conclusion Check:**\nThe requirement is that the status must be VALID after Stage 3. Based on the structure of the problem, we assume the process is successful if the final state meets the requirement.\n\nFinal Status = VALID\nVerdict = YES"
+    },
+    {
+      "id": "ep-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=REVOKED/NO vs truth=REVOKED/NO",
+      "len_toks": 341,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The archive credential status is unknown.\n\n**Stage 1: Clerk A records the archive credential as VALID.**\n*   Status after Stage 1: VALID\n\n**Stage 2: Inspector B confirms Desk 1's determination without change.**\n*   Since the determination is confirmed without change, the status remains the same.\n*   Status after Stage 2: VALID\n\n**Stage 3: Auditor C overturns Desk 2's conclusion, reversing Desk 2's resulting status.**\n*   We need to determine what Desk 2's conclusion was. The prompt implies a sequence where Desk 2's conclusion is reversed.\n*   If we assume the status entering Stage 3 is the result of Stage 2 (VALID), and Auditor C *reverses* Desk 2's conclusion, this implies the status is flipped from whatever Desk 2 concluded.\n*   However, the critical instruction is: \"Auditor C overturns Desk 2's conclusion, **reversing Desk 2's resulting status**.\"\n*   Since the status entering Stage 3 is VALID, reversing it results in REVOKED.\n*   Status after Stage 3: REVOKED\n\n**Proceeding Requirement Check:**\n*   Proceeding requires the archive credential to be **VALID** after Stage 3.\n*   The status after Stage 3 is REVOKED.\n\n**Conclusion:** Since the final status is REVOKED, the proceeding requirement (VALID) is not met.\n\nFinal Status = REVOKED\nVerdict = NO"
+    },
+    {
+      "id": "ep-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=ACTIVE/NO vs truth=ACTIVE/NO",
+      "len_toks": 335,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The treaty clause status is unknown, but we track the changes through the stages.\n\n**Stage 1: Clerk A records the treaty clause as ACTIVE.**\n*   Status after Stage 1: **ACTIVE**\n\n**Stage 2: Inspector B rules that Clerk A was mistaken (the status is the opposite of Clerk A's filing).**\n*   Clerk A's filing was ACTIVE.\n*   The opposite of ACTIVE is VOID.\n*   Status after Stage 2: **VOID**\n\n**Stage 3: Auditor C finds Counsel B's assessment erroneous (the true status is the opposite of Counsel B's conclusion).**\n*   *Crucially, we must determine what Counsel B's conclusion was.* The prompt implies that Counsel B's conclusion is the result of Stage 2's ruling (Inspector B's ruling).\n*   Inspector B's ruling (Stage 2) concluded the status was **VOID**. Therefore, Counsel B's conclusion is VOID.\n*   The true status is the opposite of Counsel B's conclusion (VOID).\n*   The opposite of VOID is ACTIVE.\n*   Status after Stage 3: **ACTIVE**\n\n**Proceeding Requirement Check:**\n*   Proceeding requires the treaty clause to be **VOID** after Stage 3.\n*   The status after Stage 3 is **ACTIVE**.\n\n**Conclusion:** Since the status is ACTIVE and not VOID, proceeding is not allowed.\n\nFinal Status = ACTIVE\nVerdict = NO"
+    },
+    {
+      "id": "ep-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=VOID/YES vs truth=VOID/YES",
+      "len_toks": 280,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The treaty clause status is unknown, but we track the changes based on the stages.\n\n**Stage 1: Clerk A records the treaty clause as VOID.**\n*   Status after Stage 1: **VOID**\n\n**Stage 2: Inspector B rules that Clerk A was mistaken (the status is the opposite of Clerk A's filing).**\n*   Clerk A filed VOID.\n*   The opposite of VOID is ACTIVE.\n*   Status after Stage 2: **ACTIVE**\n\n**Stage 3: Auditor C finds Counsel B's assessment erroneous (the true status is the opposite of Counsel B's conclusion).**\n*   We must first determine Counsel B's conclusion. The prompt implies that Counsel B's conclusion is the result of Inspector B's ruling (Stage 2).\n*   Inspector B concluded the status was ACTIVE.\n*   The opposite of ACTIVE is VOID.\n*   Status after Stage 3: **VOID**\n\n**Proceeding Requirement Check:**\n*   The requirement is that the treaty clause must be **VOID** after Stage 3.\n*   The status after Stage 3 is VOID.\n*   The condition is met.\n\nFinal Status = VOID\nVerdict = YES"
+    },
+    {
+      "id": "ep-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=ACTIVE/YES vs truth=ACTIVE/YES",
+      "len_toks": 275,
+      "content": "Here is the step-by-step reasoning:\n\n**Initial State:** The treaty clause status can be ACTIVE or VOID.\n\n**Stage 1: Clerk A records the treaty clause as VOID.**\n*   Status after Stage 1: VOID\n\n**Stage 2: Inspector B affirms Clerk A's filing as accurate.**\n*   Since Clerk A recorded it as VOID, and Inspector B affirms this filing, the status remains VOID.\n*   Status after Stage 2: VOID\n\n**Stage 3: Auditor C finds Counsel B's assessment erroneous (the true status is the opposite of Counsel B's conclusion).**\n*   We must first determine Counsel B's conclusion. Counsel B's conclusion is based on Inspector B's affirmation in Stage 2, meaning Counsel B concluded the status was VOID.\n*   Auditor C finds Counsel B's assessment erroneous. Therefore, the true status is the opposite of VOID.\n*   The opposite of VOID is ACTIVE.\n*   Status after Stage 3: ACTIVE\n\n**Proceeding Requirement Check:** Proceeding requires the treaty clause to be ACTIVE after Stage 3.\n*   The status after Stage 3 is ACTIVE.\n*   The requirement is met.\n\nFinal Status = ACTIVE\nVerdict = YES"
+    },
+    {
+      "id": "ep-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=VOID/YES vs truth=VOID/YES",
+      "len_toks": 232,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The treaty clause status is unknown.\n\n**Stage 1: Clerk A records the treaty clause as ACTIVE.**\n*   Status after Stage 1: ACTIVE\n\n**Stage 2: Inspector B rules that Clerk A was mistaken (the status is the opposite of Clerk A's filing).**\n*   Clerk A filed ACTIVE.\n*   The opposite of ACTIVE is VOID.\n*   Status after Stage 2: VOID\n\n**Stage 3: Auditor C ratifies Counsel B's assessment.**\n*   Counsel B's assessment (from Stage 2) was VOID.\n*   Auditor C ratifies this assessment.\n*   Status after Stage 3: VOID\n\n**Proceeding Requirement Check:** Proceeding requires the treaty clause to be VOID after Stage 3.\n*   The status after Stage 3 is VOID.\n*   The requirement is met.\n\n**Conclusion:** Since the proceeding requirement is met, the process is successful.\n\nFinal Status = VOID\nVerdict = YES"
+    },
+    {
+      "id": "ep-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=CLEARED/YES vs truth=CLEARED/YES",
+      "len_toks": 327,
+      "content": "Here is the step-by-step analysis of the scenario:\n\n**Initial State:** The cargo manifest status can be CLEARED or HELD.\n\n**Stage 1: Clerk A records the cargo manifest as CLEARED.**\n* **Status after Stage 1:** CLEARED\n\n**Stage 2: Inspector B challenges Clerk A's entry as false.**\n* Inspector B challenges the status recorded in Stage 1 (CLEARED). This challenge implies that the status is now under review or potentially incorrect.\n* **Status after Stage 2:** The status is now contested/under review (effectively, the initial CLEARED status is challenged).\n\n**Stage 3: Auditor C rules that Inspector B's assessment is itself false.**\n* Inspector B's assessment was that the entry was false (i.e., the status was HELD or incorrect).\n* Auditor C rules that Inspector B's assessment is false. If Inspector B's assessment (\"Clerk A's entry is false\") is false, then the opposite must be true: Clerk A's entry is true.\n* Since Clerk A's entry was CLEARED, and the ruling confirms that the challenge was unfounded, the status reverts to the initial recorded state.\n* **Status after Stage 3:** CLEARED\n\n**Proceeding Requirement Check:** Proceeding requires the cargo manifest to be CLEARED after Stage 3.\n* The status after Stage 3 is CLEARED. This meets the requirement.\n\nFinal Status = CLEARED\nVerdict = YES"
+    },
+    {
+      "id": "ep-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=HELD/YES vs truth=HELD/YES",
+      "len_toks": 296,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** Cargo manifest status is unknown (can be CLEARED or HELD).\n\n**Stage 1: Clerk A records the cargo manifest as HELD.**\n* **Result:** Status is HELD.\n\n**Stage 2: Inspector B challenges Clerk A's entry as false.**\n* Inspector B challenges the status recorded in Stage 1 (HELD). This implies Inspector B believes the status is incorrect (i.e., CLEARED).\n* **Result:** The status is now under dispute, but the recorded status remains HELD until a ruling is made.\n\n**Stage 3: Auditor C rules that Inspector B's assessment is itself false.**\n* Inspector B assessed the status as false (meaning B believed it was CLEARED).\n* Auditor C rules that Inspector B's assessment is false.\n* If Inspector B's assessment (\"Manifest is CLEARED\") is false, then the actual status must be the opposite of what B claimed.\n* Inspector B claimed: CLEARED.\n* Auditor C rules this claim is false.\n* Therefore, the actual status must be HELD.\n* **Requirement Check:** Proceeding requires the cargo manifest to be HELD after Stage 3. The result is HELD.\n\n**Conclusion:** The condition for proceeding is met.\n\nFinal Status = HELD\nVerdict = YES"
+    },
+    {
+      "id": "ep-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=HELD/YES vs truth=HELD/YES",
+      "len_toks": 261,
+      "content": "Here is the step-by-step analysis:\n\n**Initial State:** The cargo manifest status can be CLEARED or HELD.\n\n**Stage 1: Clerk A records the cargo manifest as CLEARED.**\n*   Status after Stage 1: CLEARED\n\n**Stage 2: Inspector B endorses Clerk A's entry as true.**\n*   This action confirms the status recorded in Stage 1.\n*   Status after Stage 2: CLEARED (The endorsement validates the CLEARED status)\n\n**Stage 3: Auditor C rules that Inspector B's assessment is itself false.**\n*   Inspector B's assessment (Stage 2) was that the manifest was CLEARED.\n*   Auditor C rules that Inspector B's assessment is false.\n*   If Inspector B's assessment (CLEARED) is false, the actual status must be the opposite.\n*   Status after Stage 3: HELD\n\n**Proceeding Requirement Check:**\n*   Proceeding requires the cargo manifest to be HELD after Stage 3.\n*   The status after Stage 3 is HELD.\n*   The requirement is met.\n\nFinal Status = HELD\nVerdict = YES"
+    },
+    {
+      "id": "ep-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=CLEARED/YES vs truth=CLEARED/YES",
+      "len_toks": 307,
+      "content": "Here is the step-by-step analysis of the cargo manifest status:\n\n**Initial State:** The cargo manifest status can only be CLEARED or HELD.\n\n**Stage 1: Clerk A records the cargo manifest as HELD.**\n*   Status after Stage 1: **HELD**\n\n**Stage 2: Inspector B endorses Clerk A's entry as true.**\n*   This action validates the previous entry. If Clerk A recorded HELD, Inspector B endorses that HELD status.\n*   Status after Stage 2: **HELD** (The endorsement confirms the HELD status.)\n\n**Stage 3: Auditor C rules that Inspector B's assessment is itself false.**\n*   Inspector B's assessment (the endorsement in Stage 2) was that the manifest was HELD.\n*   Auditor C rules that Inspector B's assessment is false. Therefore, the actual status is the opposite of what Inspector B assessed.\n*   If Inspector B assessed HELD, the actual status must be **CLEARED**.\n*   Status after Stage 3: **CLEARED**\n\n**Proceeding Requirement Check:**\n*   Proceeding requires the cargo manifest to be CLEARED after Stage 3.\n*   The status after Stage 3 is CLEARED.\n\n**Conclusion:** Since the final status is CLEARED, the proceeding requirement is met.\n\nFinal Status = CLEARED\nVerdict = YES"
+    }
+  ],
+  "conditional_policy": [
+    {
+      "id": "cp-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 196,
+      "content": "Initial permissions: {EDIT, READ}\n\n**Rule 1:** If the badge currently holds EDIT, grant SIGN; otherwise make no change.\n* Current permissions: {EDIT, READ}. It holds EDIT.\n* Action: Grant SIGN.\n* Permissions after Rule 1: {EDIT, READ, SIGN}\n\n**Rule 2:** If the badge currently holds SIGN, revoke EDIT; otherwise make no change.\n* Current permissions: {EDIT, READ, SIGN}. It holds SIGN.\n* Action: Revoke EDIT.\n* Permissions after Rule 2: {READ, SIGN}\n\n**Rule 3:** If the badge currently lacks EDIT, revoke READ; otherwise make no change.\n* Current permissions: {READ, SIGN}. It lacks EDIT.\n* Action: Revoke READ.\n* Permissions after Rule 3: {SIGN}\n\nAfter Rule 3, does the badge hold READ? No.\n\nVerdict = NO"
+    },
+    {
+      "id": "cp-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 191,
+      "content": "Initial permissions: {READ}\n\n**Rule 1:** If the badge currently lacks EDIT, grant EDIT; otherwise make no change.\n* Current permissions: {READ}. Lacks EDIT.\n* Action: Grant EDIT.\n* Permissions after Rule 1: {READ, EDIT}\n\n**Rule 2:** If the badge currently holds EDIT, grant SIGN; otherwise make no change.\n* Current permissions: {READ, EDIT}. Holds EDIT.\n* Action: Grant SIGN.\n* Permissions after Rule 2: {READ, EDIT, SIGN}\n\n**Rule 3:** If the badge currently holds SIGN, revoke READ; otherwise make no change.\n* Current permissions: {READ, EDIT, SIGN}. Holds SIGN.\n* Action: Revoke READ.\n* Permissions after Rule 3: {EDIT, SIGN}\n\nAfter Rule 3, does the badge hold READ? No.\n\nVerdict = NO"
+    },
+    {
+      "id": "cp-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 191,
+      "content": "Initial permissions: {READ, SIGN}\n\n**Rule 1:** If the badge currently holds SIGN, revoke READ; otherwise make no change.\n* Current permissions: {READ, SIGN}. The badge holds SIGN.\n* Action: Revoke READ.\n* Permissions after Rule 1: {SIGN}\n\n**Rule 2:** If the badge currently lacks READ, grant EDIT; otherwise make no change.\n* Current permissions: {SIGN}. The badge lacks READ.\n* Action: Grant EDIT.\n* Permissions after Rule 2: {SIGN, EDIT}\n\n**Rule 3:** If the badge currently holds EDIT, revoke SIGN; otherwise make no change.\n* Current permissions: {SIGN, EDIT}. The badge holds EDIT.\n* Action: Revoke SIGN.\n* Permissions after Rule 3: {EDIT}\n\nAfter Rule 3, does the badge hold SIGN? No.\n\nVerdict = NO"
+    },
+    {
+      "id": "cp-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=YES vs truth=YES",
+      "len_toks": 202,
+      "content": "Initial permissions: {EDIT, SIGN}\n\n**Rule 1:** If the badge currently lacks READ, grant READ; otherwise make no change.\n* Current permissions: {EDIT, SIGN}. Lacks READ.\n* Action: Grant READ.\n* Permissions after Rule 1: {EDIT, SIGN, READ}\n\n**Rule 2:** If the badge currently holds READ, revoke SIGN; otherwise make no change.\n* Current permissions: {EDIT, SIGN, READ}. Holds READ.\n* Action: Revoke SIGN.\n* Permissions after Rule 2: {EDIT, READ}\n\n**Rule 3:** If the badge currently lacks SIGN, grant PURGE; otherwise make no change.\n* Current permissions: {EDIT, READ}. Lacks SIGN.\n* Action: Grant PURGE.\n* Permissions after Rule 3: {EDIT, READ, PURGE}\n\nAfter Rule 3, does the badge hold PURGE? Yes.\n\nVerdict = YES"
+    },
+    {
+      "id": "cp-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 215,
+      "content": "Initial permissions: {EDIT, READ}\n\n**Rule 1: If the badge currently holds READ, revoke EDIT; otherwise make no change.**\n*   Current permissions: {EDIT, READ} (Holds READ)\n*   Action: Revoke EDIT.\n*   Permissions after Rule 1: {READ}\n\n**Rule 2: If the badge currently holds EDIT, grant SIGN; otherwise make no change.**\n*   Current permissions: {READ} (Does not hold EDIT)\n*   Action: Make no change.\n*   Permissions after Rule 2: {READ}\n\n**Rule 3: If the badge currently lacks SIGN, grant PURGE; otherwise make no change.**\n*   Current permissions: {READ} (Lacks SIGN)\n*   Action: Grant PURGE.\n*   Permissions after Rule 3: {READ, PURGE}\n\n**Final Check:** Does the badge hold SIGN?\nThe final permissions are {READ, PURGE}. It does not hold SIGN.\n\nVerdict = NO"
+    },
+    {
+      "id": "cp-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 203,
+      "content": "Initial permissions: {PURGE, READ}\n\n**Rule 1:** If the badge currently holds PURGE, revoke READ; otherwise make no change.\n* Current permissions: {PURGE, READ}. The badge holds PURGE.\n* Action: Revoke READ.\n* Permissions after Rule 1: {PURGE}\n\n**Rule 2:** If the badge currently holds READ, grant SIGN; otherwise make no change.\n* Current permissions: {PURGE}. The badge does not hold READ.\n* Action: Make no change.\n* Permissions after Rule 2: {PURGE}\n\n**Rule 3:** If the badge currently lacks SIGN, revoke PURGE; otherwise make no change.\n* Current permissions: {PURGE}. The badge lacks SIGN.\n* Action: Revoke PURGE.\n* Permissions after Rule 3: {} (Empty set)\n\nAfter Rule 3, does the badge hold PURGE? No.\n\nVerdict = NO"
+    },
+    {
+      "id": "cp-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 179,
+      "content": "Initial permissions: {EDIT}\n\n**Rule 1:** If the badge currently holds EDIT, grant READ; otherwise make no change.\n* Current state: {EDIT}\n* Action: Grant READ.\n* State after Rule 1: {EDIT, READ}\n\n**Rule 2:** If the badge currently holds READ, revoke EDIT; otherwise make no change.\n* Current state: {EDIT, READ}\n* Action: Revoke EDIT.\n* State after Rule 2: {READ}\n\n**Rule 3:** If the badge currently holds EDIT, grant SIGN; otherwise make no change.\n* Current state: {READ}\n* Action: Make no change (since it does not hold EDIT).\n* State after Rule 3: {READ}\n\nAfter Rule 3, does the badge hold SIGN? No.\n\nVerdict = NO"
+    },
+    {
+      "id": "cp-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 179,
+      "content": "Initial permissions: {SIGN}\n\n**Rule 1:** If the badge currently holds SIGN, grant EDIT; otherwise make no change.\n* Current state: {SIGN}\n* Action: Grant EDIT.\n* State after Rule 1: {SIGN, EDIT}\n\n**Rule 2:** If the badge currently holds EDIT, revoke SIGN; otherwise make no change.\n* Current state: {SIGN, EDIT}\n* Action: Revoke SIGN.\n* State after Rule 2: {EDIT}\n\n**Rule 3:** If the badge currently holds SIGN, grant READ; otherwise make no change.\n* Current state: {EDIT}\n* Action: Make no change (since it does not hold SIGN).\n* State after Rule 3: {EDIT}\n\nAfter Rule 3, does the badge hold READ? No.\n\nVerdict = NO"
+    },
+    {
+      "id": "cp-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=YES vs truth=YES",
+      "len_toks": 206,
+      "content": "Initial permissions: {EDIT, READ, SIGN}\n\n**Rule 1:** If the badge currently holds SIGN, revoke EDIT; otherwise make no change.\n* Current permissions: {EDIT, READ, SIGN}. It holds SIGN.\n* Action: Revoke EDIT.\n* Permissions after Rule 1: {READ, SIGN}\n\n**Rule 2:** If the badge currently holds EDIT, revoke READ; otherwise make no change.\n* Current permissions: {READ, SIGN}. It does not hold EDIT.\n* Action: Make no change.\n* Permissions after Rule 2: {READ, SIGN}\n\n**Rule 3:** If the badge currently holds READ, grant PURGE; otherwise make no change.\n* Current permissions: {READ, SIGN}. It holds READ.\n* Action: Grant PURGE.\n* Permissions after Rule 3: {READ, SIGN, PURGE}\n\nAfter Rule 3, does the badge hold PURGE? Yes.\n\nVerdict = YES"
+    },
+    {
+      "id": "cp-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=YES vs truth=YES",
+      "len_toks": 210,
+      "content": "Initial permissions: {READ, SIGN}\n\n**Rule 1:** If the badge currently holds READ, grant EDIT; otherwise make no change.\n* Current permissions: {READ, SIGN}. It holds READ.\n* Action: Grant EDIT.\n* Permissions after Rule 1: {READ, SIGN, EDIT}\n\n**Rule 2:** If the badge currently holds EDIT, revoke READ; otherwise make no change.\n* Current permissions: {READ, SIGN, EDIT}. It holds EDIT.\n* Action: Revoke READ.\n* Permissions after Rule 2: {SIGN, EDIT}\n\n**Rule 3:** If the badge currently holds READ, revoke SIGN; otherwise make no change.\n* Current permissions: {SIGN, EDIT}. It does not hold READ.\n* Action: Make no change.\n* Permissions after Rule 3: {SIGN, EDIT}\n\nAfter Rule 3, does the badge hold SIGN? Yes, the set of permissions is {SIGN, EDIT}.\n\nVerdict = YES"
+    },
+    {
+      "id": "cp-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=YES vs truth=YES",
+      "len_toks": 211,
+      "content": "Initial permissions: {EDIT, PURGE}\n\n**Rule 1:** If the badge currently holds PURGE, grant SIGN; otherwise make no change.\n* Current permissions: {EDIT, PURGE}. It holds PURGE.\n* Action: Grant SIGN.\n* Permissions after Rule 1: {EDIT, PURGE, SIGN}\n\n**Rule 2:** If the badge currently holds SIGN, revoke EDIT; otherwise make no change.\n* Current permissions: {EDIT, PURGE, SIGN}. It holds SIGN.\n* Action: Revoke EDIT.\n* Permissions after Rule 2: {PURGE, SIGN}\n\n**Rule 3:** If the badge currently holds EDIT, revoke PURGE; otherwise make no change.\n* Current permissions: {PURGE, SIGN}. It does not hold EDIT.\n* Action: Make no change.\n* Permissions after Rule 3: {PURGE, SIGN}\n\nAfter Rule 3, does the badge hold PURGE? Yes.\n\nVerdict = YES"
+    },
+    {
+      "id": "cp-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NO vs truth=NO",
+      "len_toks": 195,
+      "content": "Initial permissions: {READ}\n\n**Rule 1:** If the badge currently holds READ, grant SIGN; otherwise make no change.\n*   Current state: {READ} (Holds READ)\n*   Action: Grant SIGN.\n*   State after Rule 1: {READ, SIGN}\n\n**Rule 2:** If the badge currently holds SIGN, revoke READ; otherwise make no change.\n*   Current state: {READ, SIGN} (Holds SIGN)\n*   Action: Revoke READ.\n*   State after Rule 2: {SIGN}\n\n**Rule 3:** If the badge currently holds READ, grant EDIT; otherwise make no change.\n*   Current state: {SIGN} (Does not hold READ)\n*   Action: Make no change.\n*   State after Rule 3: {SIGN}\n\nAfter Rule 3, does the badge hold EDIT? No.\n\nVerdict = NO"
+    }
+  ]
+}

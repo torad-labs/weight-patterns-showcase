@@ -35,9 +35,9 @@ def configuration(declaration):
 
 
 def prepare(run, prior, review, intent, stopping=None, diagnostic=None, prefix_objective=None, evaluate_after=None,
-            resume_evaluation_interval=False, *, development_origin=None):
+            resume_evaluation_interval=False, *, development_origin=None, refresh_implementation=False):
     dec=baseline.prepare(run,prior,review,intent,stopping,diagnostic,prefix_objective,evaluate_after,resume_evaluation_interval,
-                         development_origin=development_origin)
+                         development_origin=development_origin,refresh_implementation=refresh_implementation)
     anchor=configuration(dec)
     dec['operation']=MODE
     dec['native_key_anchor']=anchor

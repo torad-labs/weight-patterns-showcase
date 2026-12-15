@@ -55,6 +55,7 @@ MODULES ?= $(CORE_TEST_MODULES)
 
 GUARD_TEST_MODULES := \
 	tests.test_lean_spec \
+	pipeline.research_guard.test_purity_guard \
 	tests.test_recorded_losses \
 	tests.test_forbidden_scan \
 	tests.test_forbidden_bytes \
@@ -100,9 +101,10 @@ unittest.main(module=None, argv=["unittest", *sys.argv[1:]])' $(MODULES)
 test-guard: ## Run stdlib-only preregistration, parameter provenance, Lean lexical, and archive guard tests (<1s)
 	@cd code/signal-trace && $(CPU_ENV) PYTHONPATH=. python3 -m unittest $(GUARD_TEST_MODULES)
 
-test-lean: ## Compile both core Lean 4 specifications with Lean 4, audit kernel `#print axioms`, and verify exact-Rat simulation
-	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) python3 code/signal-trace/pipeline/research_guard/lean_spec.py
-	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) python3 code/signal-trace/pipeline/research_guard/capability_relationships_spec.py
+test-lean: ## Compile all 37 Lean 4 files (11 core specs, 428 `#print axioms`-audited theorems, 10 exact-Rat simulations)
+	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/lean_spec.py
+	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/capability_relationships_spec.py
+	@PATH="$$HOME/.elan/bin:$$PATH" $(CPU_ENV) PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/all_lean_specs.py
 	@cd code/signal-trace && PATH="$$HOME/.elan/bin:$$PATH" REQUIRE_LEAN=1 $(CPU_ENV) PYTHONPATH=. python3 -m unittest tests.test_lean_spec
 
 score-protocol: ## Verify prospective operation-forecast scorer (pass FORECAST=... OUTCOMES=... SHA256=... or run built-in check)

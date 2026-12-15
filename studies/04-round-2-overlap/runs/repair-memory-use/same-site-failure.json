@@ -1,0 +1,40 @@
+{
+ "B": {
+  "tensor": "blk.16.attn_output.weight",
+  "realized_relative_matrix_change": 0.00044536558422904327,
+  "bytes_changed_outside_target": 0,
+  "source_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+  "edited_model_sha256": "aec77ed124b4d76d59d50aaffc79c61a5da5f20400106cb088c64b35413f7871"
+ },
+ "D1": {
+  "tensor": "blk.16.attn_output.weight",
+  "realized_relative_matrix_change": 0.0004521944777403796,
+  "bytes_changed_outside_target": 0,
+  "source_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+  "edited_model_sha256": "5c33e46d51db6d2ac8dc1551078663ab97b7eebc67b51b493f9bdea8b2f805f2"
+ },
+ "cases": {
+  "block-changed": {
+   "B_identical_to_stock_tokens": 480,
+   "grade": false,
+   "judgment": "Correct available-energy sequence 54+30=84 then84-24=60. Incorrectly adds 1m descent to 3m final climb, requires120 rather than90. Correct verdict despite incorrect required energy and inconsistent physical labels."
+  },
+  "sled-changed": {
+   "B_identical_to_stock_tokens": 470,
+   "grade": false,
+   "judgment": "Subtracts downhill gain: 50-40=10 then 10-10=0, required 40. Wrong verdict; expected 80 available and YES."
+  }
+ },
+ "source_hashes": {
+  "studies/03-round-1-single-pair-edits/B-selective-footprint/run/selective-applied.json": "d2f070a1ed0e3d1d546b5fafef1bf90ef5ccadb1606c33746b13949e8dd79d90",
+  "studies/03-round-1-single-pair-edits/B-selective-footprint/run/candidate-assessment.json": "348f2c0d7fbfd9b8137e56f15d064e5f6a74b4070c22a49511fe3d036aaa9e30",
+  "studies/03-round-1-single-pair-edits/D-background-sensitivity/run/native-applied.json": "a74e10446406bdb1eb6bca851528d82bc59c3489feefbffc1d598eee8d36d4a8",
+  "studies/03-round-1-single-pair-edits/A-weight-edit/run/original-plain.stdout.jsonl": "a8016c1df27679da62273a5a17b206298fae5edd65bb0e863d0cc8b32d5caf28",
+  "studies/03-round-1-single-pair-edits/B-selective-footprint/run/candidate-plain/block-changed/result.json": "79118756f7c07bf5a1c86ed339cda37104143006d90288d950e5d581ecb05c2c",
+  "studies/03-round-1-single-pair-edits/B-selective-footprint/run/candidate-plain/block-changed/case.json": "3ecced1db5fbbe8aba82d9a9e7c9aab67d233970c409deb9ef5399ebba520b88",
+  "studies/03-round-1-single-pair-edits/D-background-sensitivity/run/candidate-plain/block-changed/case.json": "3ecced1db5fbbe8aba82d9a9e7c9aab67d233970c409deb9ef5399ebba520b88",
+  "studies/03-round-1-single-pair-edits/B-selective-footprint/run/candidate-plain/sled-changed/result.json": "53ee085fe074bee24ba52ad615b0b3c49d1c6ae80cc0c37d1326e965ec998fb4",
+  "studies/03-round-1-single-pair-edits/B-selective-footprint/run/candidate-plain/sled-changed/case.json": "8f58066d535bd9584ba485dd6570bf9e28565b08f677165e0d4f7997c88112e8",
+  "studies/03-round-1-single-pair-edits/D-background-sensitivity/run/candidate-plain/sled-changed/case.json": "8f58066d535bd9584ba485dd6570bf9e28565b08f677165e0d4f7997c88112e8"
+ }
+}

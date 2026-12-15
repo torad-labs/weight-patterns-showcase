@@ -1,0 +1,67 @@
+{
+ "format": "fixed-query-observation/1",
+ "part": "internal",
+ "declared_utc": "2026-12-14T09:33:07.840544+00:00",
+ "why_this_direction": "Test whether two internal observations without the operator axis specify the same query spaces. An installed rounded displacement need not have the rank of the original continuous proposal.",
+ "hypothesis": "If the turn or bank observation suffices, the corresponding two-sided space must accommodate the recorded displacements up to rounding. An informative peak should cover more than the trough in the same histories.",
+ "prediction": "If the turn or bank observation suffices, the corresponding two-sided space must accommodate the recorded displacements up to rounding. An informative peak should cover more than the trough in the same histories.",
+ "would_weaken_it": "A separating residual larger than the full rounding box excludes containment. Nonzero downstream changes exclude direct recovery from earlier-only observations. A null separation does not prove recovery; directions and scale may still be unidentifiable.",
+ "repeating_pattern_check": "Equal levels and equal changes are different; separate both height backgrounds, full and prompt-only propagation, and the installed BF16 map from a low-rank continuous proposal. No evaluation examples or output-axis site choices as inputs.",
+ "inputs": [
+  "records/development/2026-12-13-four-mate-receiver-readout/kit.json",
+  "records/development/2026-12-13-four-mate-receiver-readout/bundle.py",
+  "records/development/2026-12-13-four-mate-receiver-readout/transport.py",
+  "records/development/2026-12-13-four-mate-receiver-readout/seals.json",
+  "records/development/2026-12-13-four-mate-receiver-control/protocol.json",
+  "records/development/2026-12-14-v-subspace-unblocking-and-coupling/armV2_13to26WQ.npz",
+  "records/development/2026-12-14-v-subspace-unblocking-and-coupling/run_v_subspace_unblocking_and_coupling.py",
+  "records/development/2026-12-14-v2-query-selectivity/control.py",
+  "records/development/2026-12-14-v2-query-selectivity/scope.md",
+  "records/development/2026-12-14-v2-query-selectivity/Query.lean",
+  "records/development/2026-12-14-v2-query-selectivity/proof.txt",
+  "records/development/2026-12-14-v2-query-selectivity/worker.py",
+  "records/development/2026-12-14-v2-query-selectivity/internal/probe.py",
+  "records/development/2026-12-14-v2-query-selectivity/internal/test_probe.py",
+  "code/signal-trace/pipeline/observability/recorder.py",
+  "code/signal-trace/pipeline/research_guard/verify_round2.py",
+  "code/signal-trace/pipeline/native_records/run_declaration.py",
+  "records/development/2026-12-12-track2-equivariant-relay-probe/graph.py",
+  "studies/04-round-2-overlap/runs/stock-natural-memory-regulation/weights-read.json",
+  "code/signal-trace/pipeline/weight_edit/a2.py",
+  "code/signal-trace/pipeline/weight_edit/gemma4_trace_graph.py",
+  "dependencies/llama.cpp-f089c9c/gguf-py/gguf/gguf_reader.py",
+  "dependencies/llama.cpp-f089c9c/gguf-py/gguf/constants.py",
+  "dependencies/llama.cpp-f089c9c/gguf-py/gguf/lazy.py",
+  "dependencies/llama.cpp-f089c9c/gguf-py/gguf/quants.py",
+  "records/development/2026-12-13-four-mate-receiver-readout/replay.py",
+  "records/development/2026-12-13-four-mate-receiver-readout/measures.py",
+  "records/development/2026-12-13-four-mate-receiver-readout/test_readout.py",
+  "records/development/2026-12-13-four-mate-receiver-readout/worker.py",
+  "records/development/2026-12-13-four-mate-receiver-control/inputs.json",
+  "records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/kit.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/background-anchor-8.json",
+  "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+ ],
+ "parameters": {
+  "observations": {
+   "measured_from": "Clean-60-v2 Half 0 and eight existing prose histories, peer-nominated 21..24 interval, fixed model reader sources and active query matrices",
+   "derivation": "Pass all histories as recorded, no decoding. Use 0a and both natural merges 21..24 to localize with unmodified Emergent and include one peak and one trough per wrong history. Average every matched clean donor within the row. Compare endpoint derivatives of the change of turn at 24 versus 21 and the same-site retrieved-mixture differential per query.",
+   "scales_with": "Fitting histories, channels and depth. No evaluation history."
+  },
+  "units": {
+   "measured_from": "Existing V2 preconditioner form; localized mask instead of vocabulary timing",
+   "derivation": "Report raw and clean/inactive wrong/prose group-mean second-moment whitening. Use trace per input dimension times the archived V2 ridge 0.1 as a fixed descriptive comparison only. Group weights 1/3 by number of groups. No score search.",
+   "scales_with": "Recorded group counts, input units, input dimension."
+  },
+  "support": {
+   "measured_from": "Empirical row singular values, numerical precision, installed BF16 with FP32 intermediate",
+   "derivation": "Matrix-rank tolerance max(matrix dimensions) times FP64 epsilon times largest singular value. Frobenius energy in row and column supports and their intersection. BF16 half step plus FP32 intermediate half step; include subnormal flush. Compare to actual best rank nWrong packing and full naive causal 25/26 omitted fraction.",
+   "scales_with": "Rows, precision, width and each binade."
+  }
+ },
+ "bindings_sha256": "d5a86af435579ecd8748bde428b5c6d62e9455f5e7e09a57d07767a4030e88fe",
+ "events": "events.jsonl",
+ "operation": "v2-internal-observation"
+}

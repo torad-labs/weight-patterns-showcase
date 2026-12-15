@@ -25,12 +25,14 @@ all dense leaves/directions on a 16 GB GPU is not viable. CPU staging is the
 implemented policy; these are payload bounds, not a measured GPU peak.
 """
 from collections.abc import Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
 import math
 import operator
 from types import MethodType
 
 import torch
+from torch.autograd import forward_ad
 
 from . import host_pages
 
@@ -166,20 +168,22 @@ def cpu_bf16_round(value):
     return rounded
 
 
-def shared_calls_from_index(path, *, events, width):
-    """Actual input-layer CPU call positions, not token/word eligibility."""
-    import json
+def shared_calls_from_index(path, *, events, width, stream_records=None):
+    """Actual input-layer CPU call positions, optionally from the parsed index."""
+    if stream_records is None:
+        import json
+        with open(path) as stream:
+            return shared_calls_from_index(path, events=events, width=width,
+                                           stream_records=map(json.loads, stream))
     groups = []
-    with open(path) as stream:
-        for line in stream:
-            row = json.loads(line)
-            if row.get('label') != 'inp_scaled':
-                continue
-            positions = tuple(row['positions'])
-            if (row['native_type'] != 'f32' or row['shape'] != [width,len(positions),1,1]
-                    or row['microbatch_count'] != len(positions) or not positions):
-                raise ValueError('shared projection input geometry differs')
-            groups.append(positions)
+    for row in stream_records:
+        if row.get('label') != 'inp_scaled':
+            continue
+        positions = tuple(row['positions'])
+        if (row['native_type'] != 'f32' or row['shape'] != [width,len(positions),1,1]
+                or row['microbatch_count'] != len(positions) or not positions):
+            raise ValueError('shared projection input geometry differs')
+        groups.append(positions)
     if sorted(position for group in groups for position in group) != list(range(events)):
         raise ValueError('shared projection geometry must cover each event once')
     return tuple(groups)
@@ -236,12 +240,87 @@ def cpu_shared_linear(x, weight, *, groups=None):
     return _CpuSharedProduct.apply(x,weight,groups)
 
 
+class _LayerPrefetch:
+    """Two pinned host banks; each CUDA operand is handed out only once."""
+    def __init__(self, model):
+        self.model = model
+        self.stream = torch.cuda.Stream(device=model.device)
+        self.banks = ({}, {})
+        self.events = [None, None]
+        self.names = {}
+        for name in model.weights:
+            if name.startswith('blk.'):
+                _, layer, part = name.split('.', 2)
+                self.names.setdefault(int(layer), []).append((name, part))
+        self.clear()
+
+    def clear(self):
+        self.ready, self.next = {}, {}
+
+    def advance(self, layer):
+        self.ready = self.next
+        self.prime(layer + 1)
+
+    def prime(self, layer):
+        self.next = {}
+        if layer not in self.names:
+            return
+        slot = layer % len(self.banks)
+        if self.events[slot] is not None:
+            self.events[slot].synchronize()  # no host overwrite while DMA is reading this bank
+        bank = self.banks[slot]
+        queued = {}
+        with torch.cuda.stream(self.stream):
+            try:
+                for name, part in self.names[layer]:
+                    value = self.model.weights[name]
+                    primal, tangent = forward_ad.unpack_dual(value)
+                    if not primal.is_contiguous() or (tangent is not None and not tangent.is_contiguous()):
+                        continue
+                    host_pages.prefetch(value)
+                    try:
+                        w = self.copy(primal, bank, (part, 'primal'))
+                        dw = None if tangent is None else self.copy(tangent, bank, (part, 'tangent'))
+                        queued[name] = w if dw is None else forward_ad.make_dual(w, dw)
+                    finally:
+                        host_pages.release(value)
+            finally:
+                self.events[slot] = self.stream.record_event()
+        self.next = {name: (value, self.events[slot]) for name, value in queued.items()}
+
+    def copy(self, value, bank, key):
+        buffer = bank.get(key)
+        if buffer is None or buffer.numel() < value.numel() or buffer.dtype != value.dtype:
+            buffer = torch.empty(value.numel(), dtype=value.dtype, device='cpu', pin_memory=True)
+            bank[key] = buffer
+        # Track each CPU copy independently. Sharing one device result across
+        # two operation reads would change where their reverse adjoints sum.
+        staging = buffer.detach()[:value.numel()].view(value.shape)
+        return staging.copy_(value).to(self.model.device, dtype=torch.float32, non_blocking=True)
+
+    def take(self, name):
+        entry = self.ready.pop(name, None)
+        if entry is None:
+            return None
+        value, event = entry
+        caller = torch.cuda.current_stream(device=self.model.device)
+        caller.wait_event(event)
+        for tensor in forward_ad.unpack_dual(value):
+            if tensor is not None:
+                tensor.record_stream(caller)
+        return value
+
+
 class _DeviceWeights(Mapping):
-    """Read-only operation view; never cache a candidate/dual device operand."""
+    """Read-only operation view, with a one-use layer transfer when available."""
     def __init__(self, model):
         self.model = model
 
     def __getitem__(self, name):
+        if self.model._layer_prefetch is not None:
+            ready = self.model._layer_prefetch.take(name)
+            if ready is not None:
+                return ready
         # The host copy may live in a file (host_pages); once on the device its pages go back.
         value = self.model.weights[name]
         host_pages.prefetch(value)
@@ -249,6 +328,9 @@ class _DeviceWeights(Mapping):
             return value.to(device=self.model.device, dtype=torch.float32)
         finally:
             host_pages.release(value)
+
+    def __contains__(self, name):
+        return name in self.model.weights
 
     def __iter__(self):
         return iter(self.model.weights)
@@ -258,11 +340,14 @@ class _DeviceWeights(Mapping):
 
 
 class ParameterModel:
-    def __init__(self, source, history, *, device=None, shared_linear=cpu_shared_linear, row_ids=None):
+    def __init__(self, source, history, *, device=None, shared_linear=cpu_shared_linear, row_ids=None,
+                 pinned_prefetch=False):
         """row_ids optionally binds history∪previously touched rows per table.
 
         Dormant rows remain candidate/dual leaves with zero current derivative;
         state can still carry/install their existing remainder without deferral.
+        pinned_prefetch stages the next full-graph CUDA layer in reusable pinned
+        memory. CPU models use the ordinary operation view regardless of the flag.
         """
         if source.device.type != 'cpu' or any(not callable(getattr(type(source), name, None))
                 for name in (*FORWARD_METHODS, 'rows', 'per_layer_input')):
@@ -293,6 +378,7 @@ class ParameterModel:
             if tuple(value.shape) != row.leaf_shape:
                 raise ValueError(f'parameter leaf shape differs: {row.name}')
             self.weights[row.name] = value.requires_grad_(row.eligible)
+        self._layer_prefetch = (_LayerPrefetch(self) if pinned_prefetch and self.device.type == 'cuda' else None)
         self._view = _DeviceWeights(self)
         self._row_index = {name: {token: i for i, token in enumerate(ids)}
                            for name, ids in self.parameter_rows.items()}
@@ -320,7 +406,28 @@ class ParameterModel:
             previous = self.weights[name]
             if value.shape != previous.shape or value.dtype != torch.float32 or value.device.type != 'cpu':
                 raise ValueError(f'candidate leaf must retain CPU F32 layout: {name}')
+        if self._layer_prefetch is not None:
+            self._layer_prefetch.clear()
         self.weights = values  # preserve mapping identity for unconditional restoration
+
+    @contextmanager
+    def staged_layers(self):
+        """Bound each prefetch to one traversal of the current candidate mapping."""
+        prefetch = self._layer_prefetch
+        if prefetch is None:
+            yield range(self.layers)
+            return
+
+        def layers():
+            for layer in range(self.layers):
+                prefetch.advance(layer)
+                yield layer
+
+        try:
+            prefetch.prime(0)
+            yield layers()
+        finally:
+            prefetch.clear()
 
     def weight(self, name):
         return self.w[name]

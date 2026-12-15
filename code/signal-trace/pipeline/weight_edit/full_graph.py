@@ -15,7 +15,7 @@ import time
 import torch
 
 from .native_graph import Graph as NativeGraph
-from . import model_trace_response
+from . import cpu_workers, model_trace_response
 
 
 class Graph(NativeGraph):
@@ -89,6 +89,16 @@ def _derivative(graph, history, objective, *, sink=None):
         for handle in handles:
             handle.remove()
         graph.w = original
+    # Launch the expensive tensors together. Each worker keeps the canonical
+    # single-thread Torch sum; the outer fsum sees the original leaf order.
+    dense_cpu = [(name, grad) for name, grad in zip(names, gradients)
+                 if grad is not None and grad.device.type == 'cpu' and grad.numel() >= 32_768]
+    addresses = [grad.untyped_storage().data_ptr() for grad in gradients
+                 if grad is not None and grad.device.type == 'cpu']
+    parallel = (len(dense_cpu) > 1 and cpu_workers.WORKERS > 1 and torch.get_num_threads() == 1
+                and len(set(addresses)) == len(addresses))
+    pending = {name: cpu_workers.pool().submit(_gradient, name, grad, True)
+               for name, grad in dense_cpu} if parallel else {}
     direction, diagnostics, norms = {}, {}, []
     for name, weight, gradient in zip(names, weights, gradients):
         if name in delivered:
@@ -99,35 +109,47 @@ def _derivative(graph, history, objective, *, sink=None):
                 status='disconnected_or_detached', gradient_was_none=True, norm_squared=0., nonzero_entries=0)
             if sink is not None:
                 value = None
+        elif name in pending:
+            value, report = pending[name].result()
         else:
-            value = gradient.detach()
-            if not bool(torch.isfinite(value).all()):
-                raise ValueError(f'nonfinite derivative: {name}')
-            nonzero = int(torch.count_nonzero(value))
-            report = dict(status='connected_nonzero' if nonzero else 'connected_zero', gradient_was_none=False,
-                          norm_squared=float(value.double().square().sum()), nonzero_entries=nonzero)
+            value, report = _gradient(name, gradient)
         norms.append(report['norm_squared'])
         diagnostics[name] = dict(status=report['status'], gradient_was_none=report['gradient_was_none'],
             norm_squared=report['norm_squared'], nonzero_entries=report['nonzero_entries'], finite=True,
             shape=list(weight.shape), device=str(weight.device),
             row_ids=list(graph.parameter_rows[name]) if name in graph.parameter_rows else None)
         if value is not None:
-            direction[name] = value.neg_()
+            direction[name] = value.neg_() if gradient is None else value
     total = math.fsum(norms)
     if not math.isfinite(total):
         raise ValueError('nonfinite full gradient norm')
     return direction, before, total, diagnostics
 
 
+def _gradient_report(name, value):
+    # The norm already inspects every F32 value: a finite sum of squares
+    # proves the gradient finite. Use the same per-tensor Torch reduction.
+    norm = float(value.to(dtype=torch.float64, copy=True).square_().sum())
+    if not math.isfinite(norm) and not bool(torch.isfinite(value).all()):
+        raise ValueError(f'nonfinite derivative: {name}')
+    nonzero = int(torch.count_nonzero(value))
+    return dict(status='connected_nonzero' if nonzero else 'connected_zero', gradient_was_none=False,
+                norm_squared=norm, nonzero_entries=nonzero)
+
+
+def _gradient(name, gradient, worker=False):
+    if worker:
+        torch.init_num_threads()
+    value = gradient.detach()
+    report = _gradient_report(name, value)
+    return value.neg_(), report
+
+
 def _delivery(name, delivered, sink):
     def hand_over(weight):
         value = weight.grad
         weight.grad = None
-        if not bool(torch.isfinite(value).all()):
-            raise ValueError(f'nonfinite derivative: {name}')
-        nonzero = int(torch.count_nonzero(value))
-        delivered[name] = dict(status='connected_nonzero' if nonzero else 'connected_zero',
-            gradient_was_none=False, norm_squared=float(value.double().square().sum()), nonzero_entries=nonzero)
+        delivered[name] = _gradient_report(name, value)
         sink(name, value)
     return hand_over
 
@@ -154,6 +176,7 @@ def weight_gradient(graph, history, reference, *, pairs):
     return Gradient(direction, before, norm, time.monotonic()-started, diagnostics)
 
 
-def directional_response(graph, history, direction, residual):
-    """One existing full residual JVP, with outer-call unconditional restoration."""
-    return model_trace_response.measure_model(graph, tuple(graph.leaves), history, direction, residual)
+def directional_response(graph, history, direction, residual, **measure_options):
+    """One full residual JVP; forward optional trace_response.measure policies."""
+    return model_trace_response.measure_model(
+        graph, tuple(graph.leaves), history, direction, residual, **measure_options)

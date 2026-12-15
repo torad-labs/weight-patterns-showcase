@@ -88,8 +88,13 @@ def names_to_hashes(value):
                                            for name, digest in value.items())
 
 
-def load(root, method):
-    """({lost path: its entry}, problems). A list with any problem stands for nothing."""
+def load(root, method, disk_root=None):
+    """({lost path: its entry}, problems). A list with any problem stands for nothing.
+
+    When `disk_root` is given (staged-index verification), the loss list and `excluded.json`
+    are read strictly from `root` (the staged index snapshot), while `seen()` checks whether
+    any listed lost bulk path has reappeared on `disk_root`.
+    """
     stated = method.get('recorded_losses')
     if stated is None:
         return {}, []
@@ -97,8 +102,10 @@ def load(root, method):
     if not (isinstance(stated, dict) and clean(stated.get('record')) and isinstance(stated.get('sha256'), str)
             and HEX.match(stated['sha256']) and isinstance(stated.get('why'), str) and stated['why'].strip()):
         return {}, [say('the method file must give the list as record, sha256 and why')]
+    meta_root = Path(root)
+    disk = Path(disk_root) if disk_root is not None else meta_root
     try:
-        raw = (Path(root) / stated['record']).read_bytes()
+        raw = (meta_root / stated['record']).read_bytes()
     except OSError:
         return {}, [say(f'{stated["record"]} cannot be read')]
     if hashlib.sha256(raw).hexdigest() != stated['sha256']:
@@ -110,7 +117,7 @@ def load(root, method):
     paths = listed.get('paths') if isinstance(listed, dict) else None
     if not isinstance(listed, dict) or listed.get('form') != FORM or not isinstance(paths, dict) or not paths:
         return {}, [say(f'{stated["record"]} is not a {FORM} list of paths')]
-    base, sealed, problems, lost = method['runs_root'] + '/', sealed_prefixes(root), [], {}
+    base, sealed, problems, lost = method['runs_root'] + '/', sealed_prefixes(meta_root), [], {}
     for path, entry in paths.items():
         if clean(path) is None or not path.startswith(base):
             problems.append(say(f'{path!r} is not a clean path below {base}'))
@@ -122,7 +129,7 @@ def load(root, method):
         elif not (names_to_hashes(entry.get('declared_by')) and names_to_hashes(entry.get('bound_by'))
                   and (entry['declared_by'] or entry['bound_by'])):
             problems.append(say(f'{path}: needs declared_by and bound_by, each a table of names to sha256, and at least one record that names it'))
-        elif (state := seen(Path(root) / path)) == 'here':
+        elif (state := seen(disk / path)) == 'here':
             problems.append(say(f'{path} is on this disk; take it off the list'))
         elif state == 'unknown':
             problems.append(say(f'{path} cannot be looked at; only an absence that is seen is listed'))

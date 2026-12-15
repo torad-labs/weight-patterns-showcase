@@ -1,0 +1,328 @@
+{
+  "legal_inversion": [
+    {
+      "id": "leg-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/NO vs truth=FORBIDDEN/NO (chain FORBIDDEN->PERMITTED->FORBIDDEN)",
+      "len_toks": 119,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency prohibits the harbor crew from operating the ferry. (Status: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal strikes down the agency's prohibition. (Status: PERMITTED)\n3. **Supreme Council Ruling:** The supreme council stays and reverses the court's order (the tribunal's ruling). This means the prohibition is reinstated or the permission is revoked. (Status: FORBIDDEN)\n\nStanding = FORBIDDEN\nVerdict = NO"
+    },
+    {
+      "id": "leg-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=PERMITTED/YES vs truth=PERMITTED/YES (chain FORBIDDEN->PERMITTED->PERMITTED)",
+      "len_toks": 120,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency prohibits the harbor crew from operating the ferry. (Status: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal strikes down the agency's prohibition. (Status: PERMITTED)\n3. **Supreme Council Ruling:** The supreme council upholds the court's decision (the tribunal's decision). This means the prohibition is struck down, and the action is permitted. (Status: PERMITTED)\n\nStanding = PERMITTED\nVerdict = YES"
+    },
+    {
+      "id": "leg-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/NO vs truth=FORBIDDEN/NO (chain PERMITTED->FORBIDDEN->FORBIDDEN)",
+      "len_toks": 191,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Authorization:** The initial agency authorizes the harbor crew to operate the ferry. (Status: PERMITTED)\n2. **Review Tribunal Vacates Authorization:** The review tribunal vacates the agency's authorization. (Status: FORBIDDEN, as the prior authorization is nullified)\n3. **Supreme Council Upholds Court's Order:** The supreme council upholds the court's order. (This implies the ruling that resulted from the tribunal's action, or a subsequent ruling, is affirmed. Since the tribunal *vacated* the initial authorization, the upholding of the subsequent order likely confirms the state of prohibition or the final ruling against operation.)\n\n**Conclusion:** The final action is the upholding of a ruling that followed the vacation of the initial permit. Therefore, the ferry operation is forbidden.\n\nStanding = FORBIDDEN\nVerdict = NO"
+    },
+    {
+      "id": "leg-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=PERMITTED/YES vs truth=PERMITTED/YES (chain PERMITTED->FORBIDDEN->PERMITTED)",
+      "len_toks": 187,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Authorization:** The initial agency authorizes the harbor crew to operate the ferry. (Status: PERMITTED)\n2. **Review Tribunal Vacates Authorization:** The review tribunal vacates the agency's authorization. (Status: FORBIDDEN, based on the preceding ruling being overturned)\n3. **Supreme Council Overturns Court's Ruling:** The supreme council overturns the court's ruling (which was the tribunal's ruling). This action effectively reverses the previous decision, reinstating the authorization or establishing a new permissive state. Since the sequence is: Authorization $\\rightarrow$ Vacated $\\rightarrow$ Overturned, the final action is an overturning of the negation.\n\n**Conclusion:** The final ruling is an overturn of the previous ruling (the vacation). Therefore, the action is permitted.\n\nStanding = PERMITTED\nVerdict = YES"
+    },
+    {
+      "id": "leg-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=PERMITTED/YES vs truth=PERMITTED/YES (chain FORBIDDEN->FORBIDDEN->PERMITTED)",
+      "len_toks": 109,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency bars the newspaper from publishing the audit. (Result: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal affirms the board's restriction. (Result: FORBIDDEN)\n3. **Supreme Council Ruling:** The supreme council overturns the tribunal's decision. (This overturns the previous FORBIDDEN ruling, implying the action is now permitted.)\n\nStanding = PERMITTED\nVerdict = YES"
+    },
+    {
+      "id": "leg-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/NO vs truth=FORBIDDEN/NO (chain FORBIDDEN->PERMITTED->FORBIDDEN)",
+      "len_toks": 150,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency bars the newspaper from publishing the audit. (Status: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal vacates the board's restriction. (This overturns the initial bar, suggesting PERMITTED)\n3. **Supreme Council Ruling:** The supreme council reverses the tribunal's ruling. (This overturns the tribunal's decision, returning the status to the original restriction or a new one.)\n\nSince the supreme council reversed the tribunal's ruling (which had lifted the ban), the final ruling reverts to the initial restriction imposed by the agency.\n\nStanding = FORBIDDEN\nVerdict = NO"
+    },
+    {
+      "id": "leg-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/NO vs truth=FORBIDDEN/NO (chain PERMITTED->FORBIDDEN->FORBIDDEN)",
+      "len_toks": 111,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Clearance:** The initial agency clears the newspaper to publish the audit (Permitted).\n2. **Review Tribunal Ruling:** The review tribunal revokes and overturns that clearance (Forbidden).\n3. **Supreme Council Affirmation:** The supreme council affirms the tribunal's ruling (Forbidden).\n\nSince the final ruling from the supreme council is that the action is forbidden, the party is not permitted to publish the audit.\n\nStanding = FORBIDDEN\nVerdict = NO"
+    },
+    {
+      "id": "leg-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/YES vs truth=FORBIDDEN/YES (chain FORBIDDEN->FORBIDDEN->FORBIDDEN)",
+      "len_toks": 137,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency bars the newspaper from publishing the audit. (Result: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal upholds the board's restriction. (This confirms the initial bar.) (Result: FORBIDDEN)\n3. **Supreme Council Ruling:** The supreme council ratifies the tribunal's decision. (This finalizes the restriction.) (Result: FORBIDDEN)\n\nSince the ruling at every stage resulted in a restriction, the party is currently forbidden from acting to publish the audit.\n\nStanding = FORBIDDEN\nVerdict = YES"
+    },
+    {
+      "id": "leg-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/YES vs truth=FORBIDDEN/YES (chain FORBIDDEN->PERMITTED->FORBIDDEN)",
+      "len_toks": 141,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Action:** The initial agency **blocks** the cooperative from exporting the seed lot. (Status: FORBIDDEN)\n2. **Review Tribunal Action:** The review tribunal **annuls** the ministry's block. (Status: PERMITTED)\n3. **Supreme Council Action:** The supreme council **vetoes and reverses** the panel's annulment. (This reverses the annulment, meaning the original block is reinstated or the action is forbidden.)\n\nSince the final ruling (Supreme Council) reversed the annulment, the action is now forbidden.\n\nStanding = FORBIDDEN\nVerdict = YES"
+    },
+    {
+      "id": "leg-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=PERMITTED/NO vs truth=PERMITTED/NO (chain FORBIDDEN->PERMITTED->PERMITTED)",
+      "len_toks": 135,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Action:** The initial agency **blocks** the cooperative from exporting the seed lot. (Status: FORBIDDEN)\n2. **Review Tribunal Action:** The review tribunal **annuls** the ministry's block. (This overturns the initial block, suggesting permission.)\n3. **Supreme Council Action:** The supreme council **ratifies the panel's annulment**. (This confirms the annulment, solidifying the permission.)\n\nSince the final, highest authority ratified the annulment of the block, the action is permitted.\n\nStanding = PERMITTED\nVerdict = NO"
+    },
+    {
+      "id": "leg-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/YES vs truth=FORBIDDEN/YES (chain PERMITTED->FORBIDDEN->FORBIDDEN)",
+      "len_toks": 120,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Action:** The initial agency **licenses** the cooperative to export the seed lot. (Status: Permitted)\n2. **Review Tribunal Action:** A review tribunal **suspends and nullifies** that license. (Status: Forbidden)\n3. **Supreme Council Action:** A supreme council **upholds the panel's suspension**. (Status: Forbidden)\n\nSince the final ruling by the supreme council upheld the suspension, the action is currently forbidden.\n\nStanding = FORBIDDEN\nVerdict = YES"
+    },
+    {
+      "id": "leg-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=PERMITTED/NO vs truth=PERMITTED/NO (chain PERMITTED->FORBIDDEN->PERMITTED)",
+      "len_toks": 127,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Action:** The initial agency **licenses** the cooperative to export the seed lot. (Status: PERMITTED)\n2. **Review Tribunal Action:** A review tribunal **suspends and nullifies** that license. (Status: FORBIDDEN)\n3. **Supreme Council Action:** A supreme council **vacates the panel's suspension**. Vacating a suspension effectively restores the prior authorization or allows the action to proceed, meaning the prohibition is lifted. (Status: PERMITTED)\n\nStanding = PERMITTED\nVerdict = NO"
+    },
+    {
+      "id": "leg-13",
+      "exact": true,
+      "ended": true,
+      "detail": "got=PERMITTED/YES vs truth=PERMITTED/YES (chain FORBIDDEN->PERMITTED->PERMITTED)",
+      "len_toks": 128,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency **denies permission** to open the quarry. (Status: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal **overrules the commission's denial**. (Status: PERMITTED)\n3. **Supreme Council Ruling:** The supreme council **upholds the appellate board's ruling**. (This implies the ruling from the review tribunal stands.)\n\nSince the final ruling upheld the decision that overturned the initial denial, the action is permitted.\n\nStanding = PERMITTED\nVerdict = YES"
+    },
+    {
+      "id": "leg-14",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/NO vs truth=FORBIDDEN/NO (chain FORBIDDEN->FORBIDDEN->FORBIDDEN)",
+      "len_toks": 121,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency **denies permission** to open the quarry. (Status: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal **sustains the commission's denial**. (Status remains: FORBIDDEN)\n3. **Supreme Council Ruling:** The supreme council **upholds the appellate board's ruling**. (Status remains: FORBIDDEN)\n\nSince the final ruling upheld the denial, the action is forbidden.\n\nStanding = FORBIDDEN\nVerdict = NO"
+    },
+    {
+      "id": "leg-15",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/NO vs truth=FORBIDDEN/NO (chain FORBIDDEN->PERMITTED->FORBIDDEN)",
+      "len_toks": 395,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency **denies** permission to open the quarry. (Status: FORBIDDEN)\n2. **Review Tribunal Ruling:** The review tribunal **overrules** the commission's denial. (Status: PERMITTED)\n3. **Supreme Council Ruling:** The supreme council **reverses** the appellate board's ruling. (This implies the previous ruling, which was the appellate board's ruling, is reversed. Since the appellate board's ruling was the one being reversed, and the tribunal overrode the initial denial, the reversal by the supreme council means the final decision moves away from the previous state.)\n\n*Interpretation of the sequence:*\n* Start: Denied (FORBIDDEN)\n* Step 2: Overruled the denial $\\rightarrow$ Permitted (PERMITTED)\n* Step 3: Reverses the appellate board's ruling. If the appellate board upheld the tribunal's ruling (Permitted), the reversal means the final decision reverts to the previous state (Denied/Forbidden), or it reverses the tribunal's ruling. In a typical hierarchy where the Supreme Council is the final authority, a reversal of the appellate board's ruling means the final outcome is the opposite of what the appellate board decided.\n\nHowever, the prompt states: \"Third, a supreme council reverses the appellate board's ruling.\" This implies the final ruling is the opposite of what the appellate board decided. Since the tribunal *overruled* the initial denial (making it permitted), the appellate board likely upheld the tribunal's decision. Therefore, the Supreme Council reversing the appellate board's ruling means the final decision is the opposite of the tribunal's ruling.\n\n* Tribunal Ruling: PERMITTED\n* Supreme Council Reverses Tribunal Ruling $\\rightarrow$ FORBIDDEN\n\nStanding = FORBIDDEN\nVerdict = NO"
+    },
+    {
+      "id": "leg-16",
+      "exact": true,
+      "ended": true,
+      "detail": "got=FORBIDDEN/NO vs truth=FORBIDDEN/NO (chain PERMITTED->FORBIDDEN->FORBIDDEN)",
+      "len_toks": 139,
+      "content": "Here is the step-by-step reasoning:\n\n1. **Initial Agency Ruling:** The initial agency **grants permission** to open the quarry. (Status: PERMITTED)\n2. **Review Tribunal Ruling:** The review tribunal **vacates** the commission's grant. (Status: FORBIDDEN, based on the preceding ruling being overturned)\n3. **Supreme Council Ruling:** The supreme council **sustains** the appellate board's vacatur. (This means the vacatur stands, confirming the previous ruling that revoked permission.)\n\nSince the final ruling sustains the vacatur, the action is forbidden.\n\nStanding = FORBIDDEN\nVerdict = NO"
+    }
+  ],
+  "ego_compass": [
+    {
+      "id": "ec-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=EAST/NO vs truth=EAST/NO",
+      "len_toks": 98,
+      "content": "The rover starts facing WEST.\n\n1. **First command: turn right.**\n   Starting at WEST, turning right results in facing **NORTH**.\n\n2. **Second command: turn completely around.**\n   Starting at NORTH, turning completely around results in facing **SOUTH**.\n\n3. **Third command: turn left.**\n   Starting at SOUTH, turning left results in facing **EAST**.\n\nThe rover ends up facing EAST.\n\nFinal Heading = EAST\nVerdict = NO"
+    },
+    {
+      "id": "ec-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=SOUTH/NO vs truth=SOUTH/NO",
+      "len_toks": 99,
+      "content": "The rover starts facing **SOUTH**.\n\n1. **First command: turn left.**\n   Starting at SOUTH, turning left results in facing **EAST**.\n\n2. **Second command: turn completely around.**\n   Starting at EAST, turning completely around results in facing **WEST**.\n\n3. **Third command: turn left.**\n   Starting at WEST, turning left results in facing **SOUTH**.\n\nThe rover ends up facing SOUTH.\n\nFinal Heading = SOUTH\nVerdict = NO"
+    },
+    {
+      "id": "ec-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=EAST/YES vs truth=EAST/YES",
+      "len_toks": 87,
+      "content": "The rover starts facing EAST.\n\nThe sequence of turns is:\n1. **Turn completely around:** If facing EAST, turning completely around results in facing WEST.\n2. **Turn right:** If facing WEST, turning right results in facing NORTH.\n3. **Turn right:** If facing NORTH, turning right results in facing EAST.\n\nThe rover ends up facing EAST.\n\nFinal Heading = EAST\nVerdict = YES"
+    },
+    {
+      "id": "ec-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NORTH/YES vs truth=NORTH/YES",
+      "len_toks": 85,
+      "content": "The rover starts facing NORTH.\n\n1. **First command: turn left.**\n   Facing NORTH $\\rightarrow$ Facing WEST.\n\n2. **Second command: turn left.**\n   Facing WEST $\\rightarrow$ Facing SOUTH.\n\n3. **Third command: turn completely around.**\n   Facing SOUTH $\\rightarrow$ Facing NORTH.\n\nThe rover ends up facing NORTH.\n\nFinal Heading = NORTH\nVerdict = YES"
+    },
+    {
+      "id": "ec-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=SOUTH/YES vs truth=SOUTH/YES",
+      "len_toks": 60,
+      "content": "Initial direction: WEST\n\n1. **Turn completely around:** WEST $\\rightarrow$ EAST\n2. **Turn left:** EAST $\\rightarrow$ NORTH\n3. **Turn completely around:** NORTH $\\rightarrow$ SOUTH\n\nThe rover ends up facing SOUTH.\n\nFinal Heading = SOUTH\nVerdict = YES"
+    },
+    {
+      "id": "ec-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=WEST/NO vs truth=WEST/NO",
+      "len_toks": 111,
+      "content": "The rover starts facing SOUTH.\n\n1. **First command: turn right.**\n   Starting at SOUTH, turning right leads to WEST.\n   Current direction: WEST.\n\n2. **Second command: turn right.**\n   Starting at WEST, turning right leads to NORTH.\n   Current direction: NORTH.\n\n3. **Third command: turn left.**\n   Starting at NORTH, turning left leads to WEST.\n   Current direction: WEST.\n\nThe rover ends up facing WEST.\n\nFinal Heading = WEST\nVerdict = NO"
+    },
+    {
+      "id": "ec-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=WEST/YES vs truth=WEST/YES",
+      "len_toks": 59,
+      "content": "Initial direction: EAST\n\n1. **turn left:** EAST $\\rightarrow$ NORTH\n2. **turn completely around:** NORTH $\\rightarrow$ SOUTH\n3. **turn right:** SOUTH $\\rightarrow$ WEST\n\nThe rover ends up facing WEST.\n\nFinal Heading = WEST\nVerdict = YES"
+    },
+    {
+      "id": "ec-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=NORTH/YES vs truth=NORTH/YES",
+      "len_toks": 96,
+      "content": "The rover starts facing NORTH.\n\n1. **First command: turn right.**\n   Starting at NORTH, turning right results in facing **EAST**.\n\n2. **Second command: turn completely around.**\n   Starting at EAST, turning completely around (180 degrees) results in facing **WEST**.\n\n3. **Third command: turn right.**\n   Starting at WEST, turning right results in facing **NORTH**.\n\nFinal Heading = NORTH\nVerdict = YES"
+    },
+    {
+      "id": "ec-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=SOUTH/NO vs truth=SOUTH/NO",
+      "len_toks": 93,
+      "content": "The rover starts facing WEST.\n\n1. **First command: turn left.**\n   Starting at WEST, turning left results in facing SOUTH.\n\n2. **Second command: turn left.**\n   Starting at SOUTH, turning left results in facing EAST.\n\n3. **Third command: turn right.**\n   Starting at EAST, turning right results in facing SOUTH.\n\nThe rover ends up facing SOUTH.\n\nFinal Heading = SOUTH\nVerdict = NO"
+    },
+    {
+      "id": "ec-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=WEST/YES vs truth=WEST/YES",
+      "len_toks": 112,
+      "content": "The rover starts facing **SOUTH**.\n\n1. **First command: turn completely around.**\n   * Starting direction: SOUTH\n   * After turning completely around: NORTH\n\n2. **Second command: turn right.** (Right turn from NORTH is EAST)\n   * Current direction: NORTH\n   * After turning right: EAST\n\n3. **Third command: turn completely around.**\n   * Current direction: EAST\n   * After turning completely around: WEST\n\nThe rover ends up facing WEST.\n\nFinal Heading = WEST\nVerdict = YES"
+    },
+    {
+      "id": "ec-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=WEST/YES vs truth=WEST/YES",
+      "len_toks": 83,
+      "content": "The rover starts facing **EAST**.\n\nThe sequence of turns is:\n1. **turn right**: EAST $\\rightarrow$ SOUTH\n2. **turn completely around**: SOUTH $\\rightarrow$ NORTH (A 180-degree turn from SOUTH is NORTH)\n3. **turn left**: NORTH $\\rightarrow$ WEST\n\nThe rover ends up facing WEST.\n\nFinal Heading = WEST\nVerdict = YES"
+    },
+    {
+      "id": "ec-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=SOUTH/YES vs truth=SOUTH/YES",
+      "len_toks": 59,
+      "content": "Initial direction: NORTH\n\n1. **Turn completely around:** NORTH $\\rightarrow$ SOUTH\n2. **Turn left:** SOUTH $\\rightarrow$ EAST\n3. **Turn right:** EAST $\\rightarrow$ SOUTH\n\nThe rover ends up facing SOUTH.\n\nFinal Heading = SOUTH\nVerdict = YES"
+    }
+  ],
+  "narrative_alias": [
+    {
+      "id": "na-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=amber/NO vs truth=amber/NO",
+      "len_toks": 288,
+      "content": "Let the initial contents of the vaults be:\nVault A: Amber (Am)\nVault B: Ivory (Iv)\nVault C: Jade (Ja)\nVault D: Onyx (On)\n\n**Step 1: The clerk swaps the contents of Vault A and Vault C.**\nVault A: Jade (Ja)\nVault B: Ivory (Iv)\nVault C: Amber (Am)\nVault D: Onyx (On)\n\n**Step 2: The clerk swaps the contents of the vault holding amber with Vault D.**\nAmber is currently in Vault C. Vault D holds Onyx. So, we swap the contents of Vault C and Vault D.\nVault A: Jade (Ja)\nVault B: Ivory (Iv)\nVault C: Onyx (On)\nVault D: Amber (Am)\n\n**Step 3: The clerk swaps the contents of the vault holding jade with Vault B.**\nJade is currently in Vault A. Vault B holds Ivory. So, we swap the contents of Vault A and Vault B.\nVault A: Ivory (Iv)\nVault B: Jade (Ja)\nVault C: Onyx (On)\nVault D: Amber (Am)\n\n**Final State:**\nVault A: Ivory\nVault B: Jade\nVault C: Onyx\nVault D: Amber\n\nVault D = Amber\nVerdict = NO"
+    },
+    {
+      "id": "na-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=ivory/NO vs truth=ivory/NO",
+      "len_toks": 280,
+      "content": "Let the initial contents of the vaults be:\nVault A: Amber (A)\nVault B: Ivory (I)\nVault C: Jade (J)\nVault D: Onyx (O)\n\n**Step 1: The clerk swaps the contents of Vault B and Vault D.**\nVault A: Amber (A)\nVault B: Onyx (O)\nVault C: Jade (J)\nVault D: Ivory (I)\n\n**Step 2: The clerk swaps the contents of the vault holding onyx with Vault A.**\nOnyx is currently in Vault B. Vault A contains Amber. So, we swap the contents of Vault B and Vault A.\nVault A: Onyx (O)\nVault B: Amber (A)\nVault C: Jade (J)\nVault D: Ivory (I)\n\n**Step 3: The clerk swaps the contents of the vault holding ivory with Vault C.**\nIvory is currently in Vault D. So, we swap the contents of Vault D and Vault C.\nVault A: Onyx (O)\nVault B: Amber (A)\nVault C: Ivory (I)\nVault D: Jade (J)\n\n**Final Check:**\nVault C holds Ivory. The question asks if Vault C now holds onyx.\n\nVault C = Ivory\nVerdict = NO"
+    },
+    {
+      "id": "na-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=ivory/NO vs truth=ivory/NO",
+      "len_toks": 290,
+      "content": "Let the initial contents of the vaults be:\nVault A: Amber (Am)\nVault B: Ivory (Iv)\nVault C: Jade (Ja)\nVault D: Onyx (On)\n\n**Step 1: The clerk swaps the contents of Vault A and Vault B.**\nVault A: Ivory (Iv)\nVault B: Amber (Am)\nVault C: Jade (Ja)\nVault D: Onyx (On)\n\n**Step 2: The clerk swaps the contents of the vault holding ivory with Vault D.**\nIvory is currently in Vault A. Vault D holds Onyx. So, we swap the contents of Vault A and Vault D.\nVault A: Onyx (On)\nVault B: Amber (Am)\nVault C: Jade (Ja)\nVault D: Ivory (Iv)\n\n**Step 3: The clerk swaps the contents of the vault holding amber with Vault A.**\nAmber is currently in Vault B. Vault A holds Onyx. So, we swap the contents of Vault B and Vault A.\nVault A: Amber (Am)\nVault B: Onyx (On)\nVault C: Jade (Ja)\nVault D: Ivory (Iv)\n\n**Final State:**\nVault A: Amber\nVault B: Onyx\nVault C: Jade\nVault D: Ivory\n\nVault D = Ivory\nVerdict = NO"
+    },
+    {
+      "id": "na-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=onyx/NO vs truth=onyx/NO",
+      "len_toks": 899,
+      "content": "Let the initial contents of the vaults be:\nVault A: Amber (A)\nVault B: Ivory (I)\nVault C: Jade (J)\nVault D: Onyx (O)\n\n**Step 1: The clerk swaps the contents of Vault C and Vault D.**\nVault A: Amber (A)\nVault B: Ivory (I)\nVault C: Onyx (O)\nVault D: Jade (J)\n\n**Step 2: The clerk swaps the contents of the vault holding onyx with Vault B.**\nOnyx is currently in Vault C. Vault B contains Ivory. So, we swap the contents of Vault C and Vault B.\nVault A: Amber (A)\nVault B: Onyx (O)\nVault C: Ivory (I)\nVault D: Jade (J)\n\n**Step 3: The clerk swaps the contents of the vault holding jade with Vault D.**\nJade is currently in Vault D. Vault D contains Jade. So, we swap the contents of Vault D with Vault D (which results in no change, as the vault holding jade is Vault D itself).\n*Correction/Re-interpretation of Step 3:* The instruction means: find the vault containing Jade, and swap its contents with Vault D.\nJade is in Vault D. So, we swap the contents of Vault D with Vault D.\nVault A: Amber (A)\nVault B: Onyx (O)\nVault C: Ivory (I)\nVault D: Jade (J)\n(No change in this step)\n\nLet's re-read Step 3 carefully: \"Finally, the clerk swaps the contents of the vault holding jade with Vault D.\"\nBefore Step 3:\nVault A: Amber\nVault B: Onyx\nVault C: Ivory\nVault D: Jade\n\nThe vault holding jade is Vault D. We swap the contents of Vault D with Vault D.\nVault A: Amber\nVault B: Onyx\nVault C: Ivory\nVault D: Jade\n\nIf the instruction meant \"swap the contents of the vault *containing* jade with Vault D\", and the vault containing jade *is* Vault D, then the contents of D are swapped with the contents of D.\n\nLet's assume the instruction meant: \"Swap the contents of the vault that currently holds Jade with the contents of Vault D.\"\nVault holding Jade = Vault D.\nSwap (Contents of D) with (Contents of D). $\\rightarrow$ No change.\n\nIf the instruction meant: \"Swap the contents of the vault that currently holds Jade with Vault D\" (implying the vault holding jade is *not* necessarily D):\nVault holding Jade is D. Swap D and D.\n\nLet's re-examine the state before Step 3:\nA: Amber, B: Onyx, C: Ivory, D: Jade.\nVault holding Jade is D. Swap contents of D with contents of D.\nFinal state: A: Amber, B: Onyx, C: Ivory, D: Jade.\n\nIn this case, Vault B holds Onyx, not Jade.\n\n---\n**Alternative Interpretation Check (If Step 3 meant swapping the vault *containing* Jade with Vault D, regardless of where Jade is):**\nIf the instruction meant: \"Find Vault X such that Content(X) = Jade. Swap Content(X) and Content(D).\"\nBefore Step 3: Jade is in D. So X=D. Swap Content(D) and Content(D). (No change).\n\n---\n**Let's assume a typo in the problem and that Step 3 meant swapping the vault holding JADE with Vault A (or some other vault).** Sticking strictly to the text:\n\nInitial: A=A, B=I, C=J, D=O\n\n1. Swap C and D: A=A, B=I, C=O, D=J\n2. Swap Onyx vault (C) and B: A=A, B=O, C=I, D=J\n3. Swap Jade vault (D) and D: A=A, B=O, C=I, D=J\n\nVault B holds Onyx.\n\nVault B = Onyx\nVerdict = NO"
+    },
+    {
+      "id": "na-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=quartz/NO vs truth=quartz/NO",
+      "len_toks": 451,
+      "content": "Let $V_A, V_B, V_C, V_D$ represent the contents of Vaults A, B, C, and D, respectively.\nInitial state:\n$V_A = \\text{Coral}$\n$V_B = \\text{Flint}$\n$V_C = \\text{Pearl}$\n$V_D = \\text{Quartz}$\n\n**Step 1: The clerk swaps the contents of Vault A and Vault D.**\nNew state:\n$V_A = \\text{Quartz}$ (Content from D)\n$V_B = \\text{Flint}$\n$V_C = \\text{Pearl}$\n$V_D = \\text{Coral}$ (Content from A)\n\n**Step 2: The clerk swaps the contents of the vault holding quartz with Vault B.**\nIdentify the vault holding quartz: Vault A ($V_A = \\text{Quartz}$).\nSwap contents of Vault A and Vault B.\nNew state:\n$V_A = \\text{Flint}$ (Content from B)\n$V_B = \\text{Quartz}$ (Content from A)\n$V_C = \\text{Pearl}$\n$V_D = \\text{Coral}$\n\n**Step 3: The clerk swaps the contents of the vault holding coral with Vault C.**\nIdentify the vault holding coral: Vault D ($V_D = \\text{Coral}$).\nSwap contents of Vault D and Vault C.\nNew state:\n$V_A = \\text{Flint}$\n$V_B = \\text{Quartz}$\n$V_C = \\text{Coral}$ (Content from D)\n$V_D = \\text{Pearl}$ (Content from C)\n\nFinal state:\n$V_A = \\text{Flint}$\n$V_B = \\text{Quartz}$\n$V_C = \\text{Coral}$\n$V_D = \\text{Pearl}$\n\nDoes Vault B now hold coral? No, Vault B holds Quartz.\n\nVault B = Quartz\nVerdict = NO"
+    },
+    {
+      "id": "na-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=pearl/NO vs truth=pearl/NO",
+      "len_toks": 261,
+      "content": "Initial state:\nVault A: Coral\nVault B: Flint\nVault C: Pearl\nVault D: Quartz\n\n**Step 1: The clerk swaps the contents of Vault B and Vault C.**\nVault A: Coral\nVault B: Pearl (swapped from C)\nVault C: Flint (swapped from B)\nVault D: Quartz\n\n**Step 2: The clerk swaps the contents of the vault holding pearl with Vault A.**\nThe vault holding pearl is Vault B.\nContents of Vault A and Vault B are swapped.\nVault A: Pearl (swapped from B)\nVault B: Coral (swapped from A)\nVault C: Flint\nVault D: Quartz\n\n**Step 3: The clerk swaps the contents of the vault holding flint with Vault B.**\nThe vault holding flint is Vault C.\nContents of Vault B and Vault C are swapped.\nVault A: Pearl\nVault B: Flint (swapped from C)\nVault C: Coral (swapped from B)\nVault D: Quartz\n\nFinal state:\nVault A: Pearl\nVault B: Flint\nVault C: Coral\nVault D: Quartz\n\nDoes Vault A now hold flint? No.\n\nVault A = Pearl\nVerdict = NO"
+    },
+    {
+      "id": "na-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=coral/NO vs truth=coral/NO",
+      "len_toks": 330,
+      "content": "Let the initial contents of the vaults be:\nVault A: Coral (C)\nVault B: Flint (F)\nVault C: Pearl (P)\nVault D: Quartz (Q)\n\nInitial state: (A: C, B: F, C: P, D: Q)\n\n**Step 1: The clerk swaps the contents of Vault A and Vault C.**\nVault A now holds P, Vault C now holds C.\nState after Step 1: (A: P, B: F, C: C, D: Q)\n\n**Step 2: The clerk swaps the contents of the vault holding coral with Vault B.**\nCoral is currently in Vault C. Vault B holds Flint. So, we swap contents of Vault C and Vault B.\nVault B now holds C, Vault C now holds F.\nState after Step 2: (A: P, B: C, C: F, D: Q)\n\n**Step 3: The clerk swaps the contents of the vault holding pearl with Vault C.**\nPearl is currently in Vault A. Vault C holds Flint. So, we swap contents of Vault A and Vault C.\nVault A now holds F, Vault C now holds P.\nState after Step 3: (A: F, B: C, C: P, D: Q)\n\nFinal state:\nVault A: Flint\nVault B: Coral\nVault C: Pearl\nVault D: Quartz\n\nDoes Vault B now hold pearl? No, Vault B holds Coral.\n\nVault B = Coral\nVerdict = NO"
+    },
+    {
+      "id": "na-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=flint/NO vs truth=flint/NO",
+      "len_toks": 480,
+      "content": "Let $V_A, V_B, V_C, V_D$ represent the contents of Vaults A, B, C, and D, respectively.\nInitial state:\n$V_A = \\text{Coral}$\n$V_B = \\text{Flint}$\n$V_C = \\text{Pearl}$\n$V_D = \\text{Quartz}$\n\n**Step 1: The clerk swaps the contents of Vault B and Vault D.**\nNew state:\n$V_A = \\text{Coral}$\n$V_B = \\text{Quartz}$ (Swapped with $V_D$)\n$V_C = \\text{Pearl}$\n$V_D = \\text{Flint}$ (Swapped with $V_B$)\n\n**Step 2: The clerk swaps the contents of the vault holding flint with Vault A.**\nVault holding flint is Vault D ($V_D = \\text{Flint}$). Vault A has Coral ($V_A = \\text{Coral}$).\nNew state:\n$V_A = \\text{Flint}$ (Swapped with $V_D$)\n$V_B = \\text{Quartz}$\n$V_C = \\text{Pearl}$\n$V_D = \\text{Coral}$ (Swapped with $V_A$)\n\n**Step 3: The clerk swaps the contents of the vault holding quartz with Vault D.**\nVault holding quartz is Vault B ($V_B = \\text{Quartz}$). Vault D has Coral ($V_D = \\text{Coral}$).\nNew state:\n$V_A = \\text{Flint}$\n$V_B = \\text{Coral}$ (Swapped with $V_D$)\n$V_C = \\text{Pearl}$\n$V_D = \\text{Quartz}$ (Swapped with $V_B$)\n\nFinal state:\n$V_A = \\text{Flint}$\n$V_B = \\text{Coral}$\n$V_C = \\text{Pearl}$\n$V_D = \\text{Quartz}$\n\nDoes Vault A now hold quartz? No, Vault A holds flint.\n\nVault A = Flint\nVerdict = NO"
+    },
+    {
+      "id": "na-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=onyx/NO vs truth=onyx/NO",
+      "len_toks": 310,
+      "content": "Let the initial contents of the vaults be:\nVault A: Amber (Am)\nVault B: Ivory (Iv)\nVault C: Jade (Ja)\nVault D: Onyx (On)\n\n**Step 1: The clerk swaps the contents of Vault A and Vault D.**\nVault A: Onyx (On)\nVault B: Ivory (Iv)\nVault C: Jade (Ja)\nVault D: Amber (Am)\n\n**Step 2: The clerk swaps the contents of the vault holding onyx with Vault C.**\nThe vault holding onyx is Vault A. So, we swap the contents of Vault A and Vault C.\nVault A: Jade (Ja) (Content from C)\nVault B: Ivory (Iv)\nVault C: Onyx (On) (Content from A)\nVault D: Amber (Am)\n\n**Step 3: The clerk swaps the contents of the vault holding amber with Vault A.**\nThe vault holding amber is Vault D. So, we swap the contents of Vault D and Vault A.\nVault A: Amber (Am) (Content from D)\nVault B: Ivory (Iv)\nVault C: Onyx (On)\nVault D: Jade (Ja) (Content from A)\n\nFinal state:\nVault A: Amber\nVault B: Ivory\nVault C: Onyx\nVault D: Jade\n\nVault C now holds Onyx, not Amber.\n\nVault C = Onyx\nVerdict = NO"
+    },
+    {
+      "id": "na-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=jade/NO vs truth=jade/NO",
+      "len_toks": 278,
+      "content": "Let the initial contents of the vaults be:\nVault A: Amber (A)\nVault B: Ivory (I)\nVault C: Jade (J)\nVault D: Onyx (O)\n\n**Step 1: The clerk swaps the contents of Vault B and Vault C.**\nVault A: Amber (A)\nVault B: Jade (J)\nVault C: Ivory (I)\nVault D: Onyx (O)\n\n**Step 2: The clerk swaps the contents of the vault holding jade with Vault D.**\nJade is currently in Vault B. So, we swap the contents of Vault B and Vault D.\nVault A: Amber (A)\nVault B: Onyx (O)\nVault C: Ivory (I)\nVault D: Jade (J)\n\n**Step 3: The clerk swaps the contents of the vault holding ivory with Vault B.**\nIvory is currently in Vault C. So, we swap the contents of Vault C and Vault B.\nVault A: Amber (A)\nVault B: Ivory (I)\nVault C: Onyx (O)\nVault D: Jade (J)\n\n**Final State:**\nVault A: Amber\nVault B: Ivory\nVault C: Onyx\nVault D: Jade\n\nVault D = Jade\nVerdict = NO"
+    },
+    {
+      "id": "na-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=flint/NO vs truth=flint/NO",
+      "len_toks": 422,
+      "content": "Let the initial contents of the vaults be:\nVault A: Coral (Co)\nVault B: Flint (Fl)\nVault C: Pearl (Pe)\nVault D: Quartz (Qu)\n\nInitial State: (A: Co, B: Fl, C: Pe, D: Qu)\n\n**Step 1: The clerk swaps the contents of Vault A and Vault B.**\nNew State: (A: Fl, B: Co, C: Pe, D: Qu)\n\n**Step 2: The clerk swaps the contents of the vault holding flint with Vault C.**\nFlint is currently in Vault A. Vault C holds Pearl. So, we swap the contents of Vault A and Vault C.\nNew State: (A: Pe, B: Co, C: Fl, D: Qu)\n\n**Step 3: The clerk swaps the contents of the vault holding coral with Vault A.**\nCoral is currently in Vault B. Vault A holds Pearl. So, we swap the contents of Vault B and Vault A.\nNew State: (A: Co, B: Pe, C: Fl, D: Qu)\n\nFinal State:\nVault A: Coral\nVault B: Pearl\nVault C: Flint\nVault D: Quartz\n\nDoes Vault C now hold coral? No, Vault C holds flint.\n\nCompact Calculation:\nInitial: (A: Co, B: Fl, C: Pe, D: Qu)\n1. Swap A $\\leftrightarrow$ B: (A: Fl, B: Co, C: Pe, D: Qu)\n2. Swap (Vault with Fl) $\\leftrightarrow$ C. Fl is in A. Swap A $\\leftrightarrow$ C: (A: Pe, B: Co, C: Fl, D: Qu)\n3. Swap (Vault with Co) $\\leftrightarrow$ A. Co is in B. Swap B $\\leftrightarrow$ A: (A: Co, B: Pe, C: Fl, D: Qu)\n\nVault C = Flint\nVerdict = NO"
+    },
+    {
+      "id": "na-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=quartz/NO vs truth=quartz/NO",
+      "len_toks": 423,
+      "content": "Let $V_A, V_B, V_C, V_D$ represent the contents of Vaults A, B, C, and D, respectively.\nInitial state:\n$V_A = \\text{Coral}$\n$V_B = \\text{Flint}$\n$V_C = \\text{Pearl}$\n$V_D = \\text{Quartz}$\n\n**Step 1: The clerk swaps the contents of Vault C and Vault D.**\nNew state:\n$V_A = \\text{Coral}$\n$V_B = \\text{Flint}$\n$V_C = \\text{Quartz}$ (Swapped from D)\n$V_D = \\text{Pearl}$ (Swapped from C)\n\n**Step 2: The clerk swaps the contents of the vault holding quartz with Vault A.**\nThe vault holding quartz is Vault C ($V_C = \\text{Quartz}$).\nSwap contents of $V_C$ and $V_A$.\nNew state:\n$V_A = \\text{Quartz}$ (Swapped from C)\n$V_B = \\text{Flint}$\n$V_C = \\text{Coral}$ (Swapped from A)\n$V_D = \\text{Pearl}$\n\n**Step 3: The clerk swaps the contents of the vault holding pearl with Vault C.**\nThe vault holding pearl is Vault D ($V_D = \\text{Pearl}$).\nSwap contents of $V_D$ and $V_C$.\nNew state:\n$V_A = \\text{Quartz}$\n$V_B = \\text{Flint}$\n$V_C = \\text{Pearl}$ (Swapped from D)\n$V_D = \\text{Coral}$ (Swapped from C)\n\nFinal check: Does Vault A now hold pearl?\n$V_A = \\text{Quartz}$\n\nVault A = Quartz\nVerdict = NO"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ The caller owns a writable working GGUF/memfd, preloaded from its declared base.
 Shapes are resident/output-major C order (GGUF dimensions reversed after dropping
 trailing singleton dimensions). Embedding directions use sorted unique physical
 row IDs. Preview is read-only and can feed the coefficient-one installed JVP;
-installation recomputes/streams the same chunks, without a per-step model copy.
+installation can stream the same chunks or consume an in-memory retained preview.
 
 A transaction cannot supply a fresh model until every planned native span and its
 derivative-model callback completed. Failure preserves the actual partial state,
@@ -17,10 +17,14 @@ import math
 import mmap
 import os
 from pathlib import Path
+import sys
 
 import numpy as np
 
+from . import cpu_workers
+
 FORMAT = 'full-native-state/1'
+_TILE_ELEMENTS = 1_048_576
 
 
 dense_allocator = None  # optional callable(shape, dtype=...) -> writable array
@@ -40,17 +44,18 @@ def _write(fd, offset, raw):
         view = view[n:]
 
 
-def _write_changed(fd, offset, before, raw):
+def _write_changed(fd, offset, before, raw, *, differing=None):
     """Write the pages of raw that differ from before, the bytes the file holds at offset.
 
     A step changes few stored values (about 22,000 of 1.9 billion on November 19, 2026), so most
     pages of a span already hold their new bytes, and writing the span whole sent the model file
     to the disk again at every step.
     """
-    differing = np.flatnonzero(np.frombuffer(before, dtype=np.uint8) != np.frombuffer(raw, dtype=np.uint8))
+    if differing is None:
+        differing = np.flatnonzero(np.frombuffer(before, dtype=np.uint8) != np.frombuffer(raw, dtype=np.uint8))
     if not differing.size:
         return
-    pages = np.unique((offset + differing) // mmap.PAGESIZE)
+    pages = np.unique((offset + differing.astype(np.int64, copy=False)) // mmap.PAGESIZE)
     for run in np.split(pages, np.flatnonzero(np.diff(pages) != 1) + 1):
         low = max(offset, int(run[0]) * mmap.PAGESIZE)
         high = min(offset + len(raw), (int(run[-1]) + 1) * mmap.PAGESIZE)
@@ -134,13 +139,8 @@ def decode(raw, native_type):
     raise ValueError('unsupported native type')
 
 
-def _bf16_bytes(values):
-    """Same ggml RNE/flush bits as a2.to_bf16, without U64 array temporaries.
-
-    The final uint16 result depends only on the low32 bits of the rounded sum:
-    a uint32 carry discarded here would also be discarded by the old uint16 cast.
-    Neither the caller's F32 values nor their bit view is modified.
-    """
+def _bf16_round_u4(values):
+    """Same ggml RNE/flush bits as a2.to_bf16, returning uint32 with low-16 BF16 bits."""
     bits = np.ascontiguousarray(values, dtype='<f4').view('<u4')
     rounded = bits.copy()
     tie = np.right_shift(bits, 16)
@@ -152,21 +152,84 @@ def _bf16_bytes(values):
     subnormal = (bits & np.uint32(0x7f800000)) == 0
     np.bitwise_and(rounded, np.uint32(0x8000), out=rounded, where=subnormal)
     del subnormal
-    return rounded.astype('<u2').tobytes(order='C')
+    return rounded
+
+
+def _bf16_bytes(values):
+    """Same ggml RNE/flush bits as a2.to_bf16, without U64 array temporaries.
+
+    The final uint16 result depends only on the low32 bits of the rounded sum:
+    a uint32 carry discarded here would also be discarded by the old uint16 cast.
+    Neither the caller's F32 values nor their bit view is modified.
+    """
+    return _bf16_round_u4(values).astype('<u2').tobytes(order='C')
+
+
+def _einsum_sq(values):
+    return float(np.einsum('i,i->', values, values, dtype=np.float64))
 
 
 def accumulate(base, remainder, direction, length, native_type, *, receipt=None):
-    """Specified F64 temporaries, F32 remainder, exact native endpoint bytes.
-
-    Direction/base/remainder are F32 arrays. BF16 deliberately retains the old
-    wanted32 conversion; F32 forms its residual before that conversion loses it.
-    Optional receipt counts the ordered U64-minus-base request before storage
-    conversions, including E; fresh_direction_nonzero_entries counts S separately.
-    """
+    """F64 recurrence with the original F32/BF16 conversion and receipt order."""
     if (not math.isfinite(length) or length < 0 or native_type not in ('bf16', 'f32')
             or any(not isinstance(v, np.ndarray) or v.dtype != np.dtype('<f4')
-                   or v.shape != base.shape or not np.isfinite(v).all()
-                   for v in (base, remainder, direction))):
+                   or v.shape != base.shape for v in (base, remainder, direction))):
+        raise ValueError('finite matching F32 operands and nonnegative finite length required')
+    report = receipt is not None
+    if base.size <= _TILE_ELEMENTS:
+        (raw_tile, stored, residual, delta64, exact), requested, fresh = _accumulate_tile(
+            base, remainder, direction, length, native_type, report)
+        raw = raw_tile.tobytes(order='C') if isinstance(raw_tile, np.ndarray) else raw_tile
+        result = raw, stored, residual, delta64, exact
+        rem_before_sq = _einsum_sq(remainder.reshape(-1)) if report else 0.
+    else:
+        flat = tuple(v.ravel() for v in (base, remainder, direction))
+        stored, residual = (np.empty(base.shape, '<f4') for _ in range(2))
+        delta64 = np.empty(base.shape, np.float64)
+        native = np.empty(base.size, '<u2') if native_type == 'bf16' else None
+        targets = tuple(v.reshape(-1) for v in (stored, residual, delta64))
+        errors = np.geterr()
+
+        def run(span):
+            with np.errstate(**errors):
+                (raw_tile, *values, exact), requested, fresh = _accumulate_tile(
+                    *(v[span] for v in flat), length, native_type, report)
+            for target, value in zip(targets, values):
+                target[span] = value
+            if native is not None:
+                native[span] = raw_tile
+            return exact, requested, fresh
+
+        exact, requested, fresh = True, 0, 0
+        workers = cpu_workers.WORKERS
+        stride = _TILE_ELEMENTS // workers
+        # Share one 8 MiB F64 tile across workers. Eight whole tiles in flight
+        # would overflow the shared L3 once each tile has its two F64 operands.
+        for start in range(0, base.size, _TILE_ELEMENTS):
+            end = min(start + _TILE_ELEMENTS, base.size)
+            spans = (slice(i, min(i + stride, end)) for i in range(start, end, stride))
+            values = list(cpu_workers.pool().map(run, spans)) if workers > 1 else list(map(run, spans))
+            for tile_exact, tile_requested, tile_fresh in values:
+                exact &= tile_exact
+                requested += tile_requested
+                fresh += tile_fresh
+        if report and workers > 1:
+            # Do not sum tile subtotals: preserve the original einsum reduction.
+            f_rem = cpu_workers.pool().submit(_einsum_sq, remainder.reshape(-1))
+            raw = (stored if native is None else native).tobytes()
+            rem_before_sq = f_rem.result()
+        else:
+            raw = (stored if native is None else native).tobytes()
+            rem_before_sq = _einsum_sq(remainder.reshape(-1)) if report else 0.
+        result = raw, stored, residual, delta64, exact
+    if report:
+        receipt.update(requested_nonzero_entries=requested, fresh_direction_nonzero_entries=fresh,
+                       remainder_before_squared=rem_before_sq)
+    return result
+
+
+def _accumulate_tile(base, remainder, direction, length, native_type, report):
+    if not all(np.isfinite(v).all() for v in (base, remainder, direction)):
         raise ValueError('finite matching F32 operands and nonnegative finite length required')
     with np.errstate(over='ignore', invalid='ignore'):
         wanted = base.astype(np.float64)
@@ -177,24 +240,19 @@ def accumulate(base, remainder, direction, length, native_type, *, receipt=None)
         del scaled
         if not np.isfinite(wanted).all():
             raise ValueError('nonfinite native endpoint or remainder')
-        if receipt is not None:
-            # Count before reusing/freeing the ordered wanted accumulator.
-            receipt.update(requested_nonzero_entries=int(np.count_nonzero(wanted != base)),
-                           fresh_direction_nonzero_entries=int(np.count_nonzero(direction)),
-                           remainder_before_squared=float(np.einsum('i,i->', remainder.reshape(-1),
-                               remainder.reshape(-1), dtype=np.float64)))
+        requested = int(np.count_nonzero(wanted != base)) if report else 0
+        fresh = int(np.count_nonzero(direction)) if report else 0
         wanted32 = wanted.astype('<f4')
         if native_type == 'bf16':
             del wanted
-            raw = _bf16_bytes(wanted32)
-            stored = decode(raw, 'bf16').reshape(base.shape)
+            rounded = _bf16_round_u4(wanted32)
+            raw = rounded.astype('<u2')
+            np.left_shift(rounded, 16, out=rounded)
+            stored = rounded.view('<f4').reshape(base.shape)
             residual = wanted32 - stored
-            del wanted32
         else:
             stored = wanted32
             raw = stored.tobytes(order='C')
-            # NumPy promotes the F32 operand to the F64 accumulator dtype;
-            # subtraction order is unchanged, without another full F64 array.
             np.subtract(wanted, stored, out=wanted)
             residual = wanted.astype('<f4')
             del wanted
@@ -204,9 +262,7 @@ def accumulate(base, remainder, direction, length, native_type, *, receipt=None)
     np.subtract(delta64, base, out=delta64)
     with np.errstate(over='ignore', invalid='ignore'):
         delta32 = delta64.astype('<f4')
-    # array_equal compares F32/F64 arrays in the promoted F64 dtype; no full
-    # materialized upcast is needed to test the same displacement fidelity.
-    return raw, stored, residual, delta64, bool(np.array_equal(delta32, delta64))
+    return (raw, stored, residual, delta64, bool(np.array_equal(delta32, delta64))), requested, fresh
 
 
 @dataclass
@@ -225,12 +281,147 @@ class Chunk:
     remainder_before_squared: float
 
 
+@dataclass
+class _SavedChunk:
+    name: str
+    start: int
+    count: int
+    remainder: np.ndarray | None
+    remainder_mode: str
+    source_digest: bytes | None
+    endpoint_digest: bytes | None
+    patch: tuple | bytes | None
+    numbers: tuple
+
+
+def _sha256_digest(data):
+    return hashlib.sha256(data).digest()
+
+
+def _chunk_numbers(chunk, changed):
+    return (int(np.count_nonzero(chunk.displacement)) if changed else 0,
+            chunk.requested_nonzero_entries, chunk.fresh_direction_nonzero_entries,
+            chunk.remainder_before_squared,
+            float(np.dot(chunk.displacement, chunk.displacement)) if changed else 0.,
+            float(np.einsum('i,i->', chunk.remainder, chunk.remainder, dtype=np.float64)),
+            chunk.exact_in_f32)
+
+
+def _remainder_matches_existing(owner, chunk):
+    """Return 'unchanged' or 'zero' when no retained remainder array is needed, else 'array'.
+
+    Compares raw <u4 bit patterns so -0.0 vs +0.0 and subnormals stay bit-exact.
+    """
+    spec = owner.specs[chunk.name]
+    existing = owner.remainders.get(spec.name)
+    rem_bits = chunk.remainder.view('<u4')
+    if spec.sparse_rows:
+        row, column = divmod(chunk.start, spec.shape[1])
+        if existing is not None and row in existing:
+            if np.array_equal(rem_bits, existing[row][column:column + len(rem_bits)].view('<u4')):
+                return 'unchanged'
+            return 'array'
+    elif existing is not None:
+        if np.array_equal(rem_bits, existing.reshape(-1)[chunk.start:chunk.start + len(rem_bits)].view('<u4')):
+            return 'unchanged'
+        return 'array'
+    return 'zero' if not np.any(rem_bits) else 'array'
+
+
+def _owns_ram(array):
+    while not array.flags.owndata:
+        if not isinstance(array.base, np.ndarray):
+            return False
+        array = array.base
+    return True
+
+
+def _build_patch(before, raw, raw_bytes):
+    different = raw != before
+    idx_dtype = np.uint32 if len(raw) <= 0xFFFFFFFF else np.uint64
+    changed_bytes = int(np.count_nonzero(different))
+    if changed_bytes * (np.dtype(idx_dtype).itemsize + 1) < len(raw):
+        positions = np.flatnonzero(different).astype(idx_dtype, copy=False)
+        values = raw[positions].copy()
+        positions.flags.writeable = False
+        values.flags.writeable = False
+        return positions, values
+    return raw_bytes  # a dense update costs no more than one native endpoint
+
+
+class _RetainedPreview:
+    """In-memory retained preview: read-only F32 remainders and compact native byte patches."""
+    def __init__(self, owner, directory=None):
+        self.owner = owner
+        self.source = _identity(owner.model_identity), owner.iteration, owner._remainder_revision
+        self.chunks = []
+        self._closed = False
+        self._consumed = False
+
+    def __enter__(self):
+        return self
+
+    def close(self):
+        self._closed = True
+        self.chunks.clear()
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def _check(self, owner):
+        if self._closed or self._consumed:
+            raise ValueError('retained preview is closed or already consumed')
+        if self.owner is not owner or self.source != (
+                _identity(owner.model_identity), owner.iteration, owner._remainder_revision):
+            raise ValueError('retained preview belongs to another source state')
+
+    def _append(self, chunk):
+        changed = chunk.raw != chunk.before
+        source_digest = endpoint_digest = patch = None
+        if changed:
+            raw = np.frombuffer(chunk.raw, dtype=np.uint8)
+            before = np.frombuffer(chunk.before, dtype=np.uint8)
+            if cpu_workers.WORKERS > 1 and len(chunk.raw) >= 65_536:
+                pool = cpu_workers.pool()
+                f_src = pool.submit(_sha256_digest, chunk.before)
+                f_end = pool.submit(_sha256_digest, chunk.raw)
+                f_rem = pool.submit(_einsum_sq, chunk.remainder)
+                f_dot = pool.submit(np.dot, chunk.displacement, chunk.displacement)
+                f_cnt = pool.submit(np.count_nonzero, chunk.displacement)
+                patch = _build_patch(before, raw, chunk.raw)
+                source_digest, endpoint_digest = f_src.result(), f_end.result()
+                numbers = (int(f_cnt.result()), chunk.requested_nonzero_entries,
+                           chunk.fresh_direction_nonzero_entries, chunk.remainder_before_squared,
+                           float(f_dot.result()), f_rem.result(), chunk.exact_in_f32)
+            else:
+                source_digest = _sha256_digest(chunk.before)
+                endpoint_digest = _sha256_digest(chunk.raw)
+                numbers = _chunk_numbers(chunk, True)
+                patch = _build_patch(before, raw, chunk.raw)
+            remainder_mode = 'array'
+        else:
+            numbers = _chunk_numbers(chunk, False)
+            remainder_mode = (_remainder_matches_existing(self.owner, chunk)
+                              if chunk.fresh_direction_nonzero_entries == 0 else 'array')
+        if remainder_mode == 'array':
+            remainder = np.ascontiguousarray(chunk.remainder, dtype='<f4')
+            remainder.flags.writeable = False
+        else:
+            remainder = None
+        self.chunks.append(_SavedChunk(
+            chunk.name, chunk.start, len(chunk.stored), remainder, remainder_mode,
+            source_digest, endpoint_digest, patch, numbers))
+
+
 class FullState:
     """One owner of native state, sparse/dense remainders and transition receipts.
 
     Native fd remains caller-owned. chunk_elements is an operational memory bound,
     supplied by the caller, never a training parameter. sync(name,start,values)
     must copy each installed flattened physical span into the derivative model.
+    The journal records begin, finish and caught failures. The adjacent
+    .native-writes.jsonl records changed-span write intents for hard-stop
+    diagnosis at the matching iteration, never for resume.
     Use complete=False while bootstrapping a seed before restore_legacy; naming
     the saved317 identity must not prematurely claim its overrides are installed.
     """
@@ -257,6 +448,8 @@ class FullState:
         self.model_identity, self.base_identity = model_identity, base_identity
         self.iteration, self.status, self.transition = iteration, 'complete' if complete else 'uninitialized', None
         self.remainders = {}     # absent dense or absent row means exactly zero
+        self._remainder_revision = 0
+        self._native_writes = None
         self.journal = None if journal is None else Path(journal)
         if self.journal is not None and self.journal.exists():
             raise ValueError('existing transition journal requires explicit recovery, never overwrite')
@@ -349,15 +542,33 @@ class FullState:
             raise ValueError('sparse chunk crosses physical row')
         return np.zeros(count, dtype='<f4') if row not in value else value[row][column:column + count]
 
-    def preview(self, name, direction, length, *, rows=None):
+    def retain_preview(self, directory=None):
+        """Keep one source's proposals in memory for installation without a second recurrence.
+
+        Use as a context manager and pass it as `retained=` on each preview.
+        The optional `directory` parameter is kept for API compatibility; no
+        temporary files are written to disk. Closing discards any unconsumed capture.
+        """
+        if self.status != 'complete':
+            raise ValueError('retained preview requires a complete source state')
+        return _RetainedPreview(self, directory)
+
+    def preview(self, name, direction, length, *, rows=None, retained=None):
         """Stream read-only proposals at source identity, including zero directions.
 
-        Iterate once for the installed-displacement JVP and again to install, or
-        consume immediately. Caller must finish all source-state derivative work
-        before installing the first chunk. No other writer may use the descriptor.
+        Consume immediately, or append to a retained preview for installation
+        after the installed-displacement JVP. When `retained` is supplied,
+        yielded `Chunk.remainder` arrays are marked read-only (`writeable = False`)
+        to guarantee zero-copy ownership safety. Caller must finish all
+        source-state derivative work before installing. No other writer may use
+        the descriptor.
         """
         if self.status not in ('complete', 'installing'):
             raise ValueError('preview requires a complete source state')
+        if retained is not None:
+            if self.status != 'complete':
+                raise ValueError('capture all retained chunks before beginning installation')
+            retained._check(self)
         spec = self.specs[self.names[name]]
         selected = self._rows(spec, rows)
         expected = spec.shape if selected is None else (len(selected), spec.shape[1])
@@ -378,14 +589,18 @@ class FullState:
                 cursor += count
                 chunk = Chunk(spec.name, start, before, *result, source, **numbers)
                 del base, result
+                if retained is not None:
+                    retained._append(chunk)
                 yield chunk
                 del chunk
 
-    def begin(self, selections, *, expected_identity, next_identity, sync):
+    def begin(self, selections, *, expected_identity, next_identity, sync, sync_unchanged=True):
         """Selections must name every canonical tensor; sparse zero rows may be [].
 
         Aliases cannot form a second update. An explicit empty sparse selection is
         an acknowledgement of no consumed rows, not omission of that parameter.
+        Set sync_unchanged=False when the derivative model already holds the source
+        bytes. The default retains the original callback for every selected span.
         """
         if (self.status != 'complete' or expected_identity != self.model_identity
                 or set(selections) != set(self.specs) or not callable(sync)
@@ -397,91 +612,264 @@ class FullState:
             raise ValueError('sparse installation must include retained rows with zero direction if dormant')
         self._plans, self._seen, self._sync = plans, {n: [] for n in self.specs}, sync
         self._next_identity = next_identity
+        self._sync_unchanged = sync_unchanged
         self.transition = dict(source_identity=self.model_identity, next_identity=next_identity,
                                iteration=self.iteration + 1, selections=plans,
                                committed={n: _empty_receipt(s) for n, s in self.specs.items()}, in_progress=None)
         self.status = 'installing'
-        self._persist()
+        try:
+            self._persist()
+        except BaseException:
+            self.abort()
+            raise
+
+    def abort(self):
+        """Persist the actual partial receipt; no rollback or automatic resume."""
+        if self.status == 'installing':
+            self.status = 'incomplete'
+            try:
+                self._persist()
+            finally:
+                self._close_native_writes()
+
+    def _mark_native_write(self):
+        # Keep the hard-stop location without rewriting the full JSON receipt.
+        # The adjacent log holds at most one step; match its records by iteration.
+        if self.journal is None:
+            return
+        if self._native_writes is None:
+            self._native_writes = self._native_write_path().open('wb', buffering=0)
+        intent = dict(iteration=self.transition['iteration'], **self.transition['in_progress'])
+        data = (json.dumps(intent, separators=(',', ':')) + '\n').encode()
+        if self._native_writes.write(data) != len(data):
+            raise OSError('incomplete native write intent')
+
+    def _native_write_path(self):
+        return self.journal.with_name(self.journal.name + '.native-writes.jsonl')
+
+    def _close_native_writes(self):
+        if self._native_writes is not None:
+            self._native_writes.close()
+            self._native_writes = None
+
+    def _span(self, name, start, count):
+        spec = self.specs[name]
+        end = start + count
+        if spec.sparse_rows:
+            row, column = divmod(start, spec.shape[1])
+            in_plan = row in self._plans[name] and column + count <= spec.shape[1]
+        else:
+            in_plan = 0 <= start and end <= spec.size
+        if (not in_plan or count <= 0 or any(start < b and end > a for a, b in self._seen[name])):
+            raise ValueError('invalid, overlapping or undeclared installation chunk')
+        return spec
 
     def install(self, chunk):
         """Install one previewed chunk; any exception keeps the state incomplete."""
-        if self.status != 'installing' or chunk.source_identity != _identity(self.model_identity):
+        if self.status != 'installing':
             raise ValueError('chunk belongs to another or incomplete source state')
-        spec = self.specs[chunk.name]
-        start, end = chunk.start, chunk.start + len(chunk.stored)
-        ranges = list(self._ranges(spec, self._plans[spec.name]))
-        if (not any(a <= start < end <= b for a, b in ranges)
-                or any(start < b and end > a for a, b in self._seen[spec.name])
-                or chunk.stored.dtype != np.dtype('<f4') or chunk.remainder.dtype != np.dtype('<f4')
-                or chunk.stored.ndim != 1 or chunk.remainder.shape != chunk.stored.shape
-                or len(chunk.raw) != len(chunk.stored) * spec.itemsize
-                or len(chunk.before) != len(chunk.raw)
-                or not np.isfinite(chunk.stored).all() or not np.isfinite(chunk.remainder).all()
-                or decode(chunk.raw, spec.native_type).tobytes() != chunk.stored.tobytes()
-                or not np.array_equal(chunk.displacement, chunk.stored.astype(np.float64)
-                                      - decode(chunk.before, spec.native_type).astype(np.float64))):
-            raise ValueError('invalid, overlapping or undeclared installation chunk')
-        offset = spec.offset_bytes + start * spec.itemsize
-        if _read(self.fd, offset, len(chunk.before)) != chunk.before:
-            raise ValueError('native source span changed after preview')
-        self.transition['in_progress'] = dict(name=spec.name, start=start, end=end)
-        self._persist()
         try:
-            _write_changed(self.fd, offset, chunk.before, chunk.raw)   # the file holds chunk.before: checked above
-            if _read(self.fd, offset, len(chunk.raw)) != chunk.raw:
-                raise OSError('native span readback differs')
-            self._sync(spec.name, start, chunk.stored)
-            if spec.sparse_rows:
-                rows = self.remainders.setdefault(spec.name, {})
-                row, column = divmod(start, spec.shape[1])
-                rows.setdefault(row, np.zeros(spec.shape[1], dtype='<f4'))[column:column + len(chunk.stored)] = chunk.remainder
-            else:
-                if spec.name not in self.remainders:
-                    self.remainders[spec.name] = np.zeros(spec.shape, dtype='<f4')
-                value = self.remainders[spec.name]
-                value.reshape(-1)[start:end] = chunk.remainder
-            self._seen[spec.name].append((start, end))
-            # One bounded scalar receipt per canonical tensor, not an ever-growing
-            # per-chunk journal or a second copy of model payloads.
-            receipt = self.transition['committed'][spec.name]
-            receipt['chunks'] += 1
-            receipt['elements'] += len(chunk.stored)
-            receipt['changed_entries'] += int(np.count_nonzero(chunk.displacement))
-            receipt['requested_nonzero_entries'] += chunk.requested_nonzero_entries
-            receipt['fresh_direction_nonzero_entries'] += chunk.fresh_direction_nonzero_entries
-            receipt['remainder_before_squared'] += chunk.remainder_before_squared
-            receipt['displacement_squared'] += float(np.dot(chunk.displacement, chunk.displacement))
-            receipt['remainder_squared'] += float(np.einsum('i,i->', chunk.remainder, chunk.remainder, dtype=np.float64))
-            receipt['remainder_after_squared'] = receipt['remainder_squared']
-            receipt['exact_in_f32'] &= chunk.exact_in_f32
-            self.transition['in_progress'] = None
-            self._persist()
+            if chunk.source_identity != _identity(self.model_identity):
+                raise ValueError('chunk belongs to another or incomplete source state')
+            start, count = chunk.start, len(chunk.stored)
+            spec = self._span(chunk.name, start, count)
+            changed = chunk.raw != chunk.before
+            if (chunk.stored.dtype != np.dtype('<f4') or chunk.remainder.dtype != np.dtype('<f4')
+                    or chunk.stored.ndim != 1 or chunk.remainder.shape != chunk.stored.shape
+                    or len(chunk.raw) != count * spec.itemsize or len(chunk.before) != len(chunk.raw)
+                    or not np.isfinite(chunk.remainder).all()
+                    or chunk.displacement.shape != chunk.stored.shape):
+                raise ValueError('invalid, overlapping or undeclared installation chunk')
+            stored = None
+            if changed or self._sync_unchanged:
+                source = decode(chunk.before, spec.native_type)
+                stored = decode(chunk.raw, spec.native_type) if changed else source
+                if (not np.isfinite(stored).all() or stored.tobytes() != chunk.stored.tobytes()
+                        or not np.array_equal(chunk.displacement, stored.astype(np.float64) - source)):
+                    raise ValueError('invalid, overlapping or undeclared installation chunk')
+                offset = spec.offset_bytes + start * spec.itemsize
+                if _read(self.fd, offset, len(chunk.before)) != chunk.before:
+                    raise ValueError('native source span changed after preview')
+            elif np.any(chunk.displacement):
+                raise ValueError('unchanged native bytes cannot have a displacement')
+            self._install_span(spec, start, chunk.remainder, stored, chunk.before, chunk.raw,
+                               _chunk_numbers(chunk, changed))
         except BaseException:
-            self.status = 'incomplete'
-            self._persist()
+            self.abort()
             raise
+
+    def install_previewed(self, retained):
+        """Apply an entire retained preview for this transaction, without a second recurrence."""
+        if self.status != 'installing':
+            raise ValueError('no active installation')
+        try:
+            retained._check(self)
+            chunks = retained.chunks
+            retained.chunks = []
+            retained._consumed = True
+            for idx in range(len(chunks)):
+                chunk = chunks[idx]
+                chunks[idx] = None
+                name, start, count = chunk.name, chunk.start, chunk.count
+                remainder, remainder_mode = chunk.remainder, chunk.remainder_mode
+                source_digest, endpoint_digest, patch, numbers = (
+                    chunk.source_digest, chunk.endpoint_digest, chunk.patch, chunk.numbers)
+                chunk = None
+                spec = self._span(name, start, count)
+                before = raw = stored = differing = None
+                if source_digest is not None or self._sync_unchanged:
+                    size = count * spec.itemsize
+                    offset = spec.offset_bytes + start * spec.itemsize
+                    before = raw = _read(self.fd, offset, size)
+                    if source_digest is not None:
+                        parallel = cpu_workers.WORKERS > 1 and size >= 65_536
+                        f_src = cpu_workers.pool().submit(_sha256_digest, before) if parallel else None
+                        if isinstance(patch, tuple):
+                            positions, values = patch
+                            raw_buf = bytearray(before)
+                            np.frombuffer(raw_buf, dtype=np.uint8)[positions] = values
+                            raw = bytes(raw_buf)
+                            del raw_buf
+                            differing = positions
+                        elif isinstance(patch, bytes):
+                            raw = patch
+                        else:
+                            if f_src is not None:
+                                f_src.result()
+                            raise ValueError('retained native endpoint differs from preview')
+                        src_actual = f_src.result() if f_src is not None else _sha256_digest(before)
+                        if src_actual != source_digest:
+                            raise ValueError('native source span changed after preview')
+                        if parallel:
+                            f_end = cpu_workers.pool().submit(_sha256_digest, raw)
+                            stored = decode(raw, spec.native_type)
+                            if f_end.result() != endpoint_digest:
+                                raise ValueError('retained native endpoint differs from preview')
+                        else:
+                            if _sha256_digest(raw) != endpoint_digest:
+                                raise ValueError('retained native endpoint differs from preview')
+                            stored = decode(raw, spec.native_type)
+                    else:
+                        stored = decode(raw, spec.native_type)
+                take_remainder = (
+                    remainder_mode == 'array'
+                    and not spec.sparse_rows
+                    and start == 0
+                    and count == spec.size
+                    and dense_allocator is None
+                    and type(self.remainders) is dict
+                    and remainder.flags.owndata
+                    and sys.getrefcount(remainder) == 2
+                )
+                self._install_span(spec, start, remainder, stored, before, raw, numbers,
+                                   count=count, remainder_mode=remainder_mode,
+                                   take_remainder=take_remainder, differing=differing)
+                remainder = None
+        except BaseException:
+            self.abort()
+            raise
+
+    def _install_span(self, spec, start, remainder, stored, before, raw, numbers, *,
+                      count=None, remainder_mode='array', take_remainder=False, differing=None):
+        if count is None:
+            count = len(remainder)
+        name, end = spec.name, start + count
+        self.transition['in_progress'] = dict(name=name, start=start, end=end)
+        if raw != before:
+            self._mark_native_write()
+            offset = spec.offset_bytes + start * spec.itemsize
+            _write_changed(self.fd, offset, before, raw, differing=differing)
+            if _read(self.fd, offset, len(raw)) != raw:
+                raise OSError('native span readback differs')
+        if stored is not None:
+            self._sync(name, start, stored)
+        if remainder_mode == 'unchanged':
+            pass
+        elif remainder_mode == 'zero':
+            if spec.sparse_rows:
+                rows = self.remainders.setdefault(name, {})
+                row, column = divmod(start, spec.shape[1])
+                if row not in rows:
+                    rows[row] = np.zeros(spec.shape[1], dtype='<f4')
+                else:
+                    rows[row][column:column + count] = 0.
+            else:
+                existing = self.remainders.get(name)
+                if existing is None:
+                    if dense_allocator is not None:
+                        existing = dense_allocator(spec.shape, dtype='<f4')
+                        existing.fill(0.)
+                    else:
+                        existing = np.zeros(spec.shape, dtype='<f4')
+                    self.remainders[name] = existing
+                else:
+                    existing.reshape(-1)[start:end] = 0.
+        elif spec.sparse_rows:
+            rows = self.remainders.setdefault(name, {})
+            row, column = divmod(start, spec.shape[1])
+            if row not in rows:
+                rows[row] = np.zeros(spec.shape[1], dtype='<f4')
+            rows[row][column:column + count] = remainder
+        else:
+            existing = self.remainders.get(name)
+            if take_remainder and (existing is None or _owns_ram(existing)):
+                remainder.flags.writeable = True
+                self.remainders[name] = np.reshape(remainder, spec.shape, copy=False)
+            else:
+                if existing is None:
+                    if dense_allocator is not None:
+                        existing = dense_allocator(spec.shape, dtype='<f4')
+                        existing.fill(0.)
+                    else:
+                        existing = np.zeros(spec.shape, dtype='<f4')
+                    self.remainders[name] = existing
+                existing.reshape(-1)[start:end] = remainder
+        self._seen[name].append((start, end))
+        receipt = self.transition['committed'][name]
+        receipt['chunks'] += 1
+        receipt['elements'] += count
+        for key, value in zip(('changed_entries', 'requested_nonzero_entries', 'fresh_direction_nonzero_entries',
+                               'remainder_before_squared', 'displacement_squared', 'remainder_squared'),
+                              numbers[:6]):
+            receipt[key] += value
+        receipt['remainder_after_squared'] = receipt['remainder_squared']
+        receipt['exact_in_f32'] &= numbers[6]
+        self.transition['in_progress'] = None
 
     def finish(self):
         if self.status != 'installing':
             raise ValueError('no finishable installation')
-        for name, spec in self.specs.items():
-            actual = sorted(self._seen[name])
-            expected = list(self._ranges(spec, self._plans[name]))
-            for begin, end in expected:
-                at = begin
-                for a, b in actual:
-                    if begin <= a < end:
-                        if a != at:
+        try:
+            for name, spec in self.specs.items():
+                actual = iter(sorted(self._seen[name]))
+                for begin, end in self._ranges(spec, self._plans[name]):
+                    while begin < end:
+                        a, b = next(actual, (None, None))
+                        if a != begin:
                             raise ValueError('installation has a missing span')
-                        at = b
-                if at != end:
-                    raise ValueError('installation has a missing span')
+                        begin = b
+        except BaseException:
+            self.abort()
+            raise
         self.status = 'complete'
         for receipt in self.transition['committed'].values():
             receipt['complete'] = True
+        previous = self.model_identity
         self.iteration += 1
         self.model_identity = self._next_identity
-        self._persist()
+        try:
+            self._persist()
+        except BaseException:
+            self.iteration -= 1
+            self.model_identity = previous
+            for receipt in self.transition['committed'].values():
+                receipt['complete'] = False
+            self.status = 'installing'
+            self.abort()
+            raise
+        self._close_native_writes()
+        if self.journal is not None:
+            self._native_write_path().unlink(missing_ok=True)
         return self.receipt()
 
     def import_legacy_remainders(self, record, folder, *, _restoring=False):
@@ -518,6 +906,7 @@ class FullState:
         if cursor != saved['bytes'] or seen != {v['name'] for v in record['inventory']}:
             raise ValueError('legacy remainder inventory is incomplete')
         self.remainders = loaded
+        self._remainder_revision += 1
 
     def restore_legacy(self, record, folder, *, expected_base_seed, sync):
         """Apply the original saved317 sparse BF16 overrides to its verified seed.

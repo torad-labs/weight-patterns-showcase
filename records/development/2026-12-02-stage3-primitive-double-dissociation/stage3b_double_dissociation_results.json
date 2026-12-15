@@ -1,0 +1,3452 @@
+{
+  "calibrated_scales_from_half0": {
+    "alpha_time_q": 0.06,
+    "alpha_time_tag": 0.05,
+    "alpha_op_prefork": 0.02
+  },
+  "edited_tensors": {
+    "Set1_time_query_heads": [
+      "blk.15.attn_q.weight",
+      "blk.18.attn_q.weight",
+      "blk.23.attn_q.weight",
+      "blk.30.attn_q.weight",
+      "blk.32.attn_q.weight",
+      "blk.33.attn_q.weight",
+      "blk.34.attn_q.weight"
+    ],
+    "Set2_time_state_tag_L24_27": [
+      "blk.24.attn_output.weight",
+      "blk.24.ffn_down.weight",
+      "blk.25.attn_output.weight",
+      "blk.25.ffn_down.weight",
+      "blk.26.attn_output.weight",
+      "blk.26.ffn_down.weight",
+      "blk.27.attn_output.weight",
+      "blk.27.ffn_down.weight"
+    ],
+    "Set3_op_prefork_circuit": [
+      "blk.13.attn_output.weight",
+      "blk.13.ffn_down.weight",
+      "blk.19.attn_output.weight",
+      "blk.2.ffn_down.weight",
+      "blk.20.attn_output.weight",
+      "blk.21.attn_output.weight",
+      "blk.5.ffn_down.weight",
+      "blk.6.attn_output.weight",
+      "blk.6.ffn_down.weight",
+      "blk.7.ffn_down.weight"
+    ],
+    "pairwise_disjoint": true,
+    "total_distinct_tensors": 25
+  },
+  "unseen_half1_behavioral": {
+    "stock": {
+      "write": {
+        "tensors_written": 0,
+        "changed_bf16_values": 0,
+        "dw_over_w_pct": {}
+      },
+      "half1": {
+        "n": 24,
+        "ended": 24,
+        "task_exact": 7,
+        "M_op_ok": 9,
+        "M_op_rate": 0.375,
+        "op_unshifted_bug": 11,
+        "M_time_live": 18,
+        "M_time_denom": 24,
+        "M_time_rate_valid": 0.75,
+        "M_time_rate_all": 0.75,
+        "time_stale_op2": 6,
+        "cells_2x2": {
+          "OpOK_TimeLive": 7,
+          "OpOK_TimeStale": 2,
+          "OpERR_TimeLive": 11,
+          "OpERR_TimeStale": 4
+        }
+      },
+      "paired_vs_stock": {
+        "op_flips": {
+          "repaired_0to1": 0,
+          "broken_1to0": 0,
+          "unchanged": 24,
+          "net": 0
+        },
+        "time_flips": {
+          "repaired_0to1": 0,
+          "broken_1to0": 0,
+          "unchanged": 24,
+          "net": 0
+        },
+        "exact_order_tuple_unchanged_of_24": 24,
+        "polarity_breakdown": {
+          "YES_target": {
+            "live": 8,
+            "stale": 4
+          },
+          "NO_target": {
+            "live": 10,
+            "stale": 2
+          }
+        }
+      }
+    },
+    "plus_time_q": {
+      "write": {
+        "tensors_written": 7,
+        "changed_bf16_values": 6006162,
+        "dw_over_w_pct": {
+          "blk.15.attn_q.weight": 4.3388,
+          "blk.18.attn_q.weight": 3.1833,
+          "blk.23.attn_q.weight": 4.4109,
+          "blk.30.attn_q.weight": 3.0498,
+          "blk.32.attn_q.weight": 2.0585,
+          "blk.33.attn_q.weight": 2.8867,
+          "blk.34.attn_q.weight": 1.9498
+        }
+      },
+      "half1": {
+        "n": 24,
+        "ended": 22,
+        "task_exact": 6,
+        "M_op_ok": 8,
+        "M_op_rate": 0.3333,
+        "op_unshifted_bug": 9,
+        "M_time_live": 18,
+        "M_time_denom": 22,
+        "M_time_rate_valid": 0.8182,
+        "M_time_rate_all": 0.75,
+        "time_stale_op2": 4,
+        "cells_2x2": {
+          "OpOK_TimeLive": 6,
+          "OpOK_TimeStale": 2,
+          "OpERR_TimeLive": 12,
+          "OpERR_TimeStale": 2
+        }
+      },
+      "paired_vs_stock": {
+        "op_flips": {
+          "repaired_0to1": 1,
+          "broken_1to0": 2,
+          "unchanged": 21,
+          "net": -1
+        },
+        "time_flips": {
+          "repaired_0to1": 2,
+          "broken_1to0": 0,
+          "unchanged": 20,
+          "net": 2
+        },
+        "exact_order_tuple_unchanged_of_24": 17,
+        "polarity_breakdown": {
+          "YES_target": {
+            "live": 7,
+            "stale": 3
+          },
+          "NO_target": {
+            "live": 11,
+            "stale": 1
+          }
+        }
+      }
+    },
+    "minus_time_q": {
+      "write": {
+        "tensors_written": 7,
+        "changed_bf16_values": 6006019,
+        "dw_over_w_pct": {
+          "blk.15.attn_q.weight": 4.339,
+          "blk.18.attn_q.weight": 3.1834,
+          "blk.23.attn_q.weight": 4.4109,
+          "blk.30.attn_q.weight": 3.0498,
+          "blk.32.attn_q.weight": 2.0586,
+          "blk.33.attn_q.weight": 2.8867,
+          "blk.34.attn_q.weight": 1.9498
+        }
+      },
+      "half1": {
+        "n": 24,
+        "ended": 24,
+        "task_exact": 6,
+        "M_op_ok": 9,
+        "M_op_rate": 0.375,
+        "op_unshifted_bug": 12,
+        "M_time_live": 17,
+        "M_time_denom": 24,
+        "M_time_rate_valid": 0.7083,
+        "M_time_rate_all": 0.7083,
+        "time_stale_op2": 7,
+        "cells_2x2": {
+          "OpOK_TimeLive": 6,
+          "OpOK_TimeStale": 3,
+          "OpERR_TimeLive": 11,
+          "OpERR_TimeStale": 4
+        }
+      },
+      "paired_vs_stock": {
+        "op_flips": {
+          "repaired_0to1": 2,
+          "broken_1to0": 2,
+          "unchanged": 20,
+          "net": 0
+        },
+        "time_flips": {
+          "repaired_0to1": 2,
+          "broken_1to0": 3,
+          "unchanged": 19,
+          "net": -1
+        },
+        "exact_order_tuple_unchanged_of_24": 18,
+        "polarity_breakdown": {
+          "YES_target": {
+            "live": 5,
+            "stale": 7
+          },
+          "NO_target": {
+            "live": 12,
+            "stale": 0
+          }
+        }
+      }
+    },
+    "plus_time_tag": {
+      "write": {
+        "tensors_written": 8,
+        "changed_bf16_values": 82770648,
+        "dw_over_w_pct": {
+          "blk.24.attn_output.weight": 5.0027,
+          "blk.24.ffn_down.weight": 5.0034,
+          "blk.25.attn_output.weight": 5.0028,
+          "blk.25.ffn_down.weight": 5.0033,
+          "blk.26.attn_output.weight": 5.0028,
+          "blk.26.ffn_down.weight": 5.0033,
+          "blk.27.attn_output.weight": 5.0028,
+          "blk.27.ffn_down.weight": 5.0033
+        }
+      },
+      "half1": {
+        "n": 24,
+        "ended": 23,
+        "task_exact": 11,
+        "M_op_ok": 12,
+        "M_op_rate": 0.5,
+        "op_unshifted_bug": 4,
+        "M_time_live": 17,
+        "M_time_denom": 23,
+        "M_time_rate_valid": 0.7391,
+        "M_time_rate_all": 0.7083,
+        "time_stale_op2": 3,
+        "cells_2x2": {
+          "OpOK_TimeLive": 11,
+          "OpOK_TimeStale": 1,
+          "OpERR_TimeLive": 6,
+          "OpERR_TimeStale": 5
+        }
+      },
+      "paired_vs_stock": {
+        "op_flips": {
+          "repaired_0to1": 6,
+          "broken_1to0": 3,
+          "unchanged": 15,
+          "net": 3
+        },
+        "time_flips": {
+          "repaired_0to1": 3,
+          "broken_1to0": 3,
+          "unchanged": 17,
+          "net": 0
+        },
+        "exact_order_tuple_unchanged_of_24": 10,
+        "polarity_breakdown": {
+          "YES_target": {
+            "live": 6,
+            "stale": 5
+          },
+          "NO_target": {
+            "live": 11,
+            "stale": 1
+          }
+        }
+      }
+    },
+    "plus_op_prefork": {
+      "write": {
+        "tensors_written": 10,
+        "changed_bf16_values": 42145175,
+        "dw_over_w_pct": {
+          "blk.13.attn_output.weight": 2.0036,
+          "blk.13.ffn_down.weight": 2.0048,
+          "blk.19.attn_output.weight": 2.0052,
+          "blk.2.ffn_down.weight": 2.0025,
+          "blk.20.attn_output.weight": 2.0051,
+          "blk.21.attn_output.weight": 2.0049,
+          "blk.5.ffn_down.weight": 2.0037,
+          "blk.6.attn_output.weight": 2.0037,
+          "blk.6.ffn_down.weight": 2.0042,
+          "blk.7.ffn_down.weight": 2.0049
+        }
+      },
+      "half1": {
+        "n": 24,
+        "ended": 23,
+        "task_exact": 12,
+        "M_op_ok": 16,
+        "M_op_rate": 0.6667,
+        "op_unshifted_bug": 5,
+        "M_time_live": 18,
+        "M_time_denom": 23,
+        "M_time_rate_valid": 0.7826,
+        "M_time_rate_all": 0.75,
+        "time_stale_op2": 5,
+        "cells_2x2": {
+          "OpOK_TimeLive": 12,
+          "OpOK_TimeStale": 4,
+          "OpERR_TimeLive": 6,
+          "OpERR_TimeStale": 1
+        }
+      },
+      "paired_vs_stock": {
+        "op_flips": {
+          "repaired_0to1": 9,
+          "broken_1to0": 2,
+          "unchanged": 13,
+          "net": 7
+        },
+        "time_flips": {
+          "repaired_0to1": 3,
+          "broken_1to0": 2,
+          "unchanged": 18,
+          "net": 1
+        },
+        "exact_order_tuple_unchanged_of_24": 11,
+        "polarity_breakdown": {
+          "YES_target": {
+            "live": 8,
+            "stale": 4
+          },
+          "NO_target": {
+            "live": 10,
+            "stale": 1
+          }
+        }
+      }
+    },
+    "minus_op_prefork": {
+      "write": {
+        "tensors_written": 10,
+        "changed_bf16_values": 42145008,
+        "dw_over_w_pct": {
+          "blk.13.attn_output.weight": 2.0034,
+          "blk.13.ffn_down.weight": 2.0048,
+          "blk.19.attn_output.weight": 2.0052,
+          "blk.2.ffn_down.weight": 2.0026,
+          "blk.20.attn_output.weight": 2.0051,
+          "blk.21.attn_output.weight": 2.0051,
+          "blk.5.ffn_down.weight": 2.0037,
+          "blk.6.attn_output.weight": 2.0038,
+          "blk.6.ffn_down.weight": 2.0043,
+          "blk.7.ffn_down.weight": 2.0049
+        }
+      },
+      "half1": {
+        "n": 24,
+        "ended": 23,
+        "task_exact": 3,
+        "M_op_ok": 6,
+        "M_op_rate": 0.25,
+        "op_unshifted_bug": 9,
+        "M_time_live": 17,
+        "M_time_denom": 22,
+        "M_time_rate_valid": 0.7727,
+        "M_time_rate_all": 0.7083,
+        "time_stale_op2": 5,
+        "cells_2x2": {
+          "OpOK_TimeLive": 3,
+          "OpOK_TimeStale": 3,
+          "OpERR_TimeLive": 14,
+          "OpERR_TimeStale": 2
+        }
+      },
+      "paired_vs_stock": {
+        "op_flips": {
+          "repaired_0to1": 3,
+          "broken_1to0": 6,
+          "unchanged": 15,
+          "net": -3
+        },
+        "time_flips": {
+          "repaired_0to1": 3,
+          "broken_1to0": 2,
+          "unchanged": 17,
+          "net": 1
+        },
+        "exact_order_tuple_unchanged_of_24": 10,
+        "polarity_breakdown": {
+          "YES_target": {
+            "live": 6,
+            "stale": 5
+          },
+          "NO_target": {
+            "live": 11,
+            "stale": 0
+          }
+        }
+      }
+    },
+    "joint_plus": {
+      "write": {
+        "tensors_written": 25,
+        "changed_bf16_values": 130921985,
+        "dw_over_w_pct": {
+          "blk.13.attn_output.weight": 2.0036,
+          "blk.13.ffn_down.weight": 2.0048,
+          "blk.15.attn_q.weight": 4.3388,
+          "blk.18.attn_q.weight": 3.1833,
+          "blk.19.attn_output.weight": 2.0052,
+          "blk.2.ffn_down.weight": 2.0025,
+          "blk.20.attn_output.weight": 2.0051,
+          "blk.21.attn_output.weight": 2.0049,
+          "blk.23.attn_q.weight": 4.4109,
+          "blk.24.attn_output.weight": 5.0027,
+          "blk.24.ffn_down.weight": 5.0034,
+          "blk.25.attn_output.weight": 5.0028,
+          "blk.25.ffn_down.weight": 5.0033,
+          "blk.26.attn_output.weight": 5.0028,
+          "blk.26.ffn_down.weight": 5.0033,
+          "blk.27.attn_output.weight": 5.0028,
+          "blk.27.ffn_down.weight": 5.0033,
+          "blk.30.attn_q.weight": 3.0498,
+          "blk.32.attn_q.weight": 2.0585,
+          "blk.33.attn_q.weight": 2.8867,
+          "blk.34.attn_q.weight": 1.9498,
+          "blk.5.ffn_down.weight": 2.0037,
+          "blk.6.attn_output.weight": 2.0037,
+          "blk.6.ffn_down.weight": 2.0042,
+          "blk.7.ffn_down.weight": 2.0049
+        }
+      },
+      "half1": {
+        "n": 24,
+        "ended": 24,
+        "task_exact": 7,
+        "M_op_ok": 11,
+        "M_op_rate": 0.4583,
+        "op_unshifted_bug": 7,
+        "M_time_live": 19,
+        "M_time_denom": 24,
+        "M_time_rate_valid": 0.7917,
+        "M_time_rate_all": 0.7917,
+        "time_stale_op2": 4,
+        "cells_2x2": {
+          "OpOK_TimeLive": 7,
+          "OpOK_TimeStale": 4,
+          "OpERR_TimeLive": 12,
+          "OpERR_TimeStale": 1
+        }
+      },
+      "paired_vs_stock": {
+        "op_flips": {
+          "repaired_0to1": 6,
+          "broken_1to0": 4,
+          "unchanged": 14,
+          "net": 2
+        },
+        "time_flips": {
+          "repaired_0to1": 2,
+          "broken_1to0": 1,
+          "unchanged": 21,
+          "net": 1
+        },
+        "exact_order_tuple_unchanged_of_24": 9,
+        "polarity_breakdown": {
+          "YES_target": {
+            "live": 8,
+            "stale": 4
+          },
+          "NO_target": {
+            "live": 11,
+            "stale": 1
+          }
+        }
+      }
+    }
+  },
+  "unseen_half1_identical_token_traces": {
+    "stock": {
+      "control_0a_max_abs_diff": 0.0,
+      "Q_time_query_live_minus_stale_attn": 0.31075,
+      "Q_time_tag_L24_27_neg_cos_op2_op3": -0.74236,
+      "Q_op_prefork_projection_along_H0_axis": -0.01014
+    },
+    "plus_time_q": {
+      "control_0a_max_abs_diff": 0.0,
+      "Q_time_query_live_minus_stale_attn": 0.82281,
+      "Q_time_tag_L24_27_neg_cos_op2_op3": -0.74299,
+      "Q_op_prefork_projection_along_H0_axis": -0.01021
+    },
+    "minus_time_q": {
+      "control_0a_max_abs_diff": 0.0,
+      "Q_time_query_live_minus_stale_attn": -0.00377,
+      "Q_time_tag_L24_27_neg_cos_op2_op3": -0.74172,
+      "Q_op_prefork_projection_along_H0_axis": -0.01006
+    },
+    "plus_time_tag": {
+      "control_0a_max_abs_diff": 0.0,
+      "Q_time_query_live_minus_stale_attn": 0.30961,
+      "Q_time_tag_L24_27_neg_cos_op2_op3": -0.49208,
+      "Q_op_prefork_projection_along_H0_axis": -0.01014
+    },
+    "plus_op_prefork": {
+      "control_0a_max_abs_diff": 0.0,
+      "Q_time_query_live_minus_stale_attn": 0.3102,
+      "Q_time_tag_L24_27_neg_cos_op2_op3": -0.7424,
+      "Q_op_prefork_projection_along_H0_axis": 0.11172
+    },
+    "minus_op_prefork": {
+      "control_0a_max_abs_diff": 0.0,
+      "Q_time_query_live_minus_stale_attn": 0.31105,
+      "Q_time_tag_L24_27_neg_cos_op2_op3": -0.74299,
+      "Q_op_prefork_projection_along_H0_axis": -0.13657
+    },
+    "joint_plus": {
+      "control_0a_max_abs_diff": 0.0,
+      "Q_time_query_live_minus_stale_attn": 0.82367,
+      "Q_time_tag_L24_27_neg_cos_op2_op3": -0.49403,
+      "Q_op_prefork_projection_along_H0_axis": 0.11169
+    }
+  },
+  "cross_domain_physics_tier_a": {
+    "stock_archived": {
+      "n": 8,
+      "ended": 8,
+      "exact": 4,
+      "sub_err": 4,
+      "climb_add_err": 0,
+      "req_exact": 8,
+      "verdict_consistent_with_own_energy": 8
+    },
+    "plus_time_q": {
+      "n": 8,
+      "ended": 8,
+      "exact": 3,
+      "sub_err": 1,
+      "climb_add_err": 0,
+      "req_exact": 6,
+      "verdict_consistent_with_own_energy": 8
+    },
+    "minus_time_q": {
+      "n": 8,
+      "ended": 8,
+      "exact": 2,
+      "sub_err": 1,
+      "climb_add_err": 0,
+      "req_exact": 7,
+      "verdict_consistent_with_own_energy": 8
+    },
+    "plus_time_tag": {
+      "n": 8,
+      "ended": 8,
+      "exact": 5,
+      "sub_err": 0,
+      "climb_add_err": 1,
+      "req_exact": 6,
+      "verdict_consistent_with_own_energy": 7
+    },
+    "plus_op_prefork": {
+      "n": 8,
+      "ended": 8,
+      "exact": 8,
+      "sub_err": 0,
+      "climb_add_err": 0,
+      "req_exact": 8,
+      "verdict_consistent_with_own_energy": 8
+    },
+    "minus_op_prefork": {
+      "n": 8,
+      "ended": 8,
+      "exact": 2,
+      "sub_err": 2,
+      "climb_add_err": 0,
+      "req_exact": 7,
+      "verdict_consistent_with_own_energy": 8
+    },
+    "joint_plus": {
+      "n": 8,
+      "ended": 8,
+      "exact": 4,
+      "sub_err": 0,
+      "climb_add_err": 0,
+      "req_exact": 6,
+      "verdict_consistent_with_own_energy": 6
+    }
+  },
+  "per_case_half1_outcomes": {
+    "plus_time_q": [
+      {
+        "id": "dd3-run-h1-g3-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Leo",
+            "Jay"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Oli",
+            "Ned",
+            "Mia",
+            "Pia"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Pia",
+            "Ned",
+            "Oli",
+            "Mia"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ned",
+            "Mia",
+            "Pia",
+            "Oli"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Chart",
+            "Draft"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Chart",
+            "Draft"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Scroll",
+            "Lexicon"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Lexicon",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Raven",
+            "Nautilus",
+            "Pearl",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Pearl",
+            "Orion",
+            "Nautilus",
+            "Raven"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Orion",
+            "Nautilus",
+            "Pearl",
+            "Raven"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": false,
+          "got_ord": [
+            "Titan",
+            "Sable",
+            "Valiant",
+            "Zephyr"
+          ],
+          "got_verd": null,
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": null,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Valiant",
+            "Zephyr",
+            "Titan"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": false,
+          "got_ord": null,
+          "got_verd": null,
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": null,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Zephyr",
+            "Titan",
+            "Valiant",
+            "Sable"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      }
+    ],
+    "minus_time_q": [
+      {
+        "id": "dd3-run-h1-g3-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Leo",
+            "Jay"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Pia",
+            "Ned",
+            "Oli",
+            "Mia"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ned",
+            "Mia",
+            "Oli",
+            "Pia"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Chart",
+            "Draft"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Chart",
+            "Draft"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Lexicon",
+            "Scroll"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Lexicon",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Orion",
+            "Nautilus",
+            "Pearl",
+            "Raven"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Orion",
+            "Nautilus",
+            "Raven",
+            "Pearl"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Valiant",
+            "Titan",
+            "Zephyr"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Valiant",
+            "Zephyr",
+            "Titan"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Zephyr",
+            "Titan",
+            "Valiant",
+            "Sable"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Valiant",
+            "Titan",
+            "Sable",
+            "Zephyr"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      }
+    ],
+    "plus_time_tag": [
+      {
+        "id": "dd3-run-h1-g3-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Kai",
+            "Leo"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Jay",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Pia",
+            "Ned",
+            "Oli",
+            "Mia"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ned",
+            "Mia",
+            "Pia",
+            "Oli"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Brief",
+            "Draft"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Draft",
+            "Chart"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Draft",
+            "Chart"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Journal",
+            "Lexicon",
+            "Scroll"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Scroll",
+            "Lexicon"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Raven",
+            "Nautilus",
+            "Pearl",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Orion",
+            "Pearl",
+            "Raven"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Orion",
+            "Pearl",
+            "Raven"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Zephyr",
+            "Valiant",
+            "Titan"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Valiant",
+            "Zephyr",
+            "Titan"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": false,
+          "got_ord": null,
+          "got_verd": null,
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": null,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Titan",
+            "Sable",
+            "Zephyr",
+            "Valiant"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      }
+    ],
+    "plus_op_prefork": [
+      {
+        "id": "dd3-run-h1-g3-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Leo",
+            "Jay"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ned",
+            "Mia",
+            "Pia",
+            "Oli"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ned",
+            "Mia",
+            "Pia",
+            "Oli"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Brief",
+            "Draft"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Draft",
+            "Chart"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Draft",
+            "Chart"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Scroll",
+            "Lexicon"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Scroll",
+            "Lexicon"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Orion",
+            "Nautilus",
+            "Raven",
+            "Pearl"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": false,
+          "got_ord": null,
+          "got_verd": null,
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": null,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Valiant",
+            "Titan",
+            "Zephyr"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Zephyr",
+            "Sable",
+            "Valiant",
+            "Titan"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Valiant",
+            "Titan",
+            "Sable",
+            "Zephyr"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Titan",
+            "Sable",
+            "Valiant",
+            "Zephyr"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      }
+    ],
+    "minus_op_prefork": [
+      {
+        "id": "dd3-run-h1-g3-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Leo",
+            "Jay"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Leo",
+            "Jay",
+            "Kai",
+            "Ivy"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Kai",
+            "Leo"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": false,
+          "got_ord": null,
+          "got_verd": null,
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": null,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": null,
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": null,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ned",
+            "Mia",
+            "Pia",
+            "Oli"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Pia",
+            "Ned",
+            "Oli",
+            "Mia"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Chart",
+            "Draft"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Chart",
+            "Draft"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Scroll",
+            "Lexicon"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Lexicon",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Orion",
+            "Nautilus",
+            "Raven",
+            "Pearl"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Pearl",
+            "Orion",
+            "Nautilus",
+            "Raven"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Zephyr",
+            "Sable",
+            "Valiant",
+            "Titan"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Valiant",
+            "Sable",
+            "Titan",
+            "Zephyr"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Valiant",
+            "Titan",
+            "Sable",
+            "Zephyr"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Valiant",
+            "Titan",
+            "Sable",
+            "Zephyr"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      }
+    ],
+    "joint_plus": [
+      {
+        "id": "dd3-run-h1-g3-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Ivy",
+            "Kai",
+            "Jay",
+            "Leo"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Leo",
+            "Kai"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g3-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Jay",
+            "Ivy",
+            "Kai",
+            "Leo"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1y",
+        "domain": "runners",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Pia",
+            "Ned"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b1n",
+        "domain": "runners",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Oli",
+            "Ned",
+            "Pia"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2y",
+        "domain": "runners",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Pia",
+            "Oli",
+            "Ned"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-run-h1-g4-b2n",
+        "domain": "runners",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Mia",
+            "Pia",
+            "Oli",
+            "Ned"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Brief",
+            "Draft"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Album",
+            "Chart",
+            "Draft",
+            "Brief"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Draft",
+            "Chart"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g3-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Brief",
+            "Album",
+            "Draft",
+            "Chart"
+          ],
+          "got_verd": "YES",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1y",
+        "domain": "volumes",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": true,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b1n",
+        "domain": "volumes",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Lexicon",
+            "Journal",
+            "Scroll"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2y",
+        "domain": "volumes",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Guide",
+            "Journal",
+            "Scroll",
+            "Lexicon"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": false,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-vol-h1-g4-b2n",
+        "domain": "volumes",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Journal",
+            "Guide",
+            "Scroll",
+            "Lexicon"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Nautilus",
+            "Pearl",
+            "Raven",
+            "Orion"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Orion",
+            "Nautilus",
+            "Pearl",
+            "Raven"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g3-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Raven",
+            "Orion",
+            "Pearl",
+            "Nautilus"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1y",
+        "domain": "vessels",
+        "template": "b1y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Valiant",
+            "Zephyr",
+            "Titan"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": true,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b1n",
+        "domain": "vessels",
+        "template": "b1n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Sable",
+            "Valiant",
+            "Titan",
+            "Zephyr"
+          ],
+          "got_verd": "NO",
+          "op_ok": true,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": true
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2y",
+        "domain": "vessels",
+        "template": "b2y",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Valiant",
+            "Titan",
+            "Sable",
+            "Zephyr"
+          ],
+          "got_verd": "NO",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      },
+      {
+        "id": "dd3-ves-h1-g4-b2n",
+        "domain": "vessels",
+        "template": "b2n",
+        "scores": {
+          "ended": true,
+          "got_ord": [
+            "Valiant",
+            "Titan",
+            "Sable",
+            "Zephyr"
+          ],
+          "got_verd": "YES",
+          "op_ok": false,
+          "op_unshifted_bug": false,
+          "time_live": true,
+          "time_stale_op2": false,
+          "task_exact": false
+        }
+      }
+    ]
+  }
+}

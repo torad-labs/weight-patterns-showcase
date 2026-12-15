@@ -1,0 +1,202 @@
+{
+  "rel_stats": {
+    "24a": {
+      "mean_cos_op2_op3_on_OK": 0.3389,
+      "mean_cos_op2_op3_on_ERR": 0.51,
+      "active_rows": 322,
+      "stay_rows": 5334
+    },
+    "24f": {
+      "mean_cos_op2_op3_on_OK": 0.3302,
+      "mean_cos_op2_op3_on_ERR": 0.5312,
+      "active_rows": 322,
+      "stay_rows": 5334
+    },
+    "25a": {
+      "mean_cos_op2_op3_on_OK": 0.2121,
+      "mean_cos_op2_op3_on_ERR": 0.4048,
+      "active_rows": 322,
+      "stay_rows": 5334
+    },
+    "25f": {
+      "mean_cos_op2_op3_on_OK": 0.3216,
+      "mean_cos_op2_op3_on_ERR": 0.5485,
+      "active_rows": 322,
+      "stay_rows": 5334
+    },
+    "26a": {
+      "mean_cos_op2_op3_on_OK": 0.3329,
+      "mean_cos_op2_op3_on_ERR": 0.4598,
+      "active_rows": 322,
+      "stay_rows": 5334
+    },
+    "26f": {
+      "mean_cos_op2_op3_on_OK": 0.341,
+      "mean_cos_op2_op3_on_ERR": 0.5652,
+      "active_rows": 322,
+      "stay_rows": 5334
+    },
+    "27a": {
+      "mean_cos_op2_op3_on_OK": 0.3006,
+      "mean_cos_op2_op3_on_ERR": 0.4573,
+      "active_rows": 322,
+      "stay_rows": 5334
+    },
+    "27f": {
+      "mean_cos_op2_op3_on_OK": 0.348,
+      "mean_cos_op2_op3_on_ERR": 0.5453,
+      "active_rows": 322,
+      "stay_rows": 5334
+    }
+  },
+  "calibration": [
+    {
+      "alpha_op": 0.025,
+      "sign": "plus",
+      "write": {
+        "tensors_written": 8,
+        "changed_bf16_values": 76067423,
+        "dw_over_w_pct": {
+          "blk.24.attn_output.weight": 2.5045,
+          "blk.24.ffn_down.weight": 2.5048,
+          "blk.25.attn_output.weight": 2.5052,
+          "blk.25.ffn_down.weight": 2.5054,
+          "blk.26.attn_output.weight": 2.5051,
+          "blk.26.ffn_down.weight": 2.5056,
+          "blk.27.attn_output.weight": 2.5051,
+          "blk.27.ffn_down.weight": 2.5056
+        }
+      },
+      "half0": {
+        "n": 24,
+        "ended": 24,
+        "task_exact": 8,
+        "M_op_ok": 9,
+        "M_op_rate": 0.375,
+        "op_unshifted_bug": 8,
+        "M_time_live": 21,
+        "M_time_denom": 24,
+        "M_time_rate_valid": 0.875,
+        "M_time_rate_all": 0.875,
+        "time_stale_op2": 3,
+        "cells_2x2": {
+          "OpOK_TimeLive": 8,
+          "OpOK_TimeStale": 1,
+          "OpERR_TimeLive": 13,
+          "OpERR_TimeStale": 2
+        }
+      }
+    },
+    {
+      "alpha_op": 0.025,
+      "sign": "minus",
+      "write": {
+        "tensors_written": 8,
+        "changed_bf16_values": 76067547,
+        "dw_over_w_pct": {
+          "blk.24.attn_output.weight": 2.5045,
+          "blk.24.ffn_down.weight": 2.5048,
+          "blk.25.attn_output.weight": 2.505,
+          "blk.25.ffn_down.weight": 2.5054,
+          "blk.26.attn_output.weight": 2.5051,
+          "blk.26.ffn_down.weight": 2.5056,
+          "blk.27.attn_output.weight": 2.5051,
+          "blk.27.ffn_down.weight": 2.5056
+        }
+      },
+      "half0": {
+        "n": 24,
+        "ended": 24,
+        "task_exact": 6,
+        "M_op_ok": 8,
+        "M_op_rate": 0.3333,
+        "op_unshifted_bug": 7,
+        "M_time_live": 20,
+        "M_time_denom": 24,
+        "M_time_rate_valid": 0.8333,
+        "M_time_rate_all": 0.8333,
+        "time_stale_op2": 4,
+        "cells_2x2": {
+          "OpOK_TimeLive": 6,
+          "OpOK_TimeStale": 2,
+          "OpERR_TimeLive": 14,
+          "OpERR_TimeStale": 2
+        }
+      }
+    },
+    {
+      "alpha_op": 0.05,
+      "sign": "plus",
+      "write": {
+        "tensors_written": 8,
+        "changed_bf16_values": 82770648,
+        "dw_over_w_pct": {
+          "blk.24.attn_output.weight": 5.0027,
+          "blk.24.ffn_down.weight": 5.0034,
+          "blk.25.attn_output.weight": 5.0028,
+          "blk.25.ffn_down.weight": 5.0033,
+          "blk.26.attn_output.weight": 5.0028,
+          "blk.26.ffn_down.weight": 5.0033,
+          "blk.27.attn_output.weight": 5.0028,
+          "blk.27.ffn_down.weight": 5.0033
+        }
+      },
+      "half0": {
+        "n": 24,
+        "ended": 24,
+        "task_exact": 10,
+        "M_op_ok": 10,
+        "M_op_rate": 0.4167,
+        "op_unshifted_bug": 8,
+        "M_time_live": 22,
+        "M_time_denom": 24,
+        "M_time_rate_valid": 0.9167,
+        "M_time_rate_all": 0.9167,
+        "time_stale_op2": 0,
+        "cells_2x2": {
+          "OpOK_TimeLive": 10,
+          "OpOK_TimeStale": 0,
+          "OpERR_TimeLive": 12,
+          "OpERR_TimeStale": 2
+        }
+      }
+    },
+    {
+      "alpha_op": 0.05,
+      "sign": "minus",
+      "write": {
+        "tensors_written": 8,
+        "changed_bf16_values": 82770674,
+        "dw_over_w_pct": {
+          "blk.24.attn_output.weight": 5.0026,
+          "blk.24.ffn_down.weight": 5.0033,
+          "blk.25.attn_output.weight": 5.0029,
+          "blk.25.ffn_down.weight": 5.0033,
+          "blk.26.attn_output.weight": 5.0029,
+          "blk.26.ffn_down.weight": 5.0033,
+          "blk.27.attn_output.weight": 5.0029,
+          "blk.27.ffn_down.weight": 5.0034
+        }
+      },
+      "half0": {
+        "n": 24,
+        "ended": 24,
+        "task_exact": 9,
+        "M_op_ok": 12,
+        "M_op_rate": 0.5,
+        "op_unshifted_bug": 6,
+        "M_time_live": 18,
+        "M_time_denom": 24,
+        "M_time_rate_valid": 0.75,
+        "M_time_rate_all": 0.75,
+        "time_stale_op2": 6,
+        "cells_2x2": {
+          "OpOK_TimeLive": 9,
+          "OpOK_TimeStale": 3,
+          "OpERR_TimeLive": 9,
+          "OpERR_TimeStale": 3
+        }
+      }
+    }
+  ]
+}

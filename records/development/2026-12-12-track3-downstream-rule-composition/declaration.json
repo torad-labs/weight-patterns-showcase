@@ -1,0 +1,50 @@
+{
+  "scope": "Track III: local CPU arithmetic on the frozen North and South prefixes and existing Stock tables. Development diagnostic, not a new native run. No generation, weight installation, training, scoring in computation, live or reserved data, or network export. Outputs only in this folder.",
+  "method_step": 3,
+  "why_this_direction": "A cue-dependent Q24 preference survived a change of heading even when both output fields became identical. Distinguish failure to write different actions, loss of heading at the receiver, and a heading-specific common offset masking a real inversion. A gap between keys is not delivery of a value.",
+  "repeating_pattern_check": "Aggregate pair counts do not identify the same pairs. In North 7 preference successes and 6 task successes intersect in 5. Four preference pairs, not six, coincide across headings. Do not select six winners as if they were matched.",
+  "what_went_wrong_before": "A signed motion can be right on a single pair yet fail to dominate a bias. A strong read can reflect presentation order or cue rather than action. Whole attention writes include other content. Retain the four-corner control and isolate the mass on the two action slots.",
+  "hypothesis": "If heading is consumed through shared memory after the rule write, swapping only the heading of late banks at a fixed full block-24 event should change the orientation effect. Alternatively, heading already in the incoming state or in O24 may suffice. A negative common preference can hide opposite, absent or merely weaker action responses.",
+  "prediction": "Q24 may yield related North/South rule contrasts when paired by action. A late overwrite predicts that a North bank, or the later North writes at fixed South input and A24, will transfer the North effect. If the decisive term is in a positionwise branch, the corresponding fixed-write comparisons will disagree with memory-only crossings. Examine both change of pair mean and change of right-minus-left contrast. An inversion needs opposite orientation of the action effect; lifting a common preference alone is not execution.",
+  "would_weaken_it": "Opposite or absent action contrasts at O24, preservation of South behavior under North bank transplants, a heading swap changing only bias, or output changes without the same internal pattern. Null and adverse crossings stay visible.",
+  "rule": "Do all internal arithmetic before external comparisons. Use Stock at the final prompt position. Within each fixed i,u,o,v pair, order by the requested rule (right minus left), not prompt order. Across headings compare exactly the same IDs; also compare both bindings and ask if the action contrast survives changing names. Split the final-position trajectory by real attention, FFN and side writes and measure their propagated effects, not just norms. No fitted decoder, chosen threshold, or objective. External audit only: after states freeze, apply the unmodified full output head independently and compare first choices and the two observed directions' signed margins. Validate with archived original CPU first fields. A counterfactual first choice is not a generated answer or a repair.",
+  "parameters": {
+    "panels": {
+      "measured_from": "next-address-relay/{panel,analysis,evaluation}/{north,south} and Track II signed tables",
+      "derivation": "All 16 binary contexts per heading and 2 requests. Report 6 South preference-valid pairs and their exact North partners, 7 North-valid, 6 North outcome-success pairs, 4 jointly preference-valid and all. Both preferences valid iff the signed sum of native per-head scores favors the required rule slot on each request. These subsets overlap.",
+      "scales_with": "Archived factorial and matched support."
+    },
+    "sites": {
+      "measured_from": "Stock architecture and Track II 19→24",
+      "derivation": "24 through last layer 34, every sublayer. 13 and 14 are the only remaining memory sources. Use all prompt positions and all eight heads.",
+      "scales_with": "Bank schedule, layer and head counts."
+    },
+    "crossings": {
+      "measured_from": "Matched prompt IDs, equal roles and stored pathways",
+      "derivation": "Cross the incoming residual, whole projected A24 write and subsequent local/global memory sources independently, using the other heading on the same question. Compare swapping the request write and exchanging just the two action payloads. Clamp late attention, FFN and side writes to matched other-heading native-path replay writes individually and jointly, retaining the live residual. Test each late reader and each FFN separately, both directions. For bank swaps test both prefix orders. Controls: self, opposite cue, all sources swapped, complete clamp, both headings. No gain or size tuning.",
+      "scales_with": "All actual homologous writes and memory sources, no selected layer."
+    },
+    "units": {
+      "measured_from": "Full 1536-coordinate residual and 8-head rule-slot scores",
+      "derivation": "Use pooled Euclidean component norms, cosines, full per-pair measures. Separate action-slot contributions before post-normalization from actual writes. Report both levels, signed paired difference and matched change. No arbitrary energy threshold. Independent first-choice comparison uses archived directions only after computation.",
+      "scales_with": "Actual endpoint magnitudes and paired contrasts."
+    }
+  },
+  "resources": "Initial load 4.91 on 16 logical CPUs, 44 GiB available. nice 10; CPU-only torch, four OMP/MKL threads, one OpenBLAS. Reuse Track II deduplicated frame; stream one layer and bounded batches of 64 natural inputs per condition, no full history per crossing. Approx. 4 GiB anonymous workspace plus mapped Stock pages. No GPU or credential use.",
+  "inputs": [
+    "Track II frozen frame and panel, graph and source receipts",
+    "Stock via receiver-state-function receipts",
+    "Original relay panels, taps, exchange and observation files"
+  ],
+  "outputs": [
+    "Composition.lean",
+    "proof.txt",
+    "panel.json",
+    "trajectory.npz",
+    "geometry.json",
+    "endpoints.npz",
+    "result.json",
+    "README.md",
+    "stage manifests and local Recorder events"
+  ]
+}

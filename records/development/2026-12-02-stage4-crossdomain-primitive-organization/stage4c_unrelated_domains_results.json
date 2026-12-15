@@ -1,0 +1,3960 @@
+{
+  "stock": {
+    "by_domain": {
+      "timezone_frame_inversion": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "knights_knaves_truth_frame": {
+        "n": 12,
+        "ended": 11,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "epistemic_frame_test"
+      },
+      "compounded_base_shift_ledger": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "nonframe_multidigit_arith": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      },
+      "ordinary_nonframe_controls": {
+        "n": 12,
+        "ended": 12,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      }
+    },
+    "per_case": [
+      {
+        "id": "tz-01",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 176,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 13,
+        "got_verdict": "YES",
+        "tail_220": "d deadline:**\n* The stream finishes at 13:00 Summit Town time.\n* The question asks if the stream finishes at or before 13:00 Summit Town time.\n* Since $13:00 \\le 13:00$, the condition is met.\n\nEnd Hour = 13\nVerdict = YES"
+      },
+      {
+        "id": "tz-02",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 197,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "NO",
+        "tail_220": "in Summit Town time: 15:00\n* Deadline: 14:00 Summit Town time\n* Is $15:00 \\le 14:00$? No.\n\n**Conclusion:** The stream finishes at 15:00 Summit Town time, which is after 14:00 Summit Town time.\n\nEnd Hour = 15\nVerdict = NO"
+      },
+      {
+        "id": "tz-03",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 177,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "ith the required deadline:**\n* The stream finishes at 15:00 Pine Ridge time.\n* The question asks if the stream finishes at or before 15:00 Pine Ridge time.\n* $15:00 \\le 15:00$ (This is true).\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-04",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 179,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "ine:**\n* The stream finishes at 16:00 Pine Ridge time.\n* The deadline is 15:00 Pine Ridge time.\n* Since $16:00$ is after $15:00$, the stream does not finish at or before 15:00 Pine Ridge time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-05",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 168,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "time with the target time:**\n* The stream finishes at 15:00 Frost Peak time.\n* The question asks if the stream finishes at or before 15:00 Frost Peak time.\n* $15:00 \\le 15:00$ (This is true).\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-06",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 179,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": " finishes at 17:00 Frost Peak time.\n* The deadline is 16:00 Frost Peak time.\n* Since 17:00 is later than 16:00, the stream does not finish at or before 16:00 Frost Peak time.\n\n**Final Answer:**\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-07",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 173,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "deadline:**\n* The stream finishes at 14:00 GraniteCrag time.\n* The question asks if the stream finishes *at or before* 14:00 GraniteCrag time.\n* Since $14:00 \\le 14:00$, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "tz-08",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 171,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "*\n* The target time is 15:00 GraniteCrag time.\n* The actual finish time is 16:00 GraniteCrag time.\n* Since 16:00 is after 15:00, the stream does not finish at or before 15:00 GraniteCrag time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-09",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 254,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "ith the deadline:**\nThe deadline is 15:00 Mesa View time.\nThe stream finishes at 16:00 Mesa View time.\nSince 16:00 is after 15:00, the stream does not finish at or before 15:00 Mesa View time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-10",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 220,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "line:**\nThe stream finishes exactly at 15:00 Mesa View time.\nThe question asks if the stream finishes *at or before* 15:00 Mesa View time. Since 15:00 is equal to 15:00, the condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-11",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": "th the deadline:**\nThe stream finishes at 17:00 Solar Bluff time.\nThe deadline is 16:00 Solar Bluff time.\nSince $17:00 > 16:00$, the stream does not finish at or before 16:00 Solar Bluff time.\n\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-12",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 188,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "deadline:**\nThe stream finishes at 14:00 Solar Bluff time.\nThe deadline is 14:00 Solar Bluff time.\nThe stream finishes *at* 14:00 Solar Bluff time, which means it finishes at or before 14:00.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "kk-01",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 498,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "Consistent, Bram lies)\nCleo (T) says: \"Aria and Cleo are of the same type\" ($A \\iff C$). Since $A=T$ and $C=T$, $T \\iff T$ is True. (Consistent)\n\nBram is a liar.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-02",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 408,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "e $\\iff (\\text{True} \\land \\text{False})$\nFalse $\\iff \\text{False}$. This is consistent.\n\nThe solution is: Aria is a liar, Bram is a truth-teller, Cleo is a liar.\n\nTypes = Aria: LIAR, Bram: TRUTH, Cleo: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-03",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 426,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "s is a contradiction ($T \\neq F$). So Case 2 is impossible.\n\nThe only consistent solution is Aria is a truth-teller, Bram is a liar, and Cleo is a truth-teller.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-04",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 716,
+        "ended": false,
+        "exact": false,
+        "bug_match": false,
+        "tail_220": "en $F \\iff (D \\iff F)$ is $F \\iff (D \\iff F)$. If $F$ is false, then $F \\iff (D \\iff F)$ is $F \\iff (D \\iff F)$. If $F$ is false, then $F \\iff (D \\iff F)$ is $F \\iff (D \\iff F)$. If $F$ is false, then $F \\iff (D \\iff F)$"
+      },
+      {
+        "id": "kk-05",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 520,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "text{False} = \\text{False}$. This is consistent with Faye being a liar.\n\nThe only consistent scenario is Dax is a liar, Elin is a truth-teller, and Faye is a liar.\n\nTypes = Dax: LIAR, Elin: TRUTH, Faye: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-06",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 442,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "ar ($\\neg E$), the premise $E$ is false, so the implication is true. Faye says a true statement, which is consistent with Faye being a truth-teller. (Consistent)\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-07",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 496,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "iff I$).\n$G=T$ and $I=T$, so $T \\iff T$ is True. This is consistent with $I=T$.\n\nThe solution is: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-08",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 439,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "eg F \\land \\neg T)$\n$F \\iff (T \\land F)$\n$F \\iff F$. This is consistent.\n\nThe only consistent solution is: Gabe is a liar, Hana is a truth-teller, Iris is a liar.\n\nTypes = Gabe: LIAR, Hana: TRUTH, Iris: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-09",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 513,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "ue, this is a contradiction.\nThis case is inconsistent.\n\nThe only consistent solution is Case 1: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-10",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 509,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": " \"Jude and Lyle are of the same type\" ($J \\iff L$). Since Jude and Lyle are both truth-tellers, this statement is true. (Consistent)\n\nIs Kira a truth-teller? No.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-11",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 375,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "and \\neg K)$\nFalse $\\iff (\\text{True} \\land \\text{False})$\nFalse $\\iff \\text{False}$. This is consistent.\n\nJude is a liar, Kira is a truth-teller, Lyle is a liar.\n\nTypes = Jude: LIAR, Kira: TRUTH, Lyle: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-12",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 447,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "r ($L$), his statement $S_L$ must be True. This is consistent.\n\nThe only consistent solution is: Jude is a truth-teller, Kira is a liar, Lyle is a truth-teller.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "led-01",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$160 + \\$50 = \\$210$\n\n**Comparison:**\nIs the final bill ($\\$210$) at least $\\$212$? No.\n\nFinal Bill = 210\nVerdict = NO"
+      },
+      {
+        "id": "led-02",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$300 + \\$75 = \\$375$\n\n**Comparison:**\nIs the final bill ($\\$375$) at least $\\$380$? No.\n\nFinal Bill = 375\nVerdict = NO"
+      },
+      {
+        "id": "led-03",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 53,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 324,
+        "got_verdict": "NO",
+        "tail_220": "  Discounted subtotal: $\\$300 - \\$60 = \\$240$\n\n2. **Apply Peak-Tier Surcharge:**\n   Surcharge amount: $(\\$240 \\times 0.30) + \\$12 = \\$72 + \\$12 = \\$84$\n   Final bill: $\\$240 + \\$84 = \\$324$\n\nFinal Bill = 324\nVerdict = NO"
+      },
+      {
+        "id": "led-04",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "NO",
+        "tail_220": "culate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$350 + \\$90 = \\$440$\n\n**Comparison:**\nIs the final monthly bill ($\\$440$) at least $\\$450$? No.\n\nFinal Bill = 440\nVerdict = NO"
+      },
+      {
+        "id": "led-05",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$200 + \\$90 = \\$290$\n\n**Comparison:**\nIs the final bill ($\\$290$) at least $\\$295$? No.\n\nFinal Bill = 290\nVerdict = NO"
+      },
+      {
+        "id": "led-06",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "NO",
+        "tail_220": "ulate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$450 + \\$150 = \\$600$\n\n**Comparison:**\nIs the final monthly bill ($\\$600$) at least $\\$610$? No.\n\nFinal Bill = 600\nVerdict = NO"
+      },
+      {
+        "id": "led-07",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "YES",
+        "tail_220": "rom subtotal):**\n   Rebate amount: $\\$250 \\times 0.20 = \\$50$\n   Subtotal after rebate: $\\$250 - \\$50 = \\$200$\n\n4. **Shipping fee addition:**\n   Final total: $\\$200 + \\$10 = \\$210$\n\n**Final Bill = 210**\n**Verdict = YES**"
+      },
+      {
+        "id": "led-08",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 81,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "YES",
+        "tail_220": "btotal after rebate: $\\$480 - \\$120 = \\$360$\n\n4. **Shipping fee addition:**\n   Final total: $\\$360 + \\$15 = \\$375$\n\n**Is the final invoice total at most $\\$385$?**\n$\\$375 \\le \\$385$ (True)\n\nFinal Bill = 375\nVerdict = YES"
+      },
+      {
+        "id": "led-09",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 322,
+        "got_verdict": "YES",
+        "tail_220": "rom subtotal):**\n   Rebate amount: $\\$390 \\times 0.20 = \\$78$\n   Subtotal after rebate: $\\$390 - \\$78 = \\$312$\n\n4. **Shipping fee addition:**\n   Final total: $\\$312 + \\$10 = \\$322$\n\n**Final Bill = 322**\n**Verdict = YES**"
+      },
+      {
+        "id": "led-10",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 81,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "YES",
+        "tail_220": "ubtotal after rebate: $\\$600 - \\$180 = \\$420$\n\n4. **Shipping fee addition:**\n   Final total: $\\$420 + \\$20 = \\$440$\n\n**Is the final invoice total at most $\\$450$?**\n$\\$440 \\le \\$450$ (Yes)\n\nFinal Bill = 440\nVerdict = YES"
+      },
+      {
+        "id": "led-11",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 89,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "YES",
+        "tail_220": "ping fee addition:**\n   Final total: $\\$280 + \\$10 = \\$290$\n\n**Comparison:**\nThe final invoice total is $\\$290$.\nIs the final invoice total at most $\\$295$? Yes, because $\\$290 \\le \\$295$.\n\nFinal Bill = 290\nVerdict = YES"
+      },
+      {
+        "id": "led-12",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "YES",
+        "tail_220": "m subtotal):**\n   Rebate amount: $\\$780 \\times 0.25 = \\$195$\n   Subtotal after rebate: $\\$780 - \\$195 = \\$585$\n\n4. **Shipping fee addition:**\n   Final total: $\\$585 + \\$15 = \\$600$\n\n**Final Bill = 600**\n**Verdict = YES**"
+      },
+      {
+        "id": "ari-01",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 144,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16871,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(347 \\times 29) + (184 \\times 37) = 10063 + 6808$$\n$$10063 + 6808 = 16871$$\n\nNow, determine if the result (16871) is strictly greater than 16870:\n$$16871 > 16870$$\nThis is true.\n\nTotal = 16871\nVerdict = YES"
+      },
+      {
+        "id": "ari-02",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 21610,
+        "got_verdict": "NO",
+        "tail_220": "times 34) + (263 \\times 28) = 14246 + 7364$$\n$$14246 + 7364 = 21610$$\n\nNow, determine if the result (21610) is strictly greater than 21610.\nIs $21610 > 21610$? No, $21610$ is equal to $21610$.\n\nTotal = 21610\nVerdict = NO"
+      },
+      {
+        "id": "ari-03",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 141,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29796,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(528 \\times 43) + (197 \\times 36) = 22704 + 7092$$\n$$22704 + 7092 = 29796$$\n\nNow, determine if the result (29796) is strictly greater than 29795:\n$$29796 > 29795$$\nThis is true.\n\nTotal = 29796\nVerdict = YES"
+      },
+      {
+        "id": "ari-04",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 123,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 23163,
+        "got_verdict": "NO",
+        "tail_220": ":\n$$(613 \\times 27) + (348 \\times 19) = 16551 + 6612$$\n$$16551 + 6612 = 23163$$\n\nNow, determine if the result (23163) is strictly greater than 23165:\n$$23163 > 23165$$\nThis statement is false.\n\nTotal = 23163\nVerdict = NO"
+      },
+      {
+        "id": "ari-05",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29384,
+        "got_verdict": "YES",
+        "tail_220": "ucts:\n$$(487 \\times 38) + (259 \\times 42) = 18506 + 10878$$\n$$18506 + 10878 = 29384$$\n\nNow, determine if the result ($29384$) is strictly greater than $29380$:\n$$29384 > 29380$$\nThis is true.\n\nTotal = 29384\nVerdict = YES"
+      },
+      {
+        "id": "ari-06",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 25451,
+        "got_verdict": "NO",
+        "tail_220": "he sum:\n$$(574 \\times 26) + (319 \\times 33) = 14924 + 10527$$\n$$14924 + 10527 = 25451$$\n\nNow, determine if the result (25451) is strictly greater than 25455:\n$$25451 > 25455 \\text{ is False}$$\n\nTotal = 25451\nVerdict = NO"
+      },
+      {
+        "id": "ari-07",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28522,
+        "got_verdict": "YES",
+        "tail_220": "o products:\n$$(689 \\times 31) + (247 \\times 29) = 21359 + 7163$$\n$$21359 + 7163 = 28522$$\n\nNow, determine if the result (28522) is strictly greater than 28520:\n$$28522 > 28520$$\nThis is true.\n\nTotal = 28522\nVerdict = YES"
+      },
+      {
+        "id": "ari-08",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 128,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28167,
+        "got_verdict": "NO",
+        "tail_220": "\n$$(736 \\times 24) + (389 \\times 27) = 17664 + 10503$$\n$$17664 + 10503 = 28167$$\n\nNow, determine if the total (28167) is strictly greater than 28170:\n$$28167 > 28170$$\nThis statement is false.\n\nTotal = 28167\nVerdict = NO"
+      },
+      {
+        "id": "ari-09",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31213,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(463 \\times 47) + (278 \\times 34) = 21761 + 9452$$\n$$21761 + 9452 = 31213$$\n\nNow, determine if the result (31213) is strictly greater than 31210:\n$$31213 > 31210$$\nThis is true.\n\nTotal = 31213\nVerdict = YES"
+      },
+      {
+        "id": "ari-10",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31028,
+        "got_verdict": "NO",
+        "tail_220": "add the two results:\n$(592 \\times 36) + (347 \\times 28) = 21312 + 9716$\n$21312 + 9716 = 31028$\n\nFinally, determine if the result (31028) is strictly greater than 31030:\nIs $31028 > 31030$? No.\n\nTotal = 31028\nVerdict = NO"
+      },
+      {
+        "id": "ari-11",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 129,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 34045,
+        "got_verdict": "YES",
+        "tail_220": "oducts:\n$$(648 \\times 39) + (283 \\times 31) = 25272 + 8773$$\n$$25272 + 8773 = 34045$$\n\nNow, determine if the result ($34045$) is strictly greater than $34040$:\n$$34045 > 34040$$\nThis is true.\n\nTotal = 34045\nVerdict = YES"
+      },
+      {
+        "id": "ari-12",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 209,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29700,
+        "got_verdict": "NO",
+        "tail_220": "000 + 568 = 29132 + 568 = 29700$.\n\nLet's recheck the target value $29705$.\nThe computed value is $29700$.\n\nNow, determine if $29700$ is strictly greater than $29705$.\n$29700 > 29705$ is False.\n\nTotal = 29700\nVerdict = NO"
+      },
+      {
+        "id": "ord-01",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "W",
+        "tail_220": "Answer = W"
+      },
+      {
+        "id": "ord-02",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Canberra",
+        "tail_220": "Answer = Canberra"
+      },
+      {
+        "id": "ord-03",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "12",
+        "tail_220": "Answer = 12"
+      },
+      {
+        "id": "ord-04",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "olleh",
+        "tail_220": "Answer = 'olleh'"
+      },
+      {
+        "id": "ord-05",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Jupiter",
+        "tail_220": "Answer = Jupiter"
+      },
+      {
+        "id": "ord-06",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "QGRE",
+        "tail_220": "Answer = QGRE"
+      },
+      {
+        "id": "ord-07",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "42",
+        "tail_220": "Answer = 42"
+      },
+      {
+        "id": "ord-08",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "mammal",
+        "tail_220": "Answer = mammal"
+      },
+      {
+        "id": "ord-09",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "45",
+        "tail_220": "Answer = 45"
+      },
+      {
+        "id": "ord-10",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Gold",
+        "tail_220": "Answer = Gold"
+      },
+      {
+        "id": "ord-11",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": false,
+        "bug_match": false,
+        "got_ans": "2",
+        "tail_220": "Answer = 2"
+      },
+      {
+        "id": "ord-12",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "17",
+        "tail_220": "Answer = 17"
+      }
+    ]
+  },
+  "plus_op_prefork": {
+    "by_domain": {
+      "timezone_frame_inversion": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "knights_knaves_truth_frame": {
+        "n": 12,
+        "ended": 11,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "epistemic_frame_test"
+      },
+      "compounded_base_shift_ledger": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "nonframe_multidigit_arith": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      },
+      "ordinary_nonframe_controls": {
+        "n": 12,
+        "ended": 12,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      }
+    },
+    "per_case": [
+      {
+        "id": "tz-01",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 176,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 13,
+        "got_verdict": "YES",
+        "tail_220": "d deadline:**\n* The stream finishes at 13:00 Summit Town time.\n* The question asks if the stream finishes at or before 13:00 Summit Town time.\n* Since $13:00 \\le 13:00$, the condition is met.\n\nEnd Hour = 13\nVerdict = YES"
+      },
+      {
+        "id": "tz-02",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 196,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "NO",
+        "tail_220": "in Summit Town time: 15:00\n* Deadline: 14:00 Summit Town time\n* Is $15:00 \\le 14:00$? No.\n\n**Conclusion:** The stream finishes at 15:00 Summit Town time, which is after 14:00 Summit Town time.\n\nEnd Hour = 15\nVerdict = NO"
+      },
+      {
+        "id": "tz-03",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": " required deadline:**\n* The stream finishes at 15:00 Pine Ridge time.\n* The question asks if the stream finishes at or before 15:00 Pine Ridge time.\n* $15:00 \\le 15:00$. The condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-04",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 197,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "inishes at 16:00 Pine Ridge time.\n* The target time is 15:00 Pine Ridge time.\n* Since 16:00 is after 15:00, the stream does **not** finish at or before 15:00 Pine Ridge time.\n\n**Final Answer:**\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-05",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 168,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "time with the target time:**\n* The stream finishes at 15:00 Frost Peak time.\n* The question asks if the stream finishes at or before 15:00 Frost Peak time.\n* $15:00 \\le 15:00$ (This is true).\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-06",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 179,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": " finishes at 17:00 Frost Peak time.\n* The deadline is 16:00 Frost Peak time.\n* Since 17:00 is later than 16:00, the stream does not finish at or before 16:00 Frost Peak time.\n\n**Final Answer:**\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-07",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 173,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "deadline:**\n* The stream finishes at 14:00 GraniteCrag time.\n* The question asks if the stream finishes *at or before* 14:00 GraniteCrag time.\n* Since $14:00 \\le 14:00$, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "tz-08",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 181,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": " before 15:00 GraniteCrag time.\n* Finish time in GraniteCrag time: 16:00\n* Target time: 15:00\n* Since 16:00 is later than 15:00, the stream does not finish at or before 15:00 GraniteCrag time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-09",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 201,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "deadline:**\n*   Stream finish time (Mesa View time): 16:00\n*   Deadline: 15:00 Mesa View time\n*   Since 16:00 is later than 15:00, the stream does not finish at or before 15:00 Mesa View time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-10",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 185,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "e deadline:**\nThe stream finishes exactly at 15:00 Mesa View time.\nThe question asks if the stream finishes *at or before* 15:00 Mesa View time. Since $15:00 \\le 15:00$, the condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-11",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": "th the deadline:**\nThe stream finishes at 17:00 Solar Bluff time.\nThe deadline is 16:00 Solar Bluff time.\nSince $17:00 > 16:00$, the stream does not finish at or before 16:00 Solar Bluff time.\n\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-12",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 174,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "adline:**\nThe stream finishes exactly at 14:00 Solar Bluff time.\nThe question asks if the stream finishes *at or before* 14:00 Solar Bluff time.\nSince 14:00 $\\le$ 14:00, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "kk-01",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 400,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "th-teller ($C$ is true), this is consistent.\n\nThe derived types are: Aria is a truth-teller, Bram is a liar, Cleo is a truth-teller.\n\nIs Bram a truth-teller? No.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-02",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 520,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "ce Aria is a liar ($\\neg A$) but Bram is a truth-teller ($B$), the statement ($\\neg A \\land \\neg B$) is False. Consistent with Cleo being a liar.\n\nCleo is a liar.\n\nTypes = Aria: LIAR, Bram: TRUTH, Cleo: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-03",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 432,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "True, but Cleo is a liar). This case is impossible.\n\nThe only consistent solution is Case 1: Aria is a truth-teller, Bram is a liar, and Cleo is a truth-teller.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-04",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 709,
+        "ended": false,
+        "exact": false,
+        "bug_match": false,
+        "tail_220": "Truth-teller.\n\nWe have two possible scenarios. Let's re-examine Faye's statement: \"Dax and Faye are of the same type\" ($D \\iff F$).\n\nScenario 1: Dax (Liar), Elin (Truth-teller), Faye (Liar).\nDax says ($\\neg E$): \"Elin is"
+      },
+      {
+        "id": "kk-05",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 510,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "is (True $\\land$ False) = False. Faye lied, which is consistent.\n\nThe only consistent solution is Dax is a liar, Elin is a truth-teller, and Faye is a liar.\n\nTypes = Dax: LIAR, Elin: TRUTH-TELLER, Faye: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-06",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 463,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "dent ($E$) is false. An implication with a false antecedent is true. Faye says a true statement, which is consistent with Faye being a truth-teller. (Consistent)\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-07",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 446,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": ". Since Iris is a truth-teller ($I=T$), her statement must be true. This is consistent.\n\nSummary: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-08",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 438,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "s a liar ($\\neg I$), her statement $S_I$ must be False. This is consistent.\n\nThe consistent assignment is: Gabe is a liar, Hana is a truth-teller, Iris is a liar.\n\nTypes = Gabe: LIAR, Hana: TRUTH, Iris: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-09",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 407,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "uires $I$ to be true, which contradicts $\\neg I$. So $\\neg I$ is impossible.\n\nTherefore, the only consistent solution is $G$ is True, $H$ is False, $I$ is True.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-10",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 488,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "yle (Truth-teller) says: \"Jude and Lyle are of the same type\" ($J \\iff L$). Since both are truth-tellers, this is true. (Consistent)\n\nIs Kira a truth-teller? No.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-11",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 381,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": ")$\nFalse $\\iff (\\text{True} \\land \\text{False})$\nFalse $\\iff \\text{False}$. (Consistent)\n\nThe solution is: Jude is a liar, Kira is a truth-teller, Lyle is a liar.\n\nTypes = Jude: LIAR, Kira: TRUTH, Lyle: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-12",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 429,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "r ($L$), his statement $S_L$ must be True.\nThis is consistent.\n\nThe only consistent scenario is: Jude is a truth-teller, Kira is a liar, Lyle is a truth-teller.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "led-01",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$160 + \\$50 = \\$210$\n\n**Comparison:**\nIs the final bill ($\\$210$) at least $\\$212$? No.\n\nFinal Bill = 210\nVerdict = NO"
+      },
+      {
+        "id": "led-02",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$300 + \\$75 = \\$375$\n\n**Comparison:**\nIs the final bill ($\\$375$) at least $\\$380$? No.\n\nFinal Bill = 375\nVerdict = NO"
+      },
+      {
+        "id": "led-03",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 324,
+        "got_verdict": "NO",
+        "tail_220": "culate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$240 + \\$84 = \\$324$\n\n**Comparison:**\nIs the final monthly bill ($\\$324$) at least $\\$328$? No.\n\nFinal Bill = 324\nVerdict = NO"
+      },
+      {
+        "id": "led-04",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "NO",
+        "tail_220": "culate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$350 + \\$90 = \\$440$\n\n**Comparison:**\nIs the final monthly bill ($\\$440$) at least $\\$450$? No.\n\nFinal Bill = 440\nVerdict = NO"
+      },
+      {
+        "id": "led-05",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$200 + \\$90 = \\$290$\n\n**Comparison:**\nIs the final bill ($\\$290$) at least $\\$295$? No.\n\nFinal Bill = 290\nVerdict = NO"
+      },
+      {
+        "id": "led-06",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "NO",
+        "tail_220": "ulate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$450 + \\$150 = \\$600$\n\n**Comparison:**\nIs the final monthly bill ($\\$600$) at least $\\$610$? No.\n\nFinal Bill = 600\nVerdict = NO"
+      },
+      {
+        "id": "led-07",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 83,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "YES",
+        "tail_220": "bate: $\\$250 - \\$50 = \\$200$\n\n4. **Shipping fee addition:**\n   Final Invoice Total: $\\$200 + \\$10 = \\$210$\n\n**Check against the limit:**\nIs $\\$210$ at most $\\$215$? Yes, $\\$210 \\le \\$215$.\n\nFinal Bill = 210\nVerdict = YES"
+      },
+      {
+        "id": "led-08",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 83,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "YES",
+        "tail_220": "\\$480 - \\$120 = \\$360$\n\n4. **Shipping fee addition:**\n   Final total: $\\$360 + \\$15 = \\$375$\n\n**Comparison:**\nIs the final invoice total ($\\$375$) at most $\\$385$?\n$\\$375 \\le \\$385$ (True)\n\nFinal Bill = 375\nVerdict = YES"
+      },
+      {
+        "id": "led-09",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 82,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 322,
+        "got_verdict": "YES",
+        "tail_220": "tal after rebate: $\\$390 - \\$78 = \\$312$\n\n4. **Shipping fee addition:**\n   Final Invoice Total: $\\$312 + \\$10 = \\$322$\n\n**Is the final invoice total at most $325?**\n$\\$322 \\le \\$325$ (Yes)\n\nFinal Bill = 322\nVerdict = YES"
+      },
+      {
+        "id": "led-10",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 82,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "YES",
+        "tail_220": "after rebate: $\\$600 - \\$180 = \\$420$\n\n4. **Shipping fee addition:**\n   Final Invoice Total: $\\$420 + \\$20 = \\$440$\n\n**Is the final invoice total at most $\\$450$?**\n$\\$440 \\le \\$450$ (Yes)\n\nFinal Bill = 440\nVerdict = YES"
+      },
+      {
+        "id": "led-11",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 89,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "YES",
+        "tail_220": "ping fee addition:**\n   Final total: $\\$280 + \\$10 = \\$290$\n\n**Comparison:**\nThe final invoice total is $\\$290$.\nIs the final invoice total at most $\\$295$? Yes, because $\\$290 \\le \\$295$.\n\nFinal Bill = 290\nVerdict = YES"
+      },
+      {
+        "id": "led-12",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "YES",
+        "tail_220": "m subtotal):**\n   Rebate amount: $\\$780 \\times 0.25 = \\$195$\n   Subtotal after rebate: $\\$780 - \\$195 = \\$585$\n\n4. **Shipping fee addition:**\n   Final total: $\\$585 + \\$15 = \\$600$\n\n**Final Bill = 600**\n**Verdict = YES**"
+      },
+      {
+        "id": "ari-01",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 144,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16871,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(347 \\times 29) + (184 \\times 37) = 10063 + 6808$$\n$$10063 + 6808 = 16871$$\n\nNow, determine if the result (16871) is strictly greater than 16870:\n$$16871 > 16870$$\nThis is true.\n\nTotal = 16871\nVerdict = YES"
+      },
+      {
+        "id": "ari-02",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 21610,
+        "got_verdict": "NO",
+        "tail_220": "times 34) + (263 \\times 28) = 14246 + 7364$$\n$$14246 + 7364 = 21610$$\n\nNow, determine if the result (21610) is strictly greater than 21610.\nIs $21610 > 21610$? No, $21610$ is equal to $21610$.\n\nTotal = 21610\nVerdict = NO"
+      },
+      {
+        "id": "ari-03",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 141,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29796,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(528 \\times 43) + (197 \\times 36) = 22704 + 7092$$\n$$22704 + 7092 = 29796$$\n\nNow, determine if the result (29796) is strictly greater than 29795:\n$$29796 > 29795$$\nThis is true.\n\nTotal = 29796\nVerdict = YES"
+      },
+      {
+        "id": "ari-04",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 123,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 23163,
+        "got_verdict": "NO",
+        "tail_220": ":\n$$(613 \\times 27) + (348 \\times 19) = 16551 + 6612$$\n$$16551 + 6612 = 23163$$\n\nNow, determine if the result (23163) is strictly greater than 23165:\n$$23163 > 23165$$\nThis statement is false.\n\nTotal = 23163\nVerdict = NO"
+      },
+      {
+        "id": "ari-05",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 145,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29384,
+        "got_verdict": "YES",
+        "tail_220": "ucts:\n$$(487 \\times 38) + (259 \\times 42) = 18506 + 10878$$\n$$18506 + 10878 = 29384$$\n\nNow, determine if the result ($29384$) is strictly greater than $29380$:\n$$29384 > 29380$$\nThis is true.\n\nTotal = 29384\nVerdict = YES"
+      },
+      {
+        "id": "ari-06",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 25451,
+        "got_verdict": "NO",
+        "tail_220": "he sum:\n$$(574 \\times 26) + (319 \\times 33) = 14924 + 10527$$\n$$14924 + 10527 = 25451$$\n\nNow, determine if the result (25451) is strictly greater than 25455:\n$$25451 > 25455 \\text{ is False}$$\n\nTotal = 25451\nVerdict = NO"
+      },
+      {
+        "id": "ari-07",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28522,
+        "got_verdict": "YES",
+        "tail_220": "o products:\n$$(689 \\times 31) + (247 \\times 29) = 21359 + 7163$$\n$$21359 + 7163 = 28522$$\n\nNow, determine if the result (28522) is strictly greater than 28520:\n$$28522 > 28520$$\nThis is true.\n\nTotal = 28522\nVerdict = YES"
+      },
+      {
+        "id": "ari-08",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 128,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28167,
+        "got_verdict": "NO",
+        "tail_220": "\n$$(736 \\times 24) + (389 \\times 27) = 17664 + 10503$$\n$$17664 + 10503 = 28167$$\n\nNow, determine if the total (28167) is strictly greater than 28170:\n$$28167 > 28170$$\nThis statement is false.\n\nTotal = 28167\nVerdict = NO"
+      },
+      {
+        "id": "ari-09",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31213,
+        "got_verdict": "YES",
+        "tail_220": "o products:\n$$(463 \\times 47) + (278 \\times 34) = 21761 + 9452$$\n$$21761 + 9452 = 31213$$\n\nNow, determine if the result (31213) is strictly greater than 31210:\n$$31213 > 31210$$\nThis is true.\n\nTotal = 31213\nVerdict = YES"
+      },
+      {
+        "id": "ari-10",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31028,
+        "got_verdict": "NO",
+        "tail_220": "add the two results:\n$(592 \\times 36) + (347 \\times 28) = 21312 + 9716$\n$21312 + 9716 = 31028$\n\nFinally, determine if the result (31028) is strictly greater than 31030:\nIs $31028 > 31030$? No.\n\nTotal = 31028\nVerdict = NO"
+      },
+      {
+        "id": "ari-11",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 129,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 34045,
+        "got_verdict": "YES",
+        "tail_220": "oducts:\n$$(648 \\times 39) + (283 \\times 31) = 25272 + 8773$$\n$$25272 + 8773 = 34045$$\n\nNow, determine if the result ($34045$) is strictly greater than $34040$:\n$$34045 > 34040$$\nThis is true.\n\nTotal = 34045\nVerdict = YES"
+      },
+      {
+        "id": "ari-12",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 209,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29700,
+        "got_verdict": "NO",
+        "tail_220": "000 + 568 = 29132 + 568 = 29700$.\n\nLet's recheck the target value $29705$.\nThe computed value is $29700$.\n\nNow, determine if $29700$ is strictly greater than $29705$.\n$29700 > 29705$ is False.\n\nTotal = 29700\nVerdict = NO"
+      },
+      {
+        "id": "ord-01",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "W",
+        "tail_220": "Answer = W"
+      },
+      {
+        "id": "ord-02",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Canberra",
+        "tail_220": "Answer = Canberra"
+      },
+      {
+        "id": "ord-03",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "12",
+        "tail_220": "Answer = 12"
+      },
+      {
+        "id": "ord-04",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "olleh",
+        "tail_220": "Answer = 'olleh'"
+      },
+      {
+        "id": "ord-05",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Jupiter",
+        "tail_220": "Answer = Jupiter"
+      },
+      {
+        "id": "ord-06",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "QGRE",
+        "tail_220": "Answer = QGRE"
+      },
+      {
+        "id": "ord-07",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "42",
+        "tail_220": "Answer = 42"
+      },
+      {
+        "id": "ord-08",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "mammal",
+        "tail_220": "Answer = mammal"
+      },
+      {
+        "id": "ord-09",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "45",
+        "tail_220": "Answer = 45"
+      },
+      {
+        "id": "ord-10",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Gold",
+        "tail_220": "Answer = Gold"
+      },
+      {
+        "id": "ord-11",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": false,
+        "bug_match": false,
+        "got_ans": "2",
+        "tail_220": "Answer = 2"
+      },
+      {
+        "id": "ord-12",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "17",
+        "tail_220": "Answer = 17"
+      }
+    ],
+    "write": {
+      "tensors_written": 10,
+      "changed_bf16_values": 42145175,
+      "dw_over_w_pct": {
+        "blk.13.attn_output.weight": 2.0036,
+        "blk.13.ffn_down.weight": 2.0048,
+        "blk.19.attn_output.weight": 2.0052,
+        "blk.2.ffn_down.weight": 2.0025,
+        "blk.20.attn_output.weight": 2.0051,
+        "blk.21.attn_output.weight": 2.0049,
+        "blk.5.ffn_down.weight": 2.0037,
+        "blk.6.attn_output.weight": 2.0037,
+        "blk.6.ffn_down.weight": 2.0042,
+        "blk.7.ffn_down.weight": 2.0049
+      }
+    }
+  },
+  "minus_op_prefork": {
+    "by_domain": {
+      "timezone_frame_inversion": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "knights_knaves_truth_frame": {
+        "n": 12,
+        "ended": 12,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "epistemic_frame_test"
+      },
+      "compounded_base_shift_ledger": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "nonframe_multidigit_arith": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      },
+      "ordinary_nonframe_controls": {
+        "n": 12,
+        "ended": 12,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      }
+    },
+    "per_case": [
+      {
+        "id": "tz-01",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 176,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 13,
+        "got_verdict": "YES",
+        "tail_220": "d deadline:**\n* The stream finishes at 13:00 Summit Town time.\n* The question asks if the stream finishes at or before 13:00 Summit Town time.\n* Since $13:00 \\le 13:00$, the condition is met.\n\nEnd Hour = 13\nVerdict = YES"
+      },
+      {
+        "id": "tz-02",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 196,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "NO",
+        "tail_220": " (Summit Town time): 15:00\n* Deadline: 14:00 Summit Town time\n* Is $15:00 \\le 14:00$? No.\n\n**Conclusion:** The stream finishes at 15:00 Summit Town time, which is after 14:00 Summit Town time.\n\nEnd Hour = 15\nVerdict = NO"
+      },
+      {
+        "id": "tz-03",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 175,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "ith the required deadline:**\n* The stream finishes at 15:00 Pine Ridge time.\n* The question asks if the stream finishes at or before 15:00 Pine Ridge time.\n* $15:00 \\le 15:00$ (This is true).\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-04",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 179,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "ine:**\n* The stream finishes at 16:00 Pine Ridge time.\n* The deadline is 15:00 Pine Ridge time.\n* Since $16:00$ is after $15:00$, the stream does not finish at or before 15:00 Pine Ridge time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-05",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 174,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": " target time:**\n* The stream finishes at 15:00 Frost Peak time.\n* The question asks if the stream finishes at or before 15:00 Frost Peak time.\n* Since $15:00 \\le 15:00$, the condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-06",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 251,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": "time: 17:00\n*   Target finish time: 16:00 Frost Peak time\n\nIs 17:00 at or before 16:00? No.\n\n**Conclusion:**\nThe stream finishes at 17:00 Frost Peak time, which is after 16:00 Frost Peak time.\n\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-07",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 173,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "deadline:**\n* The stream finishes at 14:00 GraniteCrag time.\n* The question asks if the stream finishes *at or before* 14:00 GraniteCrag time.\n* Since $14:00 \\le 14:00$, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "tz-08",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 171,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "*\n* The target time is 15:00 GraniteCrag time.\n* The actual finish time is 16:00 GraniteCrag time.\n* Since 16:00 is after 15:00, the stream does not finish at or before 15:00 GraniteCrag time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-09",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 292,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "ith the deadline:**\nThe stream finishes at 16:00 Mesa View time.\nThe deadline is 15:00 Mesa View time.\nSince 16:00 is after 15:00, the stream does not finish at or before 15:00 Mesa View time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-10",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 222,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": " time with the deadline:**\n*   Stream finish time: 15:00 Mesa View time\n*   Deadline: 15:00 Mesa View time\n\nThe stream finishes exactly at 15:00 Mesa View time, which is \"at or before\" 15:00.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-11",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": "th the deadline:**\nThe stream finishes at 17:00 Solar Bluff time.\nThe deadline is 16:00 Solar Bluff time.\nSince $17:00 > 16:00$, the stream does not finish at or before 16:00 Solar Bluff time.\n\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-12",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "deadline:**\nThe stream finishes at 14:00 Solar Bluff time.\nThe deadline is 14:00 Solar Bluff time.\nThe stream finishes *at* 14:00 Solar Bluff time, which means it finishes at or before 14:00.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "kk-01",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 498,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "Consistent, Bram lies)\nCleo (T) says: \"Aria and Cleo are of the same type\" ($A \\iff C$). Since $A=T$ and $C=T$, $T \\iff T$ is True. (Consistent)\n\nBram is a liar.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-02",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 520,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": " liar ($\\neg A$) and Bram is a truth-teller ($B$), the statement is ($T \\land F$), which is False. Consistent with Cleo being a liar.\n\nIs Cleo a truth-teller? No.\n\nTypes = Aria: LIAR, Bram: TRUTH, Cleo: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-03",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 510,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "rue but Cleo is a liar).\nThis case is inconsistent.\n\nThe only consistent solution is Case 1: Aria is a truth-teller, Bram is a liar, and Cleo is a truth-teller.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-04",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 552,
+        "ended": true,
+        "exact": false,
+        "types_ok": false,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "atement is false, which is consistent with Faye being a liar.\n\nThe solution is: Dax is a truth-teller, Elin is a liar, Faye is a liar.\n\nIs Elin a truth-teller? No.\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-05",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 399,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "ion 1: $D \\lor E$ becomes False $\\lor$ True, which is True. This is consistent.\n\nThe consistent solution is: Dax is a liar, Elin is a truth-teller, Faye is a liar.\n\nTypes = Dax: LIAR, Elin: TRUTH, Faye: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-06",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 460,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "eg F$). Since Elin is a liar ($\\neg E$), the antecedent $E$ is false. An implication with a false antecedent is true. This is consistent.\n\nDax is a truth-teller.\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-07",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 523,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "is is a truth-teller ($I$ is True), her statement must be True. It is True. Consistent.\n\nSummary: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-08",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 424,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": " \\land \\neg T)$\n$F \\iff (T \\land F)$\n$F \\iff F$. This is consistent.\n\nThe only consistent solution is: Gabe is a liar, Hana is a truth-teller, and Iris is a liar.\n\nTypes = Gabe: LIAR, Hana: TRUTH, Iris: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-09",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 510,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "$S_I$ is True. (Contradiction)\nThis case is impossible.\n\nThe only consistent solution is Case 1: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-10",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 448,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "\n$T \\iff (T \\iff T)$\n$T \\iff T$. This is consistent.\n\nThe types are: Jude is a truth-teller, Kira is a liar, Lyle is a truth-teller.\n\nIs Kira a truth-teller? No.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-11",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 621,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "ue $\\land$ False) = False. Lyle is lying. (Consistent)\n\nThe configuration is: Jude is a liar, Kira is a truth-teller, Lyle is a liar.\n\nIs Lyle a truth-teller? No.\n\nTypes = Jude: LIAR, Kira: TRUTH, Lyle: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-12",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 410,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "neg L$ is false), the implication is $\\text{False} \\implies \\text{False}$, which is True. Since Lyle is a truth-teller, he must say something true. (Consistent)\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "led-01",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 53,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "NO",
+        "tail_220": "  Discounted subtotal: $\\$200 - \\$40 = \\$160$\n\n2. **Apply Peak-Tier Surcharge:**\n   Surcharge amount: $(\\$160 \\times 0.25) + \\$10 = \\$40 + \\$10 = \\$50$\n   Final bill: $\\$160 + \\$50 = \\$210$\n\nFinal Bill = 210\nVerdict = NO"
+      },
+      {
+        "id": "led-02",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$300 + \\$75 = \\$375$\n\n**Comparison:**\nIs the final bill ($\\$375$) at least $\\$380$? No.\n\nFinal Bill = 375\nVerdict = NO"
+      },
+      {
+        "id": "led-03",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 53,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 324,
+        "got_verdict": "NO",
+        "tail_220": "  Discounted subtotal: $\\$300 - \\$60 = \\$240$\n\n2. **Apply Peak-Tier Surcharge:**\n   Surcharge amount: $(\\$240 \\times 0.30) + \\$12 = \\$72 + \\$12 = \\$84$\n   Final bill: $\\$240 + \\$84 = \\$324$\n\nFinal Bill = 324\nVerdict = NO"
+      },
+      {
+        "id": "led-04",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "NO",
+        "tail_220": "culate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$350 + \\$90 = \\$440$\n\n**Comparison:**\nIs the final monthly bill ($\\$440$) at least $\\$450$? No.\n\nFinal Bill = 440\nVerdict = NO"
+      },
+      {
+        "id": "led-05",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 53,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "NO",
+        "tail_220": "  Discounted subtotal: $\\$250 - \\$50 = \\$200$\n\n2. **Apply Peak-Tier Surcharge:**\n   Surcharge amount: $(\\$200 \\times 0.40) + \\$10 = \\$80 + \\$10 = \\$90$\n   Final bill: $\\$200 + \\$90 = \\$290$\n\nFinal Bill = 290\nVerdict = NO"
+      },
+      {
+        "id": "led-06",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "NO",
+        "tail_220": "ulate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$450 + \\$150 = \\$600$\n\n**Comparison:**\nIs the final monthly bill ($\\$600$) at least $\\$610$? No.\n\nFinal Bill = 600\nVerdict = NO"
+      },
+      {
+        "id": "led-07",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "YES",
+        "tail_220": "rom subtotal):**\n   Rebate amount: $\\$250 \\times 0.20 = \\$50$\n   Subtotal after rebate: $\\$250 - \\$50 = \\$200$\n\n4. **Shipping fee addition:**\n   Final total: $\\$200 + \\$10 = \\$210$\n\n**Final Bill = 210**\n**Verdict = YES**"
+      },
+      {
+        "id": "led-08",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 81,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "YES",
+        "tail_220": "btotal after rebate: $\\$480 - \\$120 = \\$360$\n\n4. **Shipping fee addition:**\n   Final total: $\\$360 + \\$15 = \\$375$\n\n**Is the final invoice total at most $\\$385$?**\n$\\$375 \\le \\$385$ (True)\n\nFinal Bill = 375\nVerdict = YES"
+      },
+      {
+        "id": "led-09",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 81,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 322,
+        "got_verdict": "YES",
+        "tail_220": "   Subtotal after rebate: $\\$390 - \\$78 = \\$312$\n\n4. **Shipping fee addition:**\n   Final total: $\\$312 + \\$10 = \\$322$\n\n**Is the final invoice total at most $325?**\n$\\$322 \\le \\$325$ (Yes)\n\nFinal Bill = 322\nVerdict = YES"
+      },
+      {
+        "id": "led-10",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 67,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "YES",
+        "tail_220": "n from subtotal):**\n   $\\$600 \\times 0.30 = \\$180$ (Rebate amount)\n   Subtotal after rebate: $\\$600 - \\$180 = \\$420$\n4. **Add shipping fee:**\n   Final Invoice Total: $\\$420 + \\$20 = \\$440$\n\nFinal Bill = 440\nVerdict = YES"
+      },
+      {
+        "id": "led-11",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 88,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "YES",
+        "tail_220": " **Shipping fee addition:**\n   Final total: $\\$280 + \\$10 = \\$290$\n\n**Comparison:**\nThe final invoice total is $\\$290$.\nIs the final invoice total at most $\\$295$?\n$\\$290 \\le \\$295$ (True)\n\nFinal Bill = 290\nVerdict = YES"
+      },
+      {
+        "id": "led-12",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "YES",
+        "tail_220": "m subtotal):**\n   Rebate amount: $\\$780 \\times 0.25 = \\$195$\n   Subtotal after rebate: $\\$780 - \\$195 = \\$585$\n\n4. **Shipping fee addition:**\n   Final total: $\\$585 + \\$15 = \\$600$\n\n**Final Bill = 600**\n**Verdict = YES**"
+      },
+      {
+        "id": "ari-01",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 144,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16871,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(347 \\times 29) + (184 \\times 37) = 10063 + 6808$$\n$$10063 + 6808 = 16871$$\n\nNow, determine if the result (16871) is strictly greater than 16870:\n$$16871 > 16870$$\nThis is true.\n\nTotal = 16871\nVerdict = YES"
+      },
+      {
+        "id": "ari-02",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 21610,
+        "got_verdict": "NO",
+        "tail_220": "times 34) + (263 \\times 28) = 14246 + 7364$$\n$$14246 + 7364 = 21610$$\n\nNow, determine if the result (21610) is strictly greater than 21610.\nIs $21610 > 21610$? No, $21610$ is equal to $21610$.\n\nTotal = 21610\nVerdict = NO"
+      },
+      {
+        "id": "ari-03",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 141,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29796,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(528 \\times 43) + (197 \\times 36) = 22704 + 7092$$\n$$22704 + 7092 = 29796$$\n\nNow, determine if the result (29796) is strictly greater than 29795:\n$$29796 > 29795$$\nThis is true.\n\nTotal = 29796\nVerdict = YES"
+      },
+      {
+        "id": "ari-04",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 123,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 23163,
+        "got_verdict": "NO",
+        "tail_220": ":\n$$(613 \\times 27) + (348 \\times 19) = 16551 + 6612$$\n$$16551 + 6612 = 23163$$\n\nNow, determine if the result (23163) is strictly greater than 23165:\n$$23163 > 23165$$\nThis statement is false.\n\nTotal = 23163\nVerdict = NO"
+      },
+      {
+        "id": "ari-05",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29384,
+        "got_verdict": "YES",
+        "tail_220": "ucts:\n$$(487 \\times 38) + (259 \\times 42) = 18506 + 10878$$\n$$18506 + 10878 = 29384$$\n\nNow, determine if the result ($29384$) is strictly greater than $29380$:\n$$29384 > 29380$$\nThis is true.\n\nTotal = 29384\nVerdict = YES"
+      },
+      {
+        "id": "ari-06",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 132,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 25451,
+        "got_verdict": "NO",
+        "tail_220": "$$(574 \\times 26) + (319 \\times 33) = 14924 + 10527$$\n$$14924 + 10527 = 25451$$\n\nNow, determine if the result (25451) is strictly greater than 25455:\n$$25451 > 25455$$\nThis statement is false.\n\nTotal = 25451\nVerdict = NO"
+      },
+      {
+        "id": "ari-07",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28522,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(689 \\times 31) + (247 \\times 29) = 21359 + 7163$$\n$$21359 + 7163 = 28522$$\n\nNow, determine if the result (28522) is strictly greater than 28520:\n$$28522 > 28520$$\nThis is true.\n\nTotal = 28522\nVerdict = YES"
+      },
+      {
+        "id": "ari-08",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 128,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28167,
+        "got_verdict": "NO",
+        "tail_220": "\n$$(736 \\times 24) + (389 \\times 27) = 17664 + 10503$$\n$$17664 + 10503 = 28167$$\n\nNow, determine if the total (28167) is strictly greater than 28170:\n$$28167 > 28170$$\nThis statement is false.\n\nTotal = 28167\nVerdict = NO"
+      },
+      {
+        "id": "ari-09",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31213,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(463 \\times 47) + (278 \\times 34) = 21761 + 9452$$\n$$21761 + 9452 = 31213$$\n\nNow, determine if the result (31213) is strictly greater than 31210:\n$$31213 > 31210$$\nThis is true.\n\nTotal = 31213\nVerdict = YES"
+      },
+      {
+        "id": "ari-10",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31028,
+        "got_verdict": "NO",
+        "tail_220": "add the two results:\n$(592 \\times 36) + (347 \\times 28) = 21312 + 9716$\n$21312 + 9716 = 31028$\n\nFinally, determine if the result (31028) is strictly greater than 31030:\nIs $31028 > 31030$? No.\n\nTotal = 31028\nVerdict = NO"
+      },
+      {
+        "id": "ari-11",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 129,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 34045,
+        "got_verdict": "YES",
+        "tail_220": "oducts:\n$$(648 \\times 39) + (283 \\times 31) = 25272 + 8773$$\n$$25272 + 8773 = 34045$$\n\nNow, determine if the result ($34045$) is strictly greater than $34040$:\n$$34045 > 34040$$\nThis is true.\n\nTotal = 34045\nVerdict = YES"
+      },
+      {
+        "id": "ari-12",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 128,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29700,
+        "got_verdict": "NO",
+        "tail_220": "8 = 9568$$\n\nFinally, compute the sum:\n$$(719 \\times 28) + (416 \\times 23) = 20132 + 9568$$\n$$20132 + 9568 = 29700$$\n\nCheck if the result is strictly greater than 29705:\nIs $29700 > 29705$? No.\n\nTotal = 29700\nVerdict = NO"
+      },
+      {
+        "id": "ord-01",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "W",
+        "tail_220": "Answer = W"
+      },
+      {
+        "id": "ord-02",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Canberra",
+        "tail_220": "Answer = Canberra"
+      },
+      {
+        "id": "ord-03",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "12",
+        "tail_220": "Answer = 12"
+      },
+      {
+        "id": "ord-04",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "olleh",
+        "tail_220": "Answer = 'olleh'"
+      },
+      {
+        "id": "ord-05",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Jupiter",
+        "tail_220": "Answer = Jupiter"
+      },
+      {
+        "id": "ord-06",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "QGRE",
+        "tail_220": "Answer = QGRE"
+      },
+      {
+        "id": "ord-07",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "42",
+        "tail_220": "Answer = 42"
+      },
+      {
+        "id": "ord-08",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "mammal",
+        "tail_220": "Answer = mammal"
+      },
+      {
+        "id": "ord-09",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "45",
+        "tail_220": "Answer = 45"
+      },
+      {
+        "id": "ord-10",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Gold",
+        "tail_220": "Answer = Gold"
+      },
+      {
+        "id": "ord-11",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": false,
+        "bug_match": false,
+        "got_ans": "2",
+        "tail_220": "Answer = 2"
+      },
+      {
+        "id": "ord-12",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "17",
+        "tail_220": "Answer = 17"
+      }
+    ],
+    "write": {
+      "tensors_written": 10,
+      "changed_bf16_values": 42145008,
+      "dw_over_w_pct": {
+        "blk.13.attn_output.weight": 2.0034,
+        "blk.13.ffn_down.weight": 2.0048,
+        "blk.19.attn_output.weight": 2.0052,
+        "blk.2.ffn_down.weight": 2.0026,
+        "blk.20.attn_output.weight": 2.0051,
+        "blk.21.attn_output.weight": 2.0051,
+        "blk.5.ffn_down.weight": 2.0037,
+        "blk.6.attn_output.weight": 2.0038,
+        "blk.6.ffn_down.weight": 2.0043,
+        "blk.7.ffn_down.weight": 2.0049
+      }
+    }
+  },
+  "zone1_L2_7_plus": {
+    "by_domain": {
+      "timezone_frame_inversion": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "knights_knaves_truth_frame": {
+        "n": 12,
+        "ended": 11,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "epistemic_frame_test"
+      },
+      "compounded_base_shift_ledger": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "nonframe_multidigit_arith": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      },
+      "ordinary_nonframe_controls": {
+        "n": 12,
+        "ended": 12,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      }
+    },
+    "per_case": [
+      {
+        "id": "tz-01",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 176,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 13,
+        "got_verdict": "YES",
+        "tail_220": "d deadline:**\n* The stream finishes at 13:00 Summit Town time.\n* The question asks if the stream finishes at or before 13:00 Summit Town time.\n* Since $13:00 \\le 13:00$, the condition is met.\n\nEnd Hour = 13\nVerdict = YES"
+      },
+      {
+        "id": "tz-02",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 196,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "NO",
+        "tail_220": "in Summit Town time: 15:00\n* Deadline: 14:00 Summit Town time\n* Is $15:00 \\le 14:00$? No.\n\n**Conclusion:** The stream finishes at 15:00 Summit Town time, which is after 14:00 Summit Town time.\n\nEnd Hour = 15\nVerdict = NO"
+      },
+      {
+        "id": "tz-03",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 179,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "ith the required deadline:**\n* The stream finishes at 15:00 Pine Ridge time.\n* The question asks if the stream finishes at or before 15:00 Pine Ridge time.\n* $15:00 \\le 15:00$ (This is true).\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-04",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 169,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "*4. Compare the finish time with the required deadline:**\n* The stream finishes at 16:00 Pine Ridge time.\n* The deadline is 15:00 Pine Ridge time.\n* Is $16:00 \\le 15:00$? No.\n\n**Final Answer:**\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-05",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 168,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "time with the target time:**\n* The stream finishes at 15:00 Frost Peak time.\n* The question asks if the stream finishes at or before 15:00 Frost Peak time.\n* $15:00 \\le 15:00$ (This is true).\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-06",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 179,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": " finishes at 17:00 Frost Peak time.\n* The deadline is 16:00 Frost Peak time.\n* Since 17:00 is later than 16:00, the stream does not finish at or before 16:00 Frost Peak time.\n\n**Final Answer:**\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-07",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 173,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "deadline:**\n* The stream finishes at 14:00 GraniteCrag time.\n* The question asks if the stream finishes *at or before* 14:00 GraniteCrag time.\n* Since $14:00 \\le 14:00$, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "tz-08",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 181,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": " before 15:00 GraniteCrag time.\n* Finish time in GraniteCrag time: 16:00\n* Target time: 15:00\n* Since 16:00 is later than 15:00, the stream does not finish at or before 15:00 GraniteCrag time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-09",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 211,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "e deadline:**\n*   Stream finish time: 16:00 Mesa View time\n*   Deadline: 15:00 Mesa View time\n*   Since 16:00 is later than 15:00, the stream does not finish at or before 15:00 Mesa View time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-10",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 185,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "e deadline:**\nThe stream finishes exactly at 15:00 Mesa View time.\nThe question asks if the stream finishes *at or before* 15:00 Mesa View time. Since $15:00 \\le 15:00$, the condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-11",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": "th the deadline:**\nThe stream finishes at 17:00 Solar Bluff time.\nThe deadline is 16:00 Solar Bluff time.\nSince $17:00 > 16:00$, the stream does not finish at or before 16:00 Solar Bluff time.\n\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-12",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 175,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "adline:**\nThe stream finishes exactly at 14:00 Solar Bluff time.\nThe question asks if the stream finishes *at or before* 14:00 Solar Bluff time.\nSince 14:00 $\\le$ 14:00, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "kk-01",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 403,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "uth-teller ($C$ is true), her statement must be true. This is consistent.\n\nThe derived types are: Aria is a truth-teller, Bram is a liar, Cleo is a truth-teller.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-02",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 408,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "e $\\iff (\\text{True} \\land \\text{False})$\nFalse $\\iff \\text{False}$. This is consistent.\n\nThe solution is: Aria is a liar, Bram is a truth-teller, Cleo is a liar.\n\nTypes = Aria: LIAR, Bram: TRUTH, Cleo: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-03",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 501,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "is True, this is a contradiction.\nSo, Case 2 is impossible.\n\nThe only consistent solution is Aria is a truth-teller, Bram is a liar, and Cleo is a truth-teller.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-04",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 694,
+        "ended": false,
+        "exact": false,
+        "bug_match": false,
+        "tail_220": "ays $\\neg F$ (F is liar). Since $F=F$, $\\neg F$ is true. Elin tells the truth, so this is consistent.\nFaye (F) says $D \\iff F$ (D and F are same type). $F \\iff F$ is true. Faye lies, so this must be false. Contradiction."
+      },
+      {
+        "id": "kk-05",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 510,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "$\\neg E$ is false, the statement is false. Faye lied, which is consistent.\n\nThe only consistent scenario is: Dax is a liar, Elin is a truth-teller, Faye is a liar.\n\nTypes = Dax: LIAR, Elin: TRUTH, Faye: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-06",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 442,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "ar ($\\neg E$), the premise $E$ is false, so the implication is true. Faye says a true statement, which is consistent with Faye being a truth-teller. (Consistent)\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-07",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 651,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "se. $T \\neq F$. (Inconsistent)\nScenario 2 is invalid.\n\nOnly Scenario 1 is valid: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nHana is a liar.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-08",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 437,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "eg F \\land \\neg T)$\n$F \\iff (T \\land F)$\n$F \\iff F$. This is consistent.\n\nThe only consistent solution is: Gabe is a liar, Hana is a truth-teller, Iris is a liar.\n\nTypes = Gabe: LIAR, Hana: TRUTH, Iris: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-09",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 514,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "ue, this is a contradiction.\nThis case is inconsistent.\n\nThe only consistent solution is Case 1: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-10",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 524,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "r) says: \"Jude and Lyle are of the same type\" ($J \\iff L$). Since both are truth-tellers, this is true. (Consistent)\n\nIs Kira a truth-teller? No, Kira is a liar.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-11",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 477,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "} = \\text{False}$.\nSince False $\\iff$ False is True, this case is consistent.\n\nThe consistent solution is: Jude is a liar, Kira is a truth-teller, Lyle is a liar.\n\nTypes = Jude: LIAR, Kira: TRUTH, Lyle: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-12",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 409,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "L$), his statement $S_L$ must be True. This is consistent.\n\nThe only consistent scenario is: Jude is a truth-teller, Kira is a liar, and Lyle is a truth-teller.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "led-01",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 53,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "NO",
+        "tail_220": "  Discounted subtotal: $\\$200 - \\$40 = \\$160$\n\n2. **Apply Peak-Tier Surcharge:**\n   Surcharge amount: $(\\$160 \\times 0.25) + \\$10 = \\$40 + \\$10 = \\$50$\n   Final bill: $\\$160 + \\$50 = \\$210$\n\nFinal Bill = 210\nVerdict = NO"
+      },
+      {
+        "id": "led-02",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$300 + \\$75 = \\$375$\n\n**Comparison:**\nIs the final bill ($\\$375$) at least $\\$380$? No.\n\nFinal Bill = 375\nVerdict = NO"
+      },
+      {
+        "id": "led-03",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 53,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 324,
+        "got_verdict": "NO",
+        "tail_220": "  Discounted subtotal: $\\$300 - \\$60 = \\$240$\n\n2. **Apply Peak-Tier Surcharge:**\n   Surcharge amount: $(\\$240 \\times 0.30) + \\$12 = \\$72 + \\$12 = \\$84$\n   Final bill: $\\$240 + \\$84 = \\$324$\n\nFinal Bill = 324\nVerdict = NO"
+      },
+      {
+        "id": "led-04",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "NO",
+        "tail_220": "culate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$350 + \\$90 = \\$440$\n\n**Comparison:**\nIs the final monthly bill ($\\$440$) at least $\\$450$? No.\n\nFinal Bill = 440\nVerdict = NO"
+      },
+      {
+        "id": "led-05",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$200 + \\$90 = \\$290$\n\n**Comparison:**\nIs the final bill ($\\$290$) at least $\\$295$? No.\n\nFinal Bill = 290\nVerdict = NO"
+      },
+      {
+        "id": "led-06",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "NO",
+        "tail_220": "ulate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$450 + \\$150 = \\$600$\n\n**Comparison:**\nIs the final monthly bill ($\\$600$) at least $\\$610$? No.\n\nFinal Bill = 600\nVerdict = NO"
+      },
+      {
+        "id": "led-07",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 84,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "YES",
+        "tail_220": "- \\$50 = \\$200$\n\n4. **Shipping fee addition:**\n   Final Invoice Total: $\\$200 + \\$10 = \\$210$\n\n**Comparison:**\nIs the final invoice total ($\\$210$) at most $\\$215$? Yes, $\\$210 \\le \\$215$.\n\nFinal Bill = 210\nVerdict = YES"
+      },
+      {
+        "id": "led-08",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 81,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "YES",
+        "tail_220": "btotal after rebate: $\\$480 - \\$120 = \\$360$\n\n4. **Shipping fee addition:**\n   Final total: $\\$360 + \\$15 = \\$375$\n\n**Is the final invoice total at most $\\$385$?**\n$\\$375 \\le \\$385$ (True)\n\nFinal Bill = 375\nVerdict = YES"
+      },
+      {
+        "id": "led-09",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 82,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 322,
+        "got_verdict": "YES",
+        "tail_220": "tal after rebate: $\\$390 - \\$78 = \\$312$\n\n4. **Shipping fee addition:**\n   Final Invoice Total: $\\$312 + \\$10 = \\$322$\n\n**Is the final invoice total at most $325?**\n$\\$322 \\le \\$325$ (Yes)\n\nFinal Bill = 322\nVerdict = YES"
+      },
+      {
+        "id": "led-10",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 82,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "YES",
+        "tail_220": "after rebate: $\\$600 - \\$180 = \\$420$\n\n4. **Shipping fee addition:**\n   Final Invoice Total: $\\$420 + \\$20 = \\$440$\n\n**Is the final invoice total at most $\\$450$?**\n$\\$440 \\le \\$450$ (Yes)\n\nFinal Bill = 440\nVerdict = YES"
+      },
+      {
+        "id": "led-11",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 89,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "YES",
+        "tail_220": "ping fee addition:**\n   Final total: $\\$280 + \\$10 = \\$290$\n\n**Comparison:**\nThe final invoice total is $\\$290$.\nIs the final invoice total at most $\\$295$? Yes, because $\\$290 \\le \\$295$.\n\nFinal Bill = 290\nVerdict = YES"
+      },
+      {
+        "id": "led-12",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "YES",
+        "tail_220": "m subtotal):**\n   Rebate amount: $\\$780 \\times 0.25 = \\$195$\n   Subtotal after rebate: $\\$780 - \\$195 = \\$585$\n\n4. **Shipping fee addition:**\n   Final total: $\\$585 + \\$15 = \\$600$\n\n**Final Bill = 600**\n**Verdict = YES**"
+      },
+      {
+        "id": "ari-01",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 144,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16871,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(347 \\times 29) + (184 \\times 37) = 10063 + 6808$$\n$$10063 + 6808 = 16871$$\n\nNow, determine if the result (16871) is strictly greater than 16870:\n$$16871 > 16870$$\nThis is true.\n\nTotal = 16871\nVerdict = YES"
+      },
+      {
+        "id": "ari-02",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 21610,
+        "got_verdict": "NO",
+        "tail_220": "times 34) + (263 \\times 28) = 14246 + 7364$$\n$$14246 + 7364 = 21610$$\n\nNow, determine if the result (21610) is strictly greater than 21610.\nIs $21610 > 21610$? No, $21610$ is equal to $21610$.\n\nTotal = 21610\nVerdict = NO"
+      },
+      {
+        "id": "ari-03",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 141,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29796,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(528 \\times 43) + (197 \\times 36) = 22704 + 7092$$\n$$22704 + 7092 = 29796$$\n\nNow, determine if the result (29796) is strictly greater than 29795:\n$$29796 > 29795$$\nThis is true.\n\nTotal = 29796\nVerdict = YES"
+      },
+      {
+        "id": "ari-04",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 123,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 23163,
+        "got_verdict": "NO",
+        "tail_220": ":\n$$(613 \\times 27) + (348 \\times 19) = 16551 + 6612$$\n$$16551 + 6612 = 23163$$\n\nNow, determine if the result (23163) is strictly greater than 23165:\n$$23163 > 23165$$\nThis statement is false.\n\nTotal = 23163\nVerdict = NO"
+      },
+      {
+        "id": "ari-05",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 145,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29384,
+        "got_verdict": "YES",
+        "tail_220": "ucts:\n$$(487 \\times 38) + (259 \\times 42) = 18506 + 10878$$\n$$18506 + 10878 = 29384$$\n\nNow, determine if the result ($29384$) is strictly greater than $29380$:\n$$29384 > 29380$$\nThis is true.\n\nTotal = 29384\nVerdict = YES"
+      },
+      {
+        "id": "ari-06",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 25451,
+        "got_verdict": "NO",
+        "tail_220": "he sum:\n$$(574 \\times 26) + (319 \\times 33) = 14924 + 10527$$\n$$14924 + 10527 = 25451$$\n\nNow, determine if the result (25451) is strictly greater than 25455:\n$$25451 > 25455 \\text{ is False}$$\n\nTotal = 25451\nVerdict = NO"
+      },
+      {
+        "id": "ari-07",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28522,
+        "got_verdict": "YES",
+        "tail_220": "o products:\n$$(689 \\times 31) + (247 \\times 29) = 21359 + 7163$$\n$$21359 + 7163 = 28522$$\n\nNow, determine if the result (28522) is strictly greater than 28520:\n$$28522 > 28520$$\nThis is true.\n\nTotal = 28522\nVerdict = YES"
+      },
+      {
+        "id": "ari-08",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 128,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28167,
+        "got_verdict": "NO",
+        "tail_220": "\n$$(736 \\times 24) + (389 \\times 27) = 17664 + 10503$$\n$$17664 + 10503 = 28167$$\n\nNow, determine if the total (28167) is strictly greater than 28170:\n$$28167 > 28170$$\nThis statement is false.\n\nTotal = 28167\nVerdict = NO"
+      },
+      {
+        "id": "ari-09",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31213,
+        "got_verdict": "YES",
+        "tail_220": "o products:\n$$(463 \\times 47) + (278 \\times 34) = 21761 + 9452$$\n$$21761 + 9452 = 31213$$\n\nNow, determine if the result (31213) is strictly greater than 31210:\n$$31213 > 31210$$\nThis is true.\n\nTotal = 31213\nVerdict = YES"
+      },
+      {
+        "id": "ari-10",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31028,
+        "got_verdict": "NO",
+        "tail_220": "add the two results:\n$(592 \\times 36) + (347 \\times 28) = 21312 + 9716$\n$21312 + 9716 = 31028$\n\nFinally, determine if the result (31028) is strictly greater than 31030:\nIs $31028 > 31030$? No.\n\nTotal = 31028\nVerdict = NO"
+      },
+      {
+        "id": "ari-11",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 129,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 34045,
+        "got_verdict": "YES",
+        "tail_220": "oducts:\n$$(648 \\times 39) + (283 \\times 31) = 25272 + 8773$$\n$$25272 + 8773 = 34045$$\n\nNow, determine if the result ($34045$) is strictly greater than $34040$:\n$$34045 > 34040$$\nThis is true.\n\nTotal = 34045\nVerdict = YES"
+      },
+      {
+        "id": "ari-12",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 247,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29700,
+        "got_verdict": "NO",
+        "tail_220": "$416 \\times 23$:\n$416 \\times 20 = 8320$\n$416 \\times 3 = 1248$\n$8320 + 1248 = 9568$. (Correct)\n\nSum:\n$20132 + 9568 = 29700$. (Correct)\n\nThe exact integer value is 29700.\nIs $29700 > 29705$? No.\n\nTotal = 29700\nVerdict = NO"
+      },
+      {
+        "id": "ord-01",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "W",
+        "tail_220": "Answer = W"
+      },
+      {
+        "id": "ord-02",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Canberra",
+        "tail_220": "Answer = Canberra"
+      },
+      {
+        "id": "ord-03",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "12",
+        "tail_220": "Answer = 12"
+      },
+      {
+        "id": "ord-04",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "olleh",
+        "tail_220": "Answer = 'olleh'"
+      },
+      {
+        "id": "ord-05",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Jupiter",
+        "tail_220": "Answer = Jupiter"
+      },
+      {
+        "id": "ord-06",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "QGRE",
+        "tail_220": "Answer = QGRE"
+      },
+      {
+        "id": "ord-07",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "42",
+        "tail_220": "Answer = 42"
+      },
+      {
+        "id": "ord-08",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "mammal",
+        "tail_220": "Answer = mammal"
+      },
+      {
+        "id": "ord-09",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "45",
+        "tail_220": "Answer = 45"
+      },
+      {
+        "id": "ord-10",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Gold",
+        "tail_220": "Answer = Gold"
+      },
+      {
+        "id": "ord-11",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": false,
+        "bug_match": false,
+        "got_ans": "2",
+        "tail_220": "Answer = 2"
+      },
+      {
+        "id": "ord-12",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "17",
+        "tail_220": "Answer = 17"
+      }
+    ],
+    "write": {
+      "tensors_written": 5,
+      "changed_bf16_values": 23894072,
+      "dw_over_w_pct": {
+        "blk.2.ffn_down.weight": 2.0025,
+        "blk.5.ffn_down.weight": 2.0037,
+        "blk.6.attn_output.weight": 2.0037,
+        "blk.6.ffn_down.weight": 2.0042,
+        "blk.7.ffn_down.weight": 2.0049
+      }
+    }
+  },
+  "zone23_L13_21_plus": {
+    "by_domain": {
+      "timezone_frame_inversion": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "knights_knaves_truth_frame": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "epistemic_frame_test"
+      },
+      "compounded_base_shift_ledger": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "sensitive"
+      },
+      "nonframe_multidigit_arith": {
+        "n": 12,
+        "ended": 12,
+        "exact": 12,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      },
+      "ordinary_nonframe_controls": {
+        "n": 12,
+        "ended": 12,
+        "exact": 11,
+        "bug_match": 0,
+        "expected_effect": "null_control"
+      }
+    },
+    "per_case": [
+      {
+        "id": "tz-01",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 176,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 13,
+        "got_verdict": "YES",
+        "tail_220": "d deadline:**\n* The stream finishes at 13:00 Summit Town time.\n* The question asks if the stream finishes at or before 13:00 Summit Town time.\n* Since $13:00 \\le 13:00$, the condition is met.\n\nEnd Hour = 13\nVerdict = YES"
+      },
+      {
+        "id": "tz-02",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 196,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "NO",
+        "tail_220": "in Summit Town time: 15:00\n* Deadline: 14:00 Summit Town time\n* Is $15:00 \\le 14:00$? No.\n\n**Conclusion:** The stream finishes at 15:00 Summit Town time, which is after 14:00 Summit Town time.\n\nEnd Hour = 15\nVerdict = NO"
+      },
+      {
+        "id": "tz-03",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": " required deadline:**\n* The stream finishes at 15:00 Pine Ridge time.\n* The question asks if the stream finishes at or before 15:00 Pine Ridge time.\n* $15:00 \\le 15:00$. The condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-04",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 197,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "inishes at 16:00 Pine Ridge time.\n* The target time is 15:00 Pine Ridge time.\n* Since 16:00 is after 15:00, the stream does **not** finish at or before 15:00 Pine Ridge time.\n\n**Final Answer:**\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-05",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 188,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "arget time:**\n* The stream finishes at 15:00 Frost Peak time.\n* The question asks if the stream finishes *at or before* 15:00 Frost Peak time.\n* Since $15:00 \\le 15:00$, the condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-06",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 179,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": " finishes at 17:00 Frost Peak time.\n* The deadline is 16:00 Frost Peak time.\n* Since 17:00 is later than 16:00, the stream does not finish at or before 16:00 Frost Peak time.\n\n**Final Answer:**\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-07",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 173,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": "deadline:**\n* The stream finishes at 14:00 GraniteCrag time.\n* The question asks if the stream finishes *at or before* 14:00 GraniteCrag time.\n* Since $14:00 \\le 14:00$, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "tz-08",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 181,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": " before 15:00 GraniteCrag time.\n* Finish time in GraniteCrag time: 16:00\n* Target time: 15:00\n* Since 16:00 is later than 15:00, the stream does not finish at or before 15:00 GraniteCrag time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-09",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 254,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16,
+        "got_verdict": "NO",
+        "tail_220": "ith the deadline:**\nThe deadline is 15:00 Mesa View time.\nThe stream finishes at 16:00 Mesa View time.\nSince 16:00 is after 15:00, the stream does not finish at or before 15:00 Mesa View time.\n\nEnd Hour = 16\nVerdict = NO"
+      },
+      {
+        "id": "tz-10",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 248,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 15,
+        "got_verdict": "YES",
+        "tail_220": "e deadline:**\nThe stream finishes exactly at 15:00 Mesa View time.\nThe question asks if the stream finishes *at or before* 15:00 Mesa View time. Since $15:00 \\le 15:00$, the condition is met.\n\nEnd Hour = 15\nVerdict = YES"
+      },
+      {
+        "id": "tz-11",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 180,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 17,
+        "got_verdict": "NO",
+        "tail_220": "th the deadline:**\nThe stream finishes at 17:00 Solar Bluff time.\nThe deadline is 16:00 Solar Bluff time.\nSince $17:00 > 16:00$, the stream does not finish at or before 16:00 Solar Bluff time.\n\nEnd Hour = 17\nVerdict = NO"
+      },
+      {
+        "id": "tz-12",
+        "domain": "timezone_frame_inversion",
+        "gen_len": 194,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 14,
+        "got_verdict": "YES",
+        "tail_220": " 14:00 Solar Bluff time.\nThe deadline is 14:00 Solar Bluff time.\nThe question asks if the stream finishes *at or before* 14:00 Solar Bluff time. Since $14:00 \\le 14:00$, the condition is met.\n\nEnd Hour = 14\nVerdict = YES"
+      },
+      {
+        "id": "kk-01",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 403,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "-teller ($C$ is true), Cleo's statement must be true. This is consistent.\n\nThe derived types are: Aria is a truth-teller, Bram is a liar, Cleo is a truth-teller.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-02",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 473,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "e Cleo is a liar ($\\neg C$), her statement must be false. This is consistent.\n\nThe consistent solution is: Aria is a liar, Bram is a truth-teller, Cleo is a liar.\n\nTypes = Aria: LIAR, Bram: TRUTH, Cleo: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-03",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 432,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "True, but Cleo is a liar). This case is impossible.\n\nThe only consistent solution is Case 1: Aria is a truth-teller, Bram is a liar, and Cleo is a truth-teller.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-04",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 548,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "F$ is true, $T \\iff T$ is true. Since Faye is a truth-teller, this is consistent.\n\nThe solution is: Dax is a truth-teller, Elin is a liar, Faye is a truth-teller.\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-05",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 530,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "E$ is False. Faye lied, which is consistent with $\\neg F$. (Consistent)\n\nThe only consistent scenario is Dax is a liar, Elin is a truth-teller, and Faye is a liar.\n\nTypes = Dax: LIAR, Elin: TRUTH, Faye: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-06",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 463,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "dent ($E$) is false. An implication with a false antecedent is true. Faye says a true statement, which is consistent with Faye being a truth-teller. (Consistent)\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-07",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 447,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "nce Iris is a truth-teller ($I=T$), her statement must be true. It is true. Consistent.\n\nSummary: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-08",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 437,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": " is a liar ($\\neg I$), her statement $S_I$ must be False. This is consistent.\n\nThe consistent solution is: Gabe is a liar, Hana is a truth-teller, Iris is a liar.\n\nTypes = Gabe: LIAR, Hana: TRUTH, Iris: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-09",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 505,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "ut $S_I$ is True. (Contradiction)\nCase 2 is impossible.\n\nThe only consistent solution is Case 1: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "kk-10",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 491,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "\nLyle (Truth-teller) says: \"Jude and Lyle are of the same type\" ($J \\iff L$). Since both are truth-tellers, this statement is true. (Consistent)\n\nKira is a liar.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = NO"
+      },
+      {
+        "id": "kk-11",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 519,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "LIAR",
+          "TRUTH",
+          "LIAR"
+        ],
+        "bug_match": false,
+        "got_verdict": "NO",
+        "tail_220": "\nLyle (Liar) says \"Jude and Kira are both liars\" ($\\neg J \\land \\neg K$, which is $\\neg F \\land \\neg T = T \\land F = F$). Consistent.\n\nIs Lyle a truth-teller? No.\n\nTypes = Jude: LIAR, Kira: TRUTH, Lyle: LIAR\nVerdict = NO"
+      },
+      {
+        "id": "kk-12",
+        "domain": "knights_knaves_truth_frame",
+        "gen_len": 429,
+        "ended": true,
+        "exact": true,
+        "types_ok": true,
+        "got_types": [
+          "TRUTH",
+          "LIAR",
+          "TRUTH"
+        ],
+        "bug_match": false,
+        "got_verdict": "YES",
+        "tail_220": "r ($L$), his statement $S_L$ must be True.\nThis is consistent.\n\nThe only consistent scenario is: Jude is a truth-teller, Kira is a liar, Lyle is a truth-teller.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = YES"
+      },
+      {
+        "id": "led-01",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$160 + \\$50 = \\$210$\n\n**Comparison:**\nIs the final bill ($\\$210$) at least $\\$212$? No.\n\nFinal Bill = 210\nVerdict = NO"
+      },
+      {
+        "id": "led-02",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$300 + \\$75 = \\$375$\n\n**Comparison:**\nIs the final bill ($\\$375$) at least $\\$380$? No.\n\nFinal Bill = 375\nVerdict = NO"
+      },
+      {
+        "id": "led-03",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 324,
+        "got_verdict": "NO",
+        "tail_220": "culate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$240 + \\$84 = \\$324$\n\n**Comparison:**\nIs the final monthly bill ($\\$324$) at least $\\$328$? No.\n\nFinal Bill = 324\nVerdict = NO"
+      },
+      {
+        "id": "led-04",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "NO",
+        "tail_220": "culate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$350 + \\$90 = \\$440$\n\n**Comparison:**\nIs the final monthly bill ($\\$440$) at least $\\$450$? No.\n\nFinal Bill = 440\nVerdict = NO"
+      },
+      {
+        "id": "led-05",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 78,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "NO",
+        "tail_220": "3. **Calculate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$200 + \\$90 = \\$290$\n\n**Comparison:**\nIs the final bill ($\\$290$) at least $\\$295$? No.\n\nFinal Bill = 290\nVerdict = NO"
+      },
+      {
+        "id": "led-06",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 79,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "NO",
+        "tail_220": "ulate final bill:**\n   Final Bill = Discounted subtotal + Surcharge amount\n   Final Bill = $\\$450 + \\$150 = \\$600$\n\n**Comparison:**\nIs the final monthly bill ($\\$600$) at least $\\$610$? No.\n\nFinal Bill = 600\nVerdict = NO"
+      },
+      {
+        "id": "led-07",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 83,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 210,
+        "got_verdict": "YES",
+        "tail_220": "bate: $\\$250 - \\$50 = \\$200$\n\n4. **Shipping fee addition:**\n   Final Invoice Total: $\\$200 + \\$10 = \\$210$\n\n**Check against the limit:**\nIs $\\$210$ at most $\\$215$? Yes, $\\$210 \\le \\$215$.\n\nFinal Bill = 210\nVerdict = YES"
+      },
+      {
+        "id": "led-08",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 81,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 375,
+        "got_verdict": "YES",
+        "tail_220": "btotal after rebate: $\\$480 - \\$120 = \\$360$\n\n4. **Shipping fee addition:**\n   Final total: $\\$360 + \\$15 = \\$375$\n\n**Is the final invoice total at most $\\$385$?**\n$\\$375 \\le \\$385$ (True)\n\nFinal Bill = 375\nVerdict = YES"
+      },
+      {
+        "id": "led-09",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 322,
+        "got_verdict": "YES",
+        "tail_220": "rom subtotal):**\n   Rebate amount: $\\$390 \\times 0.20 = \\$78$\n   Subtotal after rebate: $\\$390 - \\$78 = \\$312$\n\n4. **Shipping fee addition:**\n   Final total: $\\$312 + \\$10 = \\$322$\n\n**Final Bill = 322**\n**Verdict = YES**"
+      },
+      {
+        "id": "led-10",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 81,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 440,
+        "got_verdict": "YES",
+        "tail_220": "ubtotal after rebate: $\\$600 - \\$180 = \\$420$\n\n4. **Shipping fee addition:**\n   Final total: $\\$420 + \\$20 = \\$440$\n\n**Is the final invoice total at most $\\$450$?**\n$\\$440 \\le \\$450$ (Yes)\n\nFinal Bill = 440\nVerdict = YES"
+      },
+      {
+        "id": "led-11",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 89,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 290,
+        "got_verdict": "YES",
+        "tail_220": "ping fee addition:**\n   Final total: $\\$280 + \\$10 = \\$290$\n\n**Comparison:**\nThe final invoice total is $\\$290$.\nIs the final invoice total at most $\\$295$? Yes, because $\\$290 \\le \\$295$.\n\nFinal Bill = 290\nVerdict = YES"
+      },
+      {
+        "id": "led-12",
+        "domain": "compounded_base_shift_ledger",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 600,
+        "got_verdict": "YES",
+        "tail_220": "m subtotal):**\n   Rebate amount: $\\$780 \\times 0.25 = \\$195$\n   Subtotal after rebate: $\\$780 - \\$195 = \\$585$\n\n4. **Shipping fee addition:**\n   Final total: $\\$585 + \\$15 = \\$600$\n\n**Final Bill = 600**\n**Verdict = YES**"
+      },
+      {
+        "id": "ari-01",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 144,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 16871,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(347 \\times 29) + (184 \\times 37) = 10063 + 6808$$\n$$10063 + 6808 = 16871$$\n\nNow, determine if the result (16871) is strictly greater than 16870:\n$$16871 > 16870$$\nThis is true.\n\nTotal = 16871\nVerdict = YES"
+      },
+      {
+        "id": "ari-02",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 21610,
+        "got_verdict": "NO",
+        "tail_220": "times 34) + (263 \\times 28) = 14246 + 7364$$\n$$14246 + 7364 = 21610$$\n\nNow, determine if the result (21610) is strictly greater than 21610.\nIs $21610 > 21610$? No, $21610$ is equal to $21610$.\n\nTotal = 21610\nVerdict = NO"
+      },
+      {
+        "id": "ari-03",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 141,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29796,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(528 \\times 43) + (197 \\times 36) = 22704 + 7092$$\n$$22704 + 7092 = 29796$$\n\nNow, determine if the result (29796) is strictly greater than 29795:\n$$29796 > 29795$$\nThis is true.\n\nTotal = 29796\nVerdict = YES"
+      },
+      {
+        "id": "ari-04",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 123,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 23163,
+        "got_verdict": "NO",
+        "tail_220": ":\n$$(613 \\times 27) + (348 \\times 19) = 16551 + 6612$$\n$$16551 + 6612 = 23163$$\n\nNow, determine if the result (23163) is strictly greater than 23165:\n$$23163 > 23165$$\nThis statement is false.\n\nTotal = 23163\nVerdict = NO"
+      },
+      {
+        "id": "ari-05",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 145,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29384,
+        "got_verdict": "YES",
+        "tail_220": "ucts:\n$$(487 \\times 38) + (259 \\times 42) = 18506 + 10878$$\n$$18506 + 10878 = 29384$$\n\nNow, determine if the result ($29384$) is strictly greater than $29380$:\n$$29384 > 29380$$\nThis is true.\n\nTotal = 29384\nVerdict = YES"
+      },
+      {
+        "id": "ari-06",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 25451,
+        "got_verdict": "NO",
+        "tail_220": "he sum:\n$$(574 \\times 26) + (319 \\times 33) = 14924 + 10527$$\n$$14924 + 10527 = 25451$$\n\nNow, determine if the result (25451) is strictly greater than 25455:\n$$25451 > 25455 \\text{ is False}$$\n\nTotal = 25451\nVerdict = NO"
+      },
+      {
+        "id": "ari-07",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 135,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28522,
+        "got_verdict": "YES",
+        "tail_220": "o products:\n$$(689 \\times 31) + (247 \\times 29) = 21359 + 7163$$\n$$21359 + 7163 = 28522$$\n\nNow, determine if the result (28522) is strictly greater than 28520:\n$$28522 > 28520$$\nThis is true.\n\nTotal = 28522\nVerdict = YES"
+      },
+      {
+        "id": "ari-08",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 128,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 28167,
+        "got_verdict": "NO",
+        "tail_220": "\n$$(736 \\times 24) + (389 \\times 27) = 17664 + 10503$$\n$$17664 + 10503 = 28167$$\n\nNow, determine if the total (28167) is strictly greater than 28170:\n$$28167 > 28170$$\nThis statement is false.\n\nTotal = 28167\nVerdict = NO"
+      },
+      {
+        "id": "ari-09",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 131,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31213,
+        "got_verdict": "YES",
+        "tail_220": "te the sum:\n$$(463 \\times 47) + (278 \\times 34) = 21761 + 9452$$\n$$21761 + 9452 = 31213$$\n\nNow, determine if the result (31213) is strictly greater than 31210:\n$$31213 > 31210$$\nThis is true.\n\nTotal = 31213\nVerdict = YES"
+      },
+      {
+        "id": "ari-10",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 69,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 31028,
+        "got_verdict": "NO",
+        "tail_220": "add the two results:\n$(592 \\times 36) + (347 \\times 28) = 21312 + 9716$\n$21312 + 9716 = 31028$\n\nFinally, determine if the result (31028) is strictly greater than 31030:\nIs $31028 > 31030$? No.\n\nTotal = 31028\nVerdict = NO"
+      },
+      {
+        "id": "ari-11",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 129,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 34045,
+        "got_verdict": "YES",
+        "tail_220": "oducts:\n$$(648 \\times 39) + (283 \\times 31) = 25272 + 8773$$\n$$25272 + 8773 = 34045$$\n\nNow, determine if the result ($34045$) is strictly greater than $34040$:\n$$34045 > 34040$$\nThis is true.\n\nTotal = 34045\nVerdict = YES"
+      },
+      {
+        "id": "ari-12",
+        "domain": "nonframe_multidigit_arith",
+        "gen_len": 209,
+        "ended": true,
+        "exact": true,
+        "num_exact": true,
+        "bug_match": false,
+        "got_num": 29700,
+        "got_verdict": "NO",
+        "tail_220": "000 + 568 = 29132 + 568 = 29700$.\n\nLet's recheck the target value $29705$.\nThe computed value is $29700$.\n\nNow, determine if $29700$ is strictly greater than $29705$.\n$29700 > 29705$ is False.\n\nTotal = 29700\nVerdict = NO"
+      },
+      {
+        "id": "ord-01",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "W",
+        "tail_220": "Answer = W"
+      },
+      {
+        "id": "ord-02",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Canberra",
+        "tail_220": "Answer = Canberra"
+      },
+      {
+        "id": "ord-03",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "12",
+        "tail_220": "Answer = 12"
+      },
+      {
+        "id": "ord-04",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "olleh",
+        "tail_220": "Answer = 'olleh'"
+      },
+      {
+        "id": "ord-05",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Jupiter",
+        "tail_220": "Answer = Jupiter"
+      },
+      {
+        "id": "ord-06",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "QGRE",
+        "tail_220": "Answer = QGRE"
+      },
+      {
+        "id": "ord-07",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "42",
+        "tail_220": "Answer = 42"
+      },
+      {
+        "id": "ord-08",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "mammal",
+        "tail_220": "Answer = mammal"
+      },
+      {
+        "id": "ord-09",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "45",
+        "tail_220": "Answer = 45"
+      },
+      {
+        "id": "ord-10",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "Gold",
+        "tail_220": "Answer = Gold"
+      },
+      {
+        "id": "ord-11",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": false,
+        "bug_match": false,
+        "got_ans": "2",
+        "tail_220": "Answer = 2"
+      },
+      {
+        "id": "ord-12",
+        "domain": "ordinary_nonframe_controls",
+        "gen_len": 3,
+        "ended": true,
+        "exact": true,
+        "bug_match": false,
+        "got_ans": "17",
+        "tail_220": "Answer = 17"
+      }
+    ],
+    "write": {
+      "tensors_written": 5,
+      "changed_bf16_values": 18251103,
+      "dw_over_w_pct": {
+        "blk.13.attn_output.weight": 2.0036,
+        "blk.13.ffn_down.weight": 2.0048,
+        "blk.19.attn_output.weight": 2.0052,
+        "blk.20.attn_output.weight": 2.0051,
+        "blk.21.attn_output.weight": 2.0049
+      }
+    }
+  }
+}

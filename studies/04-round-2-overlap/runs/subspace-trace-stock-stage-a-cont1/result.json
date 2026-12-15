@@ -1,0 +1,27 @@
+{
+  "prediction_vs_result": "Resumed subspace-trace-stock-stage-a-v2 Step 11 bit-for-bit at Step 0 (L_sig=0.0007790826902965163, combined_carried=0.0010349713873783295, resumed_baseline=true) and installed 10 updates cleanly (cumulative Steps 12-21, exit_code=0, state_status=complete, graceful SIGUSR1 stop at 12:10 PM CT). Cum Step 13 (local 2) improved to L_sig=0.000656 (-68.8% vs stock, L_O_rms=0.00512, ke_d=0.00030) with strict exact Available=91 J; Required=20 J; Verdict=YES. From cum Steps 14-19 (local 3-8), with zero orthogonal protection in the gradient, orthogonal drift spiked 4.5x-20x (L_O_rms=0.02296 at cum 14, 0.03016 at cum 18; ke_setup_stock_dist 17x-57x to 0.01776), corrupting initial kinetic energy (KE_i=64 J -> 128 J at cum 15, 17, 18, 19) even while L_sig still fell to 0.000816 (-61.2%) at cum 18. Cum Step 21 (local 10) recovered 91 J / 20 J / YES at L_sig=0.000832, L_O_rms=0.00744, remaining above Step 4's 0.000392.",
+  "failures_only": "Pure unbanded L_sig without an orthogonal anchor in the gradient has zero gradient on intact operations shared by correct and wrong traces (such as KE_i = 64 J, where rho = 0) and on the 1,535 orthogonal directions per cell; pushing past cum Step 13 allowed orthogonal drift (L_O_rms up to 0.03016, ke_setup_stock_dist up to 0.01776) to corrupt KE_i = 128 J while L_sig remained below stock.",
+  "what_this_changes": "Directly falsifies the hypothesis that pure unbanded L_sig needs no orthogonal anchor during extended training, AND validates a purely computational stopping/selection signal without reading output text (Marcos, Nov 24): across all 22 cumulative steps (0..21), the joint computational signal L_sig + L_O_rms achieves its unique global minimum below Stock (0.002543 vs Stock 0.003607) at cum Step 7 (all 4 physics ops exact, corroborated=1, ke_d=0.00016) and cleanly flags every off-manifold broken step (L_sig + L_O = 0.0107-0.0310) with zero output inspection. GPU 0 is now idle as work shifts to Paper 1.",
+  "completed_updates": 10,
+  "cumulative_generation": 21,
+  "launcher_exit": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-cont1/launcher-exit.json",
+    "sha256": "e7f45158098368f3195eb101bd335c2d4398f60b41a92ec477704181015a98e9"
+  },
+  "final_state": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-cont1/final-state.json",
+    "sha256": "c4fa202733d5f1536a8e9c6066a23ea8639345323506fe3863a128915b71a5b7"
+  },
+  "final_checkpoint": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-cont1/final-checkpoint/state.json",
+    "sha256": "0eca30e48e357049a3220d261667dad658c2c67d69e62cea418cd95f80c2369a"
+  },
+  "final_measurement": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-cont1/loop/10/measurement.json",
+    "sha256": "f094c4bab15cda1b858af7b5ea9070a20cb0cf1ff2de725903956d5eb040593c"
+  },
+  "final_carried_ledger": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-cont1/loop/10/carried-ledger.json",
+    "sha256": "e4c49936f697960ebaeebba6a578293fd36a333c1651d4baf462cd7cf865ff07"
+  }
+}

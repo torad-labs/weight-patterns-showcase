@@ -105,13 +105,46 @@ class ObservabilityTests(unittest.TestCase):
 
     def test_instrumentation_import_failure_does_not_skip_research(self):
         calls = []
-        with patch('pipeline.observability.instrumentation.importlib.import_module',
-                   side_effect=ImportError('instrumentation unavailable')):
+        with patch.dict('sys.modules', {'pipeline.weight_edit.' + TARGETS[0][0]: None}):
             with instrument(self.recorder, TARGETS[:1]):
                 calls.append('research')
         self.assertEqual(calls, ['research'])
         errors = [row for row in self.events() if row.get('name') == 'ops.instrumentation_setup_error']
         self.assertEqual(len(errors), 1)
+
+    def test_io_influence_targets_resolve_and_project_solver_records(self):
+        from pipeline.observability.__main__ import ENTRYPOINTS, SELF_INSTRUMENTED
+        from pipeline.observability.instrumentation import IO_INFLUENCE_TARGETS, summarize
+        from pipeline.weight_edit import io_influence_experiment, io_influence_path
+        self.assertEqual(ENTRYPOINTS['io-influence-experiment'], 'pipeline.weight_edit.io_influence_experiment')
+        self.assertIn('io-influence-experiment', SELF_INSTRUMENTED)
+        names = {item[1] for item in IO_INFLUENCE_TARGETS}
+        self.assertEqual(names, {'localize_cohort_steps', 'make_problem', 'build_preconditioner',
+                                 'solve_matrix_bf16', 'refine_io', '_evaluate_localized_half0_dirs'})
+        originals = {name: getattr(io_influence_path, name) for name in names if hasattr(io_influence_path, name)}
+        with instrument(self.recorder, IO_INFLUENCE_TARGETS,
+                        modules={'io_influence_path': io_influence_path,
+                                 'io_influence_experiment': io_influence_experiment}):
+            for name in originals:
+                self.assertIsNot(getattr(io_influence_path, name), originals[name])
+        for name, original in originals.items():
+            self.assertIs(getattr(io_influence_path, name), original)
+        self.assertFalse([row for row in self.events() if row.get('name') == 'ops.instrumentation_setup_error'])
+        outcome = {}
+        record = dict(selected='accepted_bf16', written=True, ridge_exp=4.0, held_total_ratio=.5,
+                      candidates=[dict(ridge_exp=2.0, ridge=.1, held_total_ratio=.7),
+                                  dict(ridge_exp=4.0, ridge=.05, held_total_ratio=.5)],
+                      fit_status=dict(steps=3))
+        summarize(self.recorder, 'solver.solve_matrix_bf16', (None, True, record), outcome)
+        self.assertEqual(outcome['held_total_ratio'], .5)
+        self.assertNotIn('fit_status', outcome)
+        rows = [row for row in self.events() if row.get('name') == 'solver.candidate.held_total_ratio']
+        self.assertEqual([row['value'] for row in rows], [.7, .5])
+        self.assertEqual([row['attributes']['ridge_exp'] for row in rows], [2.0, 4.0])
+        outcome = {}
+        summarize(self.recorder, 'solver.refine_io', (None, dict(steps=2, ended='resolution', restarts=9)), outcome)
+        self.assertEqual(outcome['restarts'], 9)
+        self.assertEqual(outcome['ended'], 'resolution')
 
     def test_metrics_are_finite_explicit_namespaces(self):
         self.recorder.metric('native.objective', .2, step=1)

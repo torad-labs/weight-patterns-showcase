@@ -1,0 +1,15 @@
+{
+  "purpose": "Offload completed A2 native traces to the existing private research archive without losing evidence.",
+  "authorization_context": [
+    "journal/2026-11-08-archive-unused-captures.md:10-11",
+    "journal/2026-11-08-retention-correction.md:43-53",
+    "the independent reviewer's November 10 storage request; current-use coordination requested from weight-research-fable."
+  ],
+  "source": "studies/04-round-2-overlap/runs/a2-path/own-traces",
+  "bucket": "torad-research",
+  "remote_prefix": "traces/a2-path/own-traces/",
+  "archive_scope": "All regular files in the source folder, retaining a full local identity/hash inventory.",
+  "possible_local_release": "Only turns.npy files, after full remote byte verification, unchanged-file checks, open-reader checks, and confirmation that the current C/D work does not need these local copies.",
+  "not_authorized_by_this_plan": "No automatic local deletion; no model or original input/export changes; no change to a safeguard.",
+  "restore_command": "TORAD_RESEARCH_TRACES=studies/04-round-2-overlap/runs torad-research traces download a2-path/own-traces"
+}

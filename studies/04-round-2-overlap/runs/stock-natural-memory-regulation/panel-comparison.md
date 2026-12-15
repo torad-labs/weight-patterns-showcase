@@ -1,0 +1,5 @@
+# All-natural four-corner comparison
+
+Compare the two downstream writes without installing **anything**. At each common absolute position strictly after both operands have appeared, take the native response to speed 5→7 at depth 1 versus at depth 2, and the native response to depth 1→2 at speed 5 versus speed 7. Do this separately in both wordings and in the same pairs of downstream writes as the store-and-read experiment. Every operand edge here changes the complete native computation, not just the earlier stored value. A changed angle or relative length is evidence of a relationship under naturally occurring conditions; it does not locate the cause in one slot or in the reciprocal gains.
+
+Use the same norm-product-weighted cosine changes, signed direction-only energy and position records as in the single-slot read. Report the absolute signal norm relative to the actual native write, not only an angular statistic. This complementary read was specified before inspecting experimental outputs; it adds no model execution, fit or new population.

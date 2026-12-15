@@ -20,7 +20,12 @@ FORMAT = 'weight-patterns-observability/1'
 ORGANIZATION = 'research-operations/1'
 # These repeated operations stay independently exportable, but can be filtered
 # out of the phase overview. The operation name never contains a dynamic ID.
-DETAIL_OPERATIONS = frozenset(('solver.jvp', 'solver.vjp', 'proposal.evaluate'))
+MICRO_OPERATIONS = frozenset((
+    'model.parameter', 'model.normalize', 'model.activation', 'model.rotary',
+    'model.projection', 'model.shared_projection', 'weights.encode',
+    'weights.install_chunk', 'proposal.round_native',
+))
+DETAIL_OPERATIONS = MICRO_OPERATIONS | frozenset(('solver.jvp', 'solver.vjp', 'proposal.evaluate'))
 
 
 def scalars(values):
@@ -57,23 +62,24 @@ class Recorder:
             except Exception:
                 pass
 
-    def write(self, event, **fields):
-        if self._file is None:
-            return
-        try:
-            with self._lock:
+    def write(self, event, *, flush=True, **fields):
+        with self._lock:
+            if self._file is None:
+                return
+            try:
                 self._seq += 1
                 row = dict(format=FORMAT, event=event, seq=self._seq,
                            at_ns=time.time_ns(), pid=os.getpid(), **fields)
                 self._file.write(json.dumps(row, allow_nan=False, separators=(',', ':')) + '\n')
-                self._file.flush()
-        except Exception as error:
-            self.warning(error)
-            try:
-                self._file.close()
-            except Exception:
-                pass
-            self._file = None
+                if flush:
+                    self._file.flush()
+            except Exception as error:
+                self.warning(error)
+                try:
+                    self._file.close()
+                except Exception:
+                    pass
+                self._file = None
 
     @property
     def context_attributes(self):
@@ -114,6 +120,9 @@ class Recorder:
             span_id = uuid.uuid4().hex
             trace_id = parent['trace_id'] if parent and not detached else uuid.uuid4().hex
             attrs = self.attributes | self._context.get() | scalars(attributes or {})
+            # Keep interrupted product calls observable. Only micro-spans
+            # need batching, even though products are filtered as detail.
+            immediate = name not in MICRO_OPERATIONS
             attrs.update(phase=name.split('.', 1)[0],
                          trace_level='detail' if name in DETAIL_OPERATIONS else 'phase')
             if parent and detached:
@@ -123,7 +132,7 @@ class Recorder:
                        parent_trace_id=parent['trace_id'] if parent and detached else None,
                        name=name, attributes=attrs)
             started = time.perf_counter()
-            self.write('span_start', **row)
+            self.write('span_start', flush=immediate, **row)
             token = self._stack.set(stack + (row,))
         except Exception as error:
             self.warning(error)
@@ -139,13 +148,14 @@ class Recorder:
         finally:
             try:
                 self._stack.reset(token)
-                self.write('span_end', span_id=span_id, trace_id=trace_id, status=status,
-                           attributes=scalars(outcome), duration_seconds=time.perf_counter() - started)
+                self.write('span_end', flush=immediate or status != 'OK', span_id=span_id,
+                           trace_id=trace_id, status=status, attributes=scalars(outcome),
+                           duration_seconds=time.perf_counter() - started)
             except Exception as error:
                 self.warning(error)
 
     def metric(self, name, value, *, step=0, attributes=None):
-        if (name.split('.', 1)[0] not in ('native', 'solver', 'proposal', 'ops', 'reference')
+        if (name.split('.', 1)[0] not in ('native', 'solver', 'proposal', 'ops', 'reference', 'system')
                 or isinstance(value, bool) or not isinstance(value, (int, float))
                 or not math.isfinite(value) or type(step) is not int or step < 0):
             return
@@ -161,10 +171,11 @@ class Recorder:
             self.metric('ops.process_peak_rss_bytes', usage.ru_maxrss * 1024)
         except Exception as error:
             self.warning(error)
-        self.write('session_end', status=status, attributes=scalars(attributes))
-        if self._file is not None:
-            try:
-                self._file.close()
-            except Exception as error:
-                self.warning(error)
-            self._file = None
+        with self._lock:
+            self.write('session_end', status=status, attributes=scalars(attributes))
+            if self._file is not None:
+                try:
+                    self._file.close()  # closing also flushes the text buffer
+                except Exception as error:
+                    self.warning(error)
+                self._file = None

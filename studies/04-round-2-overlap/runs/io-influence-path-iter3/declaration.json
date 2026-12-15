@@ -1,0 +1,205 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "io-influence-path-pass",
+ "run_by": "weight-research (Antigravity), continuing Marcos's November 25-26 iterative multi-pass computation-only BF16 path loop (`io-influence-path/4`, `projected_local_cmean` + `single_answer_variance` `J_nat`) across Passes 2-6 from `io-influence-path-iter1`'s sealed Pass-1 checkpoint as a controlled head-to-head ablation against `io-influence-path-iter2` (zero tokens, zero DTW, zero hardcoded layers, zero Half-1 leakage).",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "A reasoning capability leaves a recurring difference in the Input->Output influence each weight matrix exerts on the residual stream \u2014 directional turn T_k = unit(h_out) - unit(h_in) and radial log-gain L_k = log(||h_out||/||h_in||) \u2014 independent of token position or wording. Continuing from `io-influence-path-iter1`'s sealed Pass-1 checkpoint (`ecbcebac92c2...`, `eta = 0.297071129707113`) across Passes 2-6 under `io-influence-path/4` (`multipass_mode = projected_local_cmean`, `per_correct_stock_anchor = false`, `j_nat_single_answer_variance = true`, `stopping_mode = stay_ceiling_full_horizon`) removes the Fold-0 single-answer rewording deadlock and sideways hesitation chasing that starved `io-influence-path-iter2` to 10-18/70 matrices and overfit Half-0 wording, allowing core capability hubs (`14a`, `15a`, `20f`, `30a`) to continue pushing strictly along Stock's capability axis `delta_turn` while staying orthogonal to Pass-(p-1) correct answers and permanently anchored to immutable Stock prompts, thereby repairing more strictly unseen Half-1 wrong answers while preserving unseen correct answers near `12/15`.",
+ "what_went_wrong_before": "`io-influence-path-iter2` (`studies/04-round-2-overlap/runs/io-influence-path-iter2/result.json`) executed all 6 passes from `io-influence-path-iter1`'s Pass-1 checkpoint and broke strictly below Stock's Half-0 `J_nat` (`4.050 -> 2.684` at Pass 5, `15/15` fitted correct intact, `4/15` fitted wrong repaired, unseen correct drift new record low `0.01499`, `12/15` unseen correct intact), BUT strictly unseen Half-1 wrong-answer generalization regressed vs Iter 1 Pass 1 (`After/Before RMS 0.808x -> 0.876x`, `along +0.302 -> +0.175`, unseen wrong repaired `2/15 -> 1/15`, cutoffs `4/30 -> 7/30`). Direct read-only GPU 0 diagnostics on Pass 2's real activations (`14a`, `15a`, `20f`, `30a`) established the exact two-part cause: (1) on Pass 1, ONE valid fitted correct answer (`expanded-071-h1`, sitting exclusively in CV Fold 0) reworded its still-exact answer (`495 -> 539` steps); because `iter2` pinned both `c_indiv` (at 15x-too-tight group-mean variance `1/C_T` instead of single-answer variance `1/s_c^2`) and `c_mean` (`orig_T_c = stock_T_c` at `1/C_{T,C}`) back to Stock's wording mean, that single answer accounted for `99.6%` of `stay_cindiv_T` and `99.0%` of `stay_cindiv_L`, created an unsolvable Fold-0-vs-Fold-1 conflict that deadlocked `14a` and `20f` at EVERY ridge (`wr = 0`, `hcos = -0.128`, held ratio `1.00 -> 1.32` even when ONLY `c_indiv` was rescaled to `1/s_c^2`), starved Passes 2-4 to `10-18/70` matrices, and drove Passes 2-5 to overfit Half-0 wording recovery (`expanded-071-h1` `539 -> 491` steps at Pass 4) instead of advancing the shared capability direction; (2) full-vector `goal_diff - cur_diff` also chased orthogonal hesitation wording on wrong answers across folds.",
+ "why_this_direction": "Controlled read-only GPU 0 benchmarks across 9 equation variants on Pass 2's real activations (`14a`, `15a`, `20f`, `30a`) proved that fixing `c_indiv` alone (`1/C_T -> 1/s_c^2`) STILL leaves `14a` and `20f` deadlocked (`wr = 0`, `hcos = -0.128`) because Fold 0's reworded `c_mean` fights Stock's wording mean. By contrast, `multipass_mode = projected_local_cmean` + `per_correct_stock_anchor = false` \u2014 keeping immutable Stock capability direction `delta_turn` with full-Half-0 projected scalar progress `frac_T = <rem_all_T, delta_turn> / ||delta_turn||^2` (identical across both CV folds, zero sideways hesitation chasing, automatic pullback if `frac_T < 0`), anchoring Pass p's `c_mean` to start-of-pass `cur_T_c` (strict orthogonality during each pass without fighting valid prior-pass rewordings), and keeping unchanged prompts permanently anchored to immutable Stock \u2014 immediately unblocked all four hubs on Pass 2 (`14a`: `wr=1, tot=0.6661, hcos=+0.387, dW_al=+0.233, dC_al=-0.000`; `20f`: `wr=1, tot=0.7154, hcos=+0.271, dW_al=+0.165, dC_al=+0.002`; `15a`: `wr=1, tot=0.8412, hcos=+0.384`; `30a`: `wr=1, tot=0.8012, hcos=+0.333`). Simultaneously, outer-loop `J_nat` with exact single-answer variance `s_c^2 = n_c * C_c` (`j_nat_single_answer_variance = true`) preserves Stock `J_nat = 4.050020` unchanged, still blocks broken `lr = 1` runs above the `4.050` stay ceiling (Pass 1 `stay = 6.097`, Pass 2 `stay = 5.949`), and stops single-answer wording shifts from dominating checkpoint selection. Resuming from the exact same sealed `iter1` Pass-1 checkpoint (`ecbcebac92c2...`) yields a 100% controlled head-to-head comparison against `iter2` across Passes 2-6.",
+ "repeating_pattern_check": "Five repeating failure patterns are guarded against directly: (1) Single-answer Fold-0 rewording deadlocking core hubs (`14a`, `20f`) and steering Passes 2-5 into Half-0 wording overfitting (`io-influence-path-iter2`): fixed by `multipass_mode = projected_local_cmean` (`orig_T_c = cur_T_c`, `per_correct_stock_anchor = false`, immutable Stock prompts) and verified in `test_projected_local_cmean_solves_past_fold0_single_answer_rewording` plus live Pass-2 GPU 0 hub benchmarks. (2) Chasing orthogonal hesitation wording on wrong answers (`goal_diff - cur_diff` differing wildly across CV folds): eliminated by projecting the shared full-Half-0 remaining gap strictly onto immutable Stock `delta_turn` (`ask_diff_T = eta * frac_T * delta_turn`, identical across both CV folds, with automatic pullback when `frac_T < 0`, verified in `test_projected_local_cmean_autograd_sideways_invariance_and_pullback`). (3) Outer-loop `J_nat` over-penalizing one valid reworded correct answer (`stay_cindiv` scaled by `1/C_T` instead of `1/s_c^2`): fixed by `j_nat_single_answer_variance = true` (`s_c^2 = n_c * C_c`), verified on historical runs to block `lr=1` Pass 1 (`stay=6.097`) and Pass 2 (`stay=5.949`) above `stay_ceiling = 4.050020` while admitting Pass 1 (`stay=0.549`). (4) Unanchored multi-pass correct-group drift or silent mutation of external Pass-1 weights: immutable Stock prompts stay pinned at every pass, `0a` raw token-embedding turn stays excluded on `w_perp` and `c_mean_perp`, outer-loop `J_nat` still measures BOTH `stay_cmean` (`1/C_c`) and `stay_cindiv` (`1/s_c^2`) against IMMUTABLE Stock with hard stop at `stay >= 4.050020`, and `_load_resumed_pass_state` verifies `iter1`'s exact SHA-256s and `half0-io-means.npz` on `iter1`'s own yardstick before recomputing Pass 1 (`6.5233`, `stay=0.549`) on `iter3`'s yardstick without ever modifying `iter1` files. (5) Half-1 leakage or disk exhaustion (`84 GB` free): Passes 2-6 regenerate strictly Half 0 (Half 1 untouched until the single final 60-answer evaluation), temporary Pass `>= 2` `.f32` and `turns.npy`/`start.npy` arrays are unlinked after compact `half0-io-means.npz` (~13 MB/pass) is saved, and at most 2 owned GGUFs exist concurrently (`<= 45 GB` peak).",
+ "rule": {
+  "objective_mode": "differential",
+  "multipass_mode": "projected_local_cmean",
+  "per_correct_stock_anchor": false,
+  "j_nat_single_answer_variance": true,
+  "stopping_mode": "stay_ceiling_full_horizon",
+  "allow_resume_objective_ablation": true,
+  "resume_from_run": "studies/04-round-2-overlap/runs/io-influence-path-iter1",
+  "resume_model_sha256": "ecbcebac92c216afba39394423bf4e53dbbe5bdc1960962bed80a3a2073b9f4f",
+  "resume_baseline_index_sha256": "ab08a73d71c38b7076e2412970385c04a5196eaa083ee3f779842404cd952282",
+  "cohort": "The 60 answers of `trace-overlap-complete-registered/members.json` (30 wrong that subtract the descent, 30 correct), deterministically split by alternating index within each group into Fitting Half 0 (15 wrong + 15 correct) and Strictly Unseen Held-Out Half 1 (15 wrong + 15 correct). `reserved-40b` and no-fit cohorts are never opened.",
+  "observable": "At each of the 70 weight matrices k in path order (0a, 0f, ..., 34a, 34f): directional turn T_r(W_k) = d_r(W_k) - unit(h_r) and radial log-gain L_r(W_k) = log(||m_r(W_k)|| / ||h_r||), with m_r = h_r + g_k * (W_k x_r) / rms(W_k x_r). Zero token alignment and zero DTW.",
+  "exclude_first_merge_turn": true,
+  "targets": "Computed strictly from Half 0's immutable same-mode (`passed`) Stock baseline (read-only from `io-influence-path-iter1/baseline/`) under `io-influence-path/4` (`multipass_mode = projected_local_cmean`, `per_correct_stock_anchor = false`): on each outer pass p = 2..max_passes starting from M^{(p-1)} (M^{(1)} = sealed `io-influence-path-iter1` checkpoint) on M^{(p-1)}'s own Half-0 trajectories: (1) live equal-answer group differential `(mean_W(T) - mean_C(T), mean_W(L) - mean_C(L))` targets `cur_diff + (ask_diff_T, ask_diff_L)` weighted by immutable Stock `(1/C_T, 1/C_L)`, where `ask_diff_T = step_scale * frac_T * delta_turn` with full-Half-0 projected scalar remaining gap `frac_T = <(st_diff_all_T + delta_turn) - cur_diff_all_T, delta_turn> / ||delta_turn||^2` (identical across both CV folds, zero orthogonal hesitation chasing, automatic pullback if `frac_T < 0`, `sigma^perp_{0a} = 0`) and `ask_diff_L = step_scale * ((st_diff_all_L + delta_gain) - cur_diff_all_L)` (`sigma^para_k > 0`); (2) live equal-answer correct group mean stays orthogonal to start-of-pass `(cur_T_c, cur_L_c)` weighted by immutable Stock `(1/C_{T,C}, 1/C_{L,C})` (with `c_mean_perp = 0` at `0a`), avoiding wording-conflict deadlocks across CV folds; (3) per-correct-answer Stock-wording anchor is disabled (`per_correct_stock_anchor = false`); (4) current-pass correct answer steps (`1/|C|`) have a start-of-pass local trust region against M^{(p-1)}'s baseline, and unchanged prompt positions (`1/|P|`) ALWAYS stay pinned at immutable Stock `(T^0_r, L^0_r)`, both weighted by `(1/C_T, 1/C_L)`.",
+  "solver": "Exact nonlinear preconditioned conjugate gradients (`io_influence_path.py`) using the trace-matched combined (A^perp, A^para) Kronecker preconditioner and Eq. 8 Gauss-Newton step size, run to float32 exhaustion with preconditioner rebuilds on conjugate restarts (Paper 3 Section 5.4) and deterministic float64 cuBLAS DGEMV group means; starting weights read from M^{(p-1)} via `ladder.matrix_in` so ridge regularizes incremental `W^{(p)} - W^{(p-1)}`; per-matrix ridge bounded by IEEE float32 epsilon (2^-23) and selected by internal 2-fold held-out CV (8W+8C vs 7W+7C) in bit-exact ggml_fp32_to_bf16 rounding using Paper 3 \u00a75.5 unrounded FP32 `plain_ratio` and `rounding = |bf16 - fp32| / nothing`; written only if held-out BF16 ratio < 1.0, unrounded FP32 plain_ratio < 1.0, and realized full-Half-0 BF16 loss < before loss.",
+  "stopping": "After each pass p = 2..max_passes, run fresh native greedy free generation strictly on Half 0 (30 fitting answers ONLY; Half 1 NEVER touched) and evaluate purely computational `J_nat(p) = diff_T(p) + diff_L(p) + stay_T(p) + stay_L(p)` against immutable Stock natural Half-0 traces (`wide-overlap/exported`, excluding merge 0's raw embedding turn) using `j_nat_single_answer_variance = true` (normalizing `stay_cindiv` by exact single-answer variance `s_c^2 = n_c * C_c` while keeping `stay_cmean` at `1/C_c` and `diff` at `1/C_T, 1/C_L`, all measured strictly against IMMUTABLE Stock). Under `stopping_mode = stay_ceiling_full_horizon`: stop early ONLY if `stay_T(p) + stay_L(p) >= stay_ceiling = J_nat(Stock) = 4.050020` (exact mathematical infeasibility boundary where no `diff -> 0` can beat Stock, never promoting an off-manifold pass over an on-manifold checkpoint); otherwise continue walking through `max_passes = 6` and seal the lowest-`J_nat` on-manifold checkpoint `argmin_{q >= 1, stay(q) < stay_ceiling} J_nat(q)` for the single final 60-answer evaluation.",
+  "evaluation": "Single final fresh native greedy free generation (`observe-stream`, `natural`, `capture`, `residual`, GPU 0, max_tokens=768) on all 60 answers (30 fitted Half 0 + 30 strictly unseen Half 1) on the sealed best checkpoint. Primary evaluation is fresh-generation token-free I/O influence across all 70 matrices; descriptive physics outcome audit is recorded separately and never used in training or stopping."
+ },
+ "parameters": {
+  "step_scale": {
+   "value": 0.297071129707113,
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-pass2/fresh-evaluation.json",
+   "derivation": "eta = 1.0 / median_{k=1..69}(fitted_half0.corr_drift_70[k] / edit.matrices[k].post_corr_drift_rms) = 1.0 / 3.3661971830985915 = 0.297071129707113 using Pass 2's fitting Half-0 fresh-evaluation.json and edit.json (zero rounding, zero Half-1 data).",
+   "scales_with": "Measured per-model autoregressive amplification A_nl on the fitting half; recomputable for any model, layer count, or dataset from a single eta=1 pass."
+  },
+  "max_passes": {
+   "value": 6,
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-pass2/edit.json",
+   "derivation": "ceil(log(sqrt(median_{k=1..69}(C_{T,k} / G_{T,k}))) / log(1 - eta * median_{k=1..69}(held_turn_closed_frac))) = ceil(log(0.5461138908210356) / log(1 - 0.297071129707113 * 0.3436)) = ceil(5.618499) = 6 using Pass 2's fitting Half-0 edit.json and derived eta.",
+   "scales_with": "Derived learning rate eta, Pass-2 median held-out ridge closure fraction c_closed, and Stock Half-0 median noise-to-signal amplitude sqrt(C_T/G_T)."
+  },
+  "stay_ceiling": {
+   "value": 4.05002,
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-iter1/edit.json",
+   "derivation": "Exact mathematical infeasibility boundary stay_T(p) + stay_L(p) >= J_nat(Stock) = diff_T(0) + diff_L(0) = 1.754414 + 2.295606 = 4.050020 recorded in `io-influence-path-iter1/edit.json:stock_j_nat` from immutable Stock Half-0 natural traces (unchanged under `single_answer_variance=true` since `stay(Stock) == 0`): any pass whose staying cost alone reaches J_nat(Stock) is mathematically incapable of beating Stock even at zero diff.",
+   "scales_with": "Immutable Stock Half-0 natural-generation J_nat(0) for the given cohort and model; zero arbitrary or guessed multiplier."
+  },
+  "single_answer_variance": {
+   "value": "1 / s_{T,C}^2 and 1 / s_{L,C}^2 per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact per-answer sample variance of correct answers s_{T,C}^2 = sum_d Var(T_{c,d}, ddof=1) = n_c * C_{T,C} and s_{L,C}^2 = Var(L_c, ddof=1) = n_c * C_{L,C} computed once from immutable Stock Half-0 natural traces, matching the statistical unit of single-answer displacement ||T_b - T_b^stock||^2 (whereas C_{T,C} = s_{T,C}^2 / n_c is the variance of the group mean).",
+   "scales_with": "Per-matrix correct-group dispersion s_c^2; independent of sample size n_c (unlike group-mean variance C_c = s_c^2 / n_c)."
+  },
+  "divergence_factor": {
+   "value": 2.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Expected squared difference between two independent finite halves of one group equals 2 * C_k; groups are treated as diverged where G_k > 2 * C_k.",
+   "scales_with": "Exact two-sample sampling variance C_k = s_c^2/n_c + s_w^2/n_w."
+  },
+  "chance_normalization": {
+   "value": "1 / C_T and 1 / C_L per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Per-matrix two-group sampling variances C_T = s_{T,C}^2/n_c + s_{T,W}^2/n_w and C_L = s_{L,C}^2/n_c + s_{L,W}^2/n_w computed once from immutable Stock Half-0 same-mode baseline using Eq. 2 of reports/how-the-path-edit-works.pdf.",
+   "scales_with": "Per-matrix width, activation scale, and sample size n_c, n_w."
+  },
+  "correct_mean_variance_anchor": {
+   "value": "1 / C_{T,C} and 1 / C_{L,C} per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact sampling variance of the fitting correct-group mean C_{T,C} = s_{T,C}^2/n_c and C_{L,C} = s_{L,C}^2/n_c from immutable Stock Half 0.",
+   "scales_with": "Per-matrix correct-group variance s_c^2 and correct sample count n_c."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon stored in the GGUF model metadata and verified against native llama.cpp recordings.",
+   "scales_with": "Fixed model architecture constant from GGUF metadata."
+  },
+  "ridge_exp_limit": {
+   "value": 23,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "derivation": "int(floor(-log2(float32.eps))) = 23 (ladder.py:422): beyond 2^-23 of the top Kronecker Hessian eigenvalue, float32 cannot distinguish the ridge from zero beside the strongest direction.",
+   "scales_with": "Working solver floating-point precision (IEEE 754 float32)."
+  }
+ },
+ "prediction": {
+  "expected_observation": "On Pass 2, unblocking the Fold-0 rewording deadlock raises written matrices sharply above `iter2` Pass 2's `14/70` (to `>= 45/70`, including `14a`, `15a`, `20f`, and `30a` with positive `halves_agree_cos`), and walking Passes 2-6 drives purely computational Half-0 `J_nat` strictly below Stock (`< 4.050`) while keeping `stay_T + stay_L < 4.050`. On the sealed best checkpoint's fresh native free generation for strictly unseen Half 1 (`15W + 15C`), we predict strictly better wrong-answer generalization than BOTH `iter2` (`0.876x`, `+0.175`, `1/15 W`) AND `iter1` Pass 1 (`0.808x`, `+0.302`, `2/15 W`) \u2014 reaching unseen After/Before RMS `< 0.65x`, `along > +0.45`, and `>= 3/15` unseen wrong answers repaired complete \u2014 while maintaining unseen correct preservation strictly above Pass 2's `8/15` (`>= 10/15`, unseen per-answer correct drift `< 0.02101`).",
+  "failures_only": "Report the full per-pass `J_nat(0..p)` decomposition (`diff_T, diff_L, stay_T, stay_L`, `stay_cmean`, `stay_cindiv`, written matrices per pass, `ask_proj_frac` summary, `Half-0 RMS`, `C_drift`), whether any pass beats Stock `4.050` or triggers `stay_ceiling`, direct head-to-head comparison against `Pass 1 (lr=1)`, `Pass 2 (lr=1)`, `Iter 1 Pass 1`, and `Iter 2 Pass 5`, every unseen Half-1 wrong answer still wrong, every unseen Half-1 correct answer broken, and any metric where `iter3` regresses relative to `iter2`, `iter1`, or `pass2`."
+ },
+ "would_weaken_it": "If unblocking Passes 2-6 with `projected_local_cmean` either blows `stay_ceiling = 4.050` before reaching a pass better than Stock, OR accumulates unseen correct drift above Pass 2's `0.02101` / breaks unseen correct preservation down to Pass 2's `<= 8/15` (showing local `c_mean` orthogonality without Stock per-answer anchoring drifts off-manifold over multi-pass iteration), OR fails on strictly unseen Half 1 to beat `iter1` Pass 1 (`0.808x`, `2/15 W`) despite writing core capability hubs across Passes 2-6.",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "7a8b7b1338e35e7840c882dd3915df75e2d4b18b4c54e7ef6ca1d432bb28d745"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "a90f486417070ee693d8eb4e139dc864bafe49c1c5002d0383a64e386c26ff79"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_io_influence_path.py",
+   "sha256": "ff2fc4426c78e1646cd19cb52e561e3b4916470ee58d1ddca15be0597a01b709"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "sha256": "99a28aebceca2191fb25f93dd403dbbb0368a85f101c056321fc8a9cd187079e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/overlap/sent_overlap.py",
+   "sha256": "b4b315e5bcdcf53b3f1b4f07c58c943ebf8fcaa425068ed3630f265ded2b0995"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "c0ec25ce2c21b6f2f6f48b208002fef5de54cb14184423bfee51bde9a012a75b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "organization": "research-operations/1",
+  "entrypoint": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "local_events": "studies/04-round-2-overlap/runs/io-influence-path-iter3/observability/events.jsonl",
+  "mlflow_experiment": "computational-training",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "a90f486417070ee693d8eb4e139dc864bafe49c1c5002d0383a64e386c26ff79"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_independent_independent-reviewer_4_paper_whole_build_review",
+  "record": "records/retrospectives/2026-11-26-review-io-influence-path-iter3-review.md",
+  "sha256": "8430f8e297d26061a97d5a7b49201d75cc0909c12f992b4650b5c1cb8bc9d394"
+ },
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/members.json",
+  "studies/04-round-2-overlap/runs/input-overlap/inputs/index.json",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/members.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/exported",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/fresh-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/baseline/index.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/model/io-influence-path-iter1.gguf",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/pass-1/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/pass-1/half0-jnat.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/pass-1/half0-traces/half0-io-means.npz",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter2/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter2/result.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/pass-2",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/pass-3",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/pass-4",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/pass-5",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/pass-6",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/live-progress.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/model",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/own-traces",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/fresh-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/observability",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/result.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/passes",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/own"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "sha256": "a90f486417070ee693d8eb4e139dc864bafe49c1c5002d0383a64e386c26ff79"
+ }
+}

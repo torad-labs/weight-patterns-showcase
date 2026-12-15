@@ -1,0 +1,467 @@
+{
+ "format": "io-influence-path-result/1",
+ "completed_at": "2026-11-29T15:06:58.621560-06:00",
+ "run": "io-influence-path-clean60-v6",
+ "builder_mode": "single_pass",
+ "objective_mode": "localized",
+ "localized_stay_terms": true,
+ "localized_unshrunk_donor": false,
+ "localized_live_differential": false,
+ "cohort_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+ "cohort_source_sha256": "d8373509e138c2cf6cdf1b0011c8c9d68acd1a462f64fff8572c6f0e885a142e",
+ "cohort_tokens_source_sha256": "37120cb82bde0d8e8a1544a576c9bbc5287b30d93852ee039e6002f0f407a1ff",
+ "evaluation_status": "evaluated_identical_tokens",
+ "model_sha256": "a5cf08a38db3d28ffa5779f002737b7a283fa73a9da3b11fce55ea7a0fd567a4",
+ "baseline_index_sha256": "a86589f27f14316351f2d9da4b2d591ab1942c420161d96c590264493bb7159c",
+ "baseline_files_digest_sha256": "cefd59cade84971d53844c6f9d1ef902c8dad7c74977baa83daf202b8609e842",
+ "reused_baseline_content_integrity": {
+  "mode": "reused_baseline_content_integrity",
+  "independent_reproduction": false,
+  "baseline_dir": "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "files": 140,
+  "manifest_verified": true,
+  "manifest_path": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "manifest_sha256": "c9009a10fd18d5e810671c50b3cdbec70c4324cc8b7658df1d4ba8aadaf0c1fe",
+  "index_sha256": "a86589f27f14316351f2d9da4b2d591ab1942c420161d96c590264493bb7159c",
+  "files_digest_sha256": "cefd59cade84971d53844c6f9d1ef902c8dad7c74977baa83daf202b8609e842"
+ },
+ "matrices_written": 68,
+ "matrices_declared": 70,
+ "total_changed_values": 472760371,
+ "iterative_summary": null,
+ "identical_tokens_evaluation": {
+  "control_0a": {
+   "max_abs_turn_diff": 0.0,
+   "max_abs_gain_diff": 0.0
+  },
+  "control_half0_reproduces_iter1_baseline": null,
+  "reused_baseline_content_integrity": {
+   "mode": "reused_baseline_content_integrity",
+   "independent_reproduction": false,
+   "baseline_dir": "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+   "files": 140,
+   "manifest_verified": true,
+   "manifest_path": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+   "manifest_sha256": "c9009a10fd18d5e810671c50b3cdbec70c4324cc8b7658df1d4ba8aadaf0c1fe",
+   "index_sha256": "a86589f27f14316351f2d9da4b2d591ab1942c420161d96c590264493bb7159c",
+   "files_digest_sha256": "cefd59cade84971d53844c6f9d1ef902c8dad7c74977baa83daf202b8609e842"
+  },
+  "word_conditioned_test": {
+   "half0": {
+    "statistic": "median over matrices 1-69 of the wrong-answer coefficient in move ~ 1 + 0a position + wrong",
+    "observed": 0.016328173526884402,
+    "p_greater": 0.0001,
+    "p_two_sided": 0.0001,
+    "permutations": 9999
+   },
+   "half1": {
+    "statistic": "median over matrices 1-69 of the wrong-answer coefficient in move ~ 1 + 0a position + wrong",
+    "observed": 0.012780866476606015,
+    "p_greater": 0.0001,
+    "p_two_sided": 0.0001,
+    "permutations": 9999
+   }
+  },
+  "summary_matrices_1_69": {
+   "half0": {
+    "original_separation": {
+     "median": 1.0,
+     "q1": 0.9999999999999998,
+     "q3": 1.0000000000000002,
+     "matrices": 69
+    },
+    "gap_share_beyond_words": {
+     "median": 0.8423865667735809,
+     "q1": 0.7060426418001458,
+     "q3": 0.9236062636722756,
+     "matrices": 69
+    },
+    "prompt_move_along": {
+     "median": -2.1551796864220555e-05,
+     "q1": -0.0008064389489136865,
+     "q3": 0.0005130577760158904,
+     "matrices": 69
+    },
+    "prompt_rms_move_over_turn": {
+     "median": 0.009706825293254522,
+     "q1": 0.0064364254375328285,
+     "q3": 0.012079910721123,
+     "matrices": 69
+    },
+    "wrong_minus_right_along": {
+     "median": 0.01942048398679225,
+     "q1": 0.00967745966017223,
+     "q3": 0.028231137003209922,
+     "matrices": 69
+    },
+    "closure_of_own_separation": {
+     "median": 0.019420483986792244,
+     "q1": 0.009677459660172227,
+     "q3": 0.028231137003209925,
+     "matrices": 69
+    },
+    "wrong_along_over_own_separation": {
+     "median": 0.019103830874601706,
+     "q1": 0.010170152725335667,
+     "q3": 0.02805141226585529,
+     "matrices": 69
+    },
+    "wrong_extra_move_at_fixed_words": {
+     "median": 0.016328173526884406,
+     "q1": 0.00751380729397908,
+     "q3": 0.02219257867893921,
+     "matrices": 69
+    },
+    "move_per_word_position": {
+     "median": -0.0034098750380663484,
+     "q1": -0.005366128463668608,
+     "q3": -0.0019509003785736498,
+     "matrices": 69
+    },
+    "wrong:along": {
+     "median": 0.019103830874601702,
+     "q1": 0.010170152725335672,
+     "q3": 0.02805141226585529,
+     "matrices": 69
+    },
+    "wrong:mean_move_over_gap": {
+     "median": 0.06821764476321521,
+     "q1": 0.051705449559939914,
+     "q3": 0.07972996040162932,
+     "matrices": 69
+    },
+    "wrong:step_rms_move_over_turn": {
+     "median": 0.03469883616063828,
+     "q1": 0.02565273277892165,
+     "q3": 0.040611345161806096,
+     "matrices": 69
+    },
+    "wrong:step_share_toward": {
+     "median": 0.5430149960536701,
+     "q1": 0.5193370165745856,
+     "q3": 0.572349381741647,
+     "matrices": 69
+    },
+    "wrong:answer_share_toward": {
+     "median": 0.544331007899872,
+     "q1": 0.5219528892164264,
+     "q3": 0.5728604789993812,
+     "matrices": 69
+    },
+    "wrong:step_energy_along": {
+     "median": 0.009168146816160662,
+     "q1": 0.006949487495179381,
+     "q3": 0.01634297060403667,
+     "matrices": 69
+    },
+    "wrong:gain_along_where_gap_over_2x_chance": {
+     "median": -0.003442826629961953,
+     "q1": -0.022263907345639978,
+     "q3": 0.01422823583647893,
+     "matrices": 22
+    },
+    "right:along": {
+     "median": 7.901123076125745e-05,
+     "q1": -0.00045402913961471264,
+     "q3": 0.0006373558582165817,
+     "matrices": 69
+    },
+    "right:mean_move_over_gap": {
+     "median": 0.02046198559151768,
+     "q1": 0.017060562100837947,
+     "q3": 0.023301103424160273,
+     "matrices": 69
+    },
+    "right:step_rms_move_over_turn": {
+     "median": 0.02353790484114962,
+     "q1": 0.01721525258624215,
+     "q3": 0.027647305826710218,
+     "matrices": 69
+    },
+    "right:step_share_toward": {
+     "median": 0.48311470834496234,
+     "q1": 0.4695785654479486,
+     "q3": 0.4930226067541167,
+     "matrices": 69
+    },
+    "right:answer_share_toward": {
+     "median": 0.48338621250127883,
+     "q1": 0.4695059419525302,
+     "q3": 0.49366580017853395,
+     "matrices": 69
+    },
+    "right:step_energy_along": {
+     "median": 0.006226824625995341,
+     "q1": 0.003894512606238212,
+     "q3": 0.0094800279827422,
+     "matrices": 69
+    },
+    "right:gain_along_where_gap_over_2x_chance": {
+     "median": -0.006582392148930378,
+     "q1": -0.017141305726785266,
+     "q3": 0.0013698227635363033,
+     "matrices": 22
+    },
+    "wrong:remaining_own_gap": {
+     "median": 0.983254109824873,
+     "q1": 0.9746262603065434,
+     "q3": 0.9912713595785514,
+     "matrices": 69
+    },
+    "wrong:along_own_gap": {
+     "median": 0.019103830874601588,
+     "q1": 0.010170152725335436,
+     "q3": 0.02805141226585524,
+     "matrices": 69
+    }
+   },
+   "half1": {
+    "original_separation": {
+     "median": 0.7247294758156143,
+     "q1": 0.6664363038531604,
+     "q3": 0.761322969895255,
+     "matrices": 69
+    },
+    "gap_share_beyond_words": {
+     "median": 0.7941033442631557,
+     "q1": 0.6532227037982415,
+     "q3": 0.900010697689589,
+     "matrices": 69
+    },
+    "prompt_move_along": {
+     "median": -3.682028825892785e-06,
+     "q1": -0.0008326411486955459,
+     "q3": 0.0007371737276282806,
+     "matrices": 69
+    },
+    "prompt_rms_move_over_turn": {
+     "median": 0.009763020536424607,
+     "q1": 0.006474248528612167,
+     "q3": 0.011992346026067248,
+     "matrices": 69
+    },
+    "wrong_minus_right_along": {
+     "median": 0.013395937485881151,
+     "q1": 0.006834743793713824,
+     "q3": 0.023575380107611524,
+     "matrices": 69
+    },
+    "closure_of_own_separation": {
+     "median": 0.018903265811166338,
+     "q1": 0.009098787111677897,
+     "q3": 0.03135911951368505,
+     "matrices": 69
+    },
+    "wrong_along_over_own_separation": {
+     "median": 0.023226466097598934,
+     "q1": 0.011737717884644004,
+     "q3": 0.03737682568299548,
+     "matrices": 69
+    },
+    "wrong_extra_move_at_fixed_words": {
+     "median": 0.012780866476606015,
+     "q1": 0.006393838983810374,
+     "q3": 0.022939000160555008,
+     "matrices": 69
+    },
+    "move_per_word_position": {
+     "median": -0.000511733166840019,
+     "q1": -0.0018907281485166163,
+     "q3": 0.0010782941519759375,
+     "matrices": 69
+    },
+    "wrong:along": {
+     "median": 0.017066958505721288,
+     "q1": 0.007998305323692747,
+     "q3": 0.028722556021697442,
+     "matrices": 69
+    },
+    "wrong:mean_move_over_gap": {
+     "median": 0.07922156110833006,
+     "q1": 0.05444103417517872,
+     "q3": 0.08934818215032496,
+     "matrices": 69
+    },
+    "wrong:step_rms_move_over_turn": {
+     "median": 0.0373340027085916,
+     "q1": 0.0261523272313581,
+     "q3": 0.043231264443843384,
+     "matrices": 69
+    },
+    "wrong:step_share_toward": {
+     "median": 0.5330328215241583,
+     "q1": 0.5082405972672207,
+     "q3": 0.5654317509508382,
+     "matrices": 69
+    },
+    "wrong:answer_share_toward": {
+     "median": 0.5340965091401314,
+     "q1": 0.5075718330775552,
+     "q3": 0.5669304593149502,
+     "matrices": 69
+    },
+    "wrong:step_energy_along": {
+     "median": 0.009657498379204191,
+     "q1": 0.005800999879404748,
+     "q3": 0.015690303681108856,
+     "matrices": 69
+    },
+    "wrong:gain_along_where_gap_over_2x_chance": {
+     "median": -0.02151702556905218,
+     "q1": -0.039618628464049,
+     "q3": 0.0021157401794794743,
+     "matrices": 22
+    },
+    "right:along": {
+     "median": 0.002556919782979685,
+     "q1": 0.00100116198542571,
+     "q3": 0.005010047180371668,
+     "matrices": 69
+    },
+    "right:mean_move_over_gap": {
+     "median": 0.03235027694085466,
+     "q1": 0.028094189544686805,
+     "q3": 0.037871226639552176,
+     "matrices": 69
+    },
+    "right:step_rms_move_over_turn": {
+     "median": 0.028062542070754284,
+     "q1": 0.020168894726655413,
+     "q3": 0.033020769182573594,
+     "matrices": 69
+    },
+    "right:step_share_toward": {
+     "median": 0.5039402173913043,
+     "q1": 0.47377717391304347,
+     "q3": 0.518070652173913,
+     "matrices": 69
+    },
+    "right:answer_share_toward": {
+     "median": 0.504553908929223,
+     "q1": 0.47591891199746694,
+     "q3": 0.5195757313502075,
+     "matrices": 69
+    },
+    "right:step_energy_along": {
+     "median": 0.005922393707369562,
+     "q1": 0.0038700440556051472,
+     "q3": 0.0093508386158532,
+     "matrices": 69
+    },
+    "right:gain_along_where_gap_over_2x_chance": {
+     "median": -0.00929286955300817,
+     "q1": -0.031344908693169735,
+     "q3": -0.0010374740194294344,
+     "matrices": 22
+    },
+    "wrong:remaining_own_gap": {
+     "median": 0.9814486600538487,
+     "q1": 0.9710165389727827,
+     "q3": 0.9917437018871852,
+     "matrices": 69
+    },
+    "wrong:along_own_gap": {
+     "median": 0.021262191053527807,
+     "q1": 0.00996710539179824,
+     "q3": 0.03226917709909327,
+     "matrices": 69
+    }
+   }
+  },
+  "localized_step_summary_matrices_1_69": {
+   "half0": {
+    "active_wrong_traces": 15,
+    "wrong_total_traces": 15,
+    "correct_traces_above_tau": 6,
+    "active_steps": 266,
+    "intact_wrong_steps": 7336,
+    "active_wrong_along_matched_gap": {
+     "median": 0.1823638186690911,
+     "q1": 0.13841522174236154,
+     "q3": 0.2297933246537113,
+     "matrices": 69
+    },
+    "active_wrong_sq_err_closed_pct": {
+     "median": 29.64141075180252,
+     "q1": 20.64978695037012,
+     "q3": 37.95829739162596,
+     "matrices": 69
+    },
+    "active_wrong_gain_sq_err_closed_pct": {
+     "median": 27.050165921073866,
+     "q1": 9.578622362085055,
+     "q3": 49.62543785469595,
+     "matrices": 69
+    },
+    "active_wrong_step_rms_move_over_turn": {
+     "median": 0.11045861109864165,
+     "q1": 0.08531841616961225,
+     "q3": 0.14983557770201394,
+     "matrices": 69
+    },
+    "intact_wrong_step_rms_move_over_turn": {
+     "median": 0.027372570213867988,
+     "q1": 0.019067149570441613,
+     "q3": 0.03228516906920547,
+     "matrices": 69
+    },
+    "active_over_intact_wrong_move_ratio": {
+     "median": 3.879652998921052,
+     "q1": 3.3573697316657953,
+     "q3": 5.280284746804719,
+     "matrices": 69
+    }
+   },
+   "half1": {
+    "active_wrong_traces": 15,
+    "wrong_total_traces": 15,
+    "correct_traces_above_tau": 5,
+    "active_steps": 347,
+    "intact_wrong_steps": 6752,
+    "active_wrong_along_matched_gap": {
+     "median": 0.12019406717519586,
+     "q1": 0.09628112811382647,
+     "q3": 0.16685793554731362,
+     "matrices": 69
+    },
+    "active_wrong_sq_err_closed_pct": {
+     "median": 19.16410629086539,
+     "q1": 14.165612300841158,
+     "q3": 26.677190215503455,
+     "matrices": 69
+    },
+    "active_wrong_gain_sq_err_closed_pct": {
+     "median": 14.937929879847989,
+     "q1": 7.401698474124152,
+     "q3": 26.760194904132273,
+     "matrices": 69
+    },
+    "active_wrong_step_rms_move_over_turn": {
+     "median": 0.09762556584057987,
+     "q1": 0.06921016114794538,
+     "q3": 0.13128797701537673,
+     "matrices": 69
+    },
+    "intact_wrong_step_rms_move_over_turn": {
+     "median": 0.031157812735303225,
+     "q1": 0.02116389132078691,
+     "q3": 0.033760802847203765,
+     "matrices": 69
+    },
+    "active_over_intact_wrong_move_ratio": {
+     "median": 3.224003465424971,
+     "q1": 2.6913946163729436,
+     "q3": 3.767645711608369,
+     "matrices": 69
+    }
+   }
+  }
+ },
+ "prediction_vs_result": "Wrote 68/70 matrices (472,760,371 BF16 values changed). Identical-tokens UNSEEN Half 1 (0a=0.0): active_sq_closed=+19.16%, active_gain_sq_closed=+14.94%, active_along=+0.1202, word_cond_extra=+0.0128 (p=0.0001), closure_own_sep=+0.0189, right_step_rms=0.02806.",
+ "failures_only": [
+  "Rejected by BF16 gate (2 matrices): 0a, 0f",
+  "Pre-edit Half-0 correct turn drift > 0.02 (11 matrices): 9f(0.0226), 10f(0.0314), 11a(0.0256), 11f(0.0541), 12a(0.0359), 12f(0.0565), 13a(0.0318), 13f(0.0783), 14a(0.0624), 14f(0.0295), 15f(0.0321)",
+  "Gain movement where gain_gap_over_chance > 2 (22 matrices): unseen wrong gain_along median=-0.021517, right gain_along median=-0.009293; negative wrong gain_along (15): 6a(-0.021), 6f(-0.030), 10f(-0.022), 16f(-0.060), 18a(-0.005), 19f(-0.026), 20a(-0.050), 21a(-0.055), 23f(-0.037), 26f(-0.041), 27a(-0.035), 27f(-0.010), 29a(-0.050), 30f(-0.011), 32a(-0.056)"
+ ],
+ "what_this_changes": "Declared native BF16 70-matrix path-order execution of zero-token, zero-DTW per-matrix Input->Output influence (objective_mode=localized, localized_stay_terms=True, localized_unshrunk_donor=False, localized_live_differential=False, single-pass step_scale=1.0) on Half 0 evaluated 100% on identical tokens across Half 0 and strictly unseen Half 1."
+}

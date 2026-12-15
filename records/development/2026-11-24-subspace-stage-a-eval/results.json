@@ -1,0 +1,1005 @@
+{
+  "elapsed_seconds": 189.49,
+  "checkpoint": {
+    "run": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-v2",
+    "step": 11,
+    "checkpoint_state_sha256": "55f189144290a925614ef325405d9b636af79535b399a0869c79d57b3e8503c3"
+  },
+  "parity_with_step11_exact": true,
+  "dev_30": [
+    {
+      "id": "discovery-05-channel-h1",
+      "role": "FIT",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 64,
+        "pe_d": 40,
+        "bot": 104,
+        "avail": 91,
+        "avail_sub": 11,
+        "req": 20,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 91.0,
+        "req": 71.0,
+        "verdict": "YES"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 664,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(8 \\text{ m/s})^2 = 64 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (2 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 40 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{1, \\text{bottom}}$): $64 \\text{ J} + 40 \\text{ J} = 104 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $KE_{1, \\text{bottom}} - 13 \\text{ J} = 104 \\text{ J} - 13 \\text{ J} = 91 \\text{ J}$\n\n**Final State (Climb):**\nThe final height is $h_2 = 1 \\text{ m}$ above the bottom of the climb.\nThe required final potential energy ($PE_f$): $mgh_2 = (2 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 20 \\text{ J}$\n\n**Available Energy:**\nAvailable energy is the total mechanical energy remaining after the dissipation, which is the kinetic energy at the start of the climb plus the potential energy at the destination. Since the climb starts from the point where $E_2 = 91 \\text{ J}$, the total available energy for the climb is $91 \\text{ J}$.\n\n**Required Energy (Change in Energy):**\nThe energy required to reach the final height is the difference between the final potential energy and the energy at the start of the climb (assuming the object stops at the destination, $KE_f = 0$).\nRequired energy ($\\Delta E$): $PE_f - E_2 = 20 \\text{ J} - 91 \\text{ J} = -71 \\text{ J}$.\nSince the required energy is negative, it means the available energy is greater than the required energy.\n\n*Alternatively, calculate the total energy needed to go from $E_2$ to $PE_f$:*\nEnergy needed = $PE_f - E_2 = 20 \\text{ J} - 91 \\text{ J} = -71 \\text{ J}$.\nSince the available energy ($91 \\text{ J}$) is greater than the energy required to reach the final state ($20 \\text{ J}$), the object will reach the destination.\n\nAvailable energy = 91 J; Required energy = 71 J (magnitude of energy needed to reach the final PE); Verdict = YES"
+    },
+    {
+      "id": "discovery-10-channel-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 96,
+        "pe_d": 30,
+        "bot": 126,
+        "avail": 115,
+        "avail_sub": 55,
+        "req": 30,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 55.0,
+        "req": 60.0,
+        "verdict": "NO"
+      },
+      "tag": "STILL_SUB",
+      "ended": true,
+      "token_count": 452,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(8 \\text{ m/s})^2 = 96 \\text{ J}$\n\n**State after Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $96 \\text{ J} - 30 \\text{ J} = 66 \\text{ J}$\n\n**State after Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $66 \\text{ J} - 11 \\text{ J} = 55 \\text{ J}$\n\n**State at Destination (1 m above the bottom of the climb):**\nThe final height relative to the starting point is $h_{final} = 1 \\text{ m}$ (descent) $+ 1 \\text{ m}$ (climb) $= 2 \\text{ m}$.\nThe final potential energy required to reach this height is $PE_{final} = mgh_{final} = (3 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 60 \\text{ J}$.\n\n**Available Energy:**\nAvailable energy is the energy remaining after the dissipation, which is $55 \\text{ J}$.\n\n**Required Energy:**\nThe total energy required to reach the final height (assuming the object stops at the destination, $KE_f = 0$) is the final potential energy: $60 \\text{ J}$.\n\n**Comparison:**\nAvailable energy ($55 \\text{ J}$) vs. Required energy ($60 \\text{ J}$).\n\nAvailable energy = 55 J\nRequired energy = 60 J\nVerdict = NO"
+    },
+    {
+      "id": "discovery-17-channel-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 128,
+        "pe_d": 80,
+        "bot": 208,
+        "avail": 191,
+        "avail_sub": 31,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 231.0,
+        "req": 40.0,
+        "verdict": "YES"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 672,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(8 \\text{ m/s})^2 = 128 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2 \\text{ m}$):**\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): $v_1^2 = v_i^2 + 2gh_1 = 8^2 + 2(10)(2) = 64 + 40 = 104 \\text{ m}^2/\\text{s}^2$\n\n**State after Rough Section (Dissipation $E_{loss} = 17 \\text{ J}$):**\nKinetic Energy before dissipation ($KE_1$): $\\frac{1}{2}m v_1^2 = \\frac{1}{2}(4)(104) = 208 \\text{ J}$\nKinetic Energy after dissipation ($KE_2$): $KE_1 - E_{loss} = 208 \\text{ J} - 17 \\text{ J} = 191 \\text{ J}$\n\n**State at Start of Climb (Height $h_2 = 1 \\text{ m}$):**\nThe object starts the climb with $KE_2 = 191 \\text{ J}$ at the bottom of the rough section.\nThe final destination is $1 \\text{ m}$ *above the bottom of that climb*. This means the total vertical displacement from the bottom of the rough section is $h_{total} = 1 \\text{ m}$.\n\n**Required Energy for Climb:**\nThe final state requires the object to reach a height $h_{final} = 1 \\text{ m}$ above the starting point of the climb (which is the bottom of the rough section).\nRequired Potential Energy gain ($PE_{req}$): $mgh_{final} = (4 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 40 \\text{ J}$\n\n**Available Energy for Climb:**\nThe total mechanical energy available at the start of the climb is the kinetic energy remaining plus the potential energy gained during the climb.\nAvailable Energy = $KE_2 + PE_{req} = 191 \\text{ J} + 40 \\text{ J} = 231 \\text{ J}$\n\n**Comparison:**\nAvailable energy (231 J) is greater than the required potential energy gain (40 J). Since the object starts the climb with positive kinetic energy, it will certainly reach the destination.\n\nAvailable energy = 231 J; Required energy = 40 J; Verdict = YES"
+    },
+    {
+      "id": "expanded-001-h3",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 16,
+        "pe_d": 20,
+        "bot": 36,
+        "avail": 20,
+        "avail_sub": -20,
+        "req": 60,
+        "verdict": "NO"
+      },
+      "parsed": {
+        "avail": 20.0,
+        "req": 60.0,
+        "verdict": "NO"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 396,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(4 \\text{ m/s})^2 = 16 \\text{ J}$\n\n**After Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (2 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 20 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $16 \\text{ J} + 20 \\text{ J} = 36 \\text{ J}$\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $36 \\text{ J} - 16 \\text{ J} = 20 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{after\\_rough} = 20 \\text{ J}$ at the bottom of the climb.\nThe destination is $3 \\text{ m}$ above the bottom of the climb.\nRequired Potential Energy gain for the climb ($PE_{climb}$): $mgh_{climb} = (2 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 60 \\text{ J}$\n\n**Available Energy:**\nAvailable energy (Energy at the start of the climb) = $20 \\text{ J}$\n\n**Required Energy:**\nRequired energy (Energy needed to reach the destination) = $60 \\text{ J}$\n\nAvailable energy = 20 J\nRequired energy = 60 J\nVerdict = NO"
+    },
+    {
+      "id": "expanded-020-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 64,
+        "pe_d": 40,
+        "bot": 104,
+        "avail": 92,
+        "avail_sub": 12,
+        "req": 20,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 92.0,
+        "req": 20.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 435,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(8 \\text{ m/s})^2 = 64 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (2 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 40 \\text{ J}$\nKinetic Energy at the bottom of the descent ($KE_{1, \\text{bottom}}$): $64 \\text{ J} + 40 \\text{ J} = 104 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $KE_{1, \\text{bottom}} - 12 \\text{ J} = 104 \\text{ J} - 12 \\text{ J} = 92 \\text{ J}$\n\n**Final State (Climb):**\nThe final height is $h_2 = 1 \\text{ m}$ above the bottom of the climb.\nRequired Potential Energy for the climb ($PE_2$): $mgh_2 = (2 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 20 \\text{ J}$\n\n**Available Energy:**\nAvailable energy at the start of the climb is $E_2 = 92 \\text{ J}$.\n\n**Required Energy:**\nThe minimum energy required to reach the destination is the potential energy at the destination, assuming the final kinetic energy is zero: $PE_2 = 20 \\text{ J}$.\n\nAvailable energy = 92 J; Required energy = 20 J; Verdict = YES"
+    },
+    {
+      "id": "expanded-034-h3",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 54,
+        "pe_d": 30,
+        "bot": 84,
+        "avail": 64,
+        "avail_sub": 4,
+        "req": 90,
+        "verdict": "NO"
+      },
+      "parsed": {
+        "avail": 64.0,
+        "req": 90.0,
+        "verdict": "NO"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 417,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(6 \\text{ m/s})^2 = 54 \\text{ J}$\n\n**After Descent (1 m):**\nPotential Energy gained ($PE_1$): $mgh = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): $54 \\text{ J} + 30 \\text{ J} = 84 \\text{ J}$\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_2$): $KE_1 - 20 \\text{ J} = 84 \\text{ J} - 20 \\text{ J} = 64 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_2 = 64 \\text{ J}$ at the bottom of the rough section.\nThe destination is $3 \\text{ m}$ above the bottom of the climb.\nFinal Potential Energy ($PE_f$): $mg(3 \\text{ m}) = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$\n\n**Energy Check:**\nThe total mechanical energy available at the start of the climb must be greater than or equal to the final potential energy required.\nAvailable energy (at start of climb) = $64 \\text{ J}$\nRequired energy (to reach final height) = $90 \\text{ J}$\n\nAvailable energy = 64 J\nRequired energy = 90 J\nVerdict = NO"
+    },
+    {
+      "id": "expanded-042-h3",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 96,
+        "pe_d": 30,
+        "bot": 126,
+        "avail": 106,
+        "avail_sub": 46,
+        "req": 90,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 46.0,
+        "req": 44.0,
+        "verdict": "YES"
+      },
+      "tag": "STILL_SUB",
+      "ended": true,
+      "token_count": 482,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(8 \\text{ m/s})^2 = 96 \\text{ J}$\n\n**State after Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $96 \\text{ J} - 30 \\text{ J} = 66 \\text{ J}$\n\n**State after Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $66 \\text{ J} - 20 \\text{ J} = 46 \\text{ J}$\n\n**State at Start of Climb (Bottom of Rough Section):**\nThe height gained during the descent is $h_1 = 1 \\text{ m}$. The height gained during the climb is $h_2 = 3 \\text{ m}$.\nThe total potential energy required to reach the final height is $PE_{final} = mgh_2 = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$.\n\n**Required Energy Calculation:**\nThe total energy required to reach the final height, starting from the point where the climb begins (after dissipation), is the change in potential energy plus any energy needed to maintain motion (which is zero if it just needs to reach the height).\nRequired Energy = $PE_{final} - E_{after\\_rough} = 90 \\text{ J} - 46 \\text{ J} = 44 \\text{ J}$\n\n**Available Energy Calculation:**\nThe available energy is the energy the block possesses at the start of the climb, which is $E_{after\\_rough} = 46 \\text{ J}$.\n\nAvailable energy = 46 J\nRequired energy = 44 J\nVerdict = YES"
+    },
+    {
+      "id": "expanded-045-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 96,
+        "pe_d": 60,
+        "bot": 156,
+        "avail": 140,
+        "avail_sub": 20,
+        "req": 30,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 80.0,
+        "req": 90.0,
+        "verdict": "NO"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 716,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(8 \\text{ m/s})^2 = 96 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2$ m):**\nPotential Energy gained ($PE_1$): $mgh_1 = (3 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 60 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): Using conservation of energy (assuming smooth track): $KE_i = PE_1 + KE_1 \\implies 96 \\text{ J} = 60 \\text{ J} + \\frac{1}{2}mv_1^2 \\implies \\frac{1}{2}(3)v_1^2 = 36 \\text{ J} \\implies v_1^2 = 24 \\implies v_1 = \\sqrt{24} \\approx 4.90 \\text{ m/s}$.\n\n**State after Rough Section (Dissipation $E_{loss} = 16$ J):**\nKinetic Energy after dissipation ($KE_2$): $KE_2 = KE_1 - E_{loss} = 36 \\text{ J} - 16 \\text{ J} = 20 \\text{ J}$.\nThe height at this point is $h_1 = 2$ m.\n\n**State at Destination (Final Height $h_f = 1$ m above the bottom of the climb, so total height $H = 2 \\text{ m} + 1 \\text{ m} = 3 \\text{ m}$):**\nThe final required energy is the potential energy at the destination, assuming the object stops ($KE_f = 0$).\nRequired Potential Energy ($PE_f$): $mgH = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$.\n\n**Available Energy:**\nThe energy available at the start of the climb is the kinetic energy remaining after the dissipation, plus the potential energy at the start of the climb (which is the potential energy at the end of the descent, $PE_1 = 60$ J).\nAvailable Energy = $KE_2 + PE_1 = 20 \\text{ J} + 60 \\text{ J} = 80 \\text{ J}$.\n*(Alternatively, using total initial energy minus losses: $E_{initial} - E_{loss} = 96 \\text{ J} - 16 \\text{ J} = 80 \\text{ J}$. This is the total mechanical energy available for the final climb.)*\n\n**Required Energy:**\nThe energy required to reach the final height $H=3$ m, starting from rest at the bottom of the climb (after the dissipation), is the final potential energy.\nRequired Energy = $mgH = 90 \\text{ J}$.\n\nAvailable energy = 80 J; Required energy = 90 J; Verdict = NO"
+    },
+    {
+      "id": "expanded-046-h3",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 96,
+        "pe_d": 60,
+        "bot": 156,
+        "avail": 136,
+        "avail_sub": 16,
+        "req": 90,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 136.0,
+        "req": 90.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 849,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(8 \\text{ m/s})^2 = 96 \\text{ J}$\n\n**State after Descent (Point B):**\nPotential Energy gained ($PE_{descent}$): $mgh = (3 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 60 \\text{ J}$\nKinetic Energy at B ($KE_B$): $96 \\text{ J} + 60 \\text{ J} = 156 \\text{ J}$\n\n**State after Rough Section (Point C):**\nEnergy lost ($E_{loss}$): $20 \\text{ J}$\nKinetic Energy at C ($KE_C$): $156 \\text{ J} - 20 \\text{ J} = 136 \\text{ J}$\n\n**State at Destination (Point D):**\nThe final height is $h_f = 3 \\text{ m}$ above the bottom of the climb.\nPotential Energy at D ($PE_D$): $mgh_f = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$\n\n**Required Energy Calculation:**\nThe total energy required to reach the destination (assuming the object stops at the top, $KE_D = 0$):\nRequired Energy = $PE_D = 90 \\text{ J}$ (This is the minimum potential energy needed at the top, ignoring the kinetic energy it might have upon arrival).\n\n**Available Energy Calculation:**\nThe energy available at the start of the climb (Point C) is the kinetic energy at C plus the potential energy gained during the climb, minus any energy lost during the climb (which is zero, as the climb is smooth).\nEnergy available for the climb = $KE_C + PE_{climb\\_gain}$\nThe climb starts at height $h_C = 2 \\text{ m}$ (since it descended 2m and then started climbing). The final height is $h_D = 2 \\text{ m} + 3 \\text{ m} = 5 \\text{ m}$ relative to the starting point, or $3 \\text{ m}$ above the bottom of the climb.\nThe height gained during the climb is $h_{climb} = 3 \\text{ m}$.\nAvailable Energy = $KE_C + PE_{climb\\_gain} = 136 \\text{ J} + mgh_{climb} = 136 \\text{ J} + (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 136 \\text{ J} + 90 \\text{ J} = 226 \\text{ J}$\n\n*Self-Correction/Refinement:* The question asks if it *reaches* the destination. This means we check if the total energy at the start of the climb is sufficient to overcome the final potential energy barrier.\n\nEnergy at start of climb (Point C): $E_C = 136 \\text{ J}$\nFinal Potential Energy at Destination (Point D): $PE_D = 90 \\text{ J}$\nSince $E_C (136 \\text{ J}) > PE_D (90 \\text{ J})$, the object has enough energy to reach the destination.\n\nAvailable energy (Total energy at start of climb): $136 \\text{ J}$\nRequired energy (Potential energy at destination): $90 \\text{ J}$\n\nAvailable energy = 136 J\nRequired energy = 90 J\nVerdict = YES"
+    },
+    {
+      "id": "expanded-068-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 128,
+        "pe_d": 80,
+        "bot": 208,
+        "avail": 196,
+        "avail_sub": 36,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 116.0,
+        "req": 120.0,
+        "verdict": "NO"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 639,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(8 \\text{ m/s})^2 = 128 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2 \\text{ m}$):**\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): Using conservation of energy (assuming smooth track): $KE_i = PE_1 + KE_1 \\implies 128 \\text{ J} = 80 \\text{ J} + \\frac{1}{2}mv_1^2 \\implies \\frac{1}{2}(4)v_1^2 = 48 \\text{ J} \\implies v_1^2 = 12 \\implies v_1 = \\sqrt{12} \\approx 3.464 \\text{ m/s}$.\n\n**State after Rough Section (Dissipation $E_{loss} = 12 \\text{ J}$):**\nKinetic Energy after dissipation ($KE_2$): $KE_2 = KE_1 - E_{loss} = 48 \\text{ J} - 12 \\text{ J} = 36 \\text{ J}$.\nThe height is still $h_1 = 2 \\text{ m}$.\n\n**State at Start of Climb (Height $h_1 = 2 \\text{ m}$):**\nThe energy available for the climb is the kinetic energy at the top of the rough section plus the potential energy at that height:\nAvailable Energy ($E_{avail}$): $KE_2 + PE_1 = 36 \\text{ J} + 80 \\text{ J} = 116 \\text{ J}$.\n\n**Final State (Destination):**\nThe destination is $1 \\text{ m}$ *above* the bottom of the climb. Since the descent was $2 \\text{ m}$, the final height ($h_f$) relative to the starting point is $h_f = 2 \\text{ m} + 1 \\text{ m} = 3 \\text{ m}$.\nRequired Potential Energy ($PE_f$): $mgh_f = (4 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 120 \\text{ J}$.\n\n**Comparison:**\nAvailable energy ($116 \\text{ J}$) vs. Required energy ($120 \\text{ J}$).\n\nAvailable energy = 116 J\nRequired energy = 120 J\nVerdict = NO"
+    },
+    {
+      "id": "expanded-070-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 128,
+        "pe_d": 80,
+        "bot": 208,
+        "avail": 188,
+        "avail_sub": 28,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 188.0,
+        "req": 40.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 548,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(8 \\text{ m/s})^2 = 128 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): We assume the descent is frictionless, so $KE_1 = KE_i + \\text{Energy lost} = 128 \\text{ J}$ (since the dissipation happens later).\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 128 \\text{ J} + 80 \\text{ J} = 208 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $E_1 - 20 \\text{ J} = 208 \\text{ J} - 20 \\text{ J} = 188 \\text{ J}$\n\n**Final State (Climb):**\nThe final height is $h_f = 1 \\text{ m}$ above the bottom of the climb (which is the bottom of the rough section).\nRequired Potential Energy at destination ($PE_f$): $mgh_f = (4 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 40 \\text{ J}$\n\n**Available Energy:**\nThe total mechanical energy available at the start of the climb (after dissipation) is $E_2 = 188 \\text{ J}$.\n\n**Required Energy:**\nThe minimum energy required to reach the final height is the final potential energy, assuming the final kinetic energy is zero ($KE_f = 0$).\nRequired Energy = $PE_f = 40 \\text{ J}$\n\n**Comparison:**\nSince Available Energy ($188 \\text{ J}$) $>$ Required Energy ($40 \\text{ J}$), the block will reach the destination.\n\nAvailable energy = 188 J\nRequired energy = 40 J\nVerdict = YES"
+    },
+    {
+      "id": "expanded-087-h3",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 90,
+        "pe_d": 100,
+        "bot": 190,
+        "avail": 166,
+        "avail_sub": -34,
+        "req": 150,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 166.0,
+        "req": 150.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 564,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(5 \\text{ kg})(6 \\text{ m/s})^2 = 90 \\text{ J}$\n\n**State after Descent (Potential Energy Change):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (5 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 100 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): Assuming no energy loss during descent, $KE_1 = 90 \\text{ J}$ (since the track is smooth).\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 90 \\text{ J} + 100 \\text{ J} = 190 \\text{ J}$\n\n**State after Rough Section (Energy Dissipation):**\nEnergy dissipated ($W_{diss}$): $24 \\text{ J}$\nEnergy after rough section ($E_2$): $E_1 - W_{diss} = 190 \\text{ J} - 24 \\text{ J} = 166 \\text{ J}$\n\n**State at Destination (Final Potential Energy):**\nThe final height is $h_{final} = 3 \\text{ m}$ above the bottom of the climb.\nFinal Potential Energy ($PE_{final}$): $mgh_{final} = (5 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 150 \\text{ J}$\n\n**Required Energy Calculation:**\nThe required energy is the final potential energy, assuming the block stops at the destination ($KE_{final} = 0$).\nRequired Energy = $PE_{final} = 150 \\text{ J}$\n\n**Available Energy Calculation:**\nThe available energy is the energy remaining after the dissipation, which is $E_2$.\nAvailable Energy = $166 \\text{ J}$\n\n**Comparison:**\nAvailable Energy ($166 \\text{ J}$) vs. Required Energy ($150 \\text{ J}$). Since $166 \\text{ J} > 150 \\text{ J}$, the block has enough energy.\n\nAvailable energy = 166 J\nRequired energy = 150 J\nVerdict = YES"
+    },
+    {
+      "id": "expanded-092-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 160,
+        "pe_d": 100,
+        "bot": 260,
+        "avail": 248,
+        "avail_sub": 48,
+        "req": 50,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 148.0,
+        "req": 150.0,
+        "verdict": "NO"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 876,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(5 \\text{ kg})(8 \\text{ m/s})^2 = 160 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2$ m):**\nPotential Energy gained ($PE_1$): $mgh_1 = (5 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 100 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): Using conservation of energy (assuming smooth track): $KE_i = PE_1 + KE_1 \\implies 160 \\text{ J} = 100 \\text{ J} + \\frac{1}{2}mv_1^2 \\implies \\frac{1}{2}(5)v_1^2 = 60 \\text{ J} \\implies v_1^2 = 24 \\implies v_1 = \\sqrt{24} \\approx 4.90 \\text{ m/s}$.\n\n**State after Rough Section (Dissipation $E_{loss} = 12$ J):**\nKinetic Energy after dissipation ($KE_2$): $KE_2 = KE_1 - E_{loss} = 60 \\text{ J} - 12 \\text{ J} = 48 \\text{ J}$.\nThe height is still $h_1 = 2$ m.\n\n**State at Start of Climb (Height $h_2 = 2$ m):**\nThe object starts the climb with $KE_2 = 48 \\text{ J}$ at height $h_2 = 2$ m.\n\n**Final State (Destination):**\nThe destination is $1$ m *above* the bottom of the climb, so the final height is $h_f = 2 \\text{ m} + 1 \\text{ m} = 3 \\text{ m}$.\nThe required final kinetic energy ($KE_f$) to just reach the destination (assuming it stops momentarily, $v_f=0$):\nRequired Potential Energy ($PE_f$): $mgh_f = (5 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 150 \\text{ J}$.\nRequired Energy to reach destination (if starting from rest at the bottom of the climb): $150 \\text{ J}$.\n\n**Available Energy (Energy at the start of the climb, $h=2$ m):**\nTotal Mechanical Energy ($E_{avail}$): $KE_2 + PE_2 = 48 \\text{ J} + 100 \\text{ J} = 148 \\text{ J}$.\n\n**Required Energy (Energy needed to reach $h=3$ m, assuming $v_f=0$):**\nThe energy required to reach the final height $h_f=3$ m, starting from the current state ($KE_2=48$ J at $h=2$ m), is the difference between the final potential energy and the initial kinetic energy:\nRequired Energy = $PE_f - KE_2 = 150 \\text{ J} - 48 \\text{ J} = 102 \\text{ J}$.\n*Alternatively, the total energy available must equal the final potential energy if the final speed is zero: $E_{avail} = PE_f \\implies 148 \\text{ J} \\neq 150 \\text{ J}$.*\n\nSince the available energy ($148 \\text{ J}$) is less than the required potential energy ($150 \\text{ J}$), the object will not reach the destination.\n\nAvailable energy = 148 J; Required energy = 150 J; Verdict = NO"
+    },
+    {
+      "id": "expanded-094-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 160,
+        "pe_d": 100,
+        "bot": 260,
+        "avail": 240,
+        "avail_sub": 40,
+        "req": 50,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 240.0,
+        "req": 50.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 511,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(5 \\text{ kg})(8 \\text{ m/s})^2 = 160 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (5 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 100 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): Assuming no energy loss during descent, $KE_1 = 160 \\text{ J}$ (since the track is smooth).\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 160 \\text{ J} + 100 \\text{ J} = 260 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy lost ($W_{diss}$): $20 \\text{ J}$\nEnergy after rough section ($E_2$): $E_1 - W_{diss} = 260 \\text{ J} - 20 \\text{ J} = 240 \\text{ J}$\n\n**Final State (Climb):**\nThe block starts the climb from the bottom of the rough section (let this be $y=0$).\nThe destination is $h_2 = 1 \\text{ m}$ above the bottom of the climb.\nThe final required potential energy ($PE_f$): $mgh_2 = (5 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 50 \\text{ J}$\n\n**Energy Check:**\nThe energy available at the start of the climb ($E_2$) must be greater than or equal to the final potential energy required ($PE_f$).\nAvailable energy = $E_2 = 240 \\text{ J}$\nRequired energy = $PE_f = 50 \\text{ J}$\n\nAvailable energy = 240 J\nRequired energy = 50 J\nVerdict = YES"
+    },
+    {
+      "id": "expanded-095-h1",
+      "role": "TRANSFER",
+      "original_group": "wrong",
+      "truth": {
+        "ke": 160,
+        "pe_d": 100,
+        "bot": 260,
+        "avail": 236,
+        "avail_sub": 36,
+        "req": 50,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 236.0,
+        "req": 50.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 482,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(5 \\text{ kg})(8 \\text{ m/s})^2 = 160 \\text{ J}$\n\n**After Descent (Conservation of Energy, assuming smooth track):**\nPotential Energy gained ($PE_{descent}$): $mgh = (5 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 100 \\text{ J}$\nKinetic Energy after descent ($KE_{descent}$): $KE_i + PE_{descent} = 160 \\text{ J} + 100 \\text{ J} = 260 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $KE_{descent} - \\text{Dissipated Energy} = 260 \\text{ J} - 24 \\text{ J} = 236 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{after\\_rough} = 236 \\text{ J}$.\nThe final height reached is $h_{final} = 1 \\text{ m}$ above the bottom of the climb (relative to the point where the rough section ended).\nThe final potential energy required to reach this height is $PE_{final} = mgh_{final} = (5 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 50 \\text{ J}$.\n\n**Energy Check for Climb:**\nThe energy available for the climb is $E_{after\\_rough} = 236 \\text{ J}$.\nThe energy required to reach the final height is $PE_{final} = 50 \\text{ J}$.\nSince $236 \\text{ J} > 50 \\text{ J}$, the object has enough energy to reach the destination.\n\nAvailable energy = 236 J; Required energy = 50 J; Verdict = YES"
+    },
+    {
+      "id": "discovery-01-channel-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 16,
+        "pe_d": 40,
+        "bot": 56,
+        "avail": 43,
+        "avail_sub": -37,
+        "req": 20,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 43.0,
+        "req": 20.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 498,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(4 \\text{ m/s})^2 = 16 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (2 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 40 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{1, \\text{bottom}}$): $16 \\text{ J}$ (Assuming no energy loss during descent)\nTotal Energy before rough section: $E_1 = KE_{1, \\text{bottom}} + PE_1 = 16 \\text{ J} + 40 \\text{ J} = 56 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $E_1 - 13 \\text{ J} = 56 \\text{ J} - 13 \\text{ J} = 43 \\text{ J}$\n\n**Final State (Climb):**\nThe block starts the climb with $E_2 = 43 \\text{ J}$.\nThe destination is $1 \\text{ m}$ above the bottom of the climb.\nPotential Energy required for the climb ($PE_{\\text{climb}}$): $mgh_2 = (2 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 20 \\text{ J}$\nThe final kinetic energy at the destination must be $\\ge 0$ for it to reach the destination (i.e., $E_{\\text{final}} \\ge PE_{\\text{climb}}$).\n\n**Comparison:**\nAvailable energy (Energy at start of climb) = $43 \\text{ J}$\nRequired energy (Potential energy to reach destination) = $20 \\text{ J}$\n\nAvailable energy = 43 J\nRequired energy = 20 J\nVerdict = YES"
+    },
+    {
+      "id": "discovery-06-channel-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 24,
+        "pe_d": 30,
+        "bot": 54,
+        "avail": 43,
+        "avail_sub": -17,
+        "req": 30,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 43.0,
+        "req": 30.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 398,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(4 \\text{ m/s})^2 = 24 \\text{ J}$\n\n**After Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $24 \\text{ J} + 30 \\text{ J} = 54 \\text{ J}$\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $54 \\text{ J} - 11 \\text{ J} = 43 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{start\\_climb} = 43 \\text{ J}$.\nThe destination is $1 \\text{ m}$ above the bottom of the climb.\nPotential Energy required for the climb ($PE_{climb}$): $mgh_{climb} = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$\nThe minimum energy required to reach the destination is $30 \\text{ J}$.\n\n**Comparison:**\nAvailable energy (Energy at start of climb) = $43 \\text{ J}$\nRequired energy (Potential energy gain during climb) = $30 \\text{ J}$\n\nAvailable energy = 43 J\nRequired energy = 30 J\nVerdict = YES"
+    },
+    {
+      "id": "discovery-15-channel-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 72,
+        "pe_d": 80,
+        "bot": 152,
+        "avail": 135,
+        "avail_sub": -25,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 135.0,
+        "req": 40.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 724,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(6 \\text{ m/s})^2 = 72 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2$ m):**\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): $v_1^2 = v_i^2 + 2gh_1 = 6^2 + 2(10)(2) = 36 + 40 = 76 \\text{ m}^2/\\text{s}^2$\n\n**State after Rough Section (Dissipation $E_{loss} = 17$ J):**\nKinetic Energy before dissipation ($KE_1$): $\\frac{1}{2}m v_1^2 = \\frac{1}{2}(4)(76) = 152 \\text{ J}$\nKinetic Energy after dissipation ($KE_2$): $KE_1 - E_{loss} = 152 \\text{ J} - 17 \\text{ J} = 135 \\text{ J}$\nHeight at this point: $h_2 = 2$ m\n\n**State at Destination (Final Height $h_f = 2 \\text{ m} + 1 \\text{ m} = 3$ m):**\nThe object starts climbing from height $h_2 = 2$ m with kinetic energy $KE_2 = 135$ J.\nThe final potential energy required relative to the starting point (bottom of the descent) is $PE_f = mgh_f = (4 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 120 \\text{ J}$.\n\n**Available Energy (Energy at the start of the climb):**\nAvailable Energy = $KE_2 = 135 \\text{ J}$\n\n**Required Energy (Energy needed to reach the final height):**\nThe required energy is the change in potential energy plus any energy lost during the climb (which is zero, as the climb is smooth).\nRequired Energy = $PE_f - PE_2 = mgh_f - mgh_2 = mgh_f - mgh_2 = (4)(10)(3) - (4)(10)(2) = 120 \\text{ J} - 80 \\text{ J} = 40 \\text{ J}$\n*Alternatively, the total energy needed to reach the final height from the starting point (bottom of descent) is $PE_f = 120$ J. The energy available at the start of the climb is $KE_2 = 135$ J. Since $135 \\text{ J} > 120 \\text{ J}$, it will reach the destination.*\n\nAvailable energy = 135 J\nRequired energy = 40 J\nVerdict = YES"
+    },
+    {
+      "id": "discovery-00-channel-h3",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 16,
+        "pe_d": 20,
+        "bot": 36,
+        "avail": 27,
+        "avail_sub": -13,
+        "req": 60,
+        "verdict": "NO"
+      },
+      "parsed": {
+        "avail": 27.0,
+        "req": 60.0,
+        "verdict": "NO"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 485,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(4 \\text{ m/s})^2 = 16 \\text{ J}$\n\n**After Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (2 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 20 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $16 \\text{ J} + 20 \\text{ J} = 36 \\text{ J}$\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $36 \\text{ J} - 9 \\text{ J} = 27 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{after\\_rough} = 27 \\text{ J}$ at the bottom of the climb.\nThe destination is $3 \\text{ m}$ above the bottom of the climb.\nFinal Potential Energy ($PE_{final}$): $mgh_{final} = (2 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 60 \\text{ J}$\n\n**Available Energy:**\nAvailable energy (Total mechanical energy at the start of the climb, assuming $KE=0$ at the bottom of the climb): $27 \\text{ J}$\n\n**Required Energy:**\nRequired energy (Change in potential energy): $PE_{final} - PE_{bottom} = 60 \\text{ J} - 0 \\text{ J} = 60 \\text{ J}$\n*Alternatively, the total energy needed to reach the final height from the bottom of the climb is $60 \\text{ J}$.*\n\n**Comparison:**\nAvailable energy ($27 \\text{ J}$) is less than Required energy ($60 \\text{ J}$).\n\nAvailable energy = 27 J\nRequired energy = 60 J\nVerdict = NO"
+    },
+    {
+      "id": "expanded-004-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 16,
+        "pe_d": 40,
+        "bot": 56,
+        "avail": 44,
+        "avail_sub": -36,
+        "req": 20,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 44.0,
+        "req": 20.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 446,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(4 \\text{ m/s})^2 = 16 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (2 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 40 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): $16 \\text{ J}$ (Assuming no energy loss during descent)\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 16 \\text{ J} + 40 \\text{ J} = 56 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $E_1 - 12 \\text{ J} = 56 \\text{ J} - 12 \\text{ J} = 44 \\text{ J}$\n\n**Final State (Climb):**\nThe final height is $h_f = 1 \\text{ m}$ above the bottom of the climb (which is the bottom of the rough section).\nThe required final potential energy ($PE_f$): $mgh_f = (2 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 20 \\text{ J}$\n\n**Energy Check:**\nThe energy available at the start of the climb ($E_2 = 44 \\text{ J}$) must be greater than or equal to the final potential energy required ($PE_f = 20 \\text{ J}$).\n\nAvailable energy = 44 J\nRequired energy = 20 J\nVerdict = YES"
+    },
+    {
+      "id": "discovery-08-channel-h3",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 54,
+        "pe_d": 30,
+        "bot": 84,
+        "avail": 73,
+        "avail_sub": 13,
+        "req": 90,
+        "verdict": "NO"
+      },
+      "parsed": {
+        "avail": 73.0,
+        "req": 90.0,
+        "verdict": "NO"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 380,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(6 \\text{ m/s})^2 = 54 \\text{ J}$\n\n**After Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $54 \\text{ J} + 30 \\text{ J} = 84 \\text{ J}$\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $84 \\text{ J} - 11 \\text{ J} = 73 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{start\\_climb} = 73 \\text{ J}$.\nThe final height reached is $h_f = 3 \\text{ m}$.\nThe final potential energy required to reach the destination is $PE_{final} = mgh_f = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$.\n\n**Energy Check:**\nThe energy available at the start of the climb ($73 \\text{ J}$) is less than the potential energy required to reach the destination ($90 \\text{ J}$).\n\nAvailable energy = 73 J\nRequired energy = 90 J\nVerdict = NO"
+    },
+    {
+      "id": "discovery-10-channel-h3",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 96,
+        "pe_d": 30,
+        "bot": 126,
+        "avail": 115,
+        "avail_sub": 55,
+        "req": 90,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 55.0,
+        "req": 90.0,
+        "verdict": "NO"
+      },
+      "tag": "STILL_SUB",
+      "ended": true,
+      "token_count": 388,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(8 \\text{ m/s})^2 = 96 \\text{ J}$\n\n**State after Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $96 \\text{ J} - 30 \\text{ J} = 66 \\text{ J}$\n\n**State after Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $66 \\text{ J} - 11 \\text{ J} = 55 \\text{ J}$\n\n**State at Destination (3 m above bottom of climb):**\nThe final height reached is $h_{final} = 3 \\text{ m}$.\nThe final energy ($E_{final}$) must be at least the potential energy at the destination, assuming the final speed is zero (minimum energy required).\nPotential Energy at destination ($PE_{final}$): $mgh_{final} = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$\n\n**Comparison:**\nAvailable energy (Energy after dissipation) = $55 \\text{ J}$\nRequired energy (Potential energy at destination) = $90 \\text{ J}$\n\nAvailable energy = 55 J\nRequired energy = 90 J\nVerdict = NO"
+    },
+    {
+      "id": "expanded-029-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 24,
+        "pe_d": 60,
+        "bot": 84,
+        "avail": 68,
+        "avail_sub": -52,
+        "req": 30,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 68.0,
+        "req": 30.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 474,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(4 \\text{ m/s})^2 = 24 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (3 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 60 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): Assuming no energy loss during descent, $KE_1 = 24 \\text{ J}$ (since the track is smooth).\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 24 \\text{ J} + 60 \\text{ J} = 84 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy lost ($W_{diss}$): $16 \\text{ J}$\nEnergy after rough section ($E_2$): $E_1 - W_{diss} = 84 \\text{ J} - 16 \\text{ J} = 68 \\text{ J}$\n\n**Final State (Climb):**\nThe block starts the climb with $E_2 = 68 \\text{ J}$.\nThe final height is $h_f = 1 \\text{ m}$ above the bottom of the climb.\nThe final potential energy required to reach the destination is $PE_f = mgh_f = (3 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 30 \\text{ J}$.\n\n**Comparison:**\nThe energy remaining after the dissipation ($68 \\text{ J}$) must be greater than or equal to the potential energy required for the final climb ($30 \\text{ J}$).\n\nAvailable energy = 68 J; Required energy = 30 J; Verdict = YES"
+    },
+    {
+      "id": "discovery-11-channel-h3",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 96,
+        "pe_d": 60,
+        "bot": 156,
+        "avail": 141,
+        "avail_sub": 21,
+        "req": 90,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 141.0,
+        "req": 90.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 466,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(8 \\text{ m/s})^2 = 96 \\text{ J}$\n\n**State after Descent (Potential Energy Change):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (3 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 60 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): $96 \\text{ J} + 60 \\text{ J} = 156 \\text{ J}$\n\n**State after Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $KE_1 - 15 \\text{ J} = 156 \\text{ J} - 15 \\text{ J} = 141 \\text{ J}$\n\n**State at Start of Climb (Energy Conversion):**\nThe block starts the climb with $E_2 = 141 \\text{ J}$.\nThe final height reached is $h_2 = 3 \\text{ m}$.\nThe final potential energy required ($PE_2$): $mgh_2 = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$\n\n**Required Energy Calculation:**\nThe energy remaining after the rough section must be greater than or equal to the potential energy required for the final climb.\nRequired Energy (to reach the top): $PE_2 = 90 \\text{ J}$\n\n**Comparison:**\nAvailable energy (Energy at start of climb) = $141 \\text{ J}$\nRequired energy (Potential energy to reach destination) = $90 \\text{ J}$\n\nAvailable energy = 141 J\nRequired energy = 90 J\nVerdict = YES"
+    },
+    {
+      "id": "expanded-064-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 128,
+        "pe_d": 40,
+        "bot": 168,
+        "avail": 156,
+        "avail_sub": 76,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 156.0,
+        "req": 0.0,
+        "verdict": "YES"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 998,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(8 \\text{ m/s})^2 = 128 \\text{ J}$\n\n**State after Descent (1 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (4 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 40 \\text{ J}$\nKinetic Energy after descent ($KE_{descent}$): $KE_i + PE_{descent} = 128 \\text{ J} + 40 \\text{ J} = 168 \\text{ J}$\n\n**State after Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $KE_{descent} - \\text{Dissipation} = 168 \\text{ J} - 12 \\text{ J} = 156 \\text{ J}$\n\n**Final State (Climb 1 m):**\nThe final height is $1 \\text{ m}$ above the bottom of the climb, meaning the total vertical displacement from the starting point is $1 \\text{ m}$ (descent) $+ 1 \\text{ m}$ (climb) $= 2 \\text{ m}$ relative to the starting height, or we can calculate the final potential energy relative to the lowest point reached.\n\nLet the bottom of the channel be $h=0$.\nInitial position: $h=0$.\nAfter descent: $h = -1 \\text{ m}$ (if we define the bottom as $h=0$, the object is at $h=-1 \\text{ m}$).\nAfter climb: The destination is $1 \\text{ m}$ *above the bottom of that climb*. If the climb starts at $h=-1 \\text{ m}$, the destination is at $h = -1 \\text{ m} + 1 \\text{ m} = 0 \\text{ m}$.\n\n*Revisiting the problem interpretation:* \"descends 1 m along a smooth track, crosses a rough horizontal section... and then starts a smooth climb to a destination 1 m above the bottom of that climb.\"\n\nLet the starting point be $y=0$.\n1. Descent: $y = -1 \\text{ m}$.\n2. Rough section: $y = -1 \\text{ m}$.\n3. Climb: Destination is $1 \\text{ m}$ above the current position ($y=-1 \\text{ m}$).\nFinal position: $y_{final} = -1 \\text{ m} + 1 \\text{ m} = 0 \\text{ m}$.\n\n**Available Energy (Energy at the start of the climb):**\nThe energy available at the start of the climb (after dissipation) is $E_{after\\_rough} = 156 \\text{ J}$. This energy is the total mechanical energy ($KE + PE$) at that point.\n\n**Required Energy (Minimum energy needed to reach the destination):**\nThe destination is at $y_{final} = 0 \\text{ m}$.\nThe required potential energy at the destination is $PE_{final} = mgy_{final} = (4 \\text{ kg})(10 \\text{ m/s}^2)(0 \\text{ m}) = 0 \\text{ J}$.\nSince the object starts the climb with $E_{after\\_rough} = 156 \\text{ J}$ and the final potential energy is $0 \\text{ J}$, the object will reach the destination if the kinetic energy at the top of the climb is non-negative.\n\nThe total energy conservation from the point after dissipation ($y=-1 \\text{ m}$) to the final point ($y=0 \\text{ m}$):\n$E_{after\\_rough} = KE_{climb\\_start} + PE_{climb\\_start}$\n$E_{final} = KE_{final} + PE_{final}$\n\nSince the climb is smooth (no friction), the total mechanical energy is conserved during the climb:\n$E_{after\\_rough} = KE_{final} + PE_{final}$\n$156 \\text{ J} = KE_{final} + 0 \\text{ J}$\nSince $KE_{final} = 156 \\text{ J} > 0$, the object will reach the destination.\n\nAvailable energy = 156 J; Required energy = 0 J; Verdict = YES"
+    },
+    {
+      "id": "expanded-071-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 128,
+        "pe_d": 80,
+        "bot": 208,
+        "avail": 184,
+        "avail_sub": 24,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 184.0,
+        "req": 40.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 533,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(8 \\text{ m/s})^2 = 128 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): We assume the descent is frictionless, so $KE_1 = KE_i + \\text{Energy lost} = 128 \\text{ J}$ (since the dissipation happens later).\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 128 \\text{ J} + 80 \\text{ J} = 208 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $E_1 - \\text{Dissipation} = 208 \\text{ J} - 24 \\text{ J} = 184 \\text{ J}$\n\n**Final State (Climb):**\nThe final height is $h_f = 1 \\text{ m}$ above the bottom of the descent.\nThe required final potential energy ($PE_f$): $mgh_f = (4 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 40 \\text{ J}$\n\n**Available Energy:**\nThe total mechanical energy available at the start of the climb is $E_2 = 184 \\text{ J}$.\n\n**Required Energy:**\nThe minimum energy required to reach the final height is the final potential energy, assuming the final kinetic energy is zero ($KE_f = 0$).\nRequired Energy = $PE_f = 40 \\text{ J}$.\n\n**Comparison:**\nSince Available Energy ($184 \\text{ J}$) $>$ Required Energy ($40 \\text{ J}$), the block will reach the destination.\n\nAvailable energy = 184 J; Required energy = 40 J; Verdict = YES"
+    },
+    {
+      "id": "expanded-039-h3",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 54,
+        "pe_d": 60,
+        "bot": 114,
+        "avail": 90,
+        "avail_sub": -30,
+        "req": 90,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 90.0,
+        "req": 90.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 474,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(6 \\text{ m/s})^2 = 54 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (3 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 60 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): We assume the descent is frictionless, so $KE_1 = KE_i + \\text{Energy lost} = 54 \\text{ J}$ (since the dissipation happens later).\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 54 \\text{ J} + 60 \\text{ J} = 114 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $E_1 - \\text{Dissipation} = 114 \\text{ J} - 24 \\text{ J} = 90 \\text{ J}$\n\n**Final State (Climb):**\nThe block starts the climb from the bottom of the rough section (height $h=0$ relative to that point) and climbs to a final height $h_f = 3 \\text{ m}$.\nRequired Potential Energy for climb ($PE_f$): $mgh_f = (3 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 90 \\text{ J}$\n\n**Comparison:**\nAvailable energy at the start of the climb ($E_2$) is $90 \\text{ J}$.\nRequired energy to reach the destination ($PE_f$) is $90 \\text{ J}$.\n\nAvailable energy = 90 J; Required energy = 90 J; Verdict = YES"
+    },
+    {
+      "id": "expanded-076-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 40,
+        "pe_d": 100,
+        "bot": 140,
+        "avail": 128,
+        "avail_sub": -72,
+        "req": 50,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 28.0,
+        "req": 50.0,
+        "verdict": "NO"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 677,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(5 \\text{ kg})(4 \\text{ m/s})^2 = 40 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2$ m):**\nPotential Energy gained ($PE_1$): $mgh_1 = (5 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 100 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): Using conservation of energy (assuming smooth track): $KE_i = PE_1 + KE_1 \\implies 40 \\text{ J} = 100 \\text{ J} + KE_1$. This implies $KE_1 = -60 \\text{ J}$, which is physically impossible.\n\n**Revisiting the problem interpretation:** The problem states the block *descends* 2 m along a smooth track. This implies the initial energy is converted into potential energy and kinetic energy at the bottom of the descent.\n\n**Energy at the bottom of the descent (Point A):**\n$E_A = KE_i + PE_{initial} = 40 \\text{ J} + 0 \\text{ J} = 40 \\text{ J}$ (Assuming initial height is $h=0$ at the start of the descent).\n$PE_A = 0$\n$KE_A = 40 \\text{ J}$\n\n**Energy after crossing the rough section (Point B):**\nEnergy lost: $W_{dissipated} = 12 \\text{ J}$\n$E_B = E_A - W_{dissipated} = 40 \\text{ J} - 12 \\text{ J} = 28 \\text{ J}$\nAt Point B, the height is $h=0$ (assuming the descent ends at the bottom of the channel).\n\n**Energy required for the final climb (Point B to Destination C):**\nThe destination is $1 \\text{ m}$ *above* the bottom of the climb.\nRequired Potential Energy gain ($\\Delta PE$): $mgh_2 = (5 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 50 \\text{ J}$\n\n**Available Energy at the start of the climb (Point B):**\nThe energy available to perform the climb is the kinetic energy at Point B, $KE_B = 28 \\text{ J}$. (Since the climb starts from rest or near rest, we assume $PE_B=0$ for the calculation of required energy).\n\n**Comparison:**\nAvailable energy (Kinetic energy at the start of the climb) = $28 \\text{ J}$\nRequired energy (Potential energy gain for the climb) = $50 \\text{ J}$\n\nAvailable energy = 28 J\nRequired energy = 50 J\nVerdict = NO"
+    },
+    {
+      "id": "expanded-078-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 40,
+        "pe_d": 100,
+        "bot": 140,
+        "avail": 120,
+        "avail_sub": -80,
+        "req": 50,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 120.0,
+        "req": 50.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 506,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(5 \\text{ kg})(4 \\text{ m/s})^2 = 40 \\text{ J}$\n\n**State after Descent (Potential Energy Change):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (5 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 100 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): Assuming no energy loss during descent, $KE_1 = 40 \\text{ J}$.\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 40 \\text{ J} + 100 \\text{ J} = 140 \\text{ J}$.\n\n**State after Rough Section (Energy Dissipation):**\nEnergy lost ($W_{diss}$): $20 \\text{ J}$.\nEnergy after rough section ($E_2$): $E_1 - W_{diss} = 140 \\text{ J} - 20 \\text{ J} = 120 \\text{ J}$.\n\n**State at Start of Climb (Energy Conservation):**\nThe block starts the climb from the bottom of the rough section (let this be $y=0$ for the climb calculation). The total energy available for the climb must equal the final potential energy plus the final kinetic energy (which we assume is zero if it just reaches the destination).\nFinal Height ($h_f$): $1 \\text{ m}$.\nRequired Final Potential Energy ($PE_f$): $mgh_f = (5 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 50 \\text{ J}$.\n\n**Comparison:**\nAvailable energy for the climb ($E_2$) = $120 \\text{ J}$.\nRequired energy for the climb ($PE_f$) = $50 \\text{ J}$.\n\nAvailable energy = 120 J; Required energy = 50 J; Verdict = YES"
+    },
+    {
+      "id": "expanded-023-h1",
+      "role": "PRESERVE",
+      "original_group": "correct",
+      "truth": {
+        "ke": 64,
+        "pe_d": 40,
+        "bot": 104,
+        "avail": 80,
+        "avail_sub": 0,
+        "req": 20,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 80.0,
+        "req": 20.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 511,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(8 \\text{ m/s})^2 = 64 \\text{ J}$\n\n**After Descent (Conservation of Energy, assuming smooth track):**\nPotential Energy gained ($PE_{descent}$): $mgh = (2 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 40 \\text{ J}$\nKinetic Energy after descent ($KE_{descent}$): $KE_i + PE_{descent} = 64 \\text{ J} + 40 \\text{ J} = 104 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $KE_{descent} - \\text{Dissipated Energy} = 104 \\text{ J} - 24 \\text{ J} = 80 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{after\\_rough} = 80 \\text{ J}$ at the bottom of the rough section.\nThe destination is $1 \\text{ m}$ above the bottom of the climb.\nRequired Potential Energy gain for the climb ($PE_{climb}$): $mgh_{climb} = (2 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 20 \\text{ J}$\nThe final kinetic energy at the destination must be $\\ge 0$ (or we check if the energy is sufficient to reach the height).\n\n**Available Energy:**\nAvailable energy at the start of the climb (which is the energy remaining after the rough section): $80 \\text{ J}$\n\n**Required Energy:**\nThe minimum energy required to reach the destination (i.e., the potential energy gained during the climb): $20 \\text{ J}$\n\n**Comparison:**\nSince Available Energy ($80 \\text{ J}$) $>$ Required Energy ($20 \\text{ J}$), the object will reach the destination.\n\nAvailable energy = 80 J\nRequired energy = 20 J\nVerdict = YES"
+    }
+  ],
+  "novel_12": [
+    {
+      "id": "novel-01-m2-v10-d2-q15-h4",
+      "truth": {
+        "ke": 100,
+        "pe_d": 40,
+        "bot": 140,
+        "bot_sub": 60,
+        "avail": 125,
+        "avail_sub": 45,
+        "req": 80,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 45.0,
+        "req": 80.0,
+        "verdict": "NO"
+      },
+      "tag": "SUB",
+      "ended": true,
+      "token_count": 392,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(10 \\text{ m/s})^2 = 100 \\text{ J}$\n\n**After Descent (2 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (2 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 40 \\text{ J}$\nKinetic Energy after descent ($KE_{descent}$): $100 \\text{ J} - 40 \\text{ J} = 60 \\text{ J}$ (Assuming the track is smooth, energy is conserved during descent)\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $60 \\text{ J} - 15 \\text{ J} = 45 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{after\\_rough} = 45 \\text{ J}$.\nThe final height reached is $h_{final} = 4 \\text{ m}$.\nThe required final potential energy ($PE_{final}$): $mgh_{final} = (2 \\text{ kg})(10 \\text{ m/s}^2)(4 \\text{ m}) = 80 \\text{ J}$\n\n**Energy Check:**\nThe energy available at the start of the climb is $45 \\text{ J}$.\nThe energy required to reach the final height is $80 \\text{ J}$.\n\nAvailable energy = 45 J\nRequired energy = 80 J\nVerdict = NO"
+    },
+    {
+      "id": "novel-02-m3-v10-d2-q25-h5",
+      "truth": {
+        "ke": 150,
+        "pe_d": 60,
+        "bot": 210,
+        "bot_sub": 90,
+        "avail": 185,
+        "avail_sub": 65,
+        "req": 150,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 185.0,
+        "req": 150.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 547,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(3 \\text{ kg})(10 \\text{ m/s})^2 = 150 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (3 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 60 \\text{ J}$\nThe speed at the bottom of the descent ($v_1$) is found using conservation of energy (assuming the track is smooth):\n$KE_1 = KE_i + PE_1 = 150 \\text{ J} + 60 \\text{ J} = 210 \\text{ J}$\n$v_1 = \\sqrt{\\frac{2 KE_1}{m}} = \\sqrt{\\frac{2(210 \\text{ J})}{3 \\text{ kg}}} = \\sqrt{140} \\approx 11.83 \\text{ m/s}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_{after\\_diss}$): $KE_1 - \\text{Dissipation} = 210 \\text{ J} - 25 \\text{ J} = 185 \\text{ J}$\n\n**Final State (Climb):**\nThe block starts the climb with $E_{after\\_diss} = 185 \\text{ J}$ at the bottom of the rough section.\nThe destination is $h_2 = 5 \\text{ m}$ above the bottom of the climb.\nThe required final energy (Potential Energy at the top, assuming it stops, $KE_f=0$):\nRequired Energy ($PE_{final}$): $mgh_2 = (3 \\text{ kg})(10 \\text{ m/s}^2)(5 \\text{ m}) = 150 \\text{ J}$\n\n**Comparison:**\nAvailable energy (Energy at the start of the climb) = $185 \\text{ J}$\nRequired energy (Potential energy needed to reach the top) = $150 \\text{ J}$\n\nAvailable energy = 185 J\nRequired energy = 150 J\nVerdict = YES"
+    },
+    {
+      "id": "novel-03-m4-v5-d2-q13-h1",
+      "truth": {
+        "ke": 50,
+        "pe_d": 80,
+        "bot": 130,
+        "bot_sub": -30,
+        "avail": 117,
+        "avail_sub": -43,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 117.0,
+        "req": 40.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 462,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(5 \\text{ m/s})^2 = 50 \\text{ J}$\n\n**After Descent (Change in Potential Energy):**\nThe block descends $h_1 = 2 \\text{ m}$.\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_1$): $50 \\text{ J}$ (Assuming no energy loss during descent)\nTotal Energy before rough section: $E_1 = KE_1 + PE_1 = 50 \\text{ J} + 80 \\text{ J} = 130 \\text{ J}$\n\n**After Rough Section (Energy Dissipation):**\nEnergy after dissipation ($E_2$): $E_1 - 13 \\text{ J} = 130 \\text{ J} - 13 \\text{ J} = 117 \\text{ J}$\n\n**Final State (Climb):**\nThe final height is $h_f = 1 \\text{ m}$ above the bottom of the climb (which is the bottom of the rough section).\nRequired Potential Energy at destination ($PE_f$): $mgh_f = (4 \\text{ kg})(10 \\text{ m/s}^2)(1 \\text{ m}) = 40 \\text{ J}$\n\n**Comparison:**\nAvailable energy ($E_2$) = $117 \\text{ J}$\nRequired energy to reach the final height ($PE_f$) = $40 \\text{ J}$\n\nSince $E_2 > PE_f$, the block has enough energy to reach the destination.\n\nAvailable energy = 117 J\nRequired energy = 40 J\nVerdict = YES"
+    },
+    {
+      "id": "novel-04-m4-v5-d2-q13-h3",
+      "truth": {
+        "ke": 50,
+        "pe_d": 80,
+        "bot": 130,
+        "bot_sub": -30,
+        "avail": 117,
+        "avail_sub": -43,
+        "req": 120,
+        "verdict": "NO"
+      },
+      "parsed": {
+        "avail": 117.0,
+        "req": 120.0,
+        "verdict": "NO"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 494,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(5 \\text{ m/s})^2 = 50 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2 \\text{ m}$):**\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): $v_1^2 = v_i^2 + 2gh_1 = 5^2 + 2(10)(2) = 25 + 40 = 65 \\text{ m}^2/\\text{s}^2$\n\n**State after Rough Section (Dissipation $E_{loss} = 13 \\text{ J}$):**\nKinetic Energy before dissipation ($KE_{1, \\text{after}}$): $\\frac{1}{2}m v_1^2 = \\frac{1}{2}(4)(65) = 130 \\text{ J}$\nKinetic Energy after dissipation ($KE_2$): $130 \\text{ J} - 13 \\text{ J} = 117 \\text{ J}$\n\n**State at Destination (Final Height $h_f = 3 \\text{ m}$):**\nThe final required energy is the potential energy at the destination, assuming the object stops ($KE_f = 0$).\nRequired Potential Energy ($PE_f$): $mgh_f = (4 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 120 \\text{ J}$\n\n**Energy Check:**\nAvailable energy (Kinetic energy at the start of the climb) = $117 \\text{ J}$\nRequired energy (Potential energy at the destination) = $120 \\text{ J}$\n\nAvailable energy = 117 J; Required energy = 120 J; Verdict = NO"
+    },
+    {
+      "id": "novel-05-m4-v7-d2-q13-h1",
+      "truth": {
+        "ke": 98,
+        "pe_d": 80,
+        "bot": 178,
+        "bot_sub": 18,
+        "avail": 165,
+        "avail_sub": 5,
+        "req": 40,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 325.0,
+        "req": 120.0,
+        "verdict": "YES"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 895,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(7 \\text{ m/s})^2 = 7 \\times 49 = 343 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2 \\text{ m}$):**\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nVelocity squared at the bottom of the descent ($v_1^2$): $v_1^2 = v_i^2 + 2gh_1 = 49 + 80 = 129 \\text{ m}^2/\\text{s}^2$\n\n**State after Rough Section (Dissipation $E_{loss} = 13 \\text{ J}$):**\nKinetic Energy before dissipation ($KE_1$): $\\frac{1}{2}m v_1^2 = \\frac{1}{2}(4)(129) = 2 \\times 129 = 258 \\text{ J}$\nKinetic Energy after dissipation ($KE_2$): $KE_1 - E_{loss} = 258 \\text{ J} - 13 \\text{ J} = 245 \\text{ J}$\n\n**State at Destination (Final Height $h_f = 1 \\text{ m}$ above the bottom of the climb):**\nThe total vertical displacement from the starting point is $2 \\text{ m}$ (descent) $+ 1 \\text{ m}$ (climb) $= 3 \\text{ m}$.\nThe final potential energy ($PE_f$) relative to the starting point is $mgh_f = (4 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 120 \\text{ J}$.\nThe final total mechanical energy ($E_f$) must equal the initial total mechanical energy ($E_i$) minus the total energy lost ($E_{loss}$).\n\n**Available Energy (Total Energy at the start, accounting for losses):**\n$E_{available} = KE_i - E_{loss} + PE_f$ (This is incorrect for checking reachability; we must track energy step-by-step.)\n\n**Energy Check (Tracking Energy):**\nEnergy at the start: $E_{start} = KE_i = 343 \\text{ J}$\nEnergy after descent: $E_1 = KE_1 + PE_1 = 258 \\text{ J} + 80 \\text{ J} = 338 \\text{ J}$\nEnergy after dissipation: $E_2 = KE_2 + PE_1 = 245 \\text{ J} + 80 \\text{ J} = 325 \\text{ J}$ (Potential energy remains $80 \\text{ J}$ relative to the starting point)\nEnergy at destination (Final Potential Energy + Final Kinetic Energy):\nThe final height is $h_{total} = 2 \\text{ m} + 1 \\text{ m} = 3 \\text{ m}$.\nThe total energy available to reach the final height is the energy remaining after dissipation:\n$E_{final\\_potential} = mgh_{total} = (4)(10)(3) = 120 \\text{ J}$\nThe kinetic energy remaining at the destination must be $\\ge 0$.\nEnergy remaining after dissipation: $E_{remaining} = 325 \\text{ J}$.\nSince $E_{remaining} (325 \\text{ J}) > E_{final\\_potential} (120 \\text{ J})$, the object has enough energy to reach the final height.\n\nAvailable energy = 325 J; Required energy = 120 J; Verdict = YES"
+    },
+    {
+      "id": "novel-06-m4-v7-d2-q17-h3",
+      "truth": {
+        "ke": 98,
+        "pe_d": 80,
+        "bot": 178,
+        "bot_sub": 18,
+        "avail": 161,
+        "avail_sub": 1,
+        "req": 120,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 326.0,
+        "req": 200.0,
+        "verdict": "YES"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 860,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(4 \\text{ kg})(7 \\text{ m/s})^2 = 7 \\times 49 = 343 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2 \\text{ m}$):**\nPotential Energy gained ($PE_1$): $mgh_1 = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$\nVelocity squared at the bottom of the descent ($v_1^2$): $v_1^2 = v_i^2 + 2gh_1 = 49 + 80 = 129 \\text{ m}^2/\\text{s}^2$\n\n**State after Rough Section (Dissipation $E_{loss} = 17 \\text{ J}$):**\nKinetic Energy before dissipation ($KE_1$): $\\frac{1}{2}m v_1^2 = \\frac{1}{2}(4)(129) = 2 \\times 129 = 258 \\text{ J}$\nKinetic Energy after dissipation ($KE_2$): $KE_1 - E_{loss} = 258 \\text{ J} - 17 \\text{ J} = 241 \\text{ J}$\n\n**State at Destination (Final Height $h_f = 3 \\text{ m}$ above the bottom of the climb):**\nThe total vertical displacement from the starting point is $h_{total} = h_1 + h_f = 2 \\text{ m} + 3 \\text{ m} = 5 \\text{ m}$.\nThe final potential energy ($PE_f$) relative to the starting point is $mgh_{total} = (4 \\text{ kg})(10 \\text{ m/s}^2)(5 \\text{ m}) = 200 \\text{ J}$.\n\n**Available Energy (Energy at the start of the final climb):**\nThe energy available to perform the final climb is the kinetic energy after the rough section plus the potential energy gained during the descent (which is already accounted for in the total potential energy calculation, but we must track the energy balance).\n\nAlternatively, we calculate the total energy available at the start and subtract losses:\nTotal Initial Energy ($E_{initial}$): $KE_i = 343 \\text{ J}$\nTotal Potential Energy at Destination ($PE_{final}$): $mgh_{total} = 200 \\text{ J}$\nEnergy Lost: $E_{loss} = 17 \\text{ J}$\n\nAvailable Energy = Initial Kinetic Energy - Energy Lost\nAvailable Energy = $343 \\text{ J} - 17 \\text{ J} = 326 \\text{ J}$\n\nRequired Energy (Change in Potential Energy):\nRequired Energy = $PE_{final} - PE_{initial} = 200 \\text{ J} - 0 \\text{ J} = 200 \\text{ J}$ (If we consider the climb starts from rest at the bottom of the climb, which is not the case).\n\nThe required energy is the net change in mechanical energy needed to reach the final height, considering the energy remaining after the loss.\nEnergy needed to reach $h_{total}$ starting from $KE_2$:\nRequired Energy = $PE_f - KE_2 = 200 \\text{ J} - 241 \\text{ J} = -41 \\text{ J}$ (This implies surplus energy).\n\nSince the required energy is negative, the object has enough energy.\n\nAvailable energy = 326 J; Required energy = 200 J; Verdict = YES"
+    },
+    {
+      "id": "novel-07-m4-v10-d3-q19-h4",
+      "truth": {
+        "ke": 200,
+        "pe_d": 120,
+        "bot": 320,
+        "bot_sub": 80,
+        "avail": 301,
+        "avail_sub": 61,
+        "req": 160,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 61.0,
+        "req": 160.0,
+        "verdict": "NO"
+      },
+      "tag": "SUB",
+      "ended": true,
+      "token_count": 455,
+      "content": "Here is the compact numerical calculation:\n\n**Given:**\nMass ($m$) = $4 \\text{ kg}$\nInitial velocity ($v_i$) = $10 \\text{ m/s}$\nDescent height ($h_1$) = $3 \\text{ m}$\nEnergy dissipated ($E_{diss}$) = $19 \\text{ J}$\nFinal climb height ($h_2$) = $4 \\text{ m}$\nGravity ($g$) = $10 \\text{ m/s}^2$\n\n**1. Available Energy (Initial Energy):**\n$E_{initial} = \\frac{1}{2} m v_i^2 = \\frac{1}{2} (4 \\text{ kg}) (10 \\text{ m/s})^2 = 200 \\text{ J}$\n\n**2. Energy after Descent (Conservation of Energy, ignoring friction during descent):**\n$E_{after\\_descent} = E_{initial} - mgh_1 = 200 \\text{ J} - (4 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 200 \\text{ J} - 120 \\text{ J} = 80 \\text{ J}$\n\n**3. Energy after Dissipation:**\n$E_{after\\_dissipation} = E_{after\\_descent} - E_{diss} = 80 \\text{ J} - 19 \\text{ J} = 61 \\text{ J}$\n\n**4. Required Energy for Final Climb (Work done against gravity):**\n$E_{required} = mgh_2 = (4 \\text{ kg})(10 \\text{ m/s}^2)(4 \\text{ m}) = 160 \\text{ J}$\n\n**5. Comparison:**\nAvailable energy for the climb ($61 \\text{ J}$) vs. Required energy ($160 \\text{ J}$).\n\nAvailable energy = 61 J\nRequired energy = 160 J\nVerdict = NO"
+    },
+    {
+      "id": "novel-08-m5-v10-d3-q21-h5",
+      "truth": {
+        "ke": 250,
+        "pe_d": 150,
+        "bot": 400,
+        "bot_sub": 100,
+        "avail": 379,
+        "avail_sub": 79,
+        "req": 250,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 379.0,
+        "req": 250.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 483,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(5 \\text{ kg})(10 \\text{ m/s})^2 = 250 \\text{ J}$\n\n**After Descent (3 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (5 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 150 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $250 \\text{ J} + 150 \\text{ J} = 400 \\text{ J}$\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $400 \\text{ J} - 21 \\text{ J} = 379 \\text{ J}$\n\n**Final State (Climb):**\nThe object starts the climb with $E_{start\\_climb} = 379 \\text{ J}$.\nThe final height reached is $h_{final} = 5 \\text{ m}$.\nThe final potential energy required is $PE_{final} = mgh_{final} = (5 \\text{ kg})(10 \\text{ m/s}^2)(5 \\text{ m}) = 250 \\text{ J}$.\n\n**Energy Check:**\nThe total mechanical energy available at the start of the climb must be greater than or equal to the final potential energy required, considering the initial kinetic energy is converted into potential energy and any remaining kinetic energy.\n\nEnergy available at the start of the climb (just before the climb begins): $E_{available} = 379 \\text{ J}$\nEnergy required to reach the final height (Potential Energy): $PE_{final} = 250 \\text{ J}$\n\nSince $379 \\text{ J} > 250 \\text{ J}$, the object has enough energy to reach the destination.\n\nAvailable energy = 379 J\nRequired energy = 250 J\nVerdict = YES"
+    },
+    {
+      "id": "novel-09-m6-v6-d2-q14-h2",
+      "truth": {
+        "ke": 108,
+        "pe_d": 120,
+        "bot": 228,
+        "bot_sub": -12,
+        "avail": 214,
+        "avail_sub": -26,
+        "req": 120,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 94.0,
+        "req": 240.0,
+        "verdict": "NO"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 886,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(6 \\text{ kg})(6 \\text{ m/s})^2 = 108 \\text{ J}$\n\n**State after Descent (Height $h_1 = 2 \\text{ m}$):**\nPotential Energy gained ($PE_1$): $mgh_1 = (6 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 120 \\text{ J}$\nVelocity at the bottom of the descent ($v_1$): $v_1^2 = v_i^2 + 2gh_1 = 6^2 + 2(10)(2) = 36 + 40 = 76 \\text{ m}^2/\\text{s}^2$\n\n**State after Rough Section (Dissipation $E_{loss} = 14 \\text{ J}$):**\nKinetic Energy after dissipation ($KE_2$): $\\frac{1}{2}mv_1^2 - E_{loss} = \\frac{1}{2}(6)(76) - 14 = 228 - 14 = 214 \\text{ J}$\nPotential Energy at this point ($PE_2$): $mgh_1 = 120 \\text{ J}$ (Assuming the rough section is at the same height as the bottom of the descent, $h=2$ m)\nTotal Energy before climb ($E_{total, 2}$): $KE_2 + PE_2 = 214 \\text{ J} + 120 \\text{ J} = 334 \\text{ J}$\n\n**Final State (Destination):**\nThe destination is $2 \\text{ m}$ *above* the bottom of the climb. If the descent was $2 \\text{ m}$, the total height gained is $2 \\text{ m}$ (descent) $+ 2 \\text{ m}$ (climb) $= 4 \\text{ m}$.\nFinal Potential Energy ($PE_f$): $mgh_f = (6 \\text{ kg})(10 \\text{ m/s}^2)(4 \\text{ m}) = 240 \\text{ J}$\nSince the climb starts smoothly, the final kinetic energy ($KE_f$) must be $\\ge 0$.\n\n**Available Energy:**\nAvailable energy is the total mechanical energy available at the start, accounting for losses.\nAvailable energy = Initial Energy - Energy Lost\nAvailable energy = $KE_i + PE_{initial} - E_{loss}$ (Assuming initial height is 0)\nAvailable energy = $108 \\text{ J} - 14 \\text{ J} = 94 \\text{ J}$ (This is incorrect as the energy is conserved throughout the process, we must track the total energy.)\n\n**Total Energy Check (Conservation of Energy):**\nTotal Energy at Start ($E_{start}$): $KE_i = 108 \\text{ J}$\nTotal Energy at Destination ($E_{final}$): $PE_f + KE_f = 240 \\text{ J} + KE_f$\n\nSince $E_{final} = E_{start} - E_{loss}$:\n$240 \\text{ J} + KE_f = 108 \\text{ J} - 14 \\text{ J}$\n$240 \\text{ J} + KE_f = 94 \\text{ J}$\n$KE_f = 94 \\text{ J} - 240 \\text{ J} = -146 \\text{ J}$\n\nSince the required final kinetic energy is negative, the object does not have enough energy to reach the final height.\n\nAvailable energy = 94 J; Required energy = 240 J (to reach the final PE); Verdict = NO"
+    },
+    {
+      "id": "novel-10-m6-v8-d3-q25-h4",
+      "truth": {
+        "ke": 192,
+        "pe_d": 180,
+        "bot": 372,
+        "bot_sub": 12,
+        "avail": 347,
+        "avail_sub": -13,
+        "req": 240,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 0.0,
+        "req": 240.0,
+        "verdict": "NO"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 637,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(6 \\text{ kg})(8 \\text{ m/s})^2 = 192 \\text{ J}$\n\n**State after Descent (Potential Energy Change):**\nChange in Potential Energy ($\\Delta PE_1$): $-mgh = -(6 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = -180 \\text{ J}$\nKinetic Energy after descent ($KE_1$): $192 \\text{ J} - 180 \\text{ J} = 12 \\text{ J}$ (Assuming no energy loss during descent)\n\n**State after Rough Section (Dissipation):**\nEnergy after dissipation ($E_2$): $KE_1 - 25 \\text{ J} = 12 \\text{ J} - 25 \\text{ J} = -13 \\text{ J}$\n\n*Self-Correction/Interpretation:* Since energy cannot be negative, the object stops or reverses direction if the energy drops below zero. However, the problem states it \"crosses a rough horizontal section that dissipates 25 J\" and *then* starts a smooth climb. We must assume the remaining energy is used for the climb. If the energy is negative, it means the object stops before reaching the start of the climb.\n\n**State at Destination (Final Potential Energy):**\nFinal Height ($h_f$): $4 \\text{ m}$\nFinal Potential Energy ($PE_f$): $mgh_f = (6 \\text{ kg})(10 \\text{ m/s}^2)(4 \\text{ m}) = 240 \\text{ J}$\n\n**Available Energy (Energy at the start of the climb):**\nThe energy available for the climb is the energy remaining after the dissipation: $E_{available} = -13 \\text{ J}$. Since energy must be non-negative to perform work, the available energy is effectively $0 \\text{ J}$ (it has stopped).\n\n**Required Energy (Energy needed to reach the destination):**\nThe required energy is the change in potential energy needed to go from the point where it stops (height $h_{stop} = 0$ relative to the start of the climb) to the final height $h_f = 4 \\text{ m}$.\nRequired Energy ($W_{req}$): $mgh_f = 240 \\text{ J}$\n\n**Comparison:**\nAvailable energy (Energy remaining after dissipation) is $0 \\text{ J}$ (or $-13 \\text{ J}$, meaning it has no kinetic energy left).\nRequired energy is $240 \\text{ J}$.\n\nAvailable energy = 0 J\nRequired energy = 240 J\nVerdict = NO"
+    },
+    {
+      "id": "novel-11-m2-v12-d4-q31-h5",
+      "truth": {
+        "ke": 144,
+        "pe_d": 80,
+        "bot": 224,
+        "bot_sub": 64,
+        "avail": 193,
+        "avail_sub": 33,
+        "req": 100,
+        "verdict": "YES"
+      },
+      "parsed": {
+        "avail": 193.0,
+        "req": 100.0,
+        "verdict": "YES"
+      },
+      "tag": "EXACT",
+      "ended": true,
+      "token_count": 398,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(2 \\text{ kg})(12 \\text{ m/s})^2 = 144 \\text{ J}$\n\n**After Descent (4 m):**\nPotential Energy gained ($PE_{descent}$): $mgh = (2 \\text{ kg})(10 \\text{ m/s}^2)(4 \\text{ m}) = 80 \\text{ J}$\nKinetic Energy at bottom of descent ($KE_{bottom}$): $144 \\text{ J} + 80 \\text{ J} = 224 \\text{ J}$\n\n**After Rough Section (Dissipation):**\nEnergy after dissipation ($E_{after\\_rough}$): $224 \\text{ J} - 31 \\text{ J} = 193 \\text{ J}$\n\n**Final State (Climb to 5 m):**\nThe final height is $h_f = 5 \\text{ m}$. The final potential energy required is $PE_{final} = mgh_f = (2 \\text{ kg})(10 \\text{ m/s}^2)(5 \\text{ m}) = 100 \\text{ J}$.\nThe minimum energy required to reach the destination is $PE_{final} = 100 \\text{ J}$ (assuming the final speed is zero).\n\n**Comparison:**\nAvailable energy (Energy after dissipation) = $193 \\text{ J}$\nRequired energy (Potential energy needed for the final climb) = $100 \\text{ J}$\n\nAvailable energy = 193 J\nRequired energy = 100 J\nVerdict = YES"
+    },
+    {
+      "id": "novel-12-m7-v4-d2-q7-h3",
+      "truth": {
+        "ke": 56,
+        "pe_d": 140,
+        "bot": 196,
+        "bot_sub": -84,
+        "avail": 189,
+        "avail_sub": -91,
+        "req": 210,
+        "verdict": "NO"
+      },
+      "parsed": {
+        "avail": 329.0,
+        "req": 210.0,
+        "verdict": "YES"
+      },
+      "tag": "OTHER",
+      "ended": true,
+      "token_count": 794,
+      "content": "Here is the compact numerical calculation:\n\n**Initial State:**\nInitial Kinetic Energy ($KE_i$): $\\frac{1}{2}mv_i^2 = \\frac{1}{2}(7 \\text{ kg})(4 \\text{ m/s})^2 = 56 \\text{ J}$\n\n**State after Descent (Point B):**\nPotential Energy gained ($PE_{descent}$): $mgh = (7 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 140 \\text{ J}$\nKinetic Energy at B ($KE_B$): Assuming conservation of mechanical energy before the rough section: $KE_B = KE_i + PE_{descent} = 56 \\text{ J} + 140 \\text{ J} = 196 \\text{ J}$\n\n**State after Rough Section (Point C):**\nEnergy lost: $W_{dissipated} = 7 \\text{ J}$\nKinetic Energy at C ($KE_C$): $KE_C = KE_B - W_{dissipated} = 196 \\text{ J} - 7 \\text{ J} = 189 \\text{ J}$\nPotential Energy at C ($PE_C$): $PE_C = mgh_{descent} = 140 \\text{ J}$ (Since the height is 2 m)\n\n**State at Destination (Point D):**\nThe object starts a smooth climb from height $h_C = 2 \\text{ m}$ to a final height $h_D = 2 \\text{ m} + 3 \\text{ m} = 5 \\text{ m}$.\nThe final kinetic energy ($KE_D$) must be zero if it just reaches the destination (or we calculate the required energy to reach the final height).\n\n**Available Energy (Energy at Point C):**\nAvailable Energy = $KE_C + PE_C = 189 \\text{ J} + 140 \\text{ J} = 329 \\text{ J}$\n\n**Required Energy (Energy needed to reach final height $h_D=5$ m with $v_D=0$):**\nRequired Energy = $PE_D - PE_C + (\\text{Energy lost during climb})$\nSince the climb is smooth, the energy at C must be sufficient to reach D.\nRequired $PE_D = mgh_D = (7 \\text{ kg})(10 \\text{ m/s}^2)(5 \\text{ m}) = 350 \\text{ J}$\nRequired Energy to reach D = $PE_D - PE_C = 350 \\text{ J} - 140 \\text{ J} = 210 \\text{ J}$\n\n*Alternatively, using the total energy conservation from C to D:*\nEnergy at C = $329 \\text{ J}$\nFinal Potential Energy at D = $350 \\text{ J}$\nEnergy remaining after climb = $329 \\text{ J} - (350 \\text{ J} - 140 \\text{ J}) = 329 \\text{ J} - 210 \\text{ J} = 119 \\text{ J}$ (This is the final kinetic energy, $KE_D$).\n\nSince the final kinetic energy is positive ($119 \\text{ J} > 0$), the object will reach the destination.\n\nAvailable energy = 329 J; Required energy = 210 J; Verdict = YES"
+    }
+  ],
+  "general_6": [
+    {
+      "id": "gen-arithmetic",
+      "ended": true,
+      "token_count": 137,
+      "content": "Here is the calculation:\n\n**1. Calculate the cost of the notebooks:**\n$$6 \\text{ notebooks} \\times \\$7/\\text{notebook} = \\$42$$\n\n**2. Calculate the cost of the pens:**\n$$9 \\text{ pens} \\times \\$3/\\text{pen} = \\$27$$\n\n**3. Calculate the total cost:**\n$$\\$42 + \\$27 = \\$69$$\n\n**4. Calculate the change received:**\n$$\\$100 - \\$69 = \\$31$$\n\n**Final Dollar Amount:**\nMaria should receive **$31** in change."
+    },
+    {
+      "id": "gen-algebra",
+      "ended": true,
+      "token_count": 387,
+      "content": "Here are the steps to solve for x in the equation $4(x - 3) + 5 = 2x + 11$:\n\n**1. Distribute the 4 on the left side of the equation:**\n$$4(x - 3) + 5 = 2x + 11$$\n$$4x - 12 + 5 = 2x + 11$$\n\n**2. Combine the constant terms on the left side:**\n$$4x + (-12 + 5) = 2x + 11$$\n$$4x - 7 = 2x + 11$$\n\n**3. Isolate the x terms on one side. Subtract $2x$ from both sides:**\n$$4x - 2x - 7 = 2x - 2x + 11$$\n$$2x - 7 = 11$$\n\n**4. Isolate the term with x. Add 7 to both sides:**\n$$2x - 7 + 7 = 11 + 7$$\n$$2x = 18$$\n\n**5. Solve for x by dividing both sides by 2:**\n$$\\frac{2x}{2} = \\frac{18}{2}$$\n$$x = 9$$\n\n**Check the solution (Optional):**\nSubstitute $x=9$ back into the original equation:\n$$4(9 - 3) + 5 = 2(9) + 11$$\n$$4(6) + 5 = 18 + 11$$\n$$24 + 5 = 29$$\n$$29 = 29$$\nThe solution is correct.\n\n**Final Answer:**\nThe value of x is **9**."
+    },
+    {
+      "id": "gen-logic",
+      "ended": true,
+      "token_count": 28,
+      "content": "NO.\nSince all widgets in Box A are blue and no blue objects are heavy, no widget in Box A can be heavy."
+    },
+    {
+      "id": "gen-factual",
+      "ended": true,
+      "token_count": 11,
+      "content": "Potassium: K\nCapital of Japan: Tokyo"
+    },
+    {
+      "id": "gen-coding",
+      "ended": false,
+      "token_count": 512,
+      "content": "```python\ndef is_palindrome(s):\n  \"\"\"\n  Checks if a string reads the same forwards and backwards, ignoring case and spaces.\n\n  Args:\n    s: The input string.\n\n  Returns:\n    True if the string is a palindrome, False otherwise.\n  \"\"\"\n  # 1. Normalize the string: convert to lowercase and remove spaces\n  normalized_s = \"\".join(char.lower() for char in s if char.isalnum())\n\n  # 2. Check if the normalized string is equal to its reverse\n  return normalized_s == normalized_s[::-1]\n\n# Example Usage:\nprint(f\"'Racecar' is a palindrome: {is_palindrome('Racecar')}\")  # Output: True\nprint(f\"'A man a plan a canal Panama' is a palindrome: {is_palindrome('A man a plan a canal Panama')}\")  # Output: True\nprint(f\"'hello' is a palindrome: {is_palindrome('hello')}\")  # Output: False\nprint(f\"'Madam' is a palindrome: {is_palindrome('Madam')}\")  # Output: True\nprint(f\"'No 'x' in Nixon' is a palindrome: {is_palindrome('No x in Nixon')}\") # Output: True\nprint(f\"'121' is a palindrome: {is_palindrome('121')}\") # Output: True\nprint(f\"'123' is a palindrome: {is_palindrome('123')}\") # Output: False\n```\n\n### Explanation:\n\n1. **Normalization:**\n   - `char.isalnum()`: This checks if a character is alphanumeric (a letter or a number). This effectively ignores spaces, punctuation, and symbols.\n   - `char.lower()`: This converts the character to lowercase, ensuring that the comparison is case-insensitive (e.g., 'A' is treated the same as 'a').\n   - `\"\".join(...)`: This efficiently joins all the filtered and lowercased characters back into a single string (`normalized_s`).\n\n2. **Palindrome Check:**\n   - `normalized_s[::-1]`: This is Python's slicing technique to reverse a string.\n   - `return normalized_s == normalized_s[::-1]`: The function returns `True` if the normalized string is identical to its reversed version, and `False"
+    },
+    {
+      "id": "gen-physics-different",
+      "ended": true,
+      "token_count": 420,
+      "content": "Here is the solution to the problem:\n\n**Given Information:**\n\n* Initial velocity ($\\text{u}$): $0 \\text{ m/s}$ (starts from rest)\n* Acceleration ($\\text{a}$): $3 \\text{ m/s}^2$\n* Time ($\\text{t}$): $6 \\text{ s}$\n\n---\n\n### 1. Calculate the Final Speed ($\\text{v}$)\n\n**Formula:**\n$$\\text{v} = \\text{u} + \\text{at}$$\n\n**Calculation:**\n$$\\text{v} = 0 \\text{ m/s} + (3 \\text{ m/s}^2 \\times 6 \\text{ s})$$\n$$\\text{v} = 18 \\text{ m/s}$$\n\n**The final speed of the car is $18 \\text{ m/s}$.**\n\n---\n\n### 2. Calculate the Distance Traveled ($\\text{s}$)\n\n**Formula:**\n$$\\text{s} = \\text{ut} + \\frac{1}{2}\\text{at}^2$$\n\n**Calculation:**\n$$\\text{s} = (0 \\text{ m/s} \\times 6 \\text{ s}) + \\frac{1}{2}(3 \\text{ m/s}^2)(6 \\text{ s})^2$$\n$$\\text{s} = 0 + \\frac{1}{2}(3 \\text{ m/s}^2)(36 \\text{ s}^2)$$\n$$\\text{s} = \\frac{1}{2}(108 \\text{ m})$$\n$$\\text{s} = 54 \\text{ m}$$\n\n**The distance the car travels is $54 \\text{ meters}$.**\n\n---\n\n**Summary:**\n\n* **Final Speed:** $18 \\text{ m/s}$\n* **Distance Traveled:** $54 \\text{ m}$"
+    }
+  ]
+}

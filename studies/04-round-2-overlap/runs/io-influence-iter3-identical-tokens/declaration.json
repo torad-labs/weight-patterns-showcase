@@ -1,0 +1,128 @@
+{
+ "method_step": [
+  6
+ ],
+ "operation": "identical-token-comparison",
+ "run_by": "weight-research (Claude Code, Opus 5.5), on Marcos's November 27 'Yes, stop and check': stop the shared-gap run and measure iter3 against the original on identical inputs.",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "target_note": "Step 6 remeasures the model reached against the original. The registered overlap is the reference iter3's lineage was built from; this measurement does not read it. Its comparison axis is recomputed from the original model's own identical-token reading (Half-0 right-answer mean minus wrong-answer mean per matrix), the axis of the trace page.",
+ "hypothesis": "Marcos's hypothesis stands unchanged. This run asks a measuring question under it: on identical tokens, did iter3's weights move the wrong answers' computation toward the right answers' computation, at which matrices, and by how much, once the words are held fixed? A free-generation reading cannot answer it: the never-edited 0a moved as much as the edited matrices there.",
+ "what_went_wrong_before": "Every io-influence number so far (the target's per-answer means for J_nat, the pass selection by J_nat, the fresh evaluations, the trace page) read each model on the words it generated itself. On the unseen wrong answers the group moved +0.6259 (median of matrices 1-69) and 0a, unedited, moved +0.6298; per-answer moves correlate with 0a's at median 0.93 (records/development/2026-11-27-text-in-the-trace/result.json). The measure followed the words, so it could not say what the weights did.",
+ "why_this_direction": "Before another target or loop is built on the trace measure, the measure has to read the weights and not the words. Feeding both models the same tokens is the reading the runner already fits on (acquire_same_mode_baseline), so it needs no new instrument, and 0a gives a control that must read exactly zero.",
+ "repeating_pattern_check": "(1) Judging by answers instead of computation: nothing here reads answer text; tokens only feed the models, and every quantity is a turn or log-gain. (2) A measure that followed something other than the weights (this time the words): the run carries two controls that must hold before any number is read, 0a exactly unchanged and the original's Half-0 reading identical to the one iter3 fitted on. (3) Building the next construction before the last was understood: this run builds nothing; it measures the selected iter3 model only.",
+ "rule": {
+  "reading": "same-mode conditional capture (ladder.passed through io_influence_experiment.acquire_same_mode_baseline): tokens = prompt + original recorded tokens[:-1], max_tokens 1, every matrix's input and incoming state at every position",
+  "models": {
+   "original": "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+   "iter3": "studies/04-round-2-overlap/runs/io-influence-path-iter3/model/io-influence-path-iter3.gguf (pass 4, sha256 e9a158f5878030ef302d440f0df17eabb474a16a63a2fbf64baacb0cc5c21694)"
+  },
+  "cohort": "The 60 answers of trace-overlap-complete-registered in registered order, split by io_influence_experiment.split_halves: Half 0 fitted (15 wrong, 15 right), Half 1 never fitted (15 wrong, 15 right). No reserved or no-fit answer.",
+  "axis": "per matrix, g = Half-0 original right-answer mean minus wrong-answer mean of per-answer mean turns; a group's move = <mean(per-answer iter3 mean - original mean), g>/|g|^2, the trace page's scale (0 = wrong mean, 1 = right mean)",
+  "computation_only": true,
+  "gpu": 0
+ },
+ "prediction": {
+  "controls": "(C1) At 0a every turn and log-gain is identical between the models at every answer step and prompt position of all 60 answers (max abs difference 0). (C2) The original's Half-0 reading is byte-identical to io-influence-path-iter1/baseline, all 140 matrix files. If either fails, no other number is read.",
+  "expected_observation": "(P1) On identical tokens the unseen Half-1 wrong group's move (median over matrices 1-69) is below the free-generation +0.6259, which the unedited 0a matched. (P2) The fitted Half-0 wrong group moves toward the right answers (move > 0) at most edited matrices: iter3's own pass records leave a median 0.44 of each pass's local ask unclosed after passes 1-4 (product of post/pre wrong remainder, iter1 pass 1 and iter3 passes 2-4 edit.json). (P3) The right answers move less than the wrong answers of the same half on identical tokens (per-step rms movement relative to the turn)."
+ },
+ "would_weaken_it": "For the free-generation measure: if the identical-token unseen move matches the free-generation one at the edited matrices, the words were not what moved it and the 0a coincidence needs another explanation. For iter3 as a repair of computation: a fitted Half-0 wrong move at or below zero at most matrices on identical tokens means the weights did not move the wrong answers' computation toward the right answers' on their own words.",
+ "inputs": [
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/model/io-influence-path-iter3.gguf",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/baseline",
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/members.json",
+  "studies/04-round-2-overlap/runs/input-overlap/inputs/index.json",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/members.json"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/original",
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/iter3",
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/result-measure.json",
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/result.json",
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/observability",
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/own"
+ ],
+ "program": {
+  "record": "records/development/2026-11-27-identical-tokens/identical_tokens.py",
+  "sha256": "46f6713ef31c646f95c6671a694f1ffb2d8c8e8e1dc60cce411a9292e393fa3f",
+  "capture_ran_with_sha256": "cc5a106386740a2ae36fb190450ef2fd7a26e950f148f0502d93a837f2ab599d"
+ },
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "c3b334f416250b3e4a8c2891c71ab2811b3980f4db628d26a5f18b45f2fec598"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "sha256": "99a28aebceca2191fb25f93dd403dbbb0368a85f101c056321fc8a9cd187079e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "041d77ac192191c6be4d3c489841af9ec7881f7344a3f2dd35ec6e9970dceabc"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  }
+ ],
+ "measurement": [
+  {
+   "record": "records/development/2026-11-27-identical-tokens/identical_tokens.py",
+   "sha256": "46f6713ef31c646f95c6671a694f1ffb2d8c8e8e1dc60cce411a9292e393fa3f"
+  },
+  {
+   "record": "records/development/2026-11-27-text-in-the-trace/result.json",
+   "sha256": "006ad86bcaf8b6b7e3e5d0d99fd18ede056184d9ded684bb1a5b6a4b54dd700f"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "organization": "research-operations/1",
+  "entrypoint": "records/development/2026-11-27-identical-tokens/identical_tokens.py",
+  "local_events": "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/observability/events.jsonl",
+  "mlflow_experiment": "computational-training-checks",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": false,
+  "status": "not_required_measurement_only",
+  "note": "Builds and changes no weights; it reads two existing models through the runner's reviewed capture. The comparison script and its result go to an independent reviewer reading before any conclusion is reported."
+ },
+ "measurement_amendment": {
+  "when": "2026-11-27 3:30 AM CT, after the capture finished and before compare read any number",
+  "review": {
+   "record": "records/retrospectives/2026-11-27-review-identical-tokens-review.md",
+   "sha256": "c351af8ac0f6ca256f8d4b9c6940356b183fa7c55e6c1e7371ecfb4d25af8753",
+   "verdict": "YES with required changes"
+  },
+  "why": "The independent review found the axis g itself mostly words and length in the same-mode reading too (0a's gap is 3.0x chance; about 81% of the gap along g at the median matrix is predicted by 0a's reading). Holding the tokens fixed makes the move the weights' doing, not the direction a computation direction.",
+  "added": [
+   "word-conditioned move: the wrong-answer coefficient in move ~ 1 + 0a position + wrong, per matrix and half, with a joint within-half label permutation over matrices 1-69",
+   "gap share beyond the words per matrix (Half 0, replicated on Half 1)",
+   "wrong minus right move, closure of each half's own separation, prompt rows' move along g",
+   "Half 1 on its own separation; gain summarized only where its gap is over 2x chance",
+   "per-answer-weighted step share, isotropic baseline 1/1536, C2 max abs difference, torch/CUDA versions"
+  ],
+  "corrections": [
+   "C2 reproduces pass 1's fitting reading only: iter3 passes 2-4 fitted on the model reading its own regenerated words.",
+   "Half 0 numbers read back the installed fit; only Half 1 bears on the hypothesis."
+  ],
+  "prediction_unchanged": true
+ },
+ "parameters": {
+  "permutations": {
+   "value": 9999,
+   "measured_from": "records/retrospectives/2026-11-27-review-identical-tokens-review.md",
+   "derivation": "p-value resolution 1/(permutations+1) = 1e-4 for the permutation null the review requires; a precision, not a gate",
+   "scales_with": "nothing; independent of layer, model and cohort"
+  }
+ }
+}

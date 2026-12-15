@@ -1,0 +1,11 @@
+{
+  "scope": "Additional calibration and side-input controls chosen before measuring these P2 replays; neither endpoint's behavioral labels are used to form a signal.",
+  "why": "Replacing a residual at the last prompt token does not change the token's separate per-layer side input. The P2 scaffold offers a second actual side input. A query difference might be caused by this branch independent of residual state.",
+  "rule": "Keep Stock residual, Stock receiver and exact D1-minus-Stock displacement at each recorded site. Supply only the other site's side input to both arms, no change to history or weights. In the within-site state/weight crosses, separately clamp the PLE write at its baseline (skip only). Expect this control not to depend on the branch gain at that same baseline; when changing the side input, the baseline itself can move.",
+  "calibration": "At block 21 use the P2 prompt-final side input in the separately captured four-corner Stock replay. Report discrepancy from each native branch write and from the finite differences for large and operand-sized challenges. This checks compatibility, not bit identity of the original prompt-end tokens or native execution on other models. Treat precision-sensitive quantities separately.",
+  "inputs": [
+    "studies/04-round-2-overlap/runs/stock-distributed-regulation/fixed-inputs.npz",
+    "studies/04-round-2-overlap/runs/stock-distributed-regulation/fixed-writes.npz",
+    "studies/04-round-2-overlap/runs/stock-distributed-regulation/analyze.py"
+  ]
+}

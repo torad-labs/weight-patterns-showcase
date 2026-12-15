@@ -1,0 +1,134 @@
+{
+  "format": "archive-relational-discovery/1",
+  "recorded_at_ct": "2026-12-02T04:50:00-06:00",
+  "mode": "strict_read_only_archive_and_weight_inspection",
+  "interventions_run": 0,
+  "gpu_jobs_launched": 0,
+  "findings": {
+    "stock_gemma4_e2b_weight_architecture": {
+      "model_path": "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+      "tensor_count": 601,
+      "stage_1_encoder_layers": "0..14 (d_ff=6144)",
+      "layer_4_quadratic_outlier": {
+        "ffn_norm_rms": 127.98,
+        "geglu_abs_cos_gt_0p3_frac": 0.391,
+        "pos_gt_0p3_frac": 0.195,
+        "neg_lt_m0p3_frac": 0.196,
+        "max_cos_gate_up": 0.9037
+      },
+      "shared_kv_neck_l13_l14": {
+        "l13_role": "last sliding KV writer shared by all 16 sliding layers 15..33",
+        "l14_role": "last global KV writer shared by all 4 global layers 19, 24, 29, 34",
+        "l13_layer_output_scale": 0.08838,
+        "l14_layer_output_scale": 0.02856,
+        "l14_post_attention_norm_rms": 16.40,
+        "l14_post_ffw_norm_rms": 45.68,
+        "l14_ple_inp_gate_fro": 0.60,
+        "unused_gguf_kv_tensors": "blk.15..34.attn_k/v exist in GGUF (norm 15-23) but shared_kv_layers=20 never executes them"
+      },
+      "stage_2_processor_layers": "15..34 (d_ff=12288, zero KV writes)",
+      "l16_18_orthogonal_geglu": {
+        "abs_cos_gt_0p3_frac_l16": 0.008,
+        "abs_cos_gt_0p3_frac_l17": 0.005,
+        "abs_cos_gt_0p3_frac_l18": 0.005
+      },
+      "l29_32_execution_corridor": {
+        "mean_abs_cos_gate_up": 0.0325,
+        "ffn_norm_rms_range": [0.48, 0.74],
+        "layer_output_scale_range": [0.81, 0.87],
+        "ple_inp_gate_fro_range": [16.5, 18.3]
+      }
+    },
+    "ple_and_scale_parasite_diagnosis": {
+      "harmony_v1": {
+        "top8_relative_edits": "8/8 are blk.*.inp_gate.weight (mean 1.045%, 6x larger than attn_output/ffn_down)"
+      },
+      "harmony_v2": {
+        "p2_behavioral_split": "repaired 3/8 Stock failures (p2a-05, p2a-06, p2c-04) with 0 descent subtraction errors, while breaking 8/8 Stock exacts by ADDING Step-4 climb m*g*H to available energy",
+        "top_relative_edits": {
+          "blk.32.proj.weight_pct": 0.951,
+          "blk.32.proj_rank1_energy_frac": 0.759,
+          "blk.25.inp_gate.weight_pct": 0.895,
+          "blk.31.proj.weight_pct": 0.699
+        },
+        "blk_32_proj_token_id_couplings": {
+          "4": -0.377,
+          "6": -0.349,
+          "1": -0.286,
+          "3": -0.281,
+          "mathrm": 0.285
+        }
+      },
+      "subspace_v2": {
+        "falsified_hypothesis": "token_embd[' block'] dW/W == 0.0000%",
+        "actual_weight_culprit": {
+          "inp_gate_changed_values": 205565,
+          "blk_0_inp_gate_dW_over_W_pct": 0.9647,
+          "blk_0_layer_output_scale_dW_over_W_pct": 2.8445,
+          "attn_output_mean_dW_over_W_pct": 0.0003,
+          "pf_l20_dR_d_over_dR_noun": 1.04
+        }
+      },
+      "run_c_livediff_contrast": {
+        "ple_edits": 0,
+        "stage_1_l0_12_mean_dW_pct": 0.473,
+        "neck_l13_14_mean_dW_pct": 2.884,
+        "stage_2_l15_34_mean_dW_pct": 1.986,
+        "top7_matrices": ["26a (6.289%)", "27a (5.922%)", "15a (5.681%)", "30a (5.303%)", "25a (5.230%)", "28a (5.006%)", "22a (4.547%)"]
+      }
+    },
+    "deconfounded_selectivity_and_cross_lineage_convergence": {
+      "falsified_p2_ratio_inflation": "P2 83.50x Resp/State for D1 was inflated ~14x by dividing by uncentered |z_0| (~141)",
+      "d1_centered_and_noun_controlled": {
+        "pf_centered_ratio_l16_l20_l30": [11.12, 13.50, 25.98],
+        "pf_l30_dR_d_over_dR_noun": {
+          "d1": 4.09,
+          "a2_path": 2.72,
+          "harmony_v2": 2.39,
+          "subspace_v2": 1.81,
+          "harmony_v1": 1.42,
+          "stock_hint": 1.17
+        }
+      },
+      "orthogonal_response_shift_convergence_C_perp": {
+        "random_baseline_sigma_1536d": 0.0255,
+        "d1_vs_a2_path_pf_l16_l20_l30": [0.125, 0.234, 0.288],
+        "d1_vs_a2_path_zscore_l30": 11.29,
+        "a2_subspace_harmonyv2_cluster_cos": [0.35, 0.44],
+        "d1_vs_harmony_v1_pf_l16_l30": [0.004, 0.050]
+      }
+    },
+    "coordinate_free_relational_observables": {
+      "oriented_bivector_prefill_end": {
+        "definition": "R_d(x) wedge R_Q(x) via Cauchy-Binet Gram determinant (zero vocab tokens, zero assistant tokens)",
+        "stock_loo_auroc_l10_l14_l18_l20": [0.750, 0.766, 0.766, 0.781],
+        "vector_cosine_baseline_l10_l16_l20": [0.391, 0.516, 0.547],
+        "honest_limit": "On n=2 SubErr slice at scaffold_op L20-34, bivector AUROC drops to 0.500-0.562"
+      },
+      "natural_friction_bistability_18_pairs": {
+        "l12_14_unstable_over_stable_ratio": 1.25,
+        "l20_unstable_over_stable_peak": 1.97
+      },
+      "self_referential_intra_trajectory_clean60_half0": {
+        "zero_donors": true,
+        "zero_vocab_vectors": true,
+        "control_0a_auroc_s1_s2pre": 0.5429,
+        "control_0a_auroc_s2pre_s3pre": 0.4952,
+        "33f_s1_vs_s2pre_strictly_causal": {
+          "c_clean_mean_cos": 0.4433,
+          "w_clean_mean_cos": 0.5272,
+          "auroc_all_half0": 0.9762,
+          "auroc_cleanv2_stylew_only": 0.9818,
+          "auroc_discovery_expanded_only": 1.0000
+        },
+        "33f_s2pre_vs_s3pre": {
+          "c_clean_mean_cos": 0.3918,
+          "w_clean_mean_cos": 0.5878,
+          "auroc_all_half0": 0.9429,
+          "29a_attn_control_auroc": 0.3905,
+          "32a_attn_control_auroc": 0.4333
+        }
+      }
+    }
+  }
+}

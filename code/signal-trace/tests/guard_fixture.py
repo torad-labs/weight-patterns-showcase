@@ -1,5 +1,8 @@
 """Shared set-up of the guard tests' temporary trees."""
 import json
+import shutil
+
+from pipeline.research_guard.lean_spec import SPEC
 from pathlib import Path
 
 from pipeline.research_guard import input_archives as archives
@@ -12,6 +15,8 @@ def copy_method(tmp, **changed):
     method = json.loads((ROOT / archives.METHOD).read_text())
     method.pop('recorded_losses', None)
     method.update(changed)
+    (Path(tmp) / SPEC).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / SPEC, Path(tmp) / SPEC)
     target = Path(tmp) / archives.METHOD
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(method))

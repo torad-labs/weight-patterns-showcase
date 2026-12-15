@@ -1,0 +1,240 @@
+# Track VI — what is measured
+
+## Evidence boundaries
+
+[Declaration](declaration.json) • [native records and corrections](sources.md)
+• [frozen comparison points](contexts.md) • [CPU history protocol](natural-plan.md).
+This retrospective development study does not fit, select, install or publish
+a model. No GPU was used. All outputs are confined to this directory.
+The empirical questions are whether the early attention path changes
+*both* gravity signs, whether those signs actually occurred in the recorded
+losses, and whether a separately observed index gain can be localized to
+the same path. These are different questions.
+
+[Archive curation](curate.py) uses the explicit cross-domain subtree only
+for the two revisions, with Stage 4B and 4C controls. The short string
+task is a positional bookkeeping exercise. The original rendering and
+inputs are fixed by the prior source. For these ten problems the removed
+element precedes the tag. With original length n, one-based tag j and
+extension length t, the reversed index is (n−1+t)−(j−1)+1 = n+t−j+1.
+The two deletion effects cancel. Omitting just the tag shift gives one less.
+Correct final digits do not establish what algorithm the model used.
+The [exact identities](Roles.lean) have twelve kernel receipts.
+They do not certify a floating-point run or a biological claim.
+
+## Checkpoints and numerical path
+
+Use [Track V's complete SHA and tensor receipts](../2026-12-12-track5-sealed-69core-attribution/inventory.json).
+All stages check the declared whole digest and unchanged size, modification
+time, device and inode against those receipts. No claim of another whole
+hash pass. The tied output table, normalization, Q/K/V, gates, up maps,
+position transforms, scales and per-layer side path are identical.
+Only 44 of the 69 eligible output tensors differ from Stock in either pass.
+
+| Model | SHA-256 |
+|---|---|
+| Stock | `6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c` |
+| Pass 2 | `5f330bcdc13a4f007dfc49f40dc96481f9006bcc24357741ac56bd1c7aa764ed` |
+| Pass 4 | `614e5506b02e6b7bd4bc3fb913a6ac07dab18e62a28445d9f3899e075b47f67a` |
+
+[External CPU capture](fresh.py) uses the [original prompt IDs](prompts.json),
+batched full histories before the first continuation and then one position
+at a time. It applies the existing [CPU arithmetic](../2026-12-12-track2-equivariant-relay-probe/graph.py)
+to the model's own prior choices, not a reference answer. BF16 tables
+expand to FP32; K/V are rounded to FP16 as previously. Use every vocabulary
+row, greedy maximum with original end IDs 1, 106, 50 and the historical
+external response budgets (1,792 physics, 1,408 index). These are limits
+on the detached behavioral comparison, not training stops or filters.
+New choices are not the archived GPU choices. [External reading](fresh_fields.py)
+uses the original final-field conventions. A matching tail or length is
+not a hash match for a complete history.
+
+[Matched replay](transport.py) retains the original causal path for long
+inputs. Each full-history row has one actual parent. The attention mask
+allows 0 ≤ current−key < 512 in local layers and all prior positions plus
+self in global layers, not a truncation of the input. All positions run
+through 13; 14 constructs its full global bank before endpoint-only
+processing. The two shared banks are recomputed separately for every
+early combination. The independent endpoint inputs are X20, the two
+banks, and unchanged side and position signals. Attention reads use the
+matching live query. The code does not import outcome scorers, tokenize
+or choose arms using results. Store full 1,536-D X20, exits of 26 and 34,
+scaled middle and late FFN contributions, and 0a. Euclidean differences
+are measured in original coordinates. No projection is fitted.
+
+## Counterfactual design
+
+Ordered mask bits: **1** early O, **2** early F, **4** middle O, **8** middle F,
+**16** late O, **32** late F. Early 0–19 excludes O0, middle 20–26, late
+27–34. O means attention output only; F means feed-forward down only.
+Each bit swaps entire existing BF16 tensors to that pass, not a fraction
+of a delta. No model file is made. Run the full 64 separately for each
+revision. For group g and response y, report insertion y(g)−y(0),
+presence y(63)−y(63 xor g), and every matched on-minus-off difference
+over all settings of other groups (32 settings for a single bit). The
+difference between presence and insertion is contextual interaction,
+not additive attribution. Masks 21 and 42 select all O and F respectively;
+`add24` and `drop24` are specific O24 comparisons.
+
+For b=0 or 62, early O off and on correspond to b and b+1. `b.X`
+takes X20 from on, K/V from off; `b.K` does the reverse. Post-19
+weights and the history are identical within a background. `b.mid_on`
+takes the observed FFN20–26 outputs from on into off. `b.mid_off`
+takes them from off into on. Each result is relative to b in the path
+tables. `full.mid_on/off` and `full.late_on/off` exchange middle
+or late (FFN29–33) writes between masks 0 and 63, reported relative to
+0. Unheld operations, including the side path and later attention,
+remain live. These are artificial but matched states, not independent
+natural trajectories. The two-sided controls distinguish a weight change
+from what upstream changes make the same weights produce.
+
+## Readouts
+
+[Fixed events](contexts.py) are teacher-supplied comparisons. A separate
+[external audit](read6.py) runs on frozen hidden states only. For each
+event, use the unrestricted top row and also a paired raw margin
+m = (embedding[a]−embedding[b])ᵀ output_norm(y) before the monotone
+softcap. Signs use space-plus versus space-minus (900 vs 753) in the
+controlled contexts, whereas real events use the actual spacing and
+minus symbol. A positive change means *more addition preference*, not
+a better uphill decision. The standalone product has no expected binary
+sign. Digit comparisons stop immediately before the first differing digit;
+a shared leading digit is supplied in both alternatives. Neither a digit
+nor an isolated operator is an answer. At first divergences a and b are
+the revised and original choices. If another row wins, retain it.
+No output is used as a learning objective.
+
+For a group subtotal, propagate its writes through all layer scales to
+the endpoint and apply the corresponding endpoint's final denominator
+and gain. This accounts for a direct contribution, not the total causal
+effect of replacing the group. The entire-state projection checks the
+readout numerically. [Paired comparisons](contrasts6.py) preserve
+absolute levels, match roles by ID and compute changes in d−f, c−f
+and d−c without treating histories, switches or checkpoints as independent.
+No threshold, best-arm selection, significance test or missing-as-zero
+coding is used.
+
+## Coverage, reproduction and interruption
+
+The controlled set has 198 comparisons at 194 [distinct input prefixes](fixed-ids.json).
+[Events](fixed-events.json), [partitions](fixed-internal.json), all scores,
+[decompositions](fixed-comparisons.json). The Pass 2 and
+Pass 4 arrays follow mask then input row; X20 has
+the four early settings. Stock corners were bit-identical between
+revisions. Maximum independent whole-state projection errors: 3.20e−6,
+3.97e−6.
+
+[Original prompts](prompts.json) and CPU IDs for [Stock](fresh-stock.json),
+[Pass 2](fresh-best.json), [Pass 4](fresh-current.json). The [field audit](fresh-fields.json)
+matched native termination and requested fields on 13, 14 and 14 of 16
+physics questions and 7, 8 and 8 of 10 index questions. Tails matched
+on 11, 12 and 11 physics and 5, 7 and 6 index. Matching a fragment is
+not replication of a native history.
+
+The [natural inventory](natural-events.json) comprises 300 events on 232
+[unique prefixes](natural-ids.json), 130 longer than 512 positions.
+All matched the actual captured prompts and prior CPU decisions.
+[Reviewed positions](reviewed.json) are zero-based generated indices.
+[Curation](natural.py) distinguishes availability additions, reversed
+operands, reference-frame arithmetic, signed losses and later revisions
+from the primary d/f/c events. These are examined instances, not an
+exhaustive parser. [First forks](forks.json) cover all 26 questions
+against each revision.
+
+[Early-only](continuation-1.json) completed via the [continuation controller](continuation.py).
+The host resource stop interrupted mask 62 and the natural-history replay.
+No endpoint record from either was available. Masks 8 and 32 did not
+run end to end. Both appear in the completed fixed-history factorial.
+[join6.py](join6.py) is the prospective join for a complete set and was
+not run. [result.json](result.json) collates completed evidence only.
+The two interrupted manifests and incomplete event streams are preserved.
+No checkpoint data or traces were transferred. Heavy work on the shared
+server is stopped.
+
+Use the source versions below and an empty output copy at this depth.
+The project verifier ran before each launch. Check Roles.lean with Lean
+4.36.0; isolated CPU Python used torch 2.9.0, NumPy 2.5.5, four OMP/MKL
+threads and one OpenBLAS thread at low priority. Run curate.py, fresh.py
+per tag then fresh_fields.py. Independently run contexts.py, transport.py
+fixed, read6.py fixed, contrasts6.py fixed. Locate and review actual
+positions before natural.py. The natural endpoint path would require the
+same three steps with key natural. Whole continuations are separate.
+Off-host work needs authorized copies and fresh file receipts backed by
+complete matching hashes, not reused inode numbers.
+
+The verifier reported no drift on completed launches. Five focused suites
+first failed on missing implementation imports and subsequently passed
+all ten tests. They cover causal history masks, switch identity, digit
+alignment, interactions, non-operator outcomes, pairing, cutoffs and first
+differences. CPU Stock/Pass 2/Pass 4 captures took 1,021 / 951 / 854 s;
+early-only 1,178 s. Fixed replay 667 s, readout 86 s. No live training
+or network delivery of local Recorder logs is implied.
+
+## SHA-256 source ledger
+
+Each manifest names its inputs and hashes. Below are the manifest digests
+and the union of named source versions, not an interpreter fingerprint.
+No post-stop reread of checkpoint packs, tokenizer or large NPZ arrays.
+
+Stage | Manifest SHA-256 | Event stream
+---|---|---
+[archive](archive-bindings.json) | `4654695c1f8bd6f3d9290e8def84a25f84592d8c4a4147f1af5d0456e5fd2bef` | finished
+[audit-fixed](audit-fixed-bindings.json) | `ed7c893cb6d17427e427098be3249cddb206d0a5abb86f597a8c0f32728580d5` | finished
+[continuation-1](continuation-1-bindings.json) | `8f3ddfaba375c2eb7fea9c31dabb2dfbabf06ad605f0c3a674c31b84a673ea7b` | finished
+[continuation-62](continuation-62-bindings.json) | `8f3ddfaba375c2eb7fea9c31dabb2dfbabf06ad605f0c3a674c31b84a673ea7b` | interrupted
+[fixed](fixed-bindings.json) | `5fb0072a7959c014d354546c143841d63719c65d7080868f4d07c0829b80fc6a` | finished
+[fresh-best](fresh-best-bindings.json) | `414a52d071766a70b778946494519bca959974037a23f0426078e127d36d9927` | finished
+[fresh-current](fresh-current-bindings.json) | `414a52d071766a70b778946494519bca959974037a23f0426078e127d36d9927` | finished
+[fresh-fields](fresh-fields-bindings.json) | `9ebfa1a512f78cf065fd7ca4370fef7fc76ffb81b02f5ddd7589d8800ef9bbc6` | finished
+[fresh-stock](fresh-stock-bindings.json) | `414a52d071766a70b778946494519bca959974037a23f0426078e127d36d9927` | finished
+[natural](natural-bindings.json) | `630fa47242168a7bf1e22a95d69e7a35ac85a0effb2c3c6f5054160bb353fbc5` | finished
+[replay-fixed](replay-fixed-bindings.json) | `2cee2088ddc29932aebcae2c7ce678320384da4d137e617ac45deb98f7ddb754` | finished
+[replay-natural](replay-natural-bindings.json) | `82cec803a58bab91c15f59518ffe81f7560eaba4a56005acab70ac25c632a413` | interrupted
+[tables-fixed](tables-fixed-bindings.json) | `89f61047c81e84c53caf1a7543389e522048704aeff11baa15dba5935e4cfc62` | finished
+
+```text
+0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa  code/signal-trace/pipeline/native_records/run_declaration.py
+ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991  code/signal-trace/pipeline/observability/recorder.py
+a7454270238a97fabbfd3648f17fdfbe66d077e6c9d7e237d3d739de9d499cd8  code/signal-trace/pipeline/research_guard/verify_round2.py
+62dc15e5c0dccff5ed37db22b3772c3a91242a1d96804a03059c0bf6ff45b3ec  code/signal-trace/pipeline/weight_edit/gemma4_trace_graph.py
+525851af115b09caa161ea2adcbd657bd2069cf5e744371079446c1ef74b750f  code/signal-trace/recorder/observe_stream.cpp
+d0ea743200e19d7ef0a4c969edcc4a6dba8e3656a790b217e3bdc7b31170718e  dependencies/llama.cpp-f089c9c/gguf-py/gguf/gguf_reader.py
+ef608acfbda39dff01423d5d5e4d37f29205724c4f1fb0c24166df0f38ca116d  dependencies/llama.cpp-f089c9c/src/llama-hparams.h
+8e19e703e3c0a7cfa54777a148108eccdbc670c690731aeb3448c2d21e4f7230  dependencies/llama.cpp-f089c9c/src/models/gemma4.cpp
+2d3839f64200ef5605622df90dc31024867b705578daf89acb20ff3b39aeb47c  records/development/2026-12-02-frozen-panel-relationships/read_panel.py
+fe1513ddcc6bcadfd7e0926f73428ba6540c73c3cd2976da6e6397b3f8a24d13  records/development/2026-12-02-stage1b-relational-and-ple-ablation/run_stage1b2_ple_mask_p2.py
+d13e105b1c39540f6ad547aae1ad28258f12708bea43a3594ac6dafe0eca32ea  records/development/2026-12-02-stage4-crossdomain-primitive-organization/stage4b_split_instrument_zones.py
+fcc5408009c019c14ccec44824ee93d132a86befb2ef37abba2387b4f21b3ee8  records/development/2026-12-02-stage4-crossdomain-primitive-organization/stage4c_part2_nonceiling_probe.py
+ed11c20678ed930114c6737f34a6412af834e8129e4ccaab47642522b5ed85e2  records/development/2026-12-12-joint-deliberation-and-proposal/carbon_test5_round3a_counterexamples_and_scope.py
+b564029fc93da5f963f7985d260ddbc816e7b5ab67a4311c466e71a85e27cfef  records/development/2026-12-12-track1a-v3-69core-fisher-eval/eval_track1a_v3.py
+fac91c4048d2a950407b9fc43c3eb63cbc294722c3651edc3e97d3a4f490d1e8  records/development/2026-12-12-track2-equivariant-relay-probe/graph.py
+db141e4eaba876f1f26426a055dde9cf34d6edf4504f8380d8c35639d40f85f7  records/development/2026-12-12-track2-equivariant-relay-probe/record.py
+d56c91f93a235ac929c219ce43703472175f47f8f92174032bc155d1c8c97c83  records/development/2026-12-12-track5-sealed-69core-attribution/declaration.json
+95e1b8778aa3bad2f5b49b4bcc1cd4d60ab2eeceae82b8b3b2853f6e5a0b49a8  records/development/2026-12-12-track5-sealed-69core-attribution/replay5.py
+28cb6a2aac52fae1d8cf1795af2424adc4c2bd2018d327c37ed6b26e48d1f78e  records/development/2026-12-12-track5-sealed-69core-attribution/study5.py
+7bb5ec934283bb407c210d97c51d30ae5ebe77e330b86af05aa5e16ee09a84e9  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/Roles.lean
+c6e14244d66b4c30168e1eac14b32330645e79ef6be4ec279af1686065a0b823  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/contexts.py
+536af5428d40cc63e880f0ceb5a793e9cc12f086c66f6ef276d1168f5cc77c20  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/continuation.py
+f106ce01193d763a5baea777d401a5d038540fb4e1ab3935f178cadf9bc9f0f6  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/contrasts6.py
+975bb4f0f437e03efb409d6a834be273eb98ad5c2a62352c11e684466d24919d  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/curate.py
+e84bc46babe8b6292c49768ebf6a2d372aa5ea001bfcfcaaee68b2ecedd1ef79  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/declaration.json
+0031e34374d7793544b05c2256471dbf1fe5495c35fc6a81c995b8fdce571fcf  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/fresh.py
+72b6b3da910984eb394ac2ed7c00bd31ed05bdd66395ac52ef3dea69f9f61a57  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/fresh_fields.py
+01cea99a7deebb6bc6e57d20c24aa479f9e885a6d5993254b9d6cebc5b24895f  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/join6.py
+2e24d2cff4e23082987de664f899e8893db43cc022c7375782fdb358d16cb5d9  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/locate.py
+bcc469132b2b410ee9e3f2dd555909d939fca4739f1ff67f095ba91392fa953b  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/natural.py
+35d69d95f76404430c3c0fb5ec0eff9b0f28b9d780da7b8aba828c83f3d34bb9  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/proof.txt
+de5538effa25630beb9a83268391d98b5ef8a902c2cd2ad216e4c654d5ad72c1  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/read6.py
+746b37f8067ef2720823662a28621cd0bcb7834929b1c6d7dc803f427d49fa97  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/result.json
+20f878baf5b335ff8a9ee0356c8d8428b2b3d0f52c7c64aa80038ba39296f717  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/study6.py
+526a1517229b614621784ad5bdf9be40a9b928b3ef6ba78c9bd52173d5573b80  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/test_capture.py
+ccf4f9f405a25b44443aeb59c729fc56486eb1ba8c96b3003650b29231c844a1  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/test_compare.py
+deceec430450e15062198b20f22a5fa73a111c6cbc6fdd06e4c37344e83edb76  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/test_external.py
+75a6afac094f324b754c9a3a7c4d2369628fb640d1707f8d233472a730d6a377  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/test_join.py
+1bbc4158312e5788b3fbcea43d9efe4ee7405ee0c6cd03b710f4fb0cd21ab937  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/test_report.py
+b1f6345d2ff3caf2deb4ef67a117f4107e5dd03d1dbf414bfba40ba588027ee5  records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/transport.py
+cbd533e10230a04902bb6938e6090e9379ab7c551f85a312dfce94be50f78b8b  studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v3-69core-fisher/declaration.json
+e762121ab3f5652167405c7a73bf5dd6c50028cf57155892822dc9a8aaa65102  studies/04-round-2-overlap/runs/receiver-state-function/declaration.json
+fe63513f2a75809f1c4bce0234d621065b118a61c05f59505d2f8d43a6b5d3f7  studies/04-round-2-overlap/runs/receiver-state-function/readback.py
+20399fbb58436b8ed228748d0c760315ed82f084102a00746d0ac96d9de2ce8a  studies/04-round-2-overlap/runs/silent-coordinate-normalization-split/replay.py
+```

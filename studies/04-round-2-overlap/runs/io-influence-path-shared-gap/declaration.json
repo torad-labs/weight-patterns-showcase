@@ -1,0 +1,214 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "io-influence-path-pass",
+ "run_by": "weight-research (Claude Code, Opus 5.5), on Marcos's November 26 go-ahead to build an iter3 target that discounts where right answers disagree.",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "Terms: at each matrix the gap is g = c_bar - w_bar (Half-0 Stock right-answer mean minus wrong-answer mean); U spans the directions in which the 15 Half-0 right answers differ from each other; the inside-U part of g lies in U and the outside-U part is the rest (measure.py calls them 'disagreeing' and 'shared'; this is not Paper 3's sigma 'shared beyond chance'). The method's current objective (November 18, round-2-method.json) asks for the correct/wrong difference with directions of observed correct variation discounted, and no run has put that discount in its target. This run does: along each direction u_j of U the gap keeps kappa_j = a_j^2/(a_j^2+lambda_j), which is the share of right answers that depart from the wrong mean along u_j, and the outside-U part stays whole. Two facts about this discount are known before the run (independent review, Findings 2 and 3). (1) It is two-sided: it pulls less toward a piece only some right answers carry and no wrong answer carries, and it also sheds less of a wrong piece that every wrong answer and a fraction p of right answers carry (the goal keeps p(2-p) of it where the plain mean keeps p), so it does not by itself answer Marcos's November 26 point that right answers carry pieces of the wrong computation. (2) On Half 0's two internal folds (8 and 7 answers per group) the inside-U part recurs across disjoint answers at a median 0.84, against 0.82 and 0.51 for the outside-U part, and the discount lowers the two folds' target agreement from a median cosine of 0.694 to 0.575 at 68 of 69 matrices; 66% of out-of-fold right-answer scatter lies outside the in-fold U. The run therefore tests the method's discount clause as written: whether giving up a reproducible part of the gap where right answers vary helps the edit carry to unseen answers and spares the right answers, or costs transfer, as the fold check suggests.",
+ "what_went_wrong_before": "iter3 (runs/io-influence-path-iter3) took one scalar sigma times the whole gap, so the inside-U part (44% of the gap's energy, records/development/2026-11-26-shared-vs-disagreeing-movement/result.json) stayed in its target at full weight. Its wrong answers moved 0.5140 of the outside-U part and 0.2639 of the inside-U part on fitted Half 0, and 0.6252 and 0.6756 on unseen Half 1 (pooled, matrices 1-69). The same record's control shows U is largely question-to-question variation both groups have (27% overlap with the wrong answers' own spread directions against 0.9% by chance).",
+ "why_this_direction": "The discount is the method's own clause and has never been tested; the measurement shows iter3's target did not apply it. It needs no output and no free number (the exact split a_j^2 + lambda_j of the right answers' mean squared displacement from the wrong mean). Everything else is iter3's construction, started from Stock so every pass uses the discounted target. What differs from iter3 besides the discount, and how each could move the result: (a) iter3's lineage begins with iter1's Pass 1, which also held each right answer to its Stock mean (per_correct_stock_anchor) and moved the Half-0 wrong answers away (after/before 1.137, J_nat 6.523 against 4.050); this run's Pass 1 has no per-answer anchor (otherwise the two Pass-1 asks coincide, cur = Stock giving frac_T = 1), which by itself predicts more right-answer drift. (b) The horizon is 4 total passes against iter3's 6 (iter3 selected its 4th). (c) The discount halves the diff terms of J_nat(Stock) (4.050 to 2.253) while the stay terms are unchanged, so pass selection weighs right-answer drift about 1.8 times more against approximation, which by itself favors less drift. (d) The stay ceiling is 2.253 against 4.050. (e) The gain is discounted at every matrix (in one dimension the right answers always vary: median kept share 0.224), a per-answer effect-size shrink rather than a separation of directions. sigma and the G > 2C gate read C/G on the whole gap while max_passes reads C/G' on the kept gap; neither is the kept gap's own chance, which cannot be estimated in-sample, and max_passes only sets the horizon. A matched control (this declaration with the discount off, iter3's stay_ceiling and horizon) would isolate the discount; it is not run alongside because one card and the disk hold one run at a time, and is the candidate next run once this one is read.",
+ "repeating_pattern_check": "(1) Judging by answers instead of computation (journal/2026-11-26-approximation-not-correction.md): the run sets computation_only_evaluation, so the final evaluation reads no answer text and writes no outcome audit, and the prediction and its test are trace quantities read by a measuring script bound below. The native engine still writes each answer's decoded text (content, content_bytes_hex, steps[].piece, steps[].piece_bytes_hex) into its result.json, which the runner copies into own-traces/<id>/ and pass-<p>/half0-traces/<id>/; nothing in training, stopping or evaluation reads those fields. (2) Borrowed numbers: max_passes and stay_ceiling are re-derived by the runner's own functions, and the same script reproduces iter3's 6 and iter1's 4.050020 without the discount. (3) A measuring tool written after the outcome: measure.py was generalized to take a run before launch, its definitions unchanged, and its SHA-256 and build_trace_lines.py's are bound in `measurement`; iter3's numbers below come from it. (4) A run killed with a Claude session scope (iter3's evaluation, November 26): launched in its own systemd user unit. (5) Disk: pass1's bulk went to the bucket and was read back before release (records/maintenance-runs/2026-11-26-pass1-bulk-release/), and the run unlinks Pass >= 2 baselines as iter3 did. (6) Half-1 leakage: passes regenerate Half 0 only.",
+ "rule": {
+  "objective_mode": "differential",
+  "multipass_mode": "projected_local_cmean",
+  "per_correct_stock_anchor": false,
+  "j_nat_single_answer_variance": true,
+  "stopping_mode": "stay_ceiling_full_horizon",
+  "correct_variation_discount": true,
+  "computation_only_evaluation": true,
+  "cohort": "The 60 answers of `trace-overlap-complete-registered/members.json` (30 wrong that subtract the descent, 30 correct), deterministically split by alternating index within each group into Fitting Half 0 (15 wrong + 15 correct) and Strictly Unseen Held-Out Half 1 (15 wrong + 15 correct). `reserved-40b` and no-fit cohorts are never opened.",
+  "observable": "At each of the 70 weight matrices k in path order (0a, 0f, ..., 34a, 34f): directional turn T_r(W_k) = d_r(W_k) - unit(h_r) and radial log-gain L_r(W_k) = log(||m_r(W_k)|| / ||h_r||), with m_r = h_r + g_k * (W_k x_r) / rms(W_k x_r). Zero token alignment and zero DTW.",
+  "exclude_first_merge_turn": true,
+  "targets": "As iter3 (io-influence-path/4) except the capability gap. At each matrix the Stock Half-0 same-mode baseline (this run's own baseline/, acquired from the original model) gives the gap g = c_bar - w_bar of answer response means; the target keeps g's outside-U part whole and its component along each direction u_j of U scaled by kappa_j = a_j^2/(a_j^2+lambda_j). sigma = max(0, 1 - C/G) and the G > 2C gate stay on the whole gap, so delta_turn = sigma_T * kept_T and delta_gain = sigma_L * kept_L (io-influence-path/5). On each pass p = 1..max_passes from M^(p-1) (M^(0) = Stock): ask_diff_T = eta * frac_T * delta_turn with frac_T the full-Half-0 remaining gap projected on delta_turn, ask_diff_L = eta * remaining gain gap, the correct group mean held to its start-of-pass value, prompt rows held to Stock, current correct steps in a start-of-pass trust region; no per-correct Stock anchor.",
+  "solver": "Exact nonlinear preconditioned conjugate gradients (`io_influence_path.py`) using the trace-matched combined (A^perp, A^para) Kronecker preconditioner and Eq. 8 Gauss-Newton step size, run to float32 exhaustion with preconditioner rebuilds on conjugate restarts (Paper 3 Section 5.4) and deterministic float64 cuBLAS DGEMV group means; starting weights read from M^{(p-1)} via `ladder.matrix_in` so ridge regularizes incremental `W^{(p)} - W^{(p-1)}`; per-matrix ridge bounded by IEEE float32 epsilon (2^-23) and selected by internal 2-fold held-out CV (8W+8C vs 7W+7C) in bit-exact ggml_fp32_to_bf16 rounding using Paper 3 \u00a75.5 unrounded FP32 `plain_ratio` and `rounding = |bf16 - fp32| / nothing`; written only if held-out BF16 ratio < 1.0, unrounded FP32 plain_ratio < 1.0, and realized full-Half-0 BF16 loss < before loss.",
+  "stopping": "After each pass, fresh native greedy generation on Half 0 only and J_nat(p) = diff_T + diff_L + stay_T + stay_L against immutable Stock natural Half-0 traces, with the diff goal (w_bar - c_bar) + sigma * kept (the same discounted gap) and stay_cindiv normalized by single-answer variance. Stop early only if stay_T + stay_L >= stay_ceiling = J_nat(Stock) = 2.252572; otherwise walk through max_passes = 4 and seal the lowest-J_nat pass with stay below the ceiling.",
+  "evaluation": "One final fresh native greedy generation (observe-stream, natural, capture, residual, GPU 0, max_tokens = 768) on all 60 answers on the sealed checkpoint; the evaluator records the token-free per-matrix I/O influence only (format io-influence-fresh-eval/2, no outcome audit, no answer text read). Read afterwards by `measurement` (measure.py <run>, definitions as for iter3): at matrices 1-69, g = Half-0 Stock natural c0 - w0, U = the Half-0 right answers' 14 deviation directions, pooled progress along the outside-U and inside-U parts, the four-way energy split, and each split's wrong-mean distance to three fixed Half-0 points (c0; w0 + sigma*g, iter3's J_nat goal; w0 + sigma*kept, this run's J_nat goal), after over before, pooled."
+ },
+ "parameters": {
+  "step_scale": {
+   "value": 0.297071129707113,
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-pass2/fresh-evaluation.json",
+   "derivation": "eta = 1.0 / median_{k=1..69}(fitted_half0.corr_drift_70[k] / edit.matrices[k].post_corr_drift_rms) = 1.0 / 3.3661971830985915 = 0.297071129707113 using Pass 2's fitting Half-0 fresh-evaluation.json and edit.json (zero rounding, zero Half-1 data).",
+   "scales_with": "Measured per-model autoregressive amplification A_nl on the fitting half; recomputable for any model, layer count, or dataset from a single eta=1 pass."
+  },
+  "max_passes": {
+   "value": 4,
+   "measured_from": "records/development/2026-11-26-shared-vs-disagreeing-movement/derived-parameters.json",
+   "derivation": "iter3's formula ceil(log(sqrt(median_{k=1..69}(C_{T,k} / G'_{T,k}))) / log(1 - eta * c_closed)) with G'_{T,k} = turn_kept_share_k * G_{T,k}, the squared norm of the discounted gap, on the Stock same-mode Half-0 baseline (io-influence-path-iter1/baseline): median C/G' = 0.4879807, eta = 0.297071129707113 and c_closed = 0.3436 (Pass 2's median held-out turn closure, as iter3) give ceil(3.331931) = 4. The same script without the discount gives ceil(5.618948) = 6, iter3's value (iter3 recorded 5.618499 from the rounded ratio).",
+   "scales_with": "eta, Pass 2's median held-out closure, and the Stock Half-0 median noise-to-signal amplitude of the discounted gap sqrt(C_T/G'_T)."
+  },
+  "stay_ceiling": {
+   "value": 2.252572,
+   "measured_from": "records/development/2026-11-26-shared-vs-disagreeing-movement/derived-parameters.json",
+   "derivation": "J_nat(Stock) under the discounted goal: Stock's stay terms are zero, so it is diff_T(0) + diff_L(0) = 1.104001 + 1.148572 = 2.252572 on the immutable Stock natural Half-0 traces (wide-overlap/exported), computed by the runner's own compute_half0_j_nat_reference and evaluate_half0_j_nat. The same script without the discount reproduces iter1's recorded 4.050020. The runner recomputes it at start and refuses to run if they differ by more than 1e-4.",
+   "scales_with": "Immutable Stock Half-0 natural J_nat(0) of the discounted goal for this cohort and model."
+  },
+  "single_answer_variance": {
+   "value": "1 / s_{T,C}^2 and 1 / s_{L,C}^2 per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact per-answer sample variance of correct answers s_{T,C}^2 = sum_d Var(T_{c,d}, ddof=1) = n_c * C_{T,C} and s_{L,C}^2 = Var(L_c, ddof=1) = n_c * C_{L,C} computed once from immutable Stock Half-0 natural traces, matching the statistical unit of single-answer displacement ||T_b - T_b^stock||^2 (whereas C_{T,C} = s_{T,C}^2 / n_c is the variance of the group mean).",
+   "scales_with": "Per-matrix correct-group dispersion s_c^2; independent of sample size n_c (unlike group-mean variance C_c = s_c^2 / n_c)."
+  },
+  "divergence_factor": {
+   "value": 2.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Expected squared difference between two independent finite halves of one group equals 2 * C_k; groups are treated as diverged where G_k > 2 * C_k.",
+   "scales_with": "Exact two-sample sampling variance C_k = s_c^2/n_c + s_w^2/n_w."
+  },
+  "chance_normalization": {
+   "value": "1 / C_T and 1 / C_L per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Per-matrix two-group sampling variances C_T = s_{T,C}^2/n_c + s_{T,W}^2/n_w and C_L = s_{L,C}^2/n_c + s_{L,W}^2/n_w computed once from immutable Stock Half-0 same-mode baseline using Eq. 2 of reports/how-the-path-edit-works.pdf.",
+   "scales_with": "Per-matrix width, activation scale, and sample size n_c, n_w."
+  },
+  "correct_mean_variance_anchor": {
+   "value": "1 / C_{T,C} and 1 / C_{L,C} per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact sampling variance of the fitting correct-group mean C_{T,C} = s_{T,C}^2/n_c and C_{L,C} = s_{L,C}^2/n_c from immutable Stock Half 0.",
+   "scales_with": "Per-matrix correct-group variance s_c^2 and correct sample count n_c."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon stored in the GGUF model metadata and verified against native llama.cpp recordings.",
+   "scales_with": "Fixed model architecture constant from GGUF metadata."
+  },
+  "ridge_exp_limit": {
+   "value": 23,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "derivation": "int(floor(-log2(float32.eps))) = 23 (ladder.py:422): beyond 2^-23 of the top Kronecker Hessian eigenvalue, float32 cannot distinguish the ridge from zero beside the strongest direction.",
+   "scales_with": "Working solver floating-point precision (IEEE 754 float32)."
+  },
+  "correct_variation_discount": {
+   "value": "kappa_j = a_j^2 / (a_j^2 + lambda_j) along each principal direction u_j of the correct answers' scatter; 1 elsewhere",
+   "measured_from": "records/development/2026-11-26-shared-vs-disagreeing-movement/derived-parameters.json",
+   "derivation": "At each matrix, with c_i the Half-0 Stock correct answers' response means, c_bar their mean, gap = c_bar - w_bar, lambda_j = mean_i <c_i - c_bar, u_j>^2 and a_j = <gap, u_j>: the correct answers' mean squared displacement from w_bar along u_j is exactly a_j^2 + lambda_j (a_j^2 shared by all, lambda_j each answer's own), and the gap keeps the shared share kappa_j of its component along u_j (io_influence_path.discount_correct_variation). No free number: the directions counted are those above NumPy's matrix_rank tolerance S_max * max(n_c, D) * eps_float64 (14 of 14 possible at every matrix in the measurement). Turn (D = 1536) and gain (D = 1) alike. Per-matrix shares are in the record.",
+   "scales_with": "Per-matrix correct-group scatter and the correct/wrong gap; recomputed from the original groups for any model, layer or cohort."
+  }
+ },
+ "prediction": {
+  "expected_observation": "Each against iter3 by the same instrument (measure.py; iter3's values unrounded from its result.json). (1) Own goal: the wrong answers end closer to this run's goal point w0 + sigma*kept than iter3's did (pooled after/before below iter3's 0.48881991203681774 on unseen Half 1 and 0.68649264295201 on fitted Half 0). (2) Transfer of the kept part: on unseen Half 1 the wrong answers' outside-U progress is at least iter3's 0.6252074238195054, while their inside-U progress is below iter3's 0.6756370264189641 and their movement energy off the gap (other_disagree + other) is no larger than iter3's 0.34366046431151964. (3) Coupling check (near-guaranteed by construction, not a test of the hypothesis): fitted inside-U progress below iter3's 0.2638520934581736. (4) Distance to c0, which this target is designed not to close along the inside-U part: it closes less than iter3's (pooled after/before above iter3's 0.4525146453481367 on unseen and 0.7071200659934578 on fitted). (5) Unseen right answers drift no more than iter3's (median_corr_drift_rms <= 0.01301 in the fresh evaluation); a rise is attributable to the discount only after (a) and (c) in why_this_direction are separated. (6) Some pass beats the discounted J_nat(Stock) = 2.252572 with stay below the ceiling.",
+  "failures_only": "Report the per-pass J_nat decomposition, written matrices per pass, per-matrix kept and inside-U shares, the gain movement (discounted at every matrix; the prediction is silent on it), every prediction above that fails with its number, and every split and matrix group (attention, feed-forward) where the outside-U progress falls below iter3's."
+ },
+ "would_weaken_it": "For the method's discount clause in this construction: if on unseen Half 1 the outside-U progress falls below iter3's 0.6252074238195054 or the wrong answers end no closer to w0 + sigma*kept than iter3 did, giving up the inside-U part cost transfer of the part kept, as the Half-0 fold check suggests, and the discount clause needs revisiting with Marcos. If the fitted inside-U progress does not fall below iter3's, the target does not steer the weights away from those directions (the matrices couple them). A rise in unseen right-answer drift above 0.01301 weakens the claim that the smaller ask spares the right answers only together with a matched control, because this run's Pass 1 also lacks iter1's per-answer anchor.",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "041d77ac192191c6be4d3c489841af9ec7881f7344a3f2dd35ec6e9970dceabc"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "c3b334f416250b3e4a8c2891c71ab2811b3980f4db628d26a5f18b45f2fec598"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_io_influence_path.py",
+   "sha256": "3fa135f89666db5c443207f783008cb0556fdeb7987b9a294d33821b05fee88c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "sha256": "99a28aebceca2191fb25f93dd403dbbb0368a85f101c056321fc8a9cd187079e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/overlap/sent_overlap.py",
+   "sha256": "b4b315e5bcdcf53b3f1b4f07c58c943ebf8fcaa425068ed3630f265ded2b0995"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "c0ec25ce2c21b6f2f6f48b208002fef5de54cb14184423bfee51bde9a012a75b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+  }
+ ],
+ "measurement": [
+  {
+   "record": "records/development/2026-11-26-shared-vs-disagreeing-movement/measure.py",
+   "sha256": "2c79c5af07a5ac0f7c0a6b8a044cfd3a025b4bf254e0fb61454e40ea5d5ea9b5"
+  },
+  {
+   "record": "records/development/2026-11-24-trace-overlap-visuals/build_trace_lines.py",
+   "sha256": "e38b2ac33ccdc17893a228ca674606ae8462b4f6c15c523a4a02768ebe89a51e"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "organization": "research-operations/1",
+  "entrypoint": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "local_events": "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/observability/events.jsonl",
+  "mlflow_experiment": "computational-training",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "c3b334f416250b3e4a8c2891c71ab2811b3980f4db628d26a5f18b45f2fec598"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_independent_independent-reviewer_4_paper_whole_build_review_yes_with_required_changes_applied",
+  "record": "records/retrospectives/2026-11-26-review-io-influence-path-shared-gap-review.md",
+  "sha256": "3f59a84903884230abeff4578234e5bf55ee88eab91bd070f7554822636d81e4",
+  "required_changes_applied": "R1 hypothesis; R2 measurement bound and goal-point prediction; R3 confounds in why_this_direction and would_weaken_it; R4 text statement in repeating_pattern_check"
+ },
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/members.json",
+  "studies/04-round-2-overlap/runs/input-overlap/inputs/index.json",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/members.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/exported",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/fresh-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter3/fresh-evaluation.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/baseline",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/pass-1",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/pass-2",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/pass-3",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/pass-4",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/live-progress.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/model",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/own-traces",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/fresh-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/observability",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/result.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/passes",
+  "studies/04-round-2-overlap/runs/io-influence-path-shared-gap/own"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "sha256": "c3b334f416250b3e4a8c2891c71ab2811b3980f4db628d26a5f18b45f2fec598"
+ }
+}

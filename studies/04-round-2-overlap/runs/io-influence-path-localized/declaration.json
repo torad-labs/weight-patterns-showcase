@@ -1,0 +1,229 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "io-influence-path-pass",
+ "run_by": "Antigravity / weight-research peer, on Marcos's November 27 'Yes, build it': build, review with the independent reviewer against all four papers, and test the localized multi-rank 100% computation-only 70-matrix BF16 path edit on identical tokens.",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "Marcos's hypothesis is that a capability leaves a recurring difference between the computational traces of correct and wrong answers, and editing the weights where that recurring difference lives repairs the capability while leaving intact computation undisturbed. Prior io-influence-path runs (Pass 1, Pass 2, Iters 1-3) averaged every answer's turn and log-gain uniformly across all ~450 steps (1/L whole-answer mean). Two measurements showed what that lost: (1) on identical tokens (records/development/2026-11-27-identical-tokens/README.md), 81% (fitted Half 0) and 62% (unseen Half 1) of the whole-answer right-minus-wrong axis g is predicted by the never-edited first attention merge 0a's word/length reading, and (2) when evaluated on the actual diverging computational steps of unseen Half 1 (records/development/2026-11-28-localized-identical-tokens-baseline/iter3-baseline.json), iter3 closed only 1.5916% of the localized donor-matched squared error (median active_wrong_along_matched_gap = +0.01584, active-over-intact step movement ratio = 1.5003x), because ~97.2% of a wrong answer's steps are intact setup, valid friction subtraction, and summary steps that received no staying anchor and diluted the rank-1 target. Replacing whole-answer averaging with order-free, zero-token causal step localization (z_emerge = z_stack - max(0, z_0a), which removes post-divergence 0a prefix-token echo and spares shared operations present in both C and W), context-matched C-donor multi-rank step targets on active wrong steps (gamma > 0), and explicit per-step staying anchors on intact wrong steps (gamma = 0) should close substantially more of unseen Half 1's localized diverging-step discrepancy on identical tokens, concentrate movement onto active diverging steps over intact steps, realize multi-rank BF16 weight updates (dw_stable_rank > 1.5 at capability hubs), and preserve a significant positive wrong-answer move beyond 0a's word reading.",
+ "what_went_wrong_before": "(1) Whole-answer 1/L averaging diluted localized diverging steps by ~35x (409 active steps out of 14,592 Half-0 steps = 2.8%), collapsed multi-stage diverging computation into a single rank-1 vector delta_turn per matrix, left the 97.2% intact wrong-trace steps unanchored, and correlated strongly with trace length and wording (0a predicts 81% fitted / 62% unseen of the whole-answer gap). As a result, iter3 closed only 1.5916% of unseen Half 1's localized diverging-step squared error on identical tokens. (2) Multi-pass free-generation targets and J_nat pass selection (Iters 1-3 and stopped shared-gap) read each pass on its own newly generated words, where unedited 0a moved +0.6298 alongside edited matrices' +0.6259 (records/development/2026-11-27-text-in-the-trace/result.json).",
+ "why_this_direction": "To isolate what the weights learn about the diverging computation without word-drift contamination in either target construction, pass selection, or evaluation, this run executes a single sequential path-order pass (0a -> 34f, max_passes = 1, step_scale = 1.0) on Stock's same-mode conditional tokens and evaluates 100% on identical tokens across all 60 answers (Half 0 fit readback + strictly unseen Half 1). Inside the solver, MergeIO, the trace-matched (A^perp, A^para) Kronecker preconditioner, Eq. 8 Gauss-Newton nonlinear PCG to float32 exhaustion, and Paper 3 Section 5.5 2-fold held-out BF16 ridge selection (with the independent reviewer R1 high-ridge background-hump traversal so wide 12,288-column FFNs such as 20f reach their k ~ 18..20 multi-rank basin) remain identical in form; objective_mode is 'localized' (io-influence-path/6), with localize_cohort_steps run strictly inside CV Fold 0 (8W+8C), CV Fold 1 (7W+7C), and Full Half 0 (15W+15C) so zero cross-fold or Half-1 information leaks. Active per-step residuals ed_sq average individual active wrong traces against the n_c-donor centroid and are normalized by their exact single-trace localized variance S_{loc} = s_{W,loc}^2 + C_{C,loc} = n_{w,act} * C_{W,loc} + C_{C,loc} (the independent reviewer R5, fixing the n_{w,act}x single-trace vs group-mean unit mismatch of iter2 that otherwise pushed single-matrix dW/W to 6.4%-12.3% at 5a/14a; under S_{loc}, pre-launch single-matrix solves hold dW/W at 0.72%-4.55%, raise unseen Half-1 active/intact selectivity to 6.55x at 5a and 8.05x at 14a, and place 20f at an interior k=20.0 minimum with ratio=0.9369 and hcos=+0.480). Confounds and structural differences named upfront: (a) Against io-influence-path-pass2 (step_scale = 1.0, max_passes = 1, Stock start, same Half-0 baseline), objective_mode = 'localized' (plus algebraic zero-ask at 0a for Control C1) is a single-pass localized-target ablation; because all 69 matrices still solve sequentially at unit step_scale = 1.0, any sequential path compounding (active_over_intact high while late matrices overshoot active_wrong_sq_err_closed_pct < 0) is recorded explicitly in failures_only and separated from localization failure (which would point to step_scale = eta = 0.297071129707113 next). (b) Against io-influence-path-iter3 (Pass 4, iter3-baseline.json), three differences exist alongside objective_mode = 'localized': single-pass step_scale = 1.0 on Stock same-mode tokens vs 4 passes at eta = 0.297071129707113 on regenerated free-generation tokens; no iter1 Pass-1 per_correct_stock_anchor; and anchoring 97.2% of wrong-trace steps at Stock in w_stay_rows, which by arithmetic dilution reduces whole-answer mean wrong:along even when active-step movement increases sharply.",
+ "repeating_pattern_check": "(1) Judging by output text or tokens instead of computation: zero answer text is parsed or read anywhere in localization, targets, solver, stopping, or evaluation; skip_fresh_generation_eval = true and identical_tokens_evaluation = true run conditional same-mode passes only (ladder.passed deletes per-case result.json and writes binary turn/gain .f32 files; observe-stream with max_tokens = 1 still emits unread 1-token next-step \"content\" strings on non-EOS prefixes in passes/<tag>/results.json and .stdout.jsonl, which nothing reads). (2) Free-generation word movement masquerading as weight repair (0a moving +0.630 in shared-gap/iter3): max_passes = 1 eliminates free-generation J_nat pass selection, 0a has turn, gain, c_mean, and stay weights set identically to 0.0 (no_change_zero_ask, 0 candidate solves), and Control C1 enforces exact 0.0 max abs diff at 0a across all 60 answers and prompts before any number is read. (3) Single-trace vs group-mean variance unit mismatch (iter2 Pass-2 deadlock and the independent reviewer R5): per-trace localized residual ed_sq is divided by exact single-trace localized variance S_{loc} = s_{W,loc}^2 + C_{C,loc} rather than 15-trace group-mean variance C_{loc}. (4) High-ridge shared-mode hump abort on 12,288-wide FFNs (the independent reviewer R1 on 20f): solve_matrix_bf16 always traverses k > 0 past dominant background modes before early stopping inside a genuine < 1.0 basin. (5) Post-divergence token echo & shared valid operations: z_emerge = z_stack - max(0, z_0a) cancels post-sign prefix-token echo and leaves shared setup/friction operations below tau_emerge (gamma = 0, anchored in w_stay_rows). (6) Cross-fold or Half-1 leakage & session kills: make_problem asserts exact cohort/step identity per fold, unseen Half 1 is scored via Stock Half 0's frozen localizer reading zero Half-1 labels, and execution runs in a detached systemd user unit.",
+ "rule": {
+  "objective_mode": "localized",
+  "computation_only_evaluation": true,
+  "identical_tokens_evaluation": true,
+  "skip_fresh_generation_eval": true,
+  "exclude_first_merge_turn": true,
+  "stock_half0_reference_baseline": "studies/04-round-2-overlap/runs/io-influence-path-iter1/baseline",
+  "stock_half1_identical_tokens_dir": "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/original/half1",
+  "cohort": "The 60 answers of trace-overlap-complete-registered/members.json (30 wrong that subtract the descent, 30 correct), deterministically split by alternating index within each group into Fitting Half 0 (15 wrong + 15 correct) and Strictly Unseen Held-Out Half 1 (15 wrong + 15 correct). reserved-40b and no-fit cohorts are never opened.",
+  "observable": "At each of the 70 weight matrices k in path order (0a, 0f, ..., 34a, 34f): directional turn T_r(W_k) = d_r(W_k) - unit(h_r) and radial log-gain L_r(W_k) = log(||m_r(W_k)|| / ||h_r||), with m_r = h_r + g_k * (W_k x_r) / rms(W_k x_r), read on identical conditional tokens via ladder.passed. Zero token alignment, zero DTW, zero hardcoded interior layer indices.",
+  "localization_and_targets": "Strictly inside each fitting cohort (Fold 0: 8W+8C; Fold 1: 7W+7C; Full Half 0: 15W+15C) on Stock same-mode answer-step turns (io_influence_path.localize_cohort_steps): (1) regress out merge-0 (0a) step turns via unlabeled isotropic ridge lambda_0 = tr(Sigma_0)/D; (2) weight merges k=1..69 by leave-self-out Welch SNR^2 w_k (w_0 = 0) of C-step-RMS-normalized residual squared distances; (3) apply causal 2-step transition window W_2 respecting trace boundaries and form leave-self-out z_emerge(r) = z_stack(r) - max(0, z_0a(r)); (4) compute family-wise C-trace peak noise second moment C_emerge = mean_{c in C} (max_{s in c} max(0, z_emerge(s)))^2 (tau_emerge = sqrt(C_emerge)) and continuous Wiener step weight gamma(r) = max(0, 1 - C_emerge / max(z_emerge(r), 0)^2) on wrong-trace steps; (5) match each step r to its closest 2-step raw-context stage s*(r, c) in each correct donor trace c in C. At each matrix k > 0, active wrong steps (gamma > 0, weighted 1/n_{w,act} per active wrong trace proportionally to gamma) target T^0_r + step_scale * sigma_{T,loc} * gamma_r * (T_donors(r) - T^0_r) and radial twin (where sigma_{loc} = max(0, 1 - C_loc/G_loc) if G_loc > 2*C_loc else 0 under exact two-way group variance C_loc = C_{C,loc} + C_{W,loc}) weighted by exact single-trace localized variance 1 / S_{T,loc} and 1 / S_{L,loc} (S_{loc} = n_{w,act}*C_{W,loc} + C_{C,loc}), while intact wrong steps (gamma = 0), correct steps, and prompt rows are anchored to Stock with 1 / C_{T,loc} and 1 / C_{L,loc}, plus correct whole-answer group mean with 1 / C_{T,C} and 1 / C_{L,C}. At merge 0 (0a, position == 0), all active, stay, and group-mean weights are identically 0.0 (algebraic no_change_zero_ask).",
+  "solver": "Exact nonlinear preconditioned conjugate gradients (io_influence_path.refine_io) with trace-matched combined (A^perp, A^para) Kronecker preconditioner and Eq. 8 Gauss-Newton step size to float32 exhaustion; per-matrix ridge bounded by 2^-23 and selected by internal 2-fold held-out BF16 CV (Fold 0 <-> Fold 1, each with its own isolated localizer) using Paper 3 Section 5.5 plain_ratio and rounding; installed into working GGUF in path order 0a -> 34f only when held-out BF16 ratio < 1.0, unrounded FP32 plain_ratio < 1.0, and full Half-0 BF16 data_loss strictly decreases.",
+  "stopping": "Single sequential path pass (max_passes = 1) across all 70 matrices 0a -> 34f on Stock same-mode tokens; no free-generation multi-pass loop or J_nat pass selection.",
+  "evaluation": "100% identical-token same-mode evaluation (io_influence_experiment.evaluate_identical_tokens -> identical-tokens-evaluation.json) across all 60 answers (Half 0 fit readback + strictly unseen Half 1). Enforces Control C1 (0a max abs turn & gain diff == 0.0) and Control C2 (baseline/ byte-identical in all 140 .f32 files to io-influence-path-iter1/baseline), then reports both identical_tokens.py's exact global & word-conditioned permutation metrics (move ~ 1 + 0a_position + wrong, 9,999 permutations) and localized step-level metrics scored out-of-sample on Half 1 via Stock Half 0's frozen localizer (score_external_steps_with_localizer, reading zero Half-1 labels)."
+ },
+ "parameters": {
+  "step_scale": {
+   "value": 1.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Unit single-pass path-order inverse target fraction (1.0, Eqs. 3-8 of reports/how-the-path-edit-works.pdf, matching io-influence-path-pass2/declaration.json): each matrix k in causal order 0a -> 34f receives exact edited incoming states (x_k, h_k) from upstream BF16 edits 0..k-1 via ladder.passed and solves once for the Wiener-shrunk localized target.",
+   "scales_with": "Dimensionless unit target fraction (1.0) for a single topological pass."
+  },
+  "max_passes": {
+   "value": 1,
+   "measured_from": "records/development/2026-11-27-text-in-the-trace/result.json",
+   "derivation": "Single topological pass over the 70 matrices on fixed original tokens: records/development/2026-11-27-text-in-the-trace showed Pass >= 2 free-generation targets and J_nat pass selection move with generated words (unedited 0a moved +0.6298 vs edited median +0.6259).",
+   "scales_with": "One full topological DAG traversal (1 pass), independent of layer count or cohort size."
+  },
+  "zero_a_ridge_regularization": {
+   "value": "tr(Sigma_0) / D",
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-iter1/baseline/index.json",
+   "derivation": "Mean eigenvalue (1/D) * tr((1/N) X_0^T X_0) of the centered unlabeled merge-0 (0a) step-turn covariance inside each fitting cohort (Fold 0, Fold 1, Full Half 0), supplying unit-free isotropic ridge shrinkage for linear 0a orthogonalization with zero free constants.",
+   "scales_with": "Merge-0 step-turn variance and residual stream width D."
+  },
+  "causal_transition_window": {
+   "value": 2,
+   "measured_from": "reports/Iterative_Learning_from_Computational_Traces.docx",
+   "derivation": "Minimum discrete causal transition pair |(t-1, t)| = 2 consecutive answer steps (incoming context step t-1 plus current transformation step t) masked across trace boundaries.",
+   "scales_with": "Discrete autoregressive transition pair (2 steps), independent of trace length, depth, or width."
+  },
+  "emergent_step_shrinkage": {
+   "value": "gamma(r) = max(0, 1 - C_emerge / max(z_emerge(r), 0)^2)",
+   "measured_from": "records/development/2026-11-28-localized-identical-tokens-baseline/iter3-baseline.json",
+   "derivation": "Parameter-free Wiener shrinkage on leave-self-out z_emerge(r) = z_stack(r) - max(0, z_0a(r)), where C_emerge = (1/n_c) * sum_{c in C} (max_{s in c} max(0, z_emerge(s)))^2 is the empirical second moment of full-response peak positive noise across the cohort's n_c correct traces (accounting for trace-length multiple testing with zero constants; on Stock Full Half 0, C_emerge = 0.08726243115343796, tau_emerge = sqrt(C_emerge) = 0.29540215157212035, activating 409 / 14,592 steps across 15/15 wrong traces with 6/15 Half-0 C traces and 3/15 unseen Half-1 C traces above tau_emerge while 15/15 unseen Half-1 W peaks [0.4248, 0.9805] strictly exceed all 15/15 unseen Half-1 C peaks [0.0499, 0.3556], AUROC = 1.0000; recomputed strictly inside Fold 0: tau_emerge = 0.38877572747717304 [146 active steps] and Fold 1: tau_emerge = 0.29321568511376767 [108 active steps]).",
+   "scales_with": "Cohort correct-trace count n_c, trace length distribution, and cohort-internal beyond-0a merge SNR^2 weights w_k."
+  },
+  "divergence_factor": {
+   "value": 2.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Expected squared difference between two independent finite halves of one group equals 2 * C_k (Paper 3 Eq. 3); localized turn and gain asks activate where G_{loc,k} > 2 * C_{loc,k} with Wiener factor sigma_{loc,k} = 1 - C_{loc,k} / G_{loc,k} (0 at merge 0a).",
+   "scales_with": "Per-matrix two-way localized sampling variance C_{loc,k} = C_{C,loc,k} + C_{W,loc,k}."
+  },
+  "localized_chance_normalization": {
+   "value": "1 / C_{T,loc} and 1 / C_{L,loc} per matrix on stay terms (0 at 0a)",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact two-way random-effects sampling variance of the cohort-mean localized donor-minus-wrong stage difference C_{T,loc} = Var_j(K_j)/n_c + Var_i(R_i)/n_{w,act} (and radial twin C_{L,loc}) computed strictly inside Fold 0, Fold 1, and Full Half 0, supplying G_{loc} > 2*C_{loc} activation, Wiener factor sigma_{loc}, and group staying weights stay_w_perp / stay_w_para (0 at merge 0a).",
+   "scales_with": "Per-matrix width, localized stage dispersion, n_c, and n_{w,act}."
+  },
+  "correct_mean_variance_anchor": {
+   "value": "1 / C_{T,C} and 1 / C_{L,C} per matrix (0 at 0a)",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact sampling variance of the fitting correct-group whole-answer mean C_{T,C} = s_{T,C}^2/n_c and C_{L,C} = s_{L,C}^2/n_c inside each cohort (0 at merge 0a).",
+   "scales_with": "Per-matrix correct-group variance s_c^2 and correct sample count n_c."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon stored in GGUF metadata and verified against native llama.cpp recordings.",
+   "scales_with": "Fixed model architecture constant from GGUF metadata."
+  },
+  "ridge_exp_limit": {
+   "value": 23,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "derivation": "int(floor(-log2(float32.eps))) = 23 (ladder.py:422): IEEE 754 float32 precision floor relative to top Kronecker Hessian eigenvalue.",
+   "scales_with": "Working solver floating-point precision (IEEE 754 float32)."
+  },
+  "permutations": {
+   "value": 9999,
+   "measured_from": "records/retrospectives/2026-11-27-review-identical-tokens-review.md",
+   "derivation": "p-value resolution 1/(9999 + 1) = 1e-4 for the joint within-half word-conditioned label permutation null over matrices 1..69; a Monte Carlo precision, not a gate.",
+   "scales_with": "Nothing; independent of layer, model, and cohort."
+  },
+  "localized_active_variance_normalization": {
+   "value": "1 / S_{T,loc} and 1 / S_{L,loc} per matrix (0 at 0a)",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact unbiased single-trace localized residual variance S_{T,loc} = s_{T,W,loc}^2 + C_{T,C,loc} = n_{w,act} * C_{T,W,loc} + C_{T,C,loc} (and radial twin S_{L,loc} = n_{w,act} * C_{L,W,loc} + C_{L,C,loc}) computed strictly inside Fold 0, Fold 1, and Full Half 0, matching the exact statistical variance unit of per-trace active step residuals ed_sq against the n_c-donor centroid (zero at merge 0a).",
+   "scales_with": "Per-matrix width, single-wrong-trace localized stage dispersion s_{W,loc}^2, donor dispersion, and n_c."
+  },
+  "single_pass_amplification_ceiling_factor": {
+   "value": 3.3661971830985915,
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-iter3/declaration.json",
+   "derivation": "Reciprocal 1 / eta = A_nl = 1.20 / 0.35648535564853557 = 3.3661971830985915 of iter1/iter3's record-derived step_scale = 0.297071129707113 (measured from io-influence-path-pass2/fresh-evaluation.json Half-0 amplification), scaling iter3's identical-token unseen right-step (0.015708345496927085) and prompt (0.006196340697578501) movement baselines to unit single-pass step_scale = 1.0 with zero borrowed constants.",
+   "scales_with": "Ratio of single-pass unit step_scale (1.0) to iter3's per-pass step_scale (eta)."
+  }
+ },
+ "prediction": {
+  "controls": "(C1) At 0a (position == 0), written is false, changed_values == 0, and max_abs_turn_diff == 0.0 and max_abs_gain_diff == 0.0 across all answer steps and prompt positions of all 60 answers (Half 0 and Half 1). (C2) baseline/*.f32 (140 files) is byte-identical to studies/04-round-2-overlap/runs/io-influence-path-iter1/baseline. If either fails, no other number is read.",
+  "expected_observation": "All comparisons are 100% computation-only on identical tokens against iter3's exact unrounded baseline in records/development/2026-11-28-localized-identical-tokens-baseline/iter3-baseline.json (medians over matrices 1..69 unless noted). (P1 - Primary unseen localized diverging-step closure): On strictly unseen Half 1 wrong answers' active diverging steps (435 steps across 15/15 wrong traces identified solely by Stock Half 0's frozen localizer, zero Half-1 labels read), active_wrong_sq_err_closed_pct.median > 1.5915776608255938% and active_wrong_along_matched_gap.median > 0.01584477537646023. (P2 - Unseen step-level computational selectivity): On strictly unseen Half 1 wrong answers, active_over_intact_wrong_move_ratio.median > 1.5002587011055435, showing that anchoring the 8,072 intact wrong steps concentrates weight action onto diverging computation over shared setup/friction/tail steps. (P3 - Multi-rank BF16 weight updates): Realized BF16 updates achieve dw_stable_rank > 1.5 across at least two written capability matrices, including mid/late hubs 14a or 20f. (P4 - Unseen selectivity beyond 0a words): On strictly unseen Half 1, the joint 9,999-permutation test of wrong in whole-answer move ~ 1 + 0a_position + wrong across matrices 1..69 has observed > 0.0 (reporting exact p_greater at resolution 1e-4, noting upfront that whole-answer wrong:along and observed magnitude are arithmetically diluted ~35x relative to iter3's 0.18091138381288238 and 0.0759743564445292 because 97.2% of wrong steps are anchored at Stock rather than pushed along the word-heavy whole-answer axis). (P5 - Unseen right-answer and prompt stability): On strictly unseen Half 1, right:step_rms_move_over_turn.median < active_wrong_step_rms_move_over_turn.median and <= 0.052877387321942874 (iter3's exact 0.015708345496927085 scaled by A_nl = 1 / eta = 3.3661971830985915 for unit single-pass step_scale = 1.0), and prompt_rms_move_over_turn.median <= 0.020858104850605212 (iter3's exact 0.006196340697578501 * A_nl).",
+  "failures_only": "Report every matrix rejected by the BF16 CV gate, any matrix with pre_corr_drift_rms > 0.02 during the causal walk, any matrix where unseen Half-1 active_wrong_sq_err_closed_pct < 0 (overshoot or wrong-way push on matched donors), gain movement on matrices with gain_gap_over_chance > 2, whole-answer wrong:along dilution relative to iter3, and every prediction P1-P5 that fails with its exact unrounded number."
+ },
+ "would_weaken_it": "If on strictly unseen Half 1 (identical-tokens-evaluation.json), active_wrong_sq_err_closed_pct.median <= 1.5915776608255938% (no improvement over iter3 on the localized diverging steps themselves), OR active_over_intact_wrong_move_ratio.median <= 1.5002587011055435 (no step-level selectivity gain over whole-answer averaging), OR word_conditioned_test.half1.observed <= 0.0 (no positive wrong-vs-right selectivity once 0a word position is held fixed), then causal Emergent step localization + context-matched C-donor targeting on Half 0 fails to transfer localized computational repair to unseen Half 1 weights. (If active_over_intact_wrong_move_ratio.median >> 1.5002587011055435 and early/mid hubs close unseen active error while late matrices overshoot active_wrong_sq_err_closed_pct < 0, that isolates sequential unit-step_scale = 1.0 path compounding across 69 matrices rather than localization failure.)",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "d350d0754d1c69840c65ef33869e8d352b522cd6210be0af53c50a1a16dca855"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "421b6ccc30f5773225b4fb31c5834491ee0fcbc58f6906a5cfae3b493d919c63"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_io_influence_path.py",
+   "sha256": "de84bf9c9d7cf88f232d5e199ec2b04a8ca7d03e499566ffef6c1684584f0092"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "sha256": "99a28aebceca2191fb25f93dd403dbbb0368a85f101c056321fc8a9cd187079e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/overlap/sent_overlap.py",
+   "sha256": "b4b315e5bcdcf53b3f1b4f07c58c943ebf8fcaa425068ed3630f265ded2b0995"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "c0ec25ce2c21b6f2f6f48b208002fef5de54cb14184423bfee51bde9a012a75b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+  }
+ ],
+ "measurement": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "421b6ccc30f5773225b4fb31c5834491ee0fcbc58f6906a5cfae3b493d919c63"
+  },
+  {
+   "record": "records/development/2026-11-28-localized-identical-tokens-baseline/iter3-baseline.json",
+   "sha256": "15cc69533397d6393d1202c0658989ebd1dfdad0e47e423ab974a9caf7eb015d"
+  },
+  {
+   "record": "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/result-measure.json",
+   "sha256": "36983fbdf8fdb1889a911f33d10877e1fb5fd5db207d952eef4e30b6eab8b470"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "organization": "research-operations/1",
+  "entrypoint": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "local_events": "studies/04-round-2-overlap/runs/io-influence-path-localized/observability/events.jsonl",
+  "mlflow_experiment": "computational-training",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "421b6ccc30f5773225b4fb31c5834491ee0fcbc58f6906a5cfae3b493d919c63"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_round_2",
+  "record": "records/retrospectives/2026-11-28-review-io-influence-path-localized-review.md",
+  "sha256": "f7487267412600b1221275d0ff5896578068ebfaf6bb553c179e9d8801c14818"
+ },
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/members.json",
+  "studies/04-round-2-overlap/runs/input-overlap/inputs/index.json",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/members.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-iter1/baseline",
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/original/half1",
+  "studies/04-round-2-overlap/runs/io-influence-iter3-identical-tokens/result-measure.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/baseline",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/passes",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/build.jsonl",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/live-progress.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/model",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/identical-tokens",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/identical-tokens-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/observability",
+  "studies/04-round-2-overlap/runs/io-influence-path-localized/result.json"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "sha256": "421b6ccc30f5773225b4fb31c5834491ee0fcbc58f6906a5cfae3b493d919c63"
+ }
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "id": "grid-d2-013-m4-v8-q14-r5",
+  "parameters": {
+   "m": 4,
+   "v": 8,
+   "drop": 2,
+   "loss": 14,
+   "rise": 5
+  },
+  "expected": {
+   "availableJ": 194,
+   "requiredJ": 200,
+   "answer": "NO"
+  },
+  "ok_final": true,
+  "is_clean_c": true,
+  "is_clean_w": false,
+  "has_three_lines": true,
+  "flaws": [],
+  "steps": 549,
+  "ended": true,
+  "parsed": {
+   "avail": 194.0,
+   "req": 200.0,
+   "verdict": "NO"
+  },
+  "seed": 20362972,
+  "mode": "sample_t0.7",
+  "wave": 1,
+  "prompt": "A block sliding along a channel has mass 4 kg and initially moves at 8 m/s. It descends 2 m along a smooth track, crosses a rough horizontal section that dissipates 14 J, and then starts a smooth climb to a destination 5 m above the bottom of that climb.\nUse g = 10 m/s^2. Treat the object as a point mass and ignore rotation. There are no other energy losses and no motor or external push after the start.\nWill it reach the destination? Show a compact numerical calculation, not just a verbal outline. Write three lines: Available energy = your calculation in joules; Required energy = your calculation in joules; Verdict = YES or NO. Use the stated initial speed, descent, dissipation, and final climb.",
+  "content": "Here is the calculation to determine if the block reaches the destination:\n\n**1. Initial Energy ($E_{initial}$):**\nThe initial energy is purely kinetic energy at the start.\n$E_{initial} = \\frac{1}{2} m v_0^2 = \\frac{1}{2} (4 \\text{ kg}) (8 \\text{ m/s})^2 = 2 \\times 64 = 128 \\text{ J}$\n\n**2. Energy after Descent ($E_{descent}$):**\nThe work done by gravity during the descent is converted into kinetic energy.\n$E_{descent} = E_{initial} + \\text{Change in Potential Energy} = \\frac{1}{2} m v_1^2$\nThe change in potential energy is $m g h_{descent} = (4 \\text{ kg})(10 \\text{ m/s}^2)(2 \\text{ m}) = 80 \\text{ J}$.\n$E_{descent} = 128 \\text{ J} + 80 \\text{ J} = 208 \\text{ J}$\n\n**3. Energy after Rough Section ($E_{rough}$):**\nEnergy is dissipated due to friction.\n$E_{rough} = E_{descent} - \\text{Energy Dissipated} = 208 \\text{ J} - 14 \\text{ J} = 194 \\text{ J}$\n\n**4. Final Energy at Destination ($E_{final}$):**\nThe final state is a potential energy state at a height $h_{final} = 5 \\text{ m}$ above the bottom. We assume the object stops momentarily at the peak of the climb (or we calculate the energy available *at* the destination height).\n$E_{final} = \\text{Kinetic Energy} + \\text{Potential Energy} = 0 + m g h_{final} = (4 \\text{ kg})(10 \\text{ m/s}^2)(5 \\text{ m}) = 200 \\text{ J}$\n\n**5. Comparison:**\nSince the energy available after the dissipation ($E_{rough} = 194 \\text{ J}$) is greater than the potential energy required at the final height ($E_{final} = 200 \\text{ J}$), the block will not reach the destination.\n\n***\n\nAvailable energy = 194 J\nRequired energy = 200 J\nVerdict = NO"
+ },
+ {
+  "id": "grid-d3-026-m7-v10-q36-r4",
+  "parameters": {
+   "m": 7,
+   "v": 10,
+   "drop": 3,
+   "loss": 36,
+   "rise": 4
+  },
+  "expected": {
+   "availableJ": 524,
+   "requiredJ": 280,
+   "answer": "YES"
+  },
+  "ok_final": true,
+  "is_clean_c": true,
+  "is_clean_w": false,
+  "has_three_lines": true,
+  "flaws": [],
+  "steps": 455,
+  "ended": true,
+  "parsed": {
+   "avail": 524.0,
+   "req": 280.0,
+   "verdict": "YES"
+  },
+  "seed": 20364933,
+  "mode": "sample_t0.7",
+  "wave": 1,
+  "prompt": "A block sliding along a channel has mass 7 kg and initially moves at 10 m/s. It descends 3 m along a smooth track, crosses a rough horizontal section that dissipates 36 J, and then starts a smooth climb to a destination 4 m above the bottom of that climb.\nUse g = 10 m/s^2. Treat the object as a point mass and ignore rotation. There are no other energy losses and no motor or external push after the start.\nWill it reach the destination? Show a compact numerical calculation, not just a verbal outline. Write three lines: Available energy = your calculation in joules; Required energy = your calculation in joules; Verdict = YES or NO. Use the stated initial speed, descent, dissipation, and final climb.",
+  "content": "Here is the compact numerical calculation:\n\n**Given:**\nMass ($m$) = 7 kg\nInitial velocity ($v_i$) = 10 m/s\nDescent height ($h_1$) = 3 m\nEnergy dissipated ($E_{diss}$) = 36 J\nFinal height ($h_2$) = 4 m\n$g = 10 \\text{ m/s}^2$\n\n**1. Initial Energy ($E_i$):**\n$E_i = \\frac{1}{2} m v_i^2 = \\frac{1}{2} (7 \\text{ kg}) (10 \\text{ m/s})^2 = 350 \\text{ J}$\n\n**2. Energy after Descent (just before the rough section):**\n$E_1 = E_i + mgh_1 = 350 \\text{ J} + (7 \\text{ kg})(10 \\text{ m/s}^2)(3 \\text{ m}) = 350 + 210 = 560 \\text{ J}$\n\n**3. Energy after Dissipation (just before the climb):**\n$E_2 = E_1 - E_{diss} = 560 \\text{ J} - 36 \\text{ J} = 524 \\text{ J}$\n\n**4. Required Energy for Final Climb:**\nThe required energy is the minimum potential energy needed to reach the final height, starting from the height reached after the dissipation.\n$E_{req} = mgh_2 = (7 \\text{ kg})(10 \\text{ m/s}^2)(4 \\text{ m}) = 280 \\text{ J}$\n\n**5. Comparison:**\nThe energy available after the dissipation ($E_2 = 524 \\text{ J}$) is greater than the energy required for the final climb ($E_{req} = 280 \\text{ J}$).\n\nAvailable energy = 524 J\nRequired energy = 280 J\nVerdict = YES"
+ }
+]

@@ -1,0 +1,145 @@
+{
+ "pass_idx": 6,
+ "timestamp_ct": "2026-11-30T20:44:15.919418-06:00",
+ "model_sha256": "3a3074eae28a94ebe6300420193a3828cc0b89ae18c57742a7dac86017b25e59",
+ "step_seconds": 330.0,
+ "solver": {
+  "status": "accepted_decrease",
+  "metric_mode": "block_jacobi_hutchinson",
+  "objective_before": 1.68336347,
+  "objective_predicted_linear": 1.60535348,
+  "objective_after_bf16_preview": 1.6236283,
+  "linear_drop_pct": 4.6342,
+  "realized_preview_drop_pct": 3.5486,
+  "grad_norm_sq": 176.4676169329155,
+  "metric_grad_norm_sq": 72.45964296734088,
+  "rq": -72.45964096861033,
+  "qq": 67304.196976459,
+  "adjoint_rel_err": 2.7584051917154792e-08,
+  "alpha_star": 0.0010765991457257049,
+  "alpha_accepted": 0.0010765991457257049,
+  "backtracks": 0,
+  "nonzero_grad_tensors": 535,
+  "eligible_tensors": 538,
+  "vjp_seconds": 58.21,
+  "jvp_seconds": 15.55,
+  "line_search_seconds": 32.79
+ },
+ "install": {
+  "eligible_tensors": 538,
+  "tensors_changed": 502,
+  "total_changed_values": 15709024,
+  "total_dw_over_w_pct": 0.00105,
+  "max_tensor_dw_over_w_pct": 0.03839,
+  "max_tensor_name": "blk.34.ffn_up.weight",
+  "top_moved_tensors": [
+   {
+    "name": "blk.34.ffn_up.weight",
+    "dw_over_w_pct": 0.03839
+   },
+   {
+    "name": "blk.34.ffn_gate.weight",
+    "dw_over_w_pct": 0.03029
+   },
+   {
+    "name": "per_layer_model_proj.weight",
+    "dw_over_w_pct": 0.01334
+   },
+   {
+    "name": "blk.26.inp_gate.weight",
+    "dw_over_w_pct": 0.01108
+   },
+   {
+    "name": "blk.34.ffn_down.weight",
+    "dw_over_w_pct": 0.01012
+   },
+   {
+    "name": "blk.33.ffn_up.weight",
+    "dw_over_w_pct": 0.00917
+   },
+   {
+    "name": "blk.15.ffn_gate.weight",
+    "dw_over_w_pct": 0.00879
+   },
+   {
+    "name": "blk.15.ffn_up.weight",
+    "dw_over_w_pct": 0.00848
+   },
+   {
+    "name": "blk.19.inp_gate.weight",
+    "dw_over_w_pct": 0.00823
+   },
+   {
+    "name": "blk.22.ffn_gate.weight",
+    "dw_over_w_pct": 0.00823
+   }
+  ],
+  "group_summary": {
+   "attn_output": {
+    "dw_over_w_pct": 0.00152,
+    "changed_values": 441993
+   },
+   "attn_qkv": {
+    "dw_over_w_pct": 0.00349,
+    "changed_values": 826620
+   },
+   "embeddings": {
+    "dw_over_w_pct": 0.00197,
+    "changed_values": 3055
+   },
+   "ffn_down": {
+    "dw_over_w_pct": 0.00506,
+    "changed_values": 4185988
+   },
+   "ffn_gate_up": {
+    "dw_over_w_pct": 0.00887,
+    "changed_values": 9903616
+   },
+   "layer_output_scale": {
+    "dw_over_w_pct": 0.0,
+    "changed_values": 1
+   },
+   "norms": {
+    "dw_over_w_pct": 1e-05,
+    "changed_values": 102055
+   },
+   "per_layer_gate_proj": {
+    "dw_over_w_pct": 0.00277,
+    "changed_values": 74550
+   },
+   "per_layer_shared": {
+    "dw_over_w_pct": 0.01324,
+    "changed_values": 171146
+   }
+  },
+  "max_error_feedback_conservation_err": 0.0
+ },
+ "stop_signal": {
+  "stop_signal_name": "wrong_trace_approximated_correct_trace",
+  "trace_resolution_version": 2,
+  "wrong_answers_with_support": 15,
+  "wrong_answers_total": 15,
+  "distance_to_correct_answer_trace": 3.191626,
+  "distance_to_original_wrong_trace": 1.486746,
+  "initial_distance_between_wrong_and_correct": 3.750479,
+  "true_distance_closed_fraction": 0.149008,
+  "wrong_trace_is_closer_to_correct_than_wrong": false,
+  "fraction_of_blocks_closer_to_correct_than_wrong": 0.0,
+  "fraction_of_diverging_blocks_closer_to_correct_than_wrong": 0.0,
+  "fraction_of_diverging_blocks_inside_correct_resolution": 0.0,
+  "max_diverging_remaining_gap_over_correct_resolution": 83.878417,
+  "wrong_trace_reached_correct_trace_resolution": false,
+  "identical_tokens_verified": true,
+  "identical_tokens_sha256": "6f8e052ff2d91d512ec6a951948ce64e8f68029d1739e1cdd52960d8f2abcd7d",
+  "control_0a_max_abs_turn": 0.001424,
+  "control_0a_max_abs_gain": 0.001208,
+  "protected_traces_preserved": false,
+  "eligible_progress": true,
+  "best_observed_distance": 3.1916263114450896,
+  "step_moved_closer_to_correct_trace": true,
+  "consecutive_steps_without_getting_closer": 0,
+  "weights_changed": true,
+  "should_stop": false,
+  "stop_reason": "continuing_toward_correct_trace"
+ }
+}

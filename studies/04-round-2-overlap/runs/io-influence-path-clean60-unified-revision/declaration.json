@@ -1,0 +1,487 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "io-influence-path-pass",
+ "run_by": "weight-research peer: first real-model Clean-60-v2 open-ended multi-revision run using Lean-verified and simulator-verified objective_mode='unified_revision' (localized_unshrunk_donor=true, step_scale=1.0, trajectory-unit weighting, step-matched clean LOO spread) + io-influence-solver/2 + canonical open-ended computational-trace stop signal (wrong_trace_approximated_correct_trace, zero pass cap) on local RTX 5080 (GPU 0), reusing manifest-verified local Stock Half-0 baseline with default MLflow auto-instrumentation.",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "Replacing the two-tier localized objective (whose 200.5x staying-to-active curvature and Wiener target shrinkage froze Run C multi-pass at +0.203 linear along / +31.52% H0 sq-err by Pass 3, while removing staying terms in Run B2 exploded unseen right-answer drift to 0.3172 and hung solver/1 at Pass 2 34a) with the single branch-free trajectory-unit model-revision objective (objective_mode='unified_revision', localized_unshrunk_donor=true, step_scale=1.0, step-matched clean leave-one-out spread (S_T, S_L), 45 equal trajectory units on Half 0 with zero 1/L trace-length dilution) and io-influence-solver/2 (both-fold ridge scale, installed-BF16 objective termination, and post-update preconditioner refresh) will move Clean-60-v2 wrong-answer computational traces smoothly and substantially closer to the full spotless Correct Answer Trace across open-ended model revisions without hanging on stiff late blocks (e.g. 34a), while preserving spotless right answers, intact wrong steps, and prompts within their Stock-derived clean leave-one-out variation budgets and generalizing strongly to strictly unseen Half 1 on identical tokens (0a == 0.0).",
+ "what_went_wrong_before": "(1) io-influence-path-clean60-c-multipass (localized_stay_terms=true, localized_unshrunk_donor=false, localized_live_differential=true) locked onto a 0.0021% dW/W fixed point by Pass 3 (+0.203 linear along / +31.52% H0 sq-err) because Wiener target shrinkage capped the ask and 1/C_loc + 1/C_Tc staying curvature outweighed active curvature 200.5x. (2) io-influence-path-clean60-b2-multipass (localized_stay_terms=false, localized_unshrunk_donor=true, step_scale=0.4025, io-influence-solver/1) moved Half-0 traces further (+36.05% Pass 1 / ~46.7% Pass 2) but pushed unanchored right-answer drift to 0.2083 on Pass 1 (0.3172 single-pass Run B2) and hung >98 min inside refine_io at Pass 2 34a (eval_k(0.0)) because solver/1 lacked installed-BF16 stopping and single-fold ridge scaling under-regularized stiff blocks. (3) Early draft unified_revision had 98.5% 1/L row dilution and whole-answer-mean denominator mismatch, both caught and fixed before merge (commit 8186727c8) and verified in Lean 4 + the 5-block nonlinear simulator + 1536x1536 GPU 0 BF16 regression.",
+ "why_this_direction": "Direct 1-variable real-model test of the Lean-verified, simulator-verified unified_revision + io-influence-solver/2 architecture on the exact same spotless Clean-60-v2 Half-0/Half-1 cohort used by Runs A, B1, B2, C, C-multipass, and B2-multipass (no background_anchor_source confound added yet). Directly tests whether eliminating both the 200.5x staying choke and unanchored drift in one homogeneous trajectory-unit loss achieves genuine multi-revision trace approximation and stronger unseen Half-1 generalization under the open-ended wrong_trace_approximated_correct_trace stop signal on local idle RTX 5080 (GPU 0).",
+ "repeating_pattern_check": "(1) Solver hang on stiff late blocks (Pass 2 34a in b2-multipass): fixed in io-influence-solver/2 via both-fold ridge scaling (top = max(fold0, fold1)), installed-BF16 objective termination when continuous gain falls within BF16 rounding energy, and post-first-step preconditioner refresh; verified on 1536x1536 stiff GPU 0 regression. (2) Stiff staying freeze (Run C multi-pass) vs unbraked collateral explosion (Run B2): unified_revision puts every diverging wrong unit, non-diverging wrong unit, and spotless right unit on one equal-weight trajectory-unit footing (15/45 = 33.3% diverging, zero 1/L dilution) in matched per-step clean LOO spread units (S_T, S_L). (3) False-success stop rule cancellation: fixed by per-answer non-cancelling LOO trace resolution + protected-trace preservation gate (records/development/2026-11-29-per-answer-trace-stop/stop-rule.md) with zero arbitrary pass cap. (4) Free-generation word chasing and cross-card FP drift: 100% identical-token training/evaluation, Control C1 (0a == 0.0) enforced on every revision, manifest-verified local GPU 0 Stock Half-0 baseline reuse, fresh local GPU 0 Stock Half-1 capture, purity_guard --strict CLEAN (0 violations, 0 exceptions), and lean_spec compiled (0 sorry).",
+ "rule": {
+  "objective_mode": "unified_revision",
+  "iterative": true,
+  "stopping_mode": "wrong_trace_approximated_correct_trace",
+  "localized_stay_terms": true,
+  "localized_unshrunk_donor": true,
+  "localized_live_differential": false,
+  "reuse_stock_half0_baseline": true,
+  "stock_half0_reference_baseline": "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "stock_half0_baseline_manifest": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "computation_only_evaluation": true,
+  "identical_tokens_evaluation": true,
+  "skip_fresh_generation_eval": true,
+  "exclude_first_merge_turn": true,
+  "cohort_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "cohort_tokens_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "cohort": "Clean-60-v2 (studies/04-round-2-overlap/inputs/clean-60-v2/): 30 eye-audited 100%-spotless native Stock Gemma 4 E2B C_clean answers paired 1:1 with 30 style-matched W_clean_v2 failures, split symmetrically into Fitting Half 0 (15C + 15W) and Strictly Unseen Held-Out Half 1 (15C + 15W). Sealed cohorts (reserved-40b) are never opened.",
+  "observable": "At each of the 70 weight matrices k in path order (0a, 0f, ..., 34a, 34f): directional turn T_r(W_k) = d_r(W_k) - unit(h_r) and radial log-gain L_r(W_k) = log(||m_r(W_k)|| / ||h_r||) on identical conditional tokens via io_influence_ops.passed. Zero token alignment, zero DTW, zero hardcoded interior layers.",
+  "objective": "Single branch-free quadratic model-revision loss E(W_k) = sum_r omega_r [ ||T_r(W_k) - T*_r||^2 / S_T + (L_r(W_k) - L*_r)^2 / S_L ] over all rows of every trace (45 equal trajectory units on Half 0: 15 diverging wrong units weighted by gamma_r / sum gamma targeting full unshrunk context-matched Stock C-donors, 15 non-diverging wrong+prompt units targeting Stock, 15 spotless right+prompt units targeting Stock; 0.0 at untouched merge 0a), normalized by step-level clean leave-one-out spread (S_T, S_L). Localizers (loc_f0, loc_f1, loc_full) are strictly fold-isolated and computed once on immutable Stock Half 0.",
+  "solver": "io-influence-solver/2 (io_influence_path.solve_matrix_bf16 + refine_io): nonlinear preconditioned conjugate gradients with trace-matched combined (A^perp, A^para) Kronecker preconditioner, post-first-step preconditioner refresh, both-fold ridge scale top = max(fold0, fold1) bounded by 2^-23 selected by strictly fold-isolated 2-fold held-out BF16 CV, and installed-BF16 regularized objective comparison when predicted continuous decrease falls within BF16 rounding energy; installed sequentially 0a -> 34f only when held-out BF16 ratio < 1.0, plain FP32 ratio < 1.0, and full Half-0 BF16 data_loss strictly decreases.",
+  "stopping": "Open-ended computational-trace stop signal wrong_trace_approximated_correct_trace (zero arbitrary pass cap): after each full 70-matrix revision, measures identical-token Half-0 traces against immutable Stock and stops strictly on (a) wrong_trace_approximated_correct_trace (every supported wrong answer inside per-answer clean LOO resolution on every initially divergent block, closer to correct than original wrong, and all measured protected traces within clean LOO preservation budgets with 0a == 0.0), (b) exact BF16 weight fixed point (weights_reached_fixed_point_toward_correct_trace), or (c) 2 consecutive revisions without reducing mean_distance_to_correct_answer_trace below best_observed_distance (wrong_trace_stopped_getting_closer_to_correct_trace). Only preservation-eligible checkpoints can be promoted as best_pass.",
+  "evaluation": "100% identical-token same-mode evaluation across all 60 Clean-60-v2 answers (manifest-verified reused Stock Half-0 baseline + fresh local GPU 0 Stock Half-1 baseline vs final selected model on Half 0 and strictly unseen Half 1) enforcing Control C1 (0a == 0.0) and reporting global, word-conditioned permutation (9,999), localized out-of-sample Half-1 closure (zero Half-1 labels read in localizer), passive right/intact/prompt step RMS, and cumulative BF16 weight diffs."
+ },
+ "parameters": {
+  "step_scale": {
+   "value": 1.0,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "derivation": "Required unit step_scale = 1.0 enforced by build_iterative_localized_passes for objective_mode='unified_revision' (io_influence_experiment.py:1427): every row targets its fixed spotless reference (T*_r, L*_r) directly without fractional step-scale damping.",
+   "scales_with": "Fixed unit reference target in unified_revision (1.0 across all layers, models, and datasets)."
+  },
+  "trajectory_unit_weights": {
+   "value": "omega_r = (gamma_r / sum_div gamma) / n_units on gamma_r > 0; (1 / |non_div|) / n_units on gamma_r == 0",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Each trace partitions purely by gamma_r > 0 into at most one diverging trajectory unit and one non-diverging trajectory unit, with every unit receiving equal weight 1 / n_units (n_units = 45 on Clean-60-v2 Half 0: 15 diverging wrong, 15 non-diverging wrong+prompt, 15 spotless right+prompt; sum_r omega_r = 1, omega_r > 0, invariant to trace length L).",
+   "scales_with": "Number of fitting traces and count of traces with nonzero diverging support."
+  },
+  "step_level_clean_loo_spread": {
+   "value": "S_T, S_L = ((n_c / (n_c - 1))^2 / n_c) * sum_{r in C} w_r sum_k ||x_{r,k} - mean_r||^2 (0 at 0a)",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Exact Lean-verified leave-one-out squared-distance identity (leave_one_out_sq_mean) evaluated on matched per-step clean donor rows in per-step squared units matching the per-step residual numerator (w_perp = 1 / S_T, w_para = 1 / S_L; both 0.0 at untouched merge 0a).",
+   "scales_with": "Clean cohort count n_c >= 2, per-matrix residual stream width D, and per-step clean variance."
+  },
+  "zero_a_ridge_regularization": {
+   "value": "tr(Sigma_0) / D",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+   "derivation": "Mean eigenvalue (1/D) * tr((1/N) X_0^T X_0) of centered unlabeled merge-0 (0a) step-turn covariance inside each fitting cohort (Fold 0, Fold 1, Full Half 0).",
+   "scales_with": "Merge-0 step-turn variance and residual stream width D."
+  },
+  "causal_transition_window": {
+   "value": 2,
+   "measured_from": "reports/Iterative_Learning_from_Computational_Traces.docx",
+   "derivation": "Minimum discrete causal transition pair |(t-1, t)| = 2 consecutive answer steps masked across trace boundaries.",
+   "scales_with": "Discrete autoregressive transition pair (2 steps)."
+  },
+  "emergent_step_shrinkage": {
+   "value": "gamma(r) = max(0, 1 - C_emerge / max(z_emerge(r), 0)^2)",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+   "derivation": "Parameter-free Wiener shrinkage on leave-self-out z_emerge = z_stack - max(0, z_0a) with family-wise C-peak second moment C_emerge = 0.067450 (tau_emerge = 0.259711 on Clean-60-v2 Stock Half 0, activating 266/7,602 Half-0 W steps across 15/15 W traces; recomputed strictly inside Fold 0 and Fold 1) used to partition diverging support (gamma > 0) and weight rows within each diverging trajectory unit while localized_unshrunk_donor=true sets full matched clean donor targets on supported rows.",
+   "scales_with": "Cohort correct-trace count n_c, trace lengths, and beyond-0a merge SNR^2 weights w_k."
+  },
+  "consecutive_non_improving_steps_before_stop": {
+   "value": 2,
+   "measured_from": "studies/04-round-2-overlap/round-2-method.json",
+   "derivation": "Minimum causal observation-and-reaction interval of 2 consecutive revisions (round-2-method.json stopping clause; CONSECUTIVE_NON_IMPROVING_STEPS_BEFORE_STOP = 2 in io_influence_experiment.py), allowing single-step nonlinear transients to recover while terminating on genuine stall without any arbitrary pass cap.",
+   "scales_with": "Discrete causal revision-reaction interval (2 revisions)."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon stored in GGUF metadata and verified against native llama.cpp recordings.",
+   "scales_with": "Fixed model architecture constant from GGUF metadata."
+  },
+  "ridge_exp_limit": {
+   "value": 23,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "derivation": "int(floor(-log2(float32.eps))) = 23 (io_influence_path.py:53): IEEE 754 float32 precision floor relative to top Kronecker Hessian eigenvalue.",
+   "scales_with": "Working solver floating-point precision (IEEE 754 float32)."
+  },
+  "permutations": {
+   "value": 9999,
+   "measured_from": "records/retrospectives/2026-11-27-review-identical-tokens-review.md",
+   "derivation": "p-value resolution 1/(9999 + 1) = 1e-4 for joint within-half word-conditioned permutation null over matrices 1..69.",
+   "scales_with": "Monte Carlo precision only; independent of model and cohort."
+  }
+ },
+ "prediction": {
+  "controls": "(C1) Untouched first attention merge 0a (position == 0) stays algebraically zero-ask (written == false, changed_values == 0, max_abs_turn_diff == 0.0 and max_abs_gain_diff == 0.0 across all 60 Clean-60-v2 answers and prompts) on EVERY revision and in final evaluation; any violation aborts immediately. (C2) Manifest-verified byte integrity across all 140 reused local Stock Half-0 .f32 files, strictly fold-isolated localizers, zero Half-1 access during fitting/stopping, and zero reserved-40b access. (C3) io-influence-solver/2 terminates cleanly on every matrix 0a -> 34f (including stiff late blocks such as 34a) without hanging inside refine_io.",
+  "expected_observation": "100% computation-only on identical tokens (medians over matrices 1..69): (P1 - Genuine multi-revision progress without Run C freeze or solver hang): Half-0 mean_distance_to_correct_answer_trace drops strictly below Stock (3.750480) and below single-pass Run A (3.145615, 16.13% closed; stop-rule.md), closing > 30% of Half-0 spread-scaled distance while terminating cleanly on the canonical wrong_trace_approximated_correct_trace stop signal (approximation, BF16 fixed point, or 2-step stall). (P2 - Stronger strictly unseen Half-1 generalization): On strictly unseen Clean-60-v2 Half 1 (zero Half-1 labels read in localizer), active_wrong_sq_err_closed_pct.median > +25% (exceeding Run A's +19.16% and Run C's +17.71%), active_wrong_along_matched_gap.median > +0.25, >= 64/69 edited matrices positive, and word-conditioned permutation selectivity strictly positive (observed > 0, p_greater < 0.01). (P3 - Surgical preservation vs unbraked Run B2): Selected checkpoint satisfies protected_traces_preserved on Half 0, and on unseen Half 1 right:step_rms_move_over_turn.median stays strictly below active_wrong_step_rms_move_over_turn.median and < 0.08 (far calmer than unbraked Run B2's 0.3172), with active/intact movement selectivity > 2.0x (vs Run B2's 1.16x).",
+  "failures_only": "Report every revision's full stop_signal metrics (distance_to_correct, distance_to_original_wrong, true_distance_closed_fraction, closer_to_correct_count, inside_resolution_count, protected_traces_preserved, matrices_written, 0a max abs diff), every matrix rejected by BF16 CV, any matrix with pre_corr_drift_rms > 0.02, any unseen Half-1 matrix with active_wrong_sq_err_closed_pct < 0, gain movement where gain_gap_over_chance > 2, and every failed control C1-C3 or prediction P1-P3 with exact unrounded numbers."
+ },
+ "would_weaken_it": "If io-influence-solver/2 hangs or fails to terminate on any real Gemma 4 E2B matrix (2048x1536 / 4096x1536 attn_output including 34a, or 6144x1536 / 12288x1536 ffn_down including 34f), OR if Half-0 mean_distance_to_correct_answer_trace fails to improve below single-pass Run A (3.145615) or stalls in a Run-C-like fixed point, OR if strictly unseen Half-1 active_wrong_sq_err_closed_pct.median <= +19.16% or word-conditioned p_greater >= 0.01, OR if preservation collapses (no preservation-eligible checkpoint beats Stock, or unseen right:step_rms >= active_wrong_step_rms or active/intact <= 1.5x), then unified trajectory-unit revision with step-matched clean LOO spread fails to improve the real-model trade-off between Run C's surgical freeze and Run B2's unbraked drift.",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "268526b4ec00d4d043faa3f4d3f30a0b8669f6c0242db924e77bd5d265201a0d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__init__.py",
+   "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__main__.py",
+   "sha256": "780f75f2c987b5038fbd0a8051dc4bfcf11d7e67d56b29188a8b1622cdd1456d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+   "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/lean_spec.py",
+   "sha256": "1d51b1bf35ba45cc036ecf245d53f865367cf9c0af405d2fc1ddb5f0f7d656f8"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/purity_guard.py",
+   "sha256": "b1e8d0af463a57f5a2ef1e4db169bc4fbdfd844b9422b21474794a00a34f4907"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+   "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+   "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+   "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+   "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "ef2f60019367572eb1cbca9f39b009575c000db0d5441f087e4929ff909c8892"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_ops.py",
+   "sha256": "3661dada48a372d437c1524778ed44fdf59392b50a04327eef527fc4e2092a08"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+   "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+   "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+   "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+   "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+   "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+   "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+   "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_io_influence_path.py",
+   "sha256": "affc710817f88a9ef81eedc40cdac29627fbc3d1599dab958860fe2f3fbb492b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_trace_simulator.py",
+   "sha256": "9b525f8bd63cdd6ba3f425731cbbd9a6465e3c904c96004f94ee5b50a161c355"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+   "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/trace_simulator.py",
+   "sha256": "f7ef3ff2a7feacb493ef91158f9648ef138803a6105e19b5e9d2cf4d8074cd92"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/training_state_client.py",
+   "sha256": "d8d2547c060589715a405afec5cd56073aa479bd82fd07aaf8dbca693358577f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+   "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+   "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+   "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+   "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+   "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+   "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+   "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+   "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+   "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+   "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+   "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+   "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+   "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+   "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+  },
+  {
+   "record": "spec/lean/ComputationalTraining.lean",
+   "sha256": "c5dddafb59a50f3bcdb06a790ca5fa452fddb5db3c430d1c9986fe875cdb5368"
+  },
+  {
+   "record": "tools/observability/trace_representation_server.py",
+   "sha256": "8d0ae068e0d12faab7c9377f84bbf50e1043830f530c0dcea65e1a5ccb08c90d"
+  }
+ ],
+ "measurement": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "ef2f60019367572eb1cbca9f39b009575c000db0d5441f087e4929ff909c8892"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff"
+  },
+  {
+   "record": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+   "sha256": "5394a83bc617c823b0a06fe45d04501a57e69757e0ca0b8f1508f28d113aa8fa"
+  },
+  {
+   "record": "records/development/2026-11-29-per-answer-trace-stop/stop-rule.md",
+   "sha256": "b13c691d3397ce00e0a4fc4dad49d84262a200e84cd1d1e12295ad980f80009e"
+  },
+  {
+   "record": "records/retrospectives/2026-11-30-review-lean-spec-simulator-review.md",
+   "sha256": "c2bf188b67d4af88d63545c700685f72c19dd5d5038f911106c3d87fbd92dac1"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "entrypoint": "pipeline.weight_edit.io_influence_experiment",
+  "events": "observability/events.jsonl",
+  "organization": "research-operations/1",
+  "mlflow_experiment": "computational-training",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/__init__.py",
+    "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/__main__.py",
+    "sha256": "780f75f2c987b5038fbd0a8051dc4bfcf11d7e67d56b29188a8b1622cdd1456d"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+    "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+    "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+    "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+    "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+    "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "ef2f60019367572eb1cbca9f39b009575c000db0d5441f087e4929ff909c8892"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+    "sha256": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+    "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+    "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+    "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+    "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+    "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+    "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+    "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+    "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+    "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+    "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+    "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+    "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+    "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+    "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+    "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+    "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+    "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+    "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+    "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+    "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+    "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+    "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_launch_review",
+  "record": "records/retrospectives/2026-11-30-review-clean60-unified-revision-launch-review.md",
+  "sha256": "9e3a8f5ad37591f7957b388b58b44a3e876c3f9c87ffd5eb1b75a13125ed131b",
+  "prior_synthetic_review": "records/retrospectives/2026-11-30-review-lean-spec-simulator-review.md",
+  "prior_synthetic_review_sha256": "c2bf188b67d4af88d63545c700685f72c19dd5d5038f911106c3d87fbd92dac1"
+ },
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/passes",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/stock-path-profile.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/model",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/identical-tokens",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/identical-tokens-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/observability",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision/result.json"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "sha256": "ef2f60019367572eb1cbca9f39b009575c000db0d5441f087e4929ff909c8892"
+ }
+}

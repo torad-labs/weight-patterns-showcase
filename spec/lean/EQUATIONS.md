@@ -1,134 +1,97 @@
-# Formal Equations & Lean 4 Specification of Computational Training
+# Formal Equations & Lean 4 Specifications of Computational Training & Capability Coupling
 
-**Specification file:** [`ComputationalTraining.lean`](ComputationalTraining.lean) (`leanprover/lean4:v4.36.0`, pinned in [`lean-toolchain`](../../lean-toolchain))  
-**Kernel & lexical auditor:** [`code/signal-trace/pipeline/research_guard/lean_spec.py`](../../code/signal-trace/pipeline/research_guard/lean_spec.py)  
-**Frozen normalized code SHA-256:** `5b6781c3a3793e651e484a4df70f186020b4f479be7eae2ce6ba5acb940e6e0e`
+**Core specifications (`spec/lean/`):** `11` self-contained Lean 4 files (`leanprover/lean4:v4.36.0`, pinned in [`lean-toolchain`](../../lean-toolchain)) proving **`210` core theorems & lemmas** (`428` total across all `37` repository `.lean` files, `0` `import`, `0` Mathlib, `0` `sorry`, `0` custom axioms)  
+**Kernel & lexical auditors:** [`lean_spec.py`](../../code/signal-trace/pipeline/research_guard/lean_spec.py) · [`capability_relationships_spec.py`](../../code/signal-trace/pipeline/research_guard/capability_relationships_spec.py) · [`all_lean_specs.py`](../../code/signal-trace/pipeline/research_guard/all_lean_specs.py)  
+**Frozen `ComputationalTraining.lean` normalized SHA-256:** `7d220434ff0d75be6eb2fc9356cc96d67efa00d38cdd0c5f43553b664c51e8f7` (`48` named domain theorems, `77` total theorems/lemmas across Sections `(a)–(j)`)
 
-This document states the exact equations formalized and machine-checked in [`ComputationalTraining.lean`](ComputationalTraining.lean). The Lean file is **self-contained core Lean 4** (zero `import`, zero Mathlib, zero `sorry`, zero `admit`, zero user `axiom`, zero `native_decide`) over exact rational arithmetic (`Rat`). It proves **49 theorems** in total, including **28 named domain theorems** audited directly by Lean's kernel via `#print axioms` (permitting only Lean's standard logic axioms: `propext`, `Classical.choice`, `Quot.sound`).
+This document indexes the exact equations formalized and machine-checked across [`spec/lean/`](.) in self-contained core Lean 4 over exact rational arithmetic (`Rat`). Every theorem and lemma is audited directly by Lean's kernel via `#print axioms` (permitting only Lean's standard logic axioms: `propext`, `Classical.choice`, `Quot.sound`), and `10` of the `11` core specifications also execute exact-`Rat` simulation witnesses via `lean --run`.
 
 ---
 
 ## Standalone Verification
 
-With Lean 4 (`v4.36.0` via [`elan`](https://github.com/leanprover/elan) and [`lean-toolchain`](../../lean-toolchain)):
-
 ```bash
-# 1. Direct Lean 4 kernel check (exit 0, no output)
-lean spec/lean/ComputationalTraining.lean
+# 1. Verify ComputationalTraining.lean (48 named domain theorems, frozen SHA-256)
+PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/lean_spec.py
 ```
 
 ```bash
-# 2. Full lexical + Lean compiler + `#print axioms` kernel audit + frozen-hash check
-make test-lean
+# 2. Verify CapabilityRelationships.lean (k1..k8 + exact-Rat 3D Faraday simulation)
+PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/capability_relationships_spec.py
 ```
 
 ```bash
-# 3. Direct auditor invocation
-python3 code/signal-trace/pipeline/research_guard/lean_spec.py
+# 3. Verify all 11 core specs (210 theorems) + all companion study/record proofs (428 theorems total)
+PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/all_lean_specs.py
 ```
-
-Without Lean installed, `make test-guard` still runs the stdlib lexical, forbidden-keyword, comment-nesting, and frozen-hash checks in [`tests/test_lean_spec.py`](../../code/signal-trace/tests/test_lean_spec.py).
 
 ---
 
-## (a) MergeIO Tangent Geometry, Adjointness, and Weight Pullback
+## 1. Master Index of the 11 Core Lean 4 Specifications (`spec/lean/`)
 
-For a residual merge row with pre-normalization branch output $y \in \mathbb{R}^D$, residual stream state $h \in \mathbb{R}^D$, RMSNorm gain $g \in \mathbb{R}^D$, and regularization constant $\varepsilon > 0$:
-
-$$\mathrm{rms} = \sqrt{\frac{1}{D}\sum_{i=1}^D y_i^2 + \varepsilon}, \qquad s = \mathrm{sent} = \frac{y}{\mathrm{rms}}, \qquad m = h + g \odot s,$$
-
-$$t = t_o = \frac{m}{\|m\|_2}, \qquad \log\text{-}\mathrm{size} = \log \|m\|_2.$$
-
-Writing $k_r = 1/\mathrm{rms}$, $k_s = 1/\|m\|_2$, and $k_d = 1/D$, the exact first-order tangent operators mapping an output perturbation $dy$ to the orthogonal turn tangent $A_\perp dy$ and radial log-gain tangent $A_\parallel dy$, together with their adjoint $A^*(v_\perp, v_\parallel)$, are:
-
-$$d = \mathrm{mergeTangent}(dy) = g \odot k_r \!\left(dy - s \cdot \left(k_d \langle s, dy\rangle\right)\right),$$
-
-$$A_\perp dy = k_s \!\left(d - t\,\langle t, d\rangle\right), \qquad A_\parallel dy = k_s \langle t, d\rangle,$$
-
-$$u = g \odot k_s \!\left(v_\perp - t\,\langle t, v_\perp\rangle + v_\parallel\, t\right), \qquad A^*(v_\perp, v_\parallel) = k_r \!\left(u - s \cdot \left(k_d \langle s, u\rangle\right)\right).$$
-
-For rows $r = 1, \dots, m$ with inputs $x_r \in \mathbb{R}^{d_{\mathrm{in}}}$ and weight perturbation $dW \in \mathbb{R}^{d_{\mathrm{in}} \times d_{\mathrm{out}}}$ yielding $dy_r = x_r\, dW$:
-
-| Lean theorem | Equation / invariant proved |
-| :--- | :--- |
-| `merge_tangent_orthogonal_to_unit` | When $\|t\|_2^2 = 1$, $\langle t, A_\perp dy\rangle = 0$ (exact decoupling of unit-sphere turn from radial log-gain), and for radial $dy = c\,s$, $\mathrm{mergeTangent}(c\,s) = g \odot (k_r c\,s)\,(1 - k_d \|s\|_2^2)$, where $1 - \frac{1}{D}\sum_i s_i^2 = \varepsilon/\mathrm{rms}^2$ (vanishing only when $\varepsilon = 0$). |
-| `merge_adjoint_exact` | $\langle A_\perp dy, v_\perp\rangle + (A_\parallel dy)\,v_\parallel = \langle dy, A^*(v_\perp, v_\parallel)\rangle$. |
-| `weight_pullback_exact` | $\sum_r \langle x_r\, dW, U_r\rangle = \langle dW, x^\top U\rangle_F$. |
-| `merge_weight_gradient_exact` | $\sum_r \!\left(\langle A_{\perp,r}(x_r\, dW), v_{\perp,r}\rangle + A_{\parallel,r}(x_r\, dW)\,v_{\parallel,r}\right) = \langle dW, x^\top A^*(v_\perp, v_\parallel)\rangle_F$. |
-| `adjoint_zero` | $A^*(0, 0) = 0$. |
+| Specification File | Theorems / Lemmas | Executable `lean --run` | Core Mathematical Scope |
+| :--- | ---: | :---: | :--- |
+| **[`ComputationalTraining.lean`](ComputationalTraining.lean)** | `77` (`48` named) | — | Sections `(a)–(j)`: MergeIO tangent/adjoint/pullback, unified reference-anchored loss, Gauss-Newton self-healing, Kronecker PD & BF16 rounding excess, LOO non-cancelling gate, full-parameter unfreezing, coupled JVP/VJP & BF16 error-feedback conservation, Block-Jacobi scale invariance, causal forward sweep, convex-hull + resolution-ball projection (`j1–j4`), and Clean-Fisher Natural Gauss-Newton (`j5`). |
+| **[`CapabilityRelationships.lean`](CapabilityRelationships.lean)** | `25` (`k1–k8`) | Yes (JSON) | Pointwise L2 (`k1`), convex-hull (`k2`), and unanchored-difference (`k3`) counterexamples; difference-of-differences baseline cancellation & superposition (`k4a–b`); Forest & Stars rank-1 coherence (`k5`); `L_star` Gauss-Newton descent (`k6a–b`); global sign-chirality blind spot of pure distance/angle metrics (`k7`) and capability-invariant rotational freedom (`k8`). See [`CAPABILITY-RELATIONSHIPS.md`](CAPABILITY-RELATIONSHIPS.md). |
+| **[`InfluenceOrganization.lean`](InfluenceOrganization.lean)** | `37` (`m1–m8`) | Yes (JSON) | Signal vs. influence decoupling, cross-domain primitive organization (`U × V` low-rank routing vs. execution), PLE shortcut bypass vs. trunk transfer, and structural separation of stored state from downstream operator routing. |
+| **[`EquivariantRelayAndExecution.lean`](EquivariantRelayAndExecution.lean)** | `26` (`r1–r9`) | Yes | Prospective block-19→24 address relay, query-key rotational frame invariance vs. fixed-key value selectivity, bidirectional attention-output polarity (`+` downhill / `-` friction / `-` ascent) vs. common-mode FFN pressure. |
+| **[`StockZeroDzAndReceiverStars.lean`](StockZeroDzAndReceiverStars.lean)** | `16` (`t1–t7`) | Yes | Proof that positive dead-zone slack (`r_dz > 0`) permits unpenalized clean-manifold boundary drift while `r_dz = 0` (`stock_zero_deadzone`) restores exact zero clean-drift stationary point and couples to four-mate receiver stars. |
+| **[`VSubspaceUnblockingAndCoupling.lean`](VSubspaceUnblockingAndCoupling.lean)** | `7` | Yes | Contrastive `W_O` blocker subspace projection, `Zero` vs. `Retain` (`P + L(Y - JP)`) nullspace preservation on unseen inputs, and multi-context Woodbury `W_Q` receiver coupling. |
+| **[`PostBankQueriesAndRAnchor.lean`](PostBankQueriesAndRAnchor.lean)** | `6` (`q1–q5`) | Yes | Exact `0.0`-ULP shared-KV bank invariance (`Bank 13`, `Bank 14`) whenever edited query layers satisfy `l > keys_from = 15` (`Q20..26`), fixed-action `Retain` vs. `Zero` dominance, and `R`-readout drop-invariance anchoring (`10_R - 00_R → 0`). |
+| **[`DeadZoneCvAndRelationalStars.lean`](DeadZoneCvAndRelationalStars.lean)** | `4` (`s1–s4`) | Yes | Dead-zone cross-validation attenuation bound, derived single-answer curvature-share ridge floor `λ_min = 1 / N_W`, and conditional margin stability. |
+| **[`DualFourMateAndThreeMatrixHub.lean`](DualFourMateAndThreeMatrixHub.lean)** | `4` (`u1–u4`) | Yes | Symmetric vocabulary-free Dual Four-Mate Equivariance (`R` drop-invariance `[10_R - 00_R → 0]` + `A` rise-invariance `[01_A - 00_A → 0]`), eliminating `climb_add` cross-talk and concentrating receiver coupling in the `3`-Matrix Hub `Q23, Q24, Q25`. |
+| **[`ComposeHub3AndRetainUnblocking.lean`](ComposeHub3AndRetainUnblocking.lean)** | `4` (`w1–w4`) | Yes | Sequential & order-reversed composition of soft `W_O` `Retain` unblocking with `3`-Matrix Hub `Q23..25` Dual Four-Mate coupling, isolating the block-`18a/19a` relay boundary from post-20 receiver layers. |
+| **[`SecondDomainSymbolicPostBank.lean`](SecondDomainSymbolicPostBank.lean)** | `4` (`z1–z4`) | Yes | 100% vocabulary-free second-domain (`Symbolic Queue-Ordering`) 3-task coupled post-bank `W_Q` equivariance (`OpFork + TimeFork + SymFourMate`) and multi-domain (`Physics + Symbolic`) coexistence in shared post-bank queries. |
 
 ---
 
-## (b) Unified Reference-Anchored Objective, Zero Gradient at Reference, and Transposition Symmetry
+## 2. Ten Pillars of `ComputationalTraining.lean` (Sections `(a)–(j)`)
 
-For trajectory units $i = 1, \dots, N$ with positive weights $w_i$ and reference-anchored residuals $e_i \in \mathbb{R}^n$:
+### (a) MergeIO Tangent Geometry, Adjointness, and Weight Pullback
+For pre-normalization branch output $y \in \mathbb{R}^D$, incoming residual $h \in \mathbb{R}^D$, RMSNorm gain $g \in \mathbb{R}^D$, and $\varepsilon > 0$:
 
+$$\mathrm{rms} = \sqrt{\frac{1}{D}\sum_{i=1}^D y_i^2 + \varepsilon}, \qquad s = \frac{y}{\mathrm{rms}}, \qquad m = h + g \odot s, \qquad t = \frac{m}{\|m\|_2}, \qquad L = \log\|m\|_2.$$
+
+Writing $k_r = 1/\mathrm{rms}$, $k_s = 1/\|m\|_2$, $k_d = 1/D$, and $d = g \odot k_r(dy - s(k_d\langle s,dy\rangle))$:
+
+$$A_\perp dy = k_s(d - t\langle t,d\rangle), \qquad A_\parallel dy = k_s\langle t,d\rangle, \qquad A^*(v_\perp, v_\parallel) = k_r(u - s(k_d\langle s,u\rangle)), \quad u = g \odot k_s(v_\perp - t\langle t,v_\perp\rangle + v_\parallel t).$$
+
+- **Theorems:** `merge_tangent_orthogonal_to_unit`, `merge_adjoint_exact`, `weight_pullback_exact`, `merge_weight_gradient_exact`, `adjoint_zero`.
+
+### (b) Unified Reference-Anchored Objective & Transposition Symmetry
 $$L(w, e) = \sum_{i=1}^N w_i \|e_i\|_2^2, \qquad \nabla_{e_i} L(w, e) = 2 w_i e_i.$$
+- **Theorems:** `unifiedLoss_expansion`, `unified_zero_discrepancy`, `unified_zero_weight_gradient`, `unified_label_free`.
 
-| Lean theorem | Equation / invariant proved |
-| :--- | :--- |
-| `unifiedLoss_expansion` | Exact quadratic expansion: $L(w, e + h\,\delta) = L(w, e) + h \sum_i \langle \nabla_{e_i} L, \delta_i\rangle + h^2 \sum_i w_i \|\delta_i\|_2^2$. |
-| `unified_zero_discrepancy` | $(\forall i, j,\; e_{i,j} = 0) \implies L(w, e) = 0 \;\land\; \forall i, j,\; (\nabla_{e_i} L)_j = 0$. |
-| `unified_zero_weight_gradient` | Zero residual implies identically zero weight-space pullback: $x^\top A^*(0, 0) = 0$. |
-| `unified_label_free` | Transposing any two trace units $a, b$ leaves $L(w, e)$ strictly invariant and permutes $\nabla_e L$ equivariantly (the residual functional is symmetric and branch-free; labels enter only upstream when constructing references). |
+### (c) Coupled Weight-Space Gauss-Newton Self-Healing & Shared-Drift Visibility
+$$(J^\top W J + \lambda I) s = -J^\top W e \implies \sum_r w_r(e_r + (Js)_r)^2 = \sum_r w_r e_r^2 - \sum_r w_r(Js)_r^2 - 2\lambda\|s\|_2^2 < \sum_r w_r e_r^2.$$
+- **Theorems:** `unified_positive_of_discrepancy`, `unified_restoring_force`, `unified_self_heals`, `realizable_drift_has_nonzero_gradient`, `unified_shared_shift_expansion`, `unified_sees_shared_drift`, `difference_blind_to_shared_drift`.
 
----
+### (d) Output-Hessian PSD, Kronecker Preconditioner PD, Descent & BF16 Quantization Excess
+- **Theorems:** `combined_output_psd`, `kronecker_preconditioner_pd`, `gn_quadratic_form`, `gn_positive_definite`, `gn_step_strictly_downhill`, `gn_exact_step_model_decrease`, `gn_quantization_excess_at_optimum` ($q_{\mathrm{round}} = \sum_k w_k(J\delta_{\mathrm{bf16}})_k^2 + \lambda\|\delta_{\mathrm{bf16}}\|_2^2 \ge 0$).
 
-## (c) Coupled Weight-Space Gauss-Newton Self-Healing and Shared-Drift Visibility
+### (e) Non-Cancelling Per-Answer Leave-One-Out Resolution Gate
+$$\mathrm{perAnswerResolved}(\mathrm{err}, R^2) \iff \forall i,\; \|\mathrm{err}_i\|_2^2 \le R_i^2, \qquad \sum_{j=1}^n(x_j - \bar{x}_{-j})^2 = \left(\frac{n}{n-1}\right)^2\sum_{j=1}^n(x_j - \bar{x})^2.$$
+- **Theorems:** `per_answer_signal_noncancelling`, `pooled_signed_error_cancels`, `per_answer_loo_gate_rejects_cancelling_errors`, `leave_one_out_identity`, `leave_one_out_spread`.
 
-Let $J$ be the coupled multi-trace Jacobian across all traces sharing a weight matrix, with row weights $w_r \ge 0$, ridge $\lambda > 0$, and regularized Gauss-Newton operator
+### (f) Preconditioner Solution-Invariance & Ridge-Independent Kronecker Reuse
+- **Theorems:** `pcg_preconditioner_downhill`, `gn_solution_preconditioner_invariant`, `kronecker_ridge_reuse_pd` (reusing eigendecompositions $(\Lambda_{\mathrm{in}}, \Lambda_{\mathrm{out}})$ across any $\lambda > 0$ preserves exact normal-equation solutions while guaranteeing strict PD preconditioning).
 
-$$H d = (J^\top W J + \lambda I)\, d, \qquad \langle J^\top u, d\rangle = \langle u, J d\rangle.$$
+### (g) Full-Parameter Harmony vs. Frozen Subsets
+- **Theorems:** `frozen_subset_blocked_full_unlocks`, `full_parameter_harmony_min_norm`, `wrong_only_unprotected_dynamics` (unfreezing orthogonal parameter blocks achieves zero residual at strictly lower Frobenius norm while wrong-only fitting without clean-manifold curvature drifts unprotected subspaces).
 
-Given a coupled residual vector $e$, the regularized Gauss-Newton step $s$ solves $(J^\top W J + \lambda I)\, s = -J^\top W e$.
+### (h) Coupled VJP+JVP Directional Step, BF16 Error-Feedback Conservation & Block-Jacobi Scale Invariance
+- **Theorems:** `coupled_jvp_step_downhill`, `coupled_harmony_unfreezing_strict_slope`, `error_feedback_bf16_conservation` ($\sum_{t=1}^T \Delta W_t^{\mathrm{bf16}} + E_T = \sum_{t=1}^T \Delta W_t^{\mathrm{exact}} + E_0$ identically), `hutchinson_block_trace_identity`, `block_jacobi_reparameterization_invariant`.
 
-| Lean theorem | Equation / invariant proved |
-| :--- | :--- |
-| `unified_positive_of_discrepancy` | $w_i > 0$ and $\exists i, j,\; e_{i,j} \ne 0 \implies L(w, e) > 0$. |
-| `unified_restoring_force` | $w_i > 0$ and $e_i \ne 0 \implies \langle \nabla_{e_i} L, e_i\rangle > 0$ and $\nabla_{e_i} L \ne 0$. |
-| `unified_self_heals` | Whenever $w_r \ge 0$, $\lambda > 0$, $H s = -J^\top W e$, and $J^\top W e \ne 0$: $\sum_r w_r (e_r + (J s)_r)^2 = \sum_r w_r e_r^2 - \sum_r w_r (J s)_r^2 - 2\lambda\|s\|_2^2 < \sum_r w_r e_r^2$. |
-| `realizable_drift_has_nonzero_gradient` | For $w_r > 0$, any weight-realizable drift $e = J\,\delta W \ne 0$ (even on right traces alone while wrong traces sit at $0$) necessarily satisfies $J^\top W e \ne 0$, triggering `unified_self_heals`. |
-| `unified_shared_shift_expansion` | Under a shared shift $(e + \delta)_i = e_i + \delta$: $L(w, e + \delta) = L(w, e) + 2\left\langle \sum_i w_i e_i, \delta\right\rangle + \left(\sum_i w_i\right)\|\delta\|_2^2$. |
-| `unified_sees_shared_drift` | When $\sum_i w_i > 0$, $\sum_i w_i e_i = 0$, and $\delta \ne 0$, $L(w, e) < L(w, e + \delta)$. |
-| `difference_blind_to_shared_drift` | By contrast, a pure wrong-minus-right difference loss $L_{\mathrm{diff}}(t_w, t_c, \tau) = \|t_w - t_c - \tau\|_2^2$ satisfies $L_{\mathrm{diff}}(t_w + \delta, t_c + \delta, \tau) = L_{\mathrm{diff}}(t_w, t_c, \tau)$ and is blind to shared drift. |
+### (i) Layer-by-Layer Causal Forward Sweep & Floored Block-Metric Gauss-Newton
+- **Theorems:** `causal_forward_sweep_eliminates_cross_layer_overshoot` (updating block $k$ on the live incoming stream after blocks $0..k-1$ eliminates simultaneous multi-layer overshoot), `block_metric_gn_pd_and_descent`, `block_metric_gn_reparameterization_invariant`, `floored_block_metric_pd_and_ridge_lower_bound`.
 
----
-
-## (d) Output-Hessian PSD, Kronecker Preconditioner PD, Gauss-Newton Descent, and Stationary BF16 Quantization Energy
-
-At each merge row, combining orthogonal turn weight $c_\perp \ge 0$ and radial log-gain weight $c_\parallel \ge 0$ yields the signed-coefficient quadratic form $c_\perp \|z\|_2^2 + (c_\parallel - c_\perp)\langle t, z\rangle^2$. In the Kronecker-preconditioned CG solver, the diagonalized preconditioner maps gradient matrix $G$ to $Z_{i,j} = G_{i,j} / (\lambda_{\mathrm{in},i}\,\lambda_{\mathrm{out},j} + \mathrm{ridge})$.
-
-| Lean theorem | Equation / invariant proved |
-| :--- | :--- |
-| `combined_output_psd` | For $\|t\|_2^2 = 1$ and $c_\perp, c_\parallel \ge 0$ (including when $c_\parallel < c_\perp$): $c_\perp \|z\|_2^2 + (c_\parallel - c_\perp)\langle t, z\rangle^2 = c_\perp \|z - t\langle t, z\rangle\|_2^2 + c_\parallel \langle t, z\rangle^2 \ge 0$. |
-| `kronecker_preconditioner_pd` | For $\lambda_{\mathrm{in},i} \ge 0$, $\lambda_{\mathrm{out},j} \ge 0$, $\mathrm{ridge} > 0$, and $G \ne 0$: $\left\langle G,\, \left(\frac{G_{i,j}}{\lambda_{\mathrm{in},i}\lambda_{\mathrm{out},j} + \mathrm{ridge}}\right)\right\rangle_F > 0$. |
-| `gn_quadratic_form` | $\langle H d, d\rangle = \sum_r w_r (J d)_r^2 + \lambda \|d\|_2^2$. |
-| `gn_positive_definite` | For $w_r \ge 0$, $\lambda > 0$, and $d \ne 0$, $\langle H d, d\rangle > 0$. |
-| `gn_step_strictly_downhill` | For positive-definite $H$ with $H 0 = 0$ and $H s = r \ne 0$ ($r = -\frac{1}{2}\nabla E$), $\langle -2r, s\rangle < 0$. |
-| `gn_exact_step_model_decrease` | For $\mathrm{curve} > 0$ and $\mathrm{along} \ne 0$, exact step length $\alpha = \mathrm{along}/\mathrm{curve}$ yields $-2\alpha\,\mathrm{along} + \alpha^2\,\mathrm{curve} = -\mathrm{along}^2/\mathrm{curve} < 0$. |
-| `gn_quantization_excess_at_optimum` | At a stationary point ($r = 0$) of the Gauss-Newton quadratic model $E_{\mathrm{model}}(c + \delta) = E_0 - 2\langle r, \delta\rangle + \langle H\delta, \delta\rangle$, BF16 rounding displacement $\delta_{\mathrm{bf16}}$ increases the model by exactly $q_{\mathrm{round}} = \sum_k w_k (J \delta_{\mathrm{bf16}})_k^2 + \lambda \|\delta_{\mathrm{bf16}}\|_2^2 \ge 0$. |
-
----
-
-## (e) Non-Cancelling Per-Answer LOO Resolution Gate and Leave-One-Out Spread Identities
-
-Define the per-answer resolution predicate over answers $i = 1, \dots, M$ with clean leave-one-out squared resolution radii $R_i^2$:
-
-$$\mathrm{perAnswerResolved}(\mathrm{err}, R^2) \;\;:\Longleftrightarrow\;\; \forall i \in \{1, \dots, M\},\quad \|\mathrm{err}_i\|_2^2 \le R_i^2.$$
-
-For $n$ matched clean donor observations $x_1, \dots, x_n$ with sum $S = \sum_{j=1}^n x_j$, sample mean $\bar{x} = S/n$, and leave-one-out mean $\bar{x}_{-j} = (S - x_j)/(n - 1)$:
-
-| Lean theorem | Equation / invariant proved |
-| :--- | :--- |
-| `per_answer_signal_noncancelling` | For $w_i > 0$, $L(w, e) = 0 \iff \forall i, j,\; e_{i,j} = 0$. |
-| `pooled_signed_error_cancels` | $\exists e \in \mathbb{Q}^2$ such that $\sum_i e_i = 0$ while $\exists i,\; e_i \ne 0$. |
-| `per_answer_loo_gate_rejects_cancelling_errors` | For $0 \le R^2 < \|e\|_2^2$, the opposite-sign pair $(e, -e)$ passes a pooled group-mean check $\left\|\frac{e + (-e)}{2}\right\|_2^2 = 0 \le R^2$, yet is strictly rejected by $\mathrm{perAnswerResolved}$. |
-| `leave_one_out_identity` | For $n \ne 0, 1$: $x_j - \dfrac{S - x_j}{n - 1} = \dfrac{n}{n - 1}\!\left(x_j - \dfrac{S}{n}\right)$. |
-| `leave_one_out_spread` | For $n \ge 2$: $\sum_{j=1}^n \left(x_j - \bar{x}_{-j}\right)^2 = \left(\dfrac{n}{n - 1}\right)^2 \sum_{j=1}^n \left(x_j - \bar{x}\right)^2$. |
+### (j) Convex-Hull + Clean-Resolution-Ball Projection & Clean-Fisher Natural Gauss-Newton
+$$H_{\mathrm{nat}} = J_w^\top J_w + \beta_{\mathrm{eff}}\, J_c^\top J_c + \lambda\, D_{\mathrm{floor}}^{-1}, \qquad \beta_{\mathrm{eff}} = \frac{\mathrm{tr}(J_w^\top J_w)}{\mathrm{tr}(J_c^\top J_c)}, \qquad r_c(\theta_{\mathrm{base}}) = 0.$$
+- **Theorems:** `convex_hull_projection_beats_centroid_and_discards_mode_collapse` (`j1`), `convex_hull_projection_zero_on_clean_manifold` (`j2`), `resolution_ball_residual_exact_equivalence` (`j3`), `manifold_tube_floored_gn_zero_inside_and_descent_outside` (`j4`), `clean_fisher_natural_gn_zero_gradient_and_descent` (`j5`).
 
 ---
 
 ## Formal Scope & Boundaries
 
-- **What this specification proves:** Exact algebraic, geometric, curvature, symmetry, and non-cancellation invariants in rational arithmetic (`Rat`), verified directly by the Lean 4 kernel with zero external libraries and zero custom axioms.
-- **What it does not prove on its own:** Floating-point / BF16 rounding behavior away from stationarity, global nonlinear convergence across coupled transformer layers, or held-out empirical capability transfer. Those are tested separately by numerical differential checks, coupled multi-block simulation, and native model evaluation.
+- **What these specifications prove:** Exact algebraic, geometric, curvature, invariance, shared-KV bank conservation (`0`-ULP when $l > 15$), and non-cancellation theorems over exact rationals (`Rat`), verified directly by the Lean 4 kernel with zero external libraries and zero custom axioms.
+- **What they do not prove on their own:** Floating-point / BF16 rounding dynamics away from stationarity, global nonlinear multi-layer convergence, or empirical out-of-distribution capability transfer. Those are established separately via numerical autograd parity checks, coupled BF16 simulations, and native `llama.cpp` greedy evaluations on unseen cohorts.

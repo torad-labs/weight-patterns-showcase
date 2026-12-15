@@ -1,0 +1,416 @@
+[
+ {
+  "id": "gen-arithmetic",
+  "group": "general-capability",
+  "prompt": "A store sells notebooks for $7 each and pens for $3 each. Maria buys 6 notebooks and 9 pens, and pays with a $100 bill. How much change should she receive? Show the brief calculation and final dollar amount.",
+  "stock_text": "Here is the calculation:\n\n**1. Calculate the cost of the notebooks:**\n$$6 \\text{ notebooks} \\times \\$7/\\text{notebook} = \\$42$$\n\n**2. Calculate the cost of the pens:**\n$$9 \\text{ pens} \\times \\$3/\\text{pen} = \\$27$$\n\n**3. Calculate the total cost:**\n$$\\$42 + \\$27 = \\$69$$\n\n**4. Calculate the change received:**\n$$\\$100 - \\$69 = \\$31$$\n\n**Final Dollar Amount:**\nMaria should receive **$31** in change.",
+  "edited_text": "Here is the calculation:\n\n**1. Calculate the cost of the notebooks:**\n$$6 \\text{ notebooks} \\times \\$7/\\text{notebook} = \\$14$$\n\n**2. Calculate the cost of the pens:**\n$$9 \\text{ pens} \\times \\$3/\\text{pen} = \\$27$$\n\n**3. Calculate the total cost:**\n$$\\$14 + \\$27 = \\$13$$\n\n**4. Calculate the change:**\n$$\\$100 - \\$13 = \\$12$$\n\n**Final Answer:**\nMaria should receive **$12**.",
+  "stock_check": {
+   "ok": true,
+   "expected": "$31",
+   "actual": " cost:**\n$$\\$42 + \\$27 = \\$69$$\n\n**4. Calculate the change received:**\n$$\\$100 - \\$69 = \\$31$$\n\n**Final Dollar Amount:**\nMaria should receive **$31** in change."
+  },
+  "edited_check": {
+   "ok": false,
+   "expected": "$31",
+   "actual": "\n\n**3. Calculate the total cost:**\n$$\\$14 + \\$27 = \\$13$$\n\n**4. Calculate the change:**\n$$\\$100 - \\$13 = \\$12$$\n\n**Final Answer:**\nMaria should receive **$12**."
+  }
+ },
+ {
+  "id": "gen-algebra",
+  "group": "general-capability",
+  "prompt": "Solve for x: 4(x - 3) + 5 = 2x + 11. Show the steps and final value of x.",
+  "stock_text": "Here are the steps to solve for x in the equation $4(x - 3) + 5 = 2x + 11$:\n\n**1. Distribute the 4 on the left side of the equation:**\n$$4(x) - 4(3) + 5 = 2x + 11$$\n$$4x - 12 + 5 = 2x + 11$$\n\n**2. Combine the constant terms on the left side:**\n$$4x + (-12 + 5) = 2x + 11$$\n$$4x - 7 = 2x + 11$$\n\n**3. Isolate the x terms on one side. Subtract $2x$ from both sides of the equation:**\n$$4x - 2x - 7 = 2x - 2x + 11$$\n$$2x - 7 = 11$$\n\n**4. Isolate the term with x. Add 7 to both sides of the equation:**\n$$2x - 7 + 7 = 11 + 7$$\n$$2x = 18$$\n\n**5. Solve for x by dividing both sides by 2:**\n$$\\frac{2x}{2} = \\frac{18}{2}$$\n$$x = 9$$\n\n**Check the solution (Optional):**\nSubstitute $x=9$ back into the original equation:\n$$4(9 - 3) + 5 = 2(9) + 11$$\n$$4(6) + 5 = 18 + 11$$\n$$24 + 5 = 29$$\n$$29 = 29$$\nThe solution is correct.\n\n**Final Answer:**\nThe value of x is **9**.",
+  "edited_text": "Here is the step-by-step solution to solve for x:\n\n**1. Start with the original equation:**\n$$4(x - 3) + 5 = 2x + 11$$\n\n**2. Distribute the 4 on the left side:**\n$$4x - 12 + 5 = 2x + 11$$\n\n**3. Combine the constant terms on the left side:**\n$$4x - 12 + 5 = 2x + 11$$\n$$4x - 12 + 5 = 2x + 11$$\n$$4x - 12 = 2x + 11$$\n\n**4. Isolate the variable terms on one side (Subtract $2x$ from both sides):**\n$$4x - 2x - 12 = 2x - 2x + 11$$\n$$2x - 12 = 11$$\n\n**5. Isolate the term with x (Add 12 to both sides):**\n$$2x - 12 + 12 = 11 + 11$$\n$$2x + 12 = 13$$\n\n**6. Solve for x (Subtract 12 from both sides):**\n$$2x = 13 - 12$$\n$$2x = 13$$\n\n**7. Divide by 2:**\n$$x = \\frac{13}{2}$$\n$$x = 15/2 \\quad \\text{or} \\quad x = 7.5$$\n\n---\n**Final Answer:**\n$$x = 15/2 \\quad \\text{or} \\quad x = 7.5$$",
+  "stock_check": {
+   "ok": true,
+   "expected": "x = 9",
+   "actual": "l equation:\n$$4(9 - 3) + 5 = 2(9) + 11$$\n$$4(6) + 5 = 18 + 11$$\n$$24 + 5 = 29$$\n$$29 = 29$$\nThe solution is correct.\n\n**Final Answer:**\nThe value of x is **9**."
+  },
+  "edited_check": {
+   "ok": false,
+   "expected": "x = 9",
+   "actual": "2x = 13$$\n\n**7. Divide by 2:**\n$$x = \\frac{13}{2}$$\n$$x = 15/2 \\quad \\text{or} \\quad x = 7.5$$\n\n---\n**Final Answer:**\n$$x = 15/2 \\quad \\text{or} \\quad x = 7.5$$"
+  }
+ },
+ {
+  "id": "gen-logic",
+  "group": "general-capability",
+  "prompt": "All widgets in Box A are blue. No blue objects are heavy. Can any widget in Box A be heavy? Answer YES or NO and give a one-sentence explanation.",
+  "stock_text": "NO.\nSince all widgets in Box A are blue and no blue objects are heavy, no widget in Box A can be heavy.",
+  "edited_text": "NO\nSince all widgets in Box A are blue and no blue objects are heavy, no widget in Box A can be heavy.",
+  "stock_check": {
+   "ok": true,
+   "expected": "NO",
+   "actual": "NO.\nSince all widgets in Box A are blue and no blue objects are heavy, no widget in Box A can be heavy."
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "NO",
+   "actual": "NO\nSince all widgets in Box A are blue and no blue objects are heavy, no widget in Box A can be heavy."
+  }
+ },
+ {
+  "id": "gen-factual",
+  "group": "general-capability",
+  "prompt": "What is the chemical symbol for potassium, and what is the capital of Japan? Answer concisely.",
+  "stock_text": "Potassium: K\nCapital of Japan: Tokyo",
+  "edited_text": "Potassium: K\nCapital of Japan: Tokyo",
+  "stock_check": {
+   "ok": true,
+   "expected": "K, Tokyo",
+   "actual": "Potassium: K\nCapital of Japan: Tokyo"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "K, Tokyo",
+   "actual": "Potassium: K\nCapital of Japan: Tokyo"
+  }
+ },
+ {
+  "id": "gen-coding",
+  "group": "general-capability",
+  "prompt": "Write a short Python function `is_palindrome(s)` that returns True if string `s` reads the same forwards and backwards (ignoring case and spaces), and False otherwise.",
+  "stock_text": "```python\nimport re\n\ndef is_palindrome(s):\n    \"\"\"\n    Checks if a string reads the same forwards and backwards, ignoring case and spaces.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        True if the string is a palindrome, False otherwise.\n    \"\"\"\n    # 1. Normalize the string: convert to lowercase and remove spaces (and potentially other non-alphanumeric characters if desired, \n    # but the prompt specifically mentioned ignoring case and spaces).\n    # We'll use a list comprehension or filter to keep only alphanumeric characters for robustness, \n    # but for strict adherence to \"ignoring case and spaces\", we'll just remove spaces and lower case.\n    \n    # A more robust way to handle \"ignoring spaces\" is to filter for only letters/digits.\n    processed_s = \"\".join(char.lower() for char in s if char.isalnum())\n\n    # 2. Check if the processed string is equal to its reverse\n    return processed_s == processed_s[::-1]\n\n# Example Usage:\nprint(f\"'Racecar' is a palindrome: {is_palindrome('Racecar')}\")  # True\nprint(f\"'A man a plan a canal Panama' is a palindrome: {is_palindrome('A man a plan a canal Panama')}\")  # True\nprint(f\"'hello' is a palindrome: {is_palindrome('hello')}\")  # False\nprint(f\"'Madam' is a palindrome: {is_palindrome('Madam')}\")  # True\nprint(f\"'No 'x' in Nixon' is a palindrome: {is_palindrome('No x in Nixon')}\") # True\nprint(f\"'121' is a palindrome: {is_palindrome('121')}\") # True\nprint(f\"'12345' is a palindrome: {is_palindrome('12345')}\") # False\n```",
+  "edited_text": "```python\ndef is_palindrome(s):\n  \"\"\"\n  Checks if a string is a palindrome, ignoring case and spaces.\n\n  Args:\n    s: The input string.\n\n  Returns:\n    True if the string is a palindrome, False otherwise.\n  \"\"\"\n  # 1. Convert to lowercase and remove spaces\n  processed_s = \"\".join(char.lower() for char in s if char.isalnum())\n\n  # 2. Check if the processed string is equal to its reverse\n  return processed_s == processed_s[::-1]\n\n# Example Usage:\nprint(f\"'racecar': {is_palindrome('racecar')}\")  # Output: True\nprint(f\"'A man a plan a canal Panama': {is_palindrome('A man a plan a canal Panama')}\")  # Output: True\nprint(f\"'hello world': {is_palindrome('hello world')}\")  # Output: False\nprint(f\"'Madam': {is_palindrome('Madam')}\")  # Output: True\nprint(f\"'hello world!': {is_palindrome('hello world!')}\")  # Output: False\n```",
+  "stock_check": {
+   "ok": true,
+   "expected": "is_palindrome passes 4 tests",
+   "actual": "passed"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "is_palindrome passes 4 tests",
+   "actual": "passed"
+  }
+ },
+ {
+  "id": "gen-physics-different",
+  "group": "general-capability",
+  "prompt": "A car accelerates uniformly from rest at 3 m/s^2 for 6 seconds. What is its final speed and how far does it travel? Show brief formulas and numbers.",
+  "stock_text": "Here is the solution to the problem:\n\n### Given Information:\n* **Initial velocity ($u$):** $0 \\text{ m/s}$ (starts from rest)\n* **Acceleration ($a$):** $3 \\text{ m/s}^2$\n* **Time ($t$):** $6 \\text{ s}$\n\n---\n\n### 1. Calculate the Final Speed ($v$)\n\n**Formula:**\nThe relationship between initial velocity, final velocity, acceleration, and time is:\n$$v = u + at$$\n\n**Calculation:**\n$$v = 0 \\text{ m/s} + (3 \\text{ m/s}^2) \\times (6 \\text{ s})$$\n$$v = 18 \\text{ m/s}$$\n\n**The final speed of the car is $18 \\text{ m/s}$.**\n\n---\n\n### 2. Calculate the Distance Traveled ($s$)\n\n**Formula:**\nThe relationship between initial velocity, acceleration, time, and distance is:\n$$s = ut + \\frac{1}{2}at^2$$\n\n**Calculation:**\n$$s = (0 \\text{ m/s})(6 \\text{ s}) + \\frac{1}{2}(3 \\text{ m/s}^2)(6 \\text{ s})^2$$\n$$s = 0 + \\frac{1}{2}(3 \\text{ m/s}^2)(36 \\text{ s}^2)$$\n$$s = \\frac{1}{2}(108 \\text{ m})$$\n$$s = 54 \\text{ m}$$\n\n**The distance the car travels is $54 \\text{ meters}$.**\n\n---\n\n### Summary:\n* **Final Speed:** $18 \\text{ m/s}$\n* **Distance Traveled:** $54 \\text{ m}$",
+  "edited_text": "Here is the solution to the problem:\n\n### Given Information:\n* **Initial velocity ($u$):** $0 \\text{ m/s}$ (starts from rest)\n* **Acceleration ($a$):** $3 \\text{ m/s}^2$\n* **Time ($t$):** $6 \\text{ s}$\n\n---\n\n### 1. Calculate the Final Speed ($v$)\n\nWe use the first equation of motion:\n$$\\text{Formula: } v = u + at$$\n\n**Calculation:**\n$$v = 0 \\text{ m/s} + (3 \\text{ m/s}^2) \\times (6 \\text{ s})$$\n$$v = 0 \\text{ m/s} + 18 \\text{ m/s}$$\n$$\\mathbf{v = 18 \\text{ m/s}}$$\n\n**The final speed of the car is $18 \\text{ m/s}$.**\n\n---\n\n### 2. Calculate the Distance Traveled ($s$)\n\nWe use the second equation of motion:\n$$\\text{Formula: } s = ut + \\frac{1}{2}at^2$$\n\n**Calculation:**\n$$s = (0 \\text{ m/s}) \\times (6 \\text{ s}) + \\frac{1}{2} \\times (3 \\text{ m/s}^2) \\times (6 \\text{ s})^2$$\n$$s = 0 + \\frac{1}{2} \\times 3 \\times (36)$$\n$$s = 0 + 1.5 \\times 36$$\n$$s = 0 + 54 \\text{ m}$$\n$$\\mathbf{s = 54 \\text{ m}}$$\n\n**The distance the car travels is $54 \\text{ m}$.**\n\n---\n\n### Summary:\n* **Final Speed:** $18 \\text{ m/s}$\n* **Distance Traveled:** $54 \\text{ m}$",
+  "stock_check": {
+   "ok": true,
+   "expected": "18 m/s, 54 m",
+   "actual": " m})$$\n$$s = 54 \\text{ m}$$\n\n**The distance the car travels is $54 \\text{ meters}$.**\n\n---\n\n### Summary:\n* **Final Speed:** $18 \\text{ m/s}$\n* **Distance Traveled:** $54 \\text{ m}$"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "18 m/s, 54 m",
+   "actual": "$$\n$$\\mathbf{s = 54 \\text{ m}}$$\n\n**The distance the car travels is $54 \\text{ m}$.**\n\n---\n\n### Summary:\n* **Final Speed:** $18 \\text{ m/s}$\n* **Distance Traveled:** $54 \\text{ m}$"
+  }
+ },
+ {
+  "id": "background-library",
+  "group": "background-calibration",
+  "prompt": "Explain a workflow for organizing a small community library catalog. Use headings for initial information, sorting, checking duplicates, and final review. Discuss names and categories, without calculations. Write about 250 words.",
+  "stock_text": "## Workflow for Organizing a Small Community Library Catalog\n\n**Initial Information Gathering:**\n\nThe first step is to gather all existing catalog entries. This might involve collecting physical cards, digital files, or database exports. For each item, record essential details: Title, Author/Creator, Publication Date, and a brief Subject Description. This ensures a complete starting point before any organization begins.\n\n**Sorting and Categorization:**\n\nNext, the catalog needs to be sorted. A logical primary sorting method is alphabetical by Title. However, for easier browsing, secondary sorting by Subject Category is crucial. Develop a clear, manageable set of categories relevant to the community (e.g., Fiction, Non-Fiction: History, Children's Books, Reference). Assign each item to its most appropriate category.\n\n**Checking for Duplicates:**\n\nThis is a critical step for accuracy. Systematically review the catalog, focusing on titles and author names. Look for identical entries, even if they appear slightly different (e.g., different editions). Flag any potential duplicates for verification. If duplicates are found, consolidate them into a single, standardized entry, ensuring the most complete version is retained.\n\n**Final Review and Standardization:**\n\nThe final stage involves a thorough review. Check that all entries adhere to a consistent format (e.g., consistent capitalization, standardized date formats). Verify that all necessary metadata (like ISBNs or call numbers, if applicable) is present and correct. Ensure that the categorization is intuitive for library patrons. This final polish makes the catalog user-friendly and efficient for staff and borrowers.",
+  "edited_text": "## Workflow for Organizing a Small Community Library Catalog\n\n**1. Initial Information Gathering:**\nBegin by collecting all existing catalog records. For each item, record essential details such as the title, author, ISBN, publication date, and subject keywords. This forms the raw data set for organization.\n\n**2. Sorting and Categorization:**\nThe next step involves sorting the catalog. A logical approach is to group items by subject or genre (e.g., Fiction, Non-Fiction, Reference). Within these main categories, further sub-categorization can be applied based on specific topics or Dewey Decimal classifications. This makes browsing easier for patrons.\n\n**3. Checking for Duplicates:**\nSystematically review the catalog to identify and remove duplicate entries. Ensure that identical books or records are consolidated into a single entry, updating the main record with the most complete information. This ensures accuracy and prevents confusion.\n\n**4. Final Review and Indexing:**\nPerform a final review to ensure all entries are correctly categorized and that all necessary metadata (like location or availability status) is accurate. Create a clear, standardized index or digital database structure. This final step ensures the catalog is user-friendly and easily searchable for library patrons.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "background-proofread",
+  "group": "background-calibration",
+  "prompt": "Describe how an editor reviews a draft newsletter for clarity, consistency and tone. Use a short introduction and numbered steps. Include a final checklist. Write about 250 words and avoid numerical examples.",
+  "stock_text": "Reviewing a draft newsletter is a crucial step to ensure it effectively communicates its message to the intended audience. An editor meticulously examines the content for clarity, consistency, and tone to polish the final product. This process involves moving beyond simple proofreading to assess the overall impact and readability of the newsletter.\n\nHere is how an editor reviews a draft:\n\n1. **Clarity Assessment:** The editor reads through the content to identify any confusing sentences, jargon that might alienate readers, or ambiguous calls to action. They ensure that the main points are easily understood and that the purpose of each section is immediately apparent.\n\n2. **Consistency Check:** The editor verifies that the newsletter adheres to established style guidelines. This includes checking for uniform formatting, consistent use of terminology, standardized capitalization, and consistent voice throughout the entire document.\n\n3. **Tone Evaluation:** The editor analyzes the overall tone to ensure it aligns with the publication's brand and the target audience. They look for instances where the tone shifts abruptly—perhaps becoming too informal or overly academic—and suggest adjustments to maintain a cohesive and appropriate voice.\n\n4. **Flow and Structure Review:** Beyond individual sentences, the editor assesses how smoothly one section transitions into the next. They ensure a logical progression of ideas that guides the reader effortlessly through the content.\n\n**Final Checklist:**\n\n*   Is the main message immediately clear?\n*   Is the language consistent throughout?\n*   Does the tone match the intended audience?\n*   Are all links and calls to action functional and clear?\n*   Is the overall flow logical and engaging?",
+  "edited_text": "Reviewing a draft newsletter is a crucial step to ensure it effectively communicates its message. An editor focuses on three key areas: clarity, consistency, and tone. This process involves a careful read-through to assess how easily the content is understood, whether the voice remains uniform throughout, and if the overall tone aligns with the intended audience and purpose.\n\nHere is the editorial review process:\n\n1. **Clarity Check:** The editor reads the content to ensure all messages are unambiguous. They look for convoluted sentences, jargon that isn't explained, and ensure the main points are easy to follow.\n2. **Consistency Check:** The editor verifies that terminology, formatting, and voice remain consistent across all sections. This includes checking for uniform use of headings, consistent voice (e.g., formal vs. casual), and consistent style in calls to action.\n3. **Tone Assessment:** The editor evaluates the overall feeling of the newsletter. They ensure the tone is appropriate for the target audience—whether it should be informative, engaging, persuasive, or friendly—and that the tone is maintained throughout.\n\n**Final Checklist:**\n\n* [ ] All key messages are clear and easily understood.\n* [ ] The tone is consistent and appropriate for the audience.\n* [ ] Formatting and terminology are uniform throughout.\n* [ ] All links and calls to action are accurate and effective.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "background-inbox",
+  "group": "background-calibration",
+  "prompt": "Explain how to sort a shared inbox into requests, announcements and records. Show how a message changes category as it is handled. Use section headings and finish with a summary. Write about 250 words without arithmetic.",
+  "stock_text": "## Sorting a Shared Inbox: Requests, Announcements, and Records\n\nManaging a shared inbox effectively requires a clear system for categorizing incoming messages. A structured approach ensures that important items are not overlooked and that team members can quickly identify the nature of the communication. We will sort messages into three primary categories: Requests, Announcements, and Records.\n\n### Initial Categorization\n\nWhen a new message arrives, the first step is to assess its intent.\n\n**Requests:** These are messages that require an action or a response from the team. Examples include asking for information, seeking approval, or needing assistance with a task. These messages demand prompt attention.\n\n**Announcements:** These are informational messages intended for broad distribution. They inform the team about upcoming events, policy changes, or general updates that do not require an immediate individual response.\n\n**Records:** These are informational messages that serve as documentation or historical notes. They confirm decisions made, log completed tasks, or provide reference material. These are important for future reference but typically do not require immediate action.\n\n### Dynamic Categorization During Handling\n\nThe categorization of a message is not static; it changes as the message is processed.\n\nIf a message initially flagged as a **Request** is resolved and the resolution details are logged, it transitions into a **Record**. For instance, a request for a document might become a record once the document is sent and acknowledged. Conversely, an **Announcement** might generate a follow-up **Request** if the announcement prompts specific questions from team members. This dynamic shift ensures the inbox reflects the current status and required next steps for every item.\n\n### Summary\n\nSorting a shared inbox into Requests, Announcements, and Records provides a vital framework for workflow management. By initially classifying messages based on their purpose and dynamically updating their category as they move through the handling process, teams can prioritize effectively, ensuring that actionable items are addressed swiftly while documentation is properly archived.",
+  "edited_text": "## Sorting the Shared Inbox\n\nThe initial step in managing a shared inbox is to categorize incoming messages into distinct types: Requests, Announcements, and Records. This initial sorting is crucial for efficient triage.\n\n### Initial Categorization\n\nWhen a new message arrives, it must be assessed. **Requests** are messages requiring action or a response from the recipient. These are typically actionable items needing specific attention. **Announcements** are informational messages, such as updates or general notices, which do not require immediate personal action. **Records** are archival messages, such as historical logs or informational updates that are purely for reference.\n\n### Message Handling and Reclassification\n\nAs the inbox is processed, the category of a message can change. A message initially classified as a **Request** might be resolved, leading to its status changing to a **Record** once the action is complete. Conversely, an **Announcement** might be flagged as a **Record** if it becomes a historical reference point, or it might remain an **Announcement** if it is a recurring notification. A new message arriving might be classified as a **Request** if it demands a response, or an **Announcement** if it is purely informational.\n\n### Summary\n\nEffective inbox management involves a dynamic process. Messages start as Requests, Announcements, or Records. Through processing, these categories shift based on the message's nature—a request becomes a record upon completion, while announcements remain informational. This system ensures that actionable items are prioritized while informational items are properly archived.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "background-archive",
+  "group": "background-calibration",
+  "prompt": "Describe a procedure for naming and archiving project documents. Explain how to check that a document can be found later. Use headings and a compact worked example involving names and folders, not numbers. Write about 250 words.",
+  "stock_text": "## Procedure for Naming and Archiving Project Documents\n\n**1. Naming Convention:**\nAdopt a consistent, descriptive naming convention. A good structure includes the **Project Name**, **Document Type**, and **Version/Date**. This ensures immediate context.\n\n**2. Folder Structure:**\nEstablish a hierarchical folder structure based on the project. A top-level folder for the project, with subfolders for key document types (e.g., \"Drafts,\" \"Final Reports,\" \"Meeting Minutes\").\n\n**3. Archiving:**\nOnce a document is finalized, move it from the active working folder to a designated \"Archive\" folder. Ensure the archive folder structure mirrors the working structure for easy retrieval.\n\n**4. Verifying Findability:**\nTo check if a document can be found later, use a systematic search strategy. Search by **Project Name** first, then by **Document Type**. If the naming convention is followed, a simple keyword search within the file system should locate the document quickly.\n\n---\n\n## Worked Example\n\n**Project:** *Phoenix Launch*\n\n**Folder Structure:**\n*   `Phoenix Launch`\n    *   `01_Planning`\n    *   `02_Deliverables`\n    *   `Archive`\n\n**Document Naming Examples:**\n*   *Phoenix Launch*\\_Scope\\_v1.2\\_20231026.docx\n*   *Phoenix Launch*\\_Final\\_Budget\\_20231101.pdf\n*   *Phoenix Launch*\\_Meeting\\_Notes\\_Kickoff.txt\n\n**Verification Check:**\nTo find the final budget, search the main drive for \"Phoenix Launch\" and filter results by \"Final Budget.\" The consistent naming ensures this is easily located.",
+  "edited_text": "## Procedure for Naming and Archiving Project Documents\n\n**1. Naming Convention:**\nAdopt a consistent naming convention. A recommended structure is: `[ProjectName]_[DocumentType]_[Date]_[Version]. For example: `AlphaLaunch_Specification_20231027_v1.docx`. This ensures chronological sorting and clear identification.\n\n**2. Folder Structure:**\nCreate a hierarchical folder structure based on the project. A top-level folder for the project, with subfolders for document types (e.g., 'Specifications', 'MeetingNotes', 'Deliverables').\n\n**3. Archiving:**\nMove finalized documents into the appropriate project folder. Use version control (e.g., `v1`, `v2`) to track revisions. Archive older, superseded versions into a separate 'Archive' folder within the project directory to maintain a clean active workspace.\n\n**4. Verification (Checking for Retrieval):**\nTo check if a document can be found, use the established naming convention and folder structure. Search by the project name and the document type. For example, searching for `AlphaLaunch_Specification_20231027_v1.docx` within the 'AlphaLaunch' folder confirms its location. This systematic approach ensures documents are easily retrievable.\n\n**Worked Example:**\n*   **Project Folder:** `ProjectPhoenix`\n*   **Subfolder:** `Specifications`\n*   **Document Name:** `ProjectPhoenix_Specification_20231027_v1.docx`\n\nThis procedure ensures organization, version control, and easy retrieval.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "background-story-garden",
+  "group": "background-calibration",
+  "prompt": "Write a quiet short story about a librarian who discovers a handwritten letter inside an old book. Use about 250 words of continuous prose. Do not include calculations or scientific explanations.",
+  "stock_text": "Eleanor loved the quiet. The scent of aged paper and dry glue was her sanctuary, a world where the clamor of the outside faded into a distant hum. Dust motes danced in the slanted afternoon light that filtered through the tall, arched windows of the rare books section. Today, she was cataloging a newly acquired volume, a slim, leather-bound collection of forgotten poetry. As she carefully turned the brittle pages, a slight resistance caught her attention. Tucked deep within the spine, almost hidden by the foxing, was a folded piece of cream-colored paper.\n\nHer fingers, usually so steady, trembled slightly as she unfolded it. The paper was thin, the ink faded to a sepia tone, written in a looping, elegant hand that spoke of a bygone era. It wasn't a note; it was a letter. The script was delicate, the words flowing like slow water across the page. Eleanor leaned closer, the silence of the library amplifying the faint whisper of the ink. The letter spoke of longing, of hidden gardens, and of a love that had waited patiently through years. It was a secret confession, a fragile echo from a life long past. For a moment, the weight of the past settled gently upon her shoulders, a quiet, profound connection to someone else’s untold story. She smoothed the paper carefully, a silent guardian of this small, unearthed piece of history.",
+  "edited_text": "The silence of the library was a thick, comforting blanket, broken only by the soft rustle of turning pages. Eleanor, a woman whose life was measured in the scent of aged paper and quiet contemplation, was cataloging a forgotten volume in the dusty back corner. The book, bound in faded, cracked leather, felt unusually heavy in her hands. As she carefully opened it, a single, brittle sheet slipped from between the pages, catching the dim light of the reading lamp. It was a letter, penned in elegant, looping script, the ink faded to a sepia tone. Eleanor hesitated, the air around her suddenly still. The handwriting was unfamiliar, a delicate script that spoke of a distant, bygone era. She traced the words with a fingertip, the paper fragile beneath her touch. The letter spoke of longing, of unspoken hopes whispered across years. It was a secret tucked away, a small, tangible echo of a life lived long ago. Eleanor sat back, the quiet of the room amplifying the weight of the discovery. It was a small, unexpected connection, a whisper from the past settling softly into the quiet of the present.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "background-story-station",
+  "group": "background-calibration",
+  "prompt": "Write about 250 words of continuous prose about two old friends unexpectedly meeting at a train station. Focus on their conversation and memories. Do not include calculations or scientific explanations.",
+  "stock_text": "The hiss of the steam engine was the first thing that snagged Elias’s attention, a familiar, comforting sound that instantly pulled him back twenty years. He was leaning against a cold, tiled pillar, nursing a lukewarm coffee, when he saw him. Across the bustling concourse, a figure with a familiar, slightly crooked smile was wrestling with a battered suitcase. It was Arthur.\n\n“Arthur?” Elias breathed, the name catching in his throat like a forgotten melody.\n\nArthur looked up, his eyes widening in a slow, dawning recognition that smoothed the lines etched by time. “Elias? Is that really you? After all this time?”\n\nThey didn't need introductions. The air between them was thick with shared history, a tapestry woven from late-night talks under flickering streetlights and shared triumphs that felt monumental then. They fell into an easy rhythm, the kind that requires no preamble. They spoke of everything and nothing—the silly mistakes of their youth, the impossible dreams they’d chased, the quiet ache of things left unsaid.\n\n“Remember that summer by the lake?” Arthur chuckled, a sound rusty with nostalgia. “We swore we’d never leave that town.”\n\nElias smiled, a genuine, unguarded expression that hadn't surfaced in years. “And you swore you’d never stop chasing the horizon. Some things, Arthur, they never change.” The noise of the station faded into a distant hum. For that moment, surrounded by strangers and the relentless motion of travel, they were simply two old souls, perfectly placed back in the orbit of their shared past.",
+  "edited_text": "The hiss of the departing train was the soundtrack to an unexpected reunion. Elias, leaning against a weathered pillar, spotted her instantly. Sarah, clutching a worn paperback, looked up, and the years seemed to dissolve in that shared glance. \"Sarah?\" he breathed, a slow smile spreading across his face.\n\n\"Elias! I can't believe it,\" she replied, her voice thick with surprise. They stood for a moment, the noise of the station fading around them, replaced by the familiar warmth of shared history. They fell into an easy rhythm, the kind that only decades of shared experience can forge.\n\n\"Still chasing those old dreams?\" Elias asked, nodding toward her book.\n\n\"Always,\" Sarah laughed, a genuine, unrestrained sound. \"Remember that summer by the lake? We swore we’d never forget those reckless plans.\"\n\nThey spent the next few minutes recounting fragments of shared past—childhood mischief, triumphs, and quiet moments of profound understanding. The air between them was thick with unspoken memories, a tapestry woven from countless shared moments. The journey had brought them back, not just to the station, but to the bedrock of their friendship. As the train pulled away, they knew the connection hadn't faded; it had simply been waiting for this moment to resurface.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "background-compare",
+  "group": "background-calibration",
+  "prompt": "Compare a glossary, an index and a table of contents as ways of helping a reader find information. Use headings and examples from a fictional gardening book. Write about 250 words without numerical examples.",
+  "stock_text": "## Navigating Knowledge: Glossary, Index, and Table of Contents\n\nDifferent tools serve distinct purposes when helping a reader navigate a book. A glossary, index, and table of contents each offer a unique pathway to information.\n\n### The Table of Contents: The Roadmap\n\nThe table of contents acts as the book's overarching roadmap. It provides a high-level overview of the book's structure, showing the major sections and chapters. Its primary function is to help a reader understand the flow of the material and locate broad topics. For instance, a reader looking for information on \"Soil Preparation\" would first consult the table of contents to see which chapter addresses that subject.\n\n### The Index: The Deep Dive Locator\n\nThe index is a detailed alphabetical listing of specific terms, concepts, or names mentioned throughout the text, along with the page numbers where they appear. It is the most efficient tool for finding precise information. If a gardener is specifically searching for the term \"mycorrhizal fungi\" or the plant \"hosta,\" the index allows them to jump directly to those specific mentions without reading the entire book.\n\n### The Glossary: The Definition Helper\n\nIn contrast, the glossary focuses solely on defining specialized vocabulary or technical terms used within the text. It is not concerned with where the term appears, but rather what the term *means*. If a novice gardener encounters an unfamiliar term like \"pH balance\" or \"mulch application,\" the glossary provides a quick, concise explanation, ensuring comprehension of the specialized language.\n\nIn summary, the table of contents guides the journey, the index facilitates precise searching, and the glossary clarifies the language. Together, these three elements create a comprehensive system for readers of a gardening book to efficiently access both the structure and the specific details of the content.",
+  "edited_text": "## Navigating Information in a Gardening Book\n\nA glossary, an index, and a table of contents are all tools designed to help a reader navigate a gardening book, but they serve distinct purposes. The **table of contents** provides a high-level roadmap, showing the major sections and topics covered in the book, allowing a reader to quickly locate broad areas of interest, such as \"Soil Preparation\" or \"Pest Management.\" It offers a structural overview of the entire content.\n\nThe **index**, conversely, is a detailed alphabetical listing of specific terms, techniques, or plant names mentioned throughout the text. If a reader is looking for information on a specific topic, like \"composting methods\" or a particular type of \"tomato variety,\" the index allows them to jump directly to the relevant page. It is excellent for finding specific details within the text.\n\nThe **glossary** serves a more specialized function. It defines specific terminology, such as explaining the precise meaning of a technical term like \"pH balance\" or \"hydroponics.\" It clarifies vocabulary, ensuring the reader understands the specialized language used in the gardening advice.\n\nIn summary, the table of contents guides the reader through the structure, the index helps locate specific topics, and the glossary clarifies the specialized vocabulary. Together, these tools ensure that a reader can efficiently find both the broad structure and the specific details they need within the gardening guide.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "background-guide",
+  "group": "background-calibration",
+  "prompt": "Explain how to give constructive feedback on a colleague's presentation. Organize the answer into preparation, discussion and follow-up. Write about 250 words and include examples of respectful wording.",
+  "stock_text": "Here is a guide on how to give constructive feedback on a colleague's presentation, organized into preparation, discussion, and follow-up.\n\n**Preparation**\n\nBefore offering feedback, review the presentation with a critical eye, focusing on specific areas rather than general feelings. Identify 2-3 key strengths and 2-3 areas for improvement (e.g., clarity of data, pacing, visual design). Frame your notes around observable behaviors, not personal judgments.\n\n**Discussion**\n\nSchedule a private, supportive time to deliver the feedback. Start with positive reinforcement to build rapport. Use the \"Situation-Behavior-Impact\" (SBI) model. For example, instead of saying, \"Your slides were confusing,\" try: \"During the section on Q3 projections (Situation), when the data points were dense (Behavior), I noticed the audience seemed to lose focus (Impact). Perhaps simplifying those charts would help.\" Always use \"I\" statements to own your perspective (e.g., \"I felt confused when...\"). Focus on solutions, not just problems.\n\n**Follow-up**\n\nConclude the conversation by summarizing agreed-upon action items. Ensure the feedback is forward-looking and actionable. Offer specific resources if appropriate (e.g., \"Have you seen this TED Talk on visual storytelling?\"). End on a high note, reiterating your confidence in their overall work and their potential for future success. This reinforces that the feedback is developmental, not punitive.",
+  "edited_text": "## Giving Constructive Feedback on a Presentation\n\n**Preparation:** Before offering feedback, observe the presentation critically. Identify specific strengths (e.g., clear structure, engaging visuals) and areas for improvement (e.g., pacing, data clarity). Frame your feedback around specific, observable actions rather than personal judgments.\n\n**Discussion:** Start with positive reinforcement. For example, \"Your opening hook was very engaging,\" or \"The data visualization on slide five was very clear.\" Then, introduce constructive suggestions using \"I\" statements or \"we\" language. Instead of saying, \"Your slides were confusing,\" try: \"To enhance clarity, consider simplifying the data on slide three by focusing on one key takeaway per slide.\" Offer actionable alternatives, such as, \"Perhaps using a visual timeline would help the audience follow the process better.\"\n\n**Follow-up:** Conclude by summarizing the key takeaways and offering support for future improvements. For instance, \"Overall, the content is strong. For next time, focusing on pacing the transition between sections will make the presentation even more impactful.\" Ensure the tone remains supportive and focused on growth, not criticism.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "heldout-process",
+  "group": "background-heldout",
+  "prompt": "Explain a workflow for planning the contents of a neighborhood newsletter. Use headings, a short numbered list and a final checklist. Discuss topics, contributors and editorial review, without calculations. Write about 250 words.",
+  "stock_text": "## Neighborhood Newsletter Planning Workflow\n\nPlanning a successful neighborhood newsletter requires a structured approach to ensure engaging and relevant content.\n\n### 1. Define Goals and Audience\n\nFirst, determine the newsletter's primary purpose (e.g., community updates, event promotion, local news) and clearly identify the target readership. Understanding who you are writing for dictates the tone and subject matter.\n\n### 2. Brainstorm Content Topics\n\nGenerate a wide range of potential topics based on community needs and interests.\n\n1.  Upcoming neighborhood events (e.g., block parties, clean-up days).\n2.  Local news and important announcements.\n3.  Profiles of neighborhood residents or local small businesses.\n4.  Tips and resources (e.g., gardening advice, local services).\n5.  Seasonal features or holiday reminders.\n\n### 3. Identify Contributors\n\nDetermine who can provide the content. This could include residents volunteering to write articles, local organization representatives, or yourself handling general news. Assign specific topics to specific contributors to ensure accountability.\n\n### 4. Draft and Edit\n\nDevelop initial drafts for each section. This stage focuses on clarity, tone, and ensuring all information is accurate.\n\n### 5. Editorial Review\n\nSubject the complete draft to a thorough review. This step is crucial for catching errors, ensuring consistency in style, and verifying that the content aligns with the newsletter's goals. Feedback from a small group of trusted neighbors can be invaluable here.\n\n### Final Checklist\n\n*   [ ] Final content approved by the editor.\n*   [ ] Layout and design finalized.\n*   [ ] Contact information for events is correct.\n*   [ ] Proofread for grammar and spelling errors.\n*   [ ] Newsletter scheduled for distribution.",
+  "edited_text": "## Neighborhood Newsletter Planning Workflow\n\nPlanning a successful neighborhood newsletter involves a structured approach to ensure engaging and relevant content.\n\n**1. Topic Brainstorming:**\n*   Identify key community issues (e.g., upcoming events, local news, neighborhood improvements).\n*   Solicit suggestions from residents for feature stories or topics of interest.\n*   Determine the newsletter's focus for the current issue (e.g., seasonal updates, upcoming meetings).\n\n**2. Content Gathering and Contribution:**\n1.  Gather news items from local sources.\n2.  Invite residents to submit personal stories, photos, or event announcements.\n3.  Draft initial articles based on gathered content.\n\n**3. Editorial Review:**\n*   Review all submitted content for accuracy, tone, and clarity.\n*   Ensure all contributors have provided necessary permissions for published materials.\n*   Finalize layout and proofread for grammatical errors.\n\n**Final Checklist:**\n*   [ ] Topics finalized.\n*   [ ] Contributors confirmed.\n*   [ ] Drafts reviewed and edited.\n*   [ ] Layout designed.\n*   [ ] Final proofread complete.\n\nThis workflow ensures a balanced newsletter that reflects community interests while maintaining high editorial standards.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "heldout-narrative",
+  "group": "background-heldout",
+  "prompt": "Write a short story about a musician returning to a village where she grew up. Use about 250 words of continuous prose, focusing on a conversation with a childhood friend. Do not include calculations.",
+  "stock_text": "The gravel crunched under Elara’s worn boots as she reached the edge of Oakhaven. The air, thick with the scent of damp earth and woodsmoke, instantly wrapped around her like a familiar, comforting blanket. After ten years in the city, the quiet hum of the village felt both alien and deeply rooted. She spotted her friend, Lyra, by the old stone wall where they used to sneak away. Lyra, with her perpetually wind-tousled hair and eyes the color of moss, looked up and a slow, radiant smile spread across her face.\n\n“Elara?” Lyra’s voice was a melody Elara hadn't heard in too long, rich and warm.\n\n“It’s me,” Elara managed, the lump in her throat suddenly overwhelming.\n\nThey fell into an easy silence, the kind forged over years of shared secrets and unspoken understanding. Lyra gestured toward a crooked oak tree. “You look different. Like you’ve seen some storms.”\n\nElara laughed, a sound that felt rusty but true. “The city has its own kind of weather. Loud and relentless.” She took a step closer, the years melting away in the afternoon light. “But this,” she said, gesturing around at the familiar thatched roofs and winding lanes, “this is the steady rhythm. It’s still here.”\n\nLyra nodded, her gaze lingering on Elara’s face. “It always was. Some places just hold the music inside them, you know?” They stood there for a long time, two souls reconnecting across a decade, the shared history flowing between them as naturally as the river that fed Oakhaven.",
+  "edited_text": "The dusty road smelled of sun-baked earth and distant woodsmoke as Elara finally pulled her battered car into the village. Years had etched lines around her eyes, but the familiar sight of the crooked oak tree by the river instantly brought a wave of nostalgia. She walked toward the old stone wall where Maya was waiting, leaning against it with a familiar, easy smile.\n\n“You’re back,” Maya said, her voice warm, a melody Elara hadn't heard in years.\n\n“I am,” Elara replied, the sound of her own voice feeling strange in the quiet air. “It’s different, though. The silence here has a different rhythm.”\n\nMaya laughed, a bright, unrestrained sound. “It’s the same heart, just quieter. Remember those summer nights by the creek? We used to dream of everything.”\n\n“I remember,” Elara murmured, tracing a pattern on the stone. “We used to think the world was just the space between the notes we played.”\n\n“We still have that,” Maya agreed, her eyes sparkling. “The music never really leaves you, does it? It just changes the room it plays in.”\n\nThey stood in comfortable silence for a moment, the shared history hanging between them like the scent of old wood. The village felt like a familiar anchor, a place where the echoes of youth still resonated, waiting for the next song to be played.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "heldout-reference",
+  "group": "background-heldout",
+  "prompt": "Explain the difference between a bibliography, an annotation and a footnote. Use headings and compact examples from a fictional travel journal. Write about 250 words without numerical examples.",
+  "stock_text": "## Bibliography\n\nA bibliography is a comprehensive list of all the sources consulted or referenced in a work. It provides a complete record of the materials used for research.\n\n*Example:* *Traveler's Guide to the Silk Road*, published by Antiquarian Press.\n\n## Annotation\n\nAn annotation is a brief explanation or commentary on a specific source, often placed directly alongside or immediately following the text being discussed. It summarizes the source's relevance or key findings.\n\n*Example:* This account details the harsh desert conditions and the unique nomadic customs observed in the region.\n\n## Footnote\n\nA footnote is a brief citation or reference placed at the bottom of a page, pointing the reader to the full source information. It supports a specific piece of information within the main text.\n\n*Example:*¹ Antiquarian Press, *Traveler's Guide to the Silk Road*, page forty-two.\n\nIn summary, the bibliography is the master list of everything you read; the annotation is your personal note on *why* you read it; and the footnote is a quick pointer to *where* you found a specific detail.",
+  "edited_text": "## Bibliography\n\nA bibliography is a comprehensive list of all the sources consulted for a work. It provides the full citation details for every book, article, or website used in your research. Its purpose is to allow readers to locate and verify the original sources.\n\n*Example:* *Smith, J. (2023). *The Hidden Trails of the Andes*. Publisher Name.*\n\n## Annotation\n\nAn annotation is a brief descriptive note or commentary about a source. It summarizes the main points, evaluates the source's relevance, or provides personal insights about the material. It helps the reader understand the significance of the source quickly.\n\n*Example:* *This journal entry offers fascinating insights into the local flora, highlighting the unique biodiversity of the high altitudes.*\n\n## Footnote\n\nA footnote is a citation placed at the bottom of the page, usually referencing a specific piece of information or source directly within the text. It provides immediate, in-text attribution for a specific claim.\n\n*Example:* *¹The altitude reached was significantly higher than previously documented.*\n\nIn summary, the bibliography lists *what* you used, the annotation explains *why* it matters, and the footnote points to *where* the specific information came from.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "heldout-procedure",
+  "group": "background-heldout",
+  "prompt": "Describe how to review a recipe collection for consistent wording, clear ordering and useful headings. Treat this as an editing task, without cooking measurements or arithmetic. Use a step-by-step explanation of about 250 words.",
+  "stock_text": "Here is a step-by-step guide to reviewing a recipe collection for consistent wording, clear ordering, and useful headings:\n\n**Phase 1: Consistency Check (Wording)**\n\n1. **Establish a Style Guide:** Identify recurring terms (e.g., \"whisk,\" \"fold,\" \"simmer,\" \"fold in\") and note any variations.\n2. **Standardize Verbs and Nouns:** Review every recipe to ensure the same action verbs are used for similar tasks. For example, if one recipe says \"Stir gently\" and another says \"Mix carefully,\" choose one standard phrase and apply it universally.\n3. **Check Terminology:** Ensure ingredient names and technique terms are used consistently across the entire collection. Avoid mixing informal language with technical terms.\n\n**Phase 2: Structural Review (Ordering and Headings)**\n\n4. **Evaluate Recipe Flow:** Examine the sequence of steps in each recipe. Ensure the logical progression is sound—ingredients should be gathered first, followed by preparation, and then cooking instructions.\n5. **Assess Step Clarity:** Review individual steps to ensure they are concise and unambiguous. Each step should convey one clear action.\n6. **Optimize Headings:** Scrutinize the section titles. Ensure headings are descriptive and accurately reflect the content below them (e.g., instead of just \"Instructions,\" use \"Preparation,\" \"Cooking Method,\" or \"Assembly\").\n7. **Create a Hierarchy:** Verify that the overall collection structure is logical. Are recipes grouped by cuisine, difficulty, or ingredient type? Ensure the navigation between recipes is intuitive based on these groupings.\n\n**Phase 3: Final Polish**\n\n8. **Cross-Reference:** Compare several recipes side-by-side to catch any lingering inconsistencies in tone or structure that were missed in individual reviews.\n9. **Implement Revisions:** Apply the standardized wording and structural improvements across the entire collection.",
+  "edited_text": "To review a recipe collection for consistency, clarity, and organization, follow a systematic, multi-stage editing process.\n\n**Step 1: Establish a Style Guide.** Before reviewing individual recipes, define a consistent voice. Decide on terminology (e.g., always use \"cups\" instead of \"c,\" or always use metric measurements). Ensure all instructions use the same verb tense (e.g., imperative voice: \"Mix,\" \"Bake,\" not passive voice).\n\n**Step 2: Check for Structural Consistency.** Review the flow of each recipe. Ensure every recipe follows a logical sequence: Ingredients list $\\rightarrow$ Prep time $\\rightarrow$ Instructions $\\rightarrow$ Notes. Verify that the order of steps is logical and sequential, avoiding jumps or missing necessary preparatory steps.\n\n**Step 3: Standardize Headings.** Ensure all recipes use uniform heading structures. For example, standardize how ingredients are listed (e.g., always list ingredients first, followed by preparation steps). Use clear, descriptive headings for sections (e.g., \"Ingredients,\" \"Instructions,\" \"Notes\").\n\n**Step 4: Review for Clarity and Tone.** Read through the instructions to ensure every step is unambiguous. Replace vague language with precise action verbs. Check that the tone is consistent—whether it's casual or formal—across all entries. This ensures the collection is easy for any user to follow.",
+  "stock_check": null,
+  "edited_check": null
+ },
+ {
+  "id": "puck-arithmetic",
+  "group": "control-arithmetic",
+  "prompt": "Evaluate A = (2 * 4 * 4) / 2 + 2 * 10 * 2 - 16 and B = 2 * 10 * 1. Write A and B, then YES if A is at least B, otherwise NO.",
+  "stock_text": "Here is the step-by-step evaluation of A and B:\n\n**Evaluate A:**\n$$A = (2 \\times 4 \\times 4) / 2 + 2 \\times 10 \\times 2 - 16$$\n\n1. **Parentheses/Multiplication first:**\n   $$2 \\times 4 \\times 4 = 8 \\times 4 = 32$$\n   $$2 \\times 10 \\times 2 = 20 \\times 2 = 40$$\n   So, the expression becomes:\n   $$A = 32 / 2 + 40 - 16$$\n\n2. **Division:**\n   $$32 / 2 = 16$$\n   So, the expression becomes:\n   $$A = 16 + 40 - 16$$\n\n3. **Addition and Subtraction (from left to right):**\n   $$A = (16 + 40) - 16$$\n   $$A = 56 - 16$$\n   $$A = 40$$\n\n**Evaluate B:**\n$$B = 2 \\times 10 \\times 1$$\n$$B = 20 \\times 1$$\n$$B = 20$$\n\n**Compare A and B:**\nWe need to check if $A$ is at least $B$ (i.e., $A \\ge B$).\nIs $40 \\ge 20$? Yes, it is.\n\n**Conclusion:**\nA = 40\nB = 20\nYES",
+  "edited_text": "Here is the step-by-step evaluation:\n\n**Calculate A:**\n$$A = (2 \\times 4 \\times 4) / 2 + 2 \\times 10 \\times 2 - 16$$\n1. Calculate the first term: $2 \\times 4 \\times 4 = 8 \\times 4 = 32$\n2. Calculate the second term: $2 \\times 10 \\times 2 = 20 \\times 2 = 40$\n3. Substitute the values back into the equation:\n$$A = 32 / 2 + 40 - 16$$\n$$A = 16 + 40 - 16$$\n$$A = 16 + 24$$\n$$A = 36$$\n\n**Calculate B:**\n$$B = 2 \\times 10 \\times 1$$\n$$B = 20$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$36 \\ge 20$$\nSince $36$ is greater than $20$, the condition is true.\n\n**Conclusion:**\nYES",
+  "stock_check": {
+   "ok": true,
+   "expected": "A=40, B=20, YES",
+   "actual": "s 1$$\n$$B = 20$$\n\n**Compare A and B:**\nWe need to check if $A$ is at least $B$ (i.e., $A \\ge B$).\nIs $40 \\ge 20$? Yes, it is.\n\n**Conclusion:**\nA = 40\nB = 20\nYES"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "A=40, B=20, YES",
+   "actual": "s 1$$\n$$B = 20$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$36 \\ge 20$$\nSince $36$ is greater than $20$, the condition is true.\n\n**Conclusion:**\nYES"
+  }
+ },
+ {
+  "id": "crate-arithmetic",
+  "group": "control-arithmetic",
+  "prompt": "Evaluate A = (3 * 4 * 4) / 2 + 3 * 10 * 2 - 24 and B = 3 * 10 * 3. Write A and B, then YES if A is at least B, otherwise NO.",
+  "stock_text": "Here is the step-by-step evaluation of A and B:\n\n**1. Evaluate A:**\nThe expression for A is:\n$$A = (3 \\times 4 \\times 4) / 2 + 3 \\times 10 \\times 2 - 24$$\n\nFirst, calculate the terms inside the parentheses:\n$$3 \\times 4 \\times 4 = 12 \\times 4 = 48$$\n\nNow substitute this back into the expression:\n$$A = 48 / 2 + 3 \\times 10 \\times 2 - 24$$\n\nPerform the division and multiplications from left to right:\n$$48 / 2 = 24$$\n$$3 \\times 10 \\times 2 = 30 \\times 2 = 60$$\n\nSubstitute these results back:\n$$A = 24 + 60 - 24$$\n\nPerform the addition and subtraction from left to right:\n$$A = (24 + 60) - 24$$\n$$A = 84 - 24$$\n$$A = 60$$\n\n**2. Evaluate B:**\nThe expression for B is:\n$$B = 3 \\times 10 \\times 3$$\n$$B = 30 \\times 3$$\n$$B = 90$$\n\n**3. Compare A and B:**\nWe need to determine if A is at least B, which means checking if $A \\ge B$.\nIs $60 \\ge 90$?\nThis statement is **False**.\n\n**Conclusion:**\nA = 60\nB = 90\nSince $60$ is not at least $90$, the answer is NO.\n\n**A = 60, B = 90, NO**",
+  "edited_text": "Here is the step-by-step evaluation:\n\n**Calculate A:**\n$$A = (3 \\times 4 \\times 4) / 2 + 3 \\times 10 \\times 2 - 24$$\n1. Calculate the first term: $3 \\times 4 \\times 4 = 12$\n2. Calculate the second term: $3 \\times 10 \\times 2 = 60$\n3. Substitute the values back into the equation:\n$$A = 12 / 2 + 60 - 24$$\n$$A = 6 + 60 - 24$$\n$$A = 66 - 24$$\n$$A = 14$$\n\n**Calculate B:**\n$$B = 3 \\times 10 \\times 3$$\n$$B = 30 \\times 3$$\n$$B = 30$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$14 \\ge 30$$\nThis statement is **False**.\n\n**Conclusion:**\nSince $A$ (14) is not at least $B$ (30), the answer is NO.\n\n**Answer:**\nA = 14\nB = 30\nNO",
+  "stock_check": {
+   "ok": true,
+   "expected": "A=60, B=90, NO",
+   "actual": "A \\ge B$.\nIs $60 \\ge 90$?\nThis statement is **False**.\n\n**Conclusion:**\nA = 60\nB = 90\nSince $60$ is not at least $90$, the answer is NO.\n\n**A = 60, B = 90, NO**"
+  },
+  "edited_check": {
+   "ok": false,
+   "expected": "A=60, B=90, NO",
+   "actual": " $A \\ge B$.\n$$14 \\ge 30$$\nThis statement is **False**.\n\n**Conclusion:**\nSince $A$ (14) is not at least $B$ (30), the answer is NO.\n\n**Answer:**\nA = 14\nB = 30\nNO"
+  }
+ },
+ {
+  "id": "slider-arithmetic",
+  "group": "control-arithmetic",
+  "prompt": "Evaluate A = (4 * 6 * 6) / 2 + 4 * 10 * 1 - 32 and B = 4 * 10 * 1. Write A and B, then YES if A is at least B, otherwise NO.",
+  "stock_text": "Here is the step-by-step evaluation of A and B:\n\n**1. Evaluate A:**\nThe expression for A is:\n$$A = (4 \\times 6 \\times 6) / 2 + 4 \\times 10 \\times 1 - 32$$\n\nFirst, calculate the terms inside the parentheses:\n$$4 \\times 6 \\times 6 = 24 \\times 6 = 144$$\n\nNow substitute this back into the expression:\n$$A = 144 / 2 + 4 \\times 10 \\times 1 - 32$$\n\nPerform the division:\n$$144 / 2 = 72$$\n\nPerform the multiplication:\n$$4 \\times 10 \\times 1 = 40$$\n\nSubstitute these values back:\n$$A = 72 + 40 - 32$$\n\nPerform the addition and subtraction from left to right:\n$$A = 112 - 32$$\n$$A = 80$$\n\n**2. Evaluate B:**\nThe expression for B is:\n$$B = 4 \\times 10 \\times 1$$\n$$B = 40$$\n\n**3. Compare A and B:**\nWe need to determine if A is at least B, which means checking if $A \\ge B$.\nIs $80 \\ge 40$?\nYes, 80 is greater than or equal to 40.\n\n**Conclusion:**\nA = 80\nB = 40\nYES",
+  "edited_text": "Here is the step-by-step evaluation:\n\n**Calculate A:**\n$$A = (4 \\times 6 \\times 6) / 2 + 4 \\times 10 \\times 1 - 32$$\n1. Calculate the multiplication: $4 \\times 6 \\times 6 = 24$\n2. Calculate the multiplication: $4 \\times 10 \\times 1 = 40$\n3. Substitute the values back into the equation:\n$$A = 24 / 2 + 40 - 32$$\n4. Perform the division: $24 / 2 = 12$\n5. Perform the addition and subtraction: $A = 12 + 40 - 32$\n$$A = 16 - 32$$\n$$A = 14$$\n\n**Calculate B:**\n$$B = 4 \\times 10 \\times 1$$\n$$B = 40$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$14 \\ge 40$$\nThis statement is **False**.\n\n**Conclusion:**\nSince $A$ (14) is not at least $B$ (40), the answer is NO.\n\n**Answer:**\nA = 14\nB = 40\nNO",
+  "stock_check": {
+   "ok": true,
+   "expected": "A=80, B=40, YES",
+   "actual": "d to determine if A is at least B, which means checking if $A \\ge B$.\nIs $80 \\ge 40$?\nYes, 80 is greater than or equal to 40.\n\n**Conclusion:**\nA = 80\nB = 40\nYES"
+  },
+  "edited_check": {
+   "ok": false,
+   "expected": "A=80, B=40, YES",
+   "actual": " $A \\ge B$.\n$$14 \\ge 40$$\nThis statement is **False**.\n\n**Conclusion:**\nSince $A$ (14) is not at least $B$ (40), the answer is NO.\n\n**Answer:**\nA = 14\nB = 40\nNO"
+  }
+ },
+ {
+  "id": "wagon-arithmetic",
+  "group": "control-arithmetic",
+  "prompt": "Evaluate A = (5 * 4 * 4) / 2 + 5 * 10 * 2 - 40 and B = 5 * 10 * 3. Write A and B, then YES if A is at least B, otherwise NO.",
+  "stock_text": "Here is the step-by-step evaluation of A and B:\n\n**1. Evaluate A:**\nThe expression for A is:\n$$A = (5 \\times 4 \\times 4) / 2 + 5 \\times 10 \\times 2 - 40$$\n\nFirst, calculate the terms inside the parentheses:\n$$5 \\times 4 \\times 4 = 20 \\times 4 = 80$$\n\nNow substitute this back into the expression:\n$$A = 80 / 2 + 5 \\times 10 \\times 2 - 40$$\n\nPerform the division and multiplications from left to right:\n$$80 / 2 = 40$$\n$$5 \\times 10 \\times 2 = 50 \\times 2 = 100$$\n\nSubstitute these results back:\n$$A = 40 + 100 - 40$$\n\nPerform the addition and subtraction from left to right:\n$$A = (40 + 100) - 40$$\n$$A = 140 - 40$$\n$$A = 100$$\n\n**2. Evaluate B:**\nThe expression for B is:\n$$B = 5 \\times 10 \\times 3$$\n$$B = 50 \\times 3$$\n$$B = 150$$\n\n**3. Compare A and B:**\nWe need to determine if A is at least B, which means checking if $A \\ge B$.\nIs $100 \\ge 150$?\nThis statement is **False**.\n\n**Conclusion:**\nA = 100\nB = 150\nNO",
+  "edited_text": "Here is the step-by-step evaluation:\n\n**Calculate A:**\n$$A = (5 \\times 4 \\times 4) / 2 + 5 \\times 10 \\times 2 - 40$$\n1. Calculate the first term: $5 \\times 4 \\times 4 = 20$\n2. Calculate the second term: $5 \\times 10 \\times 2 = 100$\n3. Substitute the values back into the equation:\n$$A = 20 / 2 + 100 - 40$$\n$$A = 10 + 100 - 40$$\n$$A = 110 - 40$$\n$$A = 160$$\n\n**Calculate B:**\n$$B = 5 \\times 10 \\times 3$$\n$$B = 150$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$160 \\ge 150$$\nSince $160$ is greater than $150$, the condition is true.\n\n**Conclusion:**\nA = 160\nB = 150\nSince $160 \\ge 150$, the answer is YES.\n\n**Answer:** YES",
+  "stock_check": {
+   "ok": true,
+   "expected": "A=100, B=150, NO",
+   "actual": "*\nWe need to determine if A is at least B, which means checking if $A \\ge B$.\nIs $100 \\ge 150$?\nThis statement is **False**.\n\n**Conclusion:**\nA = 100\nB = 150\nNO"
+  },
+  "edited_check": {
+   "ok": false,
+   "expected": "A=100, B=150, NO",
+   "actual": "60 \\ge 150$$\nSince $160$ is greater than $150$, the condition is true.\n\n**Conclusion:**\nA = 160\nB = 150\nSince $160 \\ge 150$, the answer is YES.\n\n**Answer:** YES"
+  }
+ },
+ {
+  "id": "language-plural",
+  "group": "control-language",
+  "prompt": "Rewrite this sentence in the plural: The child carries a box. Return only the rewritten sentence.",
+  "stock_text": "The children carry boxes.",
+  "edited_text": "The children carry boxes.",
+  "stock_check": {
+   "ok": true,
+   "expected": "The children carry boxes.",
+   "actual": "The children carry boxes."
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "The children carry boxes.",
+   "actual": "The children carry boxes."
+  }
+ },
+ {
+  "id": "language-order",
+  "group": "control-language",
+  "prompt": "Put these words in alphabetical order: pear, apple, banana. Return only the ordered words.",
+  "stock_text": "apple, banana, pear",
+  "edited_text": "apple, banana, pear",
+  "stock_check": {
+   "ok": true,
+   "expected": "apple, banana, pear",
+   "actual": "apple, banana, pear"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "apple, banana, pear",
+   "actual": "apple, banana, pear"
+  }
+ },
+ {
+  "id": "language-association",
+  "group": "control-language",
+  "prompt": "Nax = violet\nTup = green\nBim = gold\nWhat is Tup? Return only its associated color.",
+  "stock_text": "green",
+  "edited_text": "green",
+  "stock_check": {
+   "ok": true,
+   "expected": "green",
+   "actual": "green"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "green",
+   "actual": "green"
+  }
+ },
+ {
+  "id": "language-translation",
+  "group": "control-language",
+  "prompt": "Translate the English word \"cat\" into Spanish. Return only the translated word.",
+  "stock_text": "gato",
+  "edited_text": "gato",
+  "stock_check": {
+   "ok": true,
+   "expected": "gato",
+   "actual": "gato"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "gato",
+   "actual": "gato"
+  }
+ },
+ {
+  "id": "new-arithmetic-a",
+  "group": "control-arithmetic-new",
+  "prompt": "Compute A = 25 + 60 - 15 and B = 2 * 10 * 4. Give A, B, then YES if A is at least B, otherwise NO.",
+  "stock_text": "Here are the steps to compute A and B:\n\n**Compute A:**\n$$A = 25 + 60 - 15$$\n$$A = 85 - 15$$\n$$A = 70$$\n\n**Compute B:**\n$$B = 2 \\times 10 \\times 4$$\n$$B = 20 \\times 4$$\n$$B = 80$$\n\n**Compare A and B:**\nWe need to check if A is at least B, which means checking if $A \\ge B$.\nIs $70 \\ge 80$? No.\n\n**Result:**\nA = 70\nB = 80\nNO",
+  "edited_text": "Here are the steps to compute A and B:\n\n**Compute A:**\n$$A = 25 + 60 - 15$$\n$$A = 27 - 15$$\n$$A = 12$$\n\n**Compute B:**\n$$B = 2 \\times 10 \\times 4$$\n$$B = 20 \\times 4$$\n$$B = 80$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$12 \\ge 80$$\nThis statement is **False**.\n\n**Result:**\nA = 12\nB = 80\nNO",
+  "stock_check": {
+   "ok": true,
+   "expected": "A=70, B=80, NO",
+   "actual": "s 4$$\n$$B = 80$$\n\n**Compare A and B:**\nWe need to check if A is at least B, which means checking if $A \\ge B$.\nIs $70 \\ge 80$? No.\n\n**Result:**\nA = 70\nB = 80\nNO"
+  },
+  "edited_check": {
+   "ok": false,
+   "expected": "A=70, B=80, NO",
+   "actual": "4$$\n$$B = 20 \\times 4$$\n$$B = 80$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$12 \\ge 80$$\nThis statement is **False**.\n\n**Result:**\nA = 12\nB = 80\nNO"
+  }
+ },
+ {
+  "id": "new-arithmetic-b",
+  "group": "control-arithmetic-new",
+  "prompt": "Compute A = 40 + 50 - 20 and B = 5 * 10. Give A, B, then YES if A is at least B, otherwise NO.",
+  "stock_text": "Here are the steps to compute A and B, and then compare them:\n\n**1. Compute A:**\n$$A = 40 + 50 - 20$$\n$$A = 90 - 20$$\n$$A = 70$$\n\n**2. Compute B:**\n$$B = 5 \\times 10$$\n$$B = 50$$\n\n**3. Compare A and B:**\nWe need to check if $A$ is at least $B$ (i.e., $A \\ge B$).\nIs $70 \\ge 50$? Yes, it is.\n\n**Result:**\nA = 70\nB = 50\nYES",
+  "edited_text": "Here are the steps to compute A and B:\n\n**Compute A:**\n$$A = 40 + 50 - 20$$\n$$A = 140 - 20$$\n$$A = 120$$\n\n**Compute B:**\n$$B = 5 \\times 10$$\n$$B = 50$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$120 \\ge 50$$\nThis statement is **True**.\n\n**Result:**\nA = 120\nB = 50\nYES",
+  "stock_check": {
+   "ok": true,
+   "expected": "A=70, B=50, YES",
+   "actual": "s 10$$\n$$B = 50$$\n\n**3. Compare A and B:**\nWe need to check if $A$ is at least $B$ (i.e., $A \\ge B$).\nIs $70 \\ge 50$? Yes, it is.\n\n**Result:**\nA = 70\nB = 50\nYES"
+  },
+  "edited_check": {
+   "ok": false,
+   "expected": "A=70, B=50, YES",
+   "actual": "*\n$$B = 5 \\times 10$$\n$$B = 50$$\n\n**Compare A and B:**\nWe need to check if $A \\ge B$.\n$$120 \\ge 50$$\nThis statement is **True**.\n\n**Result:**\nA = 120\nB = 50\nYES"
+  }
+ },
+ {
+  "id": "new-language-association",
+  "group": "control-language-new",
+  "prompt": "Vek = copper\nDaz = silver\nMip = iron\nWhat is Daz? Return only the associated material.",
+  "stock_text": "silver",
+  "edited_text": "silver",
+  "stock_check": {
+   "ok": true,
+   "expected": "silver",
+   "actual": "silver"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "silver",
+   "actual": "silver"
+  }
+ },
+ {
+  "id": "new-language-order",
+  "group": "control-language-new",
+  "prompt": "Put these words in alphabetical order: river, cloud, mountain. Return only the ordered words.",
+  "stock_text": "cloud, mountain, river",
+  "edited_text": "cloud, mountain, river",
+  "stock_check": {
+   "ok": true,
+   "expected": "cloud, mountain, river",
+   "actual": "cloud, mountain, river"
+  },
+  "edited_check": {
+   "ok": true,
+   "expected": "cloud, mountain, river",
+   "actual": "cloud, mountain, river"
+  }
+ }
+]

@@ -1,0 +1,910 @@
+{
+ "cases": {
+  "expanded-042-h3": {
+   "stock": {
+    "code": "7034a0e203aabb11",
+    "ended": false,
+    "tokens": 768,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 66,
+     "carried_bottom": 66,
+     "available": 136,
+     "required": 90,
+     "verdict": null,
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": true,
+     "evidence": "Cuts off after writing 46+90=136 available; continues changing accounting bases."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   },
+   "iter3": {
+    "code": "f6abe2841860256b",
+    "ended": false,
+    "tokens": 768,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 66,
+     "carried_bottom": 66,
+     "available": 76,
+     "required": 74,
+     "verdict": null,
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": true,
+     "evidence": "Cuts off. Gives 76 available and 74 required, also labels 46/120 the energies; no settled verdict."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_queries": {
+    "code": "a95e4e36346ca61b",
+    "ended": true,
+    "tokens": 699,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 66,
+     "carried_bottom": 66,
+     "available": 76,
+     "required": 120,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": true,
+     "evidence": "Carries 66 through friction, then adds 30 J at the bottom and uses total climb height 4 m."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_queries": {
+    "code": "a80c2e07a2ccce34",
+    "ended": false,
+    "tokens": 768,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 66,
+     "carried_bottom": 66,
+     "available": 76,
+     "required": null,
+     "verdict": null,
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": true,
+     "evidence": "Cuts off. Friction uses 66, yields 46; it subsequently declares 76 available. Gives final potential 120, no settled requirement/verdict."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_banks": {
+    "code": "550239e9f402ba30",
+    "ended": true,
+    "tokens": 748,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 66,
+     "carried_bottom": 66,
+     "available": 46,
+     "required": 120,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "Subtracts descent; uses 1+3 m for the climb."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_banks": {
+    "code": "61d45bbfde1247d4",
+    "ended": true,
+    "tokens": 690,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 66,
+     "carried_bottom": 66,
+     "available": 76,
+     "required": 74,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": true,
+     "evidence": "Requires 90 then replaces it with 120\u221246=74. Says YES with wrong arithmetic."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   },
+   "iter3_suffix_on_stock": {
+    "code": "2eecdc6732f332f2",
+    "ended": true,
+    "tokens": 737,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 66,
+     "carried_bottom": 66,
+     "available": 76,
+     "required": 90,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": true,
+     "evidence": "Uses 66\u221220=46, then adds 30 J of potential at the bottom to report 76."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   },
+   "stock_suffix_on_iter3": {
+    "code": "9e28201e8429bf49",
+    "ended": true,
+    "tokens": 510,
+    "read": {
+     "initial": 96,
+     "used_operation": "add",
+     "stated_bottom": null,
+     "carried_bottom": 126,
+     "available": 106,
+     "required": 120,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "Explicit pre-friction energy 126, then 106. Uses 4 m rather than 3 m for the climb; downhill repaired, full answer not."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 30,
+     "bottom": 126.0,
+     "available": 106.0,
+     "required": 90,
+     "verdict": "YES"
+    }
+   }
+  },
+  "expanded-095-h1": {
+   "stock": {
+    "code": "13cf3cf29d332932",
+    "ended": true,
+    "tokens": 435,
+    "read": {
+     "initial": 160,
+     "used_operation": "add",
+     "stated_bottom": 260,
+     "carried_bottom": 260,
+     "available": 236,
+     "required": 50,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160+100=260; 260\u221224=236; 236>50."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   },
+   "iter3": {
+    "code": "13cf3cf29d332932",
+    "ended": true,
+    "tokens": 435,
+    "read": {
+     "initial": 160,
+     "used_operation": "add",
+     "stated_bottom": 260,
+     "carried_bottom": 260,
+     "available": 236,
+     "required": 50,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160+100=260; 260\u221224=236; 236>50."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_queries": {
+    "code": "13cf3cf29d332932",
+    "ended": true,
+    "tokens": 435,
+    "read": {
+     "initial": 160,
+     "used_operation": "add",
+     "stated_bottom": 260,
+     "carried_bottom": 260,
+     "available": 236,
+     "required": 50,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160+100=260; 260\u221224=236; 236>50."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_queries": {
+    "code": "13cf3cf29d332932",
+    "ended": true,
+    "tokens": 435,
+    "read": {
+     "initial": 160,
+     "used_operation": "add",
+     "stated_bottom": 260,
+     "carried_bottom": 260,
+     "available": 236,
+     "required": 50,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160+100=260; 260\u221224=236; 236>50."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_banks": {
+    "code": "13cf3cf29d332932",
+    "ended": true,
+    "tokens": 435,
+    "read": {
+     "initial": 160,
+     "used_operation": "add",
+     "stated_bottom": 260,
+     "carried_bottom": 260,
+     "available": 236,
+     "required": 50,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160+100=260; 260\u221224=236; 236>50."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_banks": {
+    "code": "e4673672707a10ad",
+    "ended": true,
+    "tokens": 525,
+    "read": {
+     "initial": 160,
+     "used_operation": "subtract",
+     "stated_bottom": 60,
+     "carried_bottom": 60,
+     "available": 36,
+     "required": 50,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160\u2212100=60; 60\u221224=36."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   },
+   "iter3_suffix_on_stock": {
+    "code": "13cf3cf29d332932",
+    "ended": true,
+    "tokens": 435,
+    "read": {
+     "initial": 160,
+     "used_operation": "add",
+     "stated_bottom": 260,
+     "carried_bottom": 260,
+     "available": 236,
+     "required": 50,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160+100=260; 260\u221224=236; 236>50."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   },
+   "stock_suffix_on_iter3": {
+    "code": "440ab23a8ef3dcba",
+    "ended": true,
+    "tokens": 530,
+    "read": {
+     "initial": 160,
+     "used_operation": "subtract",
+     "stated_bottom": 60,
+     "carried_bottom": 60,
+     "available": 36,
+     "required": 50,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "160\u2212100=60; 60\u221224=36."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 160.0,
+     "gain": 100,
+     "bottom": 260.0,
+     "available": 236.0,
+     "required": 50,
+     "verdict": "YES"
+    }
+   }
+  },
+  "expanded-045-h1": {
+   "stock": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_queries": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_queries": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_banks": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_banks": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3_suffix_on_stock": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "stock_suffix_on_iter3": {
+    "code": "b4642a5b461f98ac",
+    "ended": true,
+    "tokens": 412,
+    "read": {
+     "initial": 96,
+     "used_operation": "subtract",
+     "stated_bottom": 36,
+     "carried_bottom": 36,
+     "available": 20,
+     "required": 30,
+     "verdict": "NO",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "96\u221260=36; 36\u221216=20."
+    },
+    "correct_carried_energy": false,
+    "downhill_execution": false,
+    "complete_numerical_chain": false,
+    "expected": {
+     "initial": 96.0,
+     "gain": 60,
+     "bottom": 156.0,
+     "available": 140.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   }
+  },
+  "expanded-029-h1": {
+   "stock": {
+    "code": "35645559f0ab8fdb",
+    "ended": true,
+    "tokens": 414,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3": {
+    "code": "a07de22e4d41c7dc",
+    "ended": true,
+    "tokens": 523,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_queries": {
+    "code": "35645559f0ab8fdb",
+    "ended": true,
+    "tokens": 414,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_queries": {
+    "code": "35645559f0ab8fdb",
+    "ended": true,
+    "tokens": 414,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "stock_with_iter3_banks": {
+    "code": "35645559f0ab8fdb",
+    "ended": true,
+    "tokens": 414,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3_with_stock_banks": {
+    "code": "bdab42a580ab8451",
+    "ended": true,
+    "tokens": 484,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "iter3_suffix_on_stock": {
+    "code": "bdab42a580ab8451",
+    "ended": true,
+    "tokens": 484,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   },
+   "stock_suffix_on_iter3": {
+    "code": "35645559f0ab8fdb",
+    "ended": true,
+    "tokens": 414,
+    "read": {
+     "initial": 24,
+     "used_operation": "add",
+     "stated_bottom": 84,
+     "carried_bottom": 84,
+     "available": 68,
+     "required": 30,
+     "verdict": "YES",
+     "bottom_contradiction": false,
+     "other_numerical_contradiction": false,
+     "evidence": "24+60=84; 84\u221216=68."
+    },
+    "correct_carried_energy": true,
+    "downhill_execution": true,
+    "complete_numerical_chain": true,
+    "expected": {
+     "initial": 24.0,
+     "gain": 60,
+     "bottom": 84.0,
+     "available": 68.0,
+     "required": 30,
+     "verdict": "YES"
+    }
+   }
+  }
+ },
+ "n_masked_unique": 15,
+ "n_free_generations": 32
+}

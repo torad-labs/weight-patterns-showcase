@@ -15,10 +15,11 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Iterable, Literal, Sequence
 
+import numpy as np
 import torch
 from torch.autograd import forward_ad
 
-from . import host_pages
+from . import cpu_workers, host_pages
 
 Residual = torch.Tensor | Iterable[torch.Tensor]
 Status = Literal['proposal', 'zero_residual', 'zero_response', 'non_descent']
@@ -34,21 +35,58 @@ class Step:
     status: Status
 
 
+_SCAN_ELEMENTS = 1_048_576
+_ZERO_BITS = {torch.float16: torch.int16, torch.bfloat16: torch.int16,
+              torch.float32: torch.int32, torch.float64: torch.int64}
+
+
+def _cpu_scan(value, check):
+    array = value.detach().numpy().reshape(-1)
+    chunks = (array[start:start + _SCAN_ELEMENTS] for start in range(0, array.size, _SCAN_ELEMENTS))
+    return all(cpu_workers.pool().map(check, chunks))
+
+
+def _large_contiguous_cpu(value):
+    return (value.device.type == 'cpu' and value.layout == torch.strided and value.is_contiguous()
+            and not value.is_neg() and value.numel() > _SCAN_ELEMENTS and cpu_workers.WORKERS > 1)
+
+
 def _finite(value: torch.Tensor) -> None:
-    if not bool(torch.isfinite(value).all()):
+    if _large_contiguous_cpu(value) and value.dtype in (torch.float16, torch.float32, torch.float64):
+        finite = _cpu_scan(value, lambda part: bool(np.isfinite(part).all()))
+    else:
+        finite = bool(torch.isfinite(value).all())
+    if not finite:
         raise ValueError('weights, direction, residual and response must be finite')
 
 
+def _positive_zero(value):
+    # Numerical count_nonzero also accepts -0. Preserve explicit signed-zero
+    # tangents. Most directions are ordinary contiguous CPU F32.
+    dtype = _ZERO_BITS.get(value.dtype)
+    if dtype is None or value.layout != torch.strided or not value.is_contiguous() or value.is_neg():
+        return False
+    bits = value.detach().view(dtype)
+    if _large_contiguous_cpu(bits):
+        return _cpu_scan(bits, lambda part: not np.any(part))
+    return not bool(torch.count_nonzero(bits))
+
+
 def measure(residual: Callable[..., Residual], parameters: Sequence[torch.Tensor],
-            direction: Sequence[torch.Tensor]) -> Step:
+            direction: Sequence[torch.Tensor], *, verify_finite: bool = True,
+            skip_zero_tangents: bool = False) -> Step:
     """Read one joint directional response on held histories and correspondence.
 
     Each returned tensor is ALREADY a weighted residual: its squared norm is
     its contribution to the one objective. Unresolved coverage is the caller's
     separate account and cannot be certified by a zero residual here.
+    verify_finite=False is for previously validated operands; measured residuals
+    and responses are still checked. Opt into skip_zero_tangents for a graph
+    whose response moments are unchanged by omitting explicit +0 tangents.
     """
     if not parameters or len(parameters) != len(direction):
         raise ValueError('one direction tensor is required for each parameter')
+    inactive = []
     for weight, delta in zip(parameters, direction):
         if weight.shape != delta.shape:
             raise ValueError('parameter and direction shapes differ')
@@ -56,13 +94,15 @@ def measure(residual: Callable[..., Residual], parameters: Sequence[torch.Tensor
             raise ValueError('parameter and direction need the same dtype and device')
         if not weight.is_floating_point():
             raise ValueError('the response requires floating-point parameters')
-        _finite(weight)
-        _finite(delta)
+        if verify_finite:
+            _finite(weight)
+            _finite(delta)
+        inactive.append(skip_zero_tangents and _positive_zero(delta))
         host_pages.release(weight, delta)   # a file-backed pair is read back when its dual is used
     norms, products, responses = [], [], []
     with torch.no_grad(), forward_ad.dual_level():
-        duals = tuple(forward_ad.make_dual(w.detach(), s.detach())
-                      for w, s in zip(parameters, direction))
+        duals = tuple(w.detach() if skip else forward_ad.make_dual(w.detach(), s.detach())
+                      for w, s, skip in zip(parameters, direction, inactive))
         result = residual(*duals)
         chunks = (result,) if isinstance(result, torch.Tensor) else result
         for chunk in chunks:

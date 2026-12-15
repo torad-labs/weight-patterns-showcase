@@ -20,7 +20,12 @@ ENTRYPOINTS = {
     'vector-working-loop': 'pipeline.weight_edit.vector_working_loop',
     'vector-reference': 'pipeline.weight_edit.vector_chance_run',
     'turn-reference': 'pipeline.weight_edit.turn_reference_run',
+    'io-influence-experiment': 'pipeline.weight_edit.io_influence_experiment',
+    'harmony-experiment': 'pipeline.weight_edit.harmony_experiment',
 }
+# Entrypoints that open their own Recorder and call `instrument(...)` by default; tracing them
+# again here would write a second event stream into the same declared run.
+SELF_INSTRUMENTED = frozenset({'io-influence-experiment', 'harmony-experiment'})
 
 
 def source_bindings(root):
@@ -66,6 +71,14 @@ def main():
     path = run / 'declaration.json'
     declaration = check_native_run(run, path)
     validate_spec(declaration, module_name, sources)
+    if args.target in SELF_INSTRUMENTED:
+        original_argv = sys.argv
+        try:
+            sys.argv = [module_name, str(run)]
+            importlib.import_module(module_name).main()
+        finally:
+            sys.argv = original_argv
+        return
     output = run / 'observability/events.jsonl'
     if output.exists():
         raise ValueError('an existing traced invocation is never overwritten or silently restarted')
@@ -77,8 +90,13 @@ def main():
     original_argv = sys.argv
     status = 'FINISHED'
     try:
-        from .instrumentation import instrument
-        with instrument(recorder), recorder.span('research.invocation', attributes=attrs, detached=True):
+        from .instrumentation import VECTOR_TARGETS, instrument
+        for target_module in sorted({target[0] for target in VECTOR_TARGETS}):
+            try:
+                importlib.import_module('pipeline.weight_edit.' + target_module)
+            except Exception as error:
+                recorder.warning(error)
+        with instrument(recorder, VECTOR_TARGETS), recorder.span('research.invocation', attributes=attrs, detached=True):
             sys.argv = [module_name, str(run)]
             importlib.import_module(module_name).main()
     except BaseException as error:

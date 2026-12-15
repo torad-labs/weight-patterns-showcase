@@ -1,12 +1,12 @@
 # Research Journal (`journal/`)
 
-Chronological laboratory memos recording Marcos's methodological clarifications, objective corrections, scope boundaries, and operational handoffs across Round 1 and Round 2 (November 7–22, 2026). Where an older experiment note disagrees with a subsequent clarification here, these dated memos hold.
+Chronological laboratory memos recording Marcos's methodological clarifications, objective corrections, scope boundaries, and operational handoffs across Round 1 and Round 2 (November 7 – December 14, 2026). Where an older experiment note disagrees with a subsequent clarification here, these dated memos hold.
 
-All **40 memos** in `journal/` are indexed below in two thematic groups, followed by a glossary of historical lab roles and multi-agent conventions.
+All **45 memos** in `journal/` are indexed below in two thematic groups, followed by a glossary of historical lab roles and multi-agent conventions.
 
 ---
 
-## 1. Foundational Method & Objective Clarifications (27 Memos)
+## 1. Foundational Method, Capability Geometry & Milestone Checkpoints (32 Memos)
 
 | Date | Memo | Core Methodological Takeaway |
 | --- | --- | --- |
@@ -37,6 +37,11 @@ All **40 memos** in `journal/` are indexed below in two thematic groups, followe
 | 2026-11-17 | [2026-11-17-one-pair-scope-correction.md](2026-11-17-one-pair-scope-correction.md) | Reaffirms that the one-pair experiment (`expanded-004-h1` reference vs. `discovery-05` failure) is an intentional mechanism-isolation step grounded in the four research reports before multi-prompt group training. |
 | 2026-11-18 | [2026-11-18-trace-signal-in-the-loop.md](2026-11-18-trace-signal-in-the-loop.md) | Connects localized pre-choice trace signals (FFN20 landmark and consecutive-turn phase registration) to an unbanded signed group-field learner across failing and preserved operations. |
 | 2026-11-22 | [2026-11-22-token-loss-twin.md](2026-11-22-token-loss-twin.md) | Specifies the matched next-token cross-entropy twin control on `discovery-05` (same 538 tensors, BF16 remainder carry, step sizing, and blind 8-formulation panel as `390`; built and awaiting native engine re-qualification after a Nov 21 host library update). |
+| 2026-11-26 | [2026-11-26-approximation-not-correction.md](2026-11-26-approximation-not-correction.md) | Clarifies that trace-driven editing approximates the computation of valid trajectories rather than supervising surface answer tokens, and right answers can share pieces of wrong computation. |
+| 2026-12-01 | [2026-12-01-faraday-and-the-border-collie.md](2026-12-01-faraday-and-the-border-collie.md) | Establishes observation-first discovery (*"compression is organization; geometry is what compression looks like"*): use fast live observables and visualization for discovery, and Lean 4 as the microscope for proof and diagnosis. |
+| 2026-12-02 | [2026-12-02-capability-relationships-and-faraday-observatory.md](2026-12-02-capability-relationships-and-faraday-observatory.md) | Formalizes equivariant capability responses $R_{\theta,e}(x;\delta) = z(x+\delta)-z(x)$, difference-of-differences $C_e(x;\delta)$, and the Anti-Trap-2 four-level relational invariance hierarchy. |
+| 2026-12-06 | [2026-12-06-capability-shaping-third-technique.md](2026-12-06-capability-shaping-third-technique.md) | Synthesizes capability shaping as a distinct post-pretraining paradigm alongside SFT and RL: unblocking and coupling existing internal operators via computational relationships rather than token rewards. |
+| 2026-12-14 | [2026-12-14-milestone-checkpoint-and-architecture.md](2026-12-14-milestone-checkpoint-and-architecture.md) | **Master Phase I–V Checkpoint:** Consolidates all discoveries through the `3`-Matrix Capability Receiver Hub (`Q23..25`), Dual Four-Mate (`R+A`), Second-Domain Symbolic (`15/24 [0 lost]`), and the Phase VI `SO(D)/SO(n)` rotational frontier. |
 
 > **November 22 Lost-Step Accounting Recheck:** Separately from `2026-11-22-token-loss-twin.md`, [../records/development/2026-11-22-joint-loss-recheck/README.md](../records/development/2026-11-22-joint-loss-recheck/README.md) (extending [2026-11-21-consolidation-takeover.md](2026-11-21-consolidation-takeover.md)) showed that charging unmatched ("lost") cells at their last measured discrepancy turns `joint-stock-prechoice-training`'s logged `-25.7%` decrease into a `+22.6%` carried-loss increase after 10 updates—motivating the next loop's combined whole-trace + carried-cell objective.
 

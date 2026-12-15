@@ -34,6 +34,8 @@ source is then not the file the record hashed), when no read-back is bound, when
 the record is bound to, or when any inventoried file still here is another file. What it did is kept in the registry
 (releases/<name>.json). No other command deletes a file.
 """
+from contextlib import contextmanager
+import contextvars
 import hashlib
 import json
 import os
@@ -60,6 +62,56 @@ POINTER = 8                        # bytes of one argv or envp pointer on this 6
 ONE_ARGUMENT = 32 * 4096           # Linux's limit on one argument string: MAX_ARG_STRLEN, 32 pages (execve(2))
 VERIFICATIONS = 'verifications'    # the bucket tool's read-back output of each bound record, kept in the registry
 RELEASES = 'releases'              # what each release took off this disk, kept in the registry
+_INHERIT_ENV = object()
+_scan = contextvars.ContextVar('archive_declaration_scan', default=None)
+_transfer = contextvars.ContextVar('archive_transfer_environment', default=(_INHERIT_ENV, None))
+
+
+@contextmanager
+def transfer_environment(cache_allowlist=None, restored_archive=None):
+    """Scope child-process settings for callers that use the archive context API."""
+    token = _transfer.set((cache_allowlist, restored_archive))
+    try:
+        yield
+    finally:
+        _transfer.reset(token)
+
+
+def declared_runs(root):
+    root = Path(root)
+    cached = _scan.get()
+    if cached is not None and cached[0] == root:
+        return cached[1:]
+    method = json.loads((root / archives.METHOD).read_text())
+    return method, archives.guard().load_runs(root, method)
+
+
+@contextmanager
+def declaration_scan(root):
+    """Share only the read-only declarations, not records or verification receipts."""
+    token = _scan.set((Path(root), *declared_runs(root)))
+    try:
+        yield
+    finally:
+        _scan.reset(token)
+
+
+def registry(root):
+    if _scan.get() is None:
+        return archives.registry(root)
+    method, runs = declared_runs(root)
+    records, problems = archives.load(root, method, runs, archives.recorded_losses.load(root, method)[0])
+    return records, problems, method, archives.kept_local(root, method, runs)
+
+
+def one(root, name):
+    if _scan.get() is None:
+        return archives.one(root, name)
+    records, problems, _, _ = registry(root)
+    for record in records:
+        if record['name'] == name:
+            return record, []
+    return None, [p for p in problems if name in p] or [f'input archive {name}: no whole record of that name']
 
 
 def room(fixed, env):
@@ -70,12 +122,10 @@ def room(fixed, env):
     return os.sysconf('SC_ARG_MAX') - 2048 - sum(cost(f'{key}={value}') for key, value in env.items()) - sum(map(cost, fixed)) - POINTER * 2
 
 
-def calls(root, record, subs, space, alone=False):
-    """The inventory's files in calls whose arguments fit in `space` bytes (`room`), never two names of one file (hard links) in a
-    call: the bucket tool stores a second name sent in the same call as a link, and each file of an inventory is a file of its own.
-    `alone` gives every file a call of its own."""
+def entry_calls(root, entries, space, alone=False):
+    """Batch explicit inventory entries that fit in argv, never two names of the same inode."""
     batch, seen, used = [], set(), 0
-    for sub in subs:
+    for record, sub in entries:
         try:
             status = os.lstat(Path(root) / archives.below(record['input'], sub))
             key = (status.st_dev, status.st_ino)
@@ -87,11 +137,16 @@ def calls(root, record, subs, space, alone=False):
         if batch and (alone or used + cost > space or (key is not None and key in seen)):
             yield batch
             batch, seen, used = [], set(), 0
-        batch.append(sub)
+        batch.append((record, sub))
         seen.add(key)
         used += cost
     if batch:
         yield batch
+
+
+def calls(root, record, subs, space, alone=False):
+    for batch in entry_calls(root, ((record, sub) for sub in subs), space, alone):
+        yield [sub for _, sub in batch]
 
 
 def streams():
@@ -104,16 +159,19 @@ def streams():
     return len(os.sched_getaffinity(0))
 
 
-def shares(record, subs, count):
-    """The files in at most `count` shares of near-equal bytes, each in the order given: every file goes, in its turn, to the share
-    that holds the fewest bytes so far."""
-    parts = [[] for _ in range(max(1, min(count, len(subs))))]
+def entry_shares(entries, count):
+    """The files in at most `count` shares of near-equal bytes, in the order given."""
+    parts = [[] for _ in range(max(1, min(count, len(entries))))]
     held = [0] * len(parts)
-    for sub in subs:
+    for record, sub in entries:
         least = held.index(min(held))
-        parts[least].append(sub)
+        parts[least].append((record, sub))
         held[least] += record['files'][sub]['bytes']
     return [part for part in parts if part]
+
+
+def shares(record, subs, count):
+    return [[sub for _, sub in part] for part in entry_shares([(record, sub) for sub in subs], count)]
 
 
 def given_back(root, record, subs):
@@ -136,33 +194,50 @@ def given_back(root, record, subs):
             os.close(handle)
 
 
-def bucket(root, verb, record, subs, alone=False):
-    """The bucket tool on files of the inventory and on nothing else: each is named to it by its own path, never its folder. A call
-    takes as many files as its arguments have room for on this machine (`room`); `alone` names one file a call. The files go in
-    `streams` shares at once, each share's calls one after another, and after each call its files' cached pages are given back
-    (`given_back`). Returns (the tool's output, share by share, and how many calls failed)."""
-    strangers = [sub for sub in subs if sub not in record['files']]
-    if strangers:
-        raise ValueError(f'{strangers[0]} is not in the inventory of {record["name"]}')
+def bucket(root, verb, record, subs, alone=False, *, cache_allowlist=_INHERIT_ENV, restored_archive=None):
+    """Send only inventoried file arguments. A sequence of (record, subs) pairs
+    with subs=None shares a subprocess, subject to argv and hard-link limits.
+    Single inventories retain the operator's existing parallel stream policy."""
+    inventories = record if subs is None else [(record, subs)]
+    entries = []
+    for item, selected in inventories:
+        for sub in selected:
+            if sub not in item['files']:
+                raise ValueError(f'{sub} is not in the inventory of {item["name"]}')
+            entries.append((item, sub))
+
     env = dict(os.environ, TORAD_RESEARCH_TRACES=str(Path(root) / archives.TRACES_ROOT))
+    if cache_allowlist is _INHERIT_ENV and restored_archive is None:
+        cache_allowlist, restored_archive = _transfer.get()
+    if cache_allowlist is not _INHERIT_ENV:
+        env.pop('TORAD_RESEARCH_RESTORED_ARCHIVE', None)
+        env.pop('TORAD_RESEARCH_CACHE_READ_ALLOWLIST', None)
+        if cache_allowlist is not None:
+            env['TORAD_RESEARCH_CACHE_READ_ALLOWLIST'] = str(cache_allowlist)
+    if restored_archive is not None:
+        if cache_allowlist is _INHERIT_ENV or cache_allowlist is None:
+            raise ValueError('a restored archive requires an explicit cache read allowlist')
+        env['TORAD_RESEARCH_RESTORED_ARCHIVE'] = restored_archive
     fixed = [TOOL, 'traces', verb]
     space = room(fixed, env)
 
     def stream(part):
         said, failed = [], 0
-        for batch in calls(root, record, part, space, alone):
-            done = subprocess.run(fixed + [archives.below(record['bucket']['location'], sub) for sub in batch],
+        for batch in entry_calls(root, part, space, alone):
+            done = subprocess.run(fixed + [archives.below(item['bucket']['location'], sub) for item, sub in batch],
                                   env=env, capture_output=True, text=True)
             said += [done.stdout, done.stderr]
             failed += done.returncode != 0
-            given_back(root, record, batch)
+            for item, sub in batch:
+                given_back(root, item, [sub])
         return ''.join(said), failed
 
-    parts = shares(record, subs, streams())
+    parts = entry_shares(entries, 1 if subs is None else streams())
     if not parts:
         return '', 0
     with ThreadPoolExecutor(len(parts)) as pool:
-        told = list(pool.map(stream, parts))
+        contextual = [(contextvars.copy_context(), part) for part in parts]
+        told = list(pool.map(lambda item: item[0].run(stream, item[1]), contextual))
     return ''.join(said for said, _ in told), sum(failed for _, failed in told)
 
 
@@ -190,7 +265,7 @@ def stated(root, membership, names):
     return (made, checked), problems
 
 
-def make(root, item, membership, backup=False):
+def make(root, item, membership, backup=False, *, read_held=None):
     """An unverified record of a local input: the bytes and sha256 of every file its membership resolves. It stands for nothing that
     is missing until `verify` binds. Whether the path may be an archive's input at all is settled from its spelling and the way it
     resolves, before anything at or below it is listed or read. Below a folder, a sealed or no-fit name, a link, a special file, a
@@ -199,7 +274,7 @@ def make(root, item, membership, backup=False):
 
     `backup` makes a storage-only backup (storage_archives.py): the input must lie at or below a source the registry names for it,
     its membership may name answers no fit uses and a no-fit name is inventoried; a sealed name is refused and left as before."""
-    records, _, method, keep = archives.registry(root)
+    records, _, method, keep = registry(root)
     names, problem = archives.exclusions(root)
     item = archives.clean(item)
     if names is None or item is None:
@@ -259,8 +334,9 @@ def make(root, item, membership, backup=False):
                 else:
                     place(inside + name, f'{item}/{inside}{name}')
     files, stamps, problems = {}, {}, []
+    read_held = archives.read_held if read_held is None else read_held
     for sub in listed:
-        value, seen = archives.read_held(Path(root) / archives.below(item, sub))
+        value, seen = read_held(Path(root) / archives.below(item, sub))
         if value is None and seen == 'is not a plain file':
             leave('a link or a special file')
         elif value is None:
@@ -332,7 +408,7 @@ def make_model(root, item, provenance):
 
 def needed(root, active):
     """The declared inputs and targets of the runs named active, repository-relative as they resolve: (paths, problems)."""
-    runs = archives.guard().load_runs(Path(root), json.loads((Path(root) / archives.METHOD).read_text()))
+    _, runs = declared_runs(root)
     unknown = [name for name in active if not (runs.get(name) or {}).get('declaration')]
     if unknown:
         return [], [f'{unknown[0]} is not a declared run of round two; nothing is released']
@@ -350,7 +426,7 @@ def needed(root, active):
 def attach(root, name, verify_output, command, passed_ct):
     """Bind a passed read-back to a record: the bucket tool said `verified` for every file of the inventory and failed none, and the
     local files it compared the bucket's bytes with are still, by their whole identity, the ones the inventory hashed."""
-    record, problems = archives.one(root, name)
+    record, problems = one(root, name)
     if record is None:
         return problems
     lines = [line.strip() for line in verify_output.splitlines()]
@@ -372,20 +448,37 @@ def attach(root, name, verify_output, command, passed_ct):
     return []
 
 
-def verify(root, name):
-    """Read the bucket's bytes of every inventoried file back (the bucket tool's own verify, on those files only), keep what it said in
-    the registry, and bind it to the record when it passed for all of them."""
-    record, problems = archives.one(root, name)
-    if record is None:
-        return problems
-    said, failed = bucket(root, 'verify', record, sorted(record['files']))
-    kept = Path(root) / archives.REGISTRY / VERIFICATIONS / (name[:-len('.json')] + '.txt')
-    kept.parent.mkdir(parents=True, exist_ok=True)
-    kept.write_text(said)
-    if failed:
-        return [f'input archive {name}: {failed} verify call(s) failed; what the tool said is in {kept.relative_to(root)}']
-    return attach(root, name, said, f'the bucket tool\'s traces verify on each file of {name}; its output: {kept.relative_to(root).as_posix()}',
-                  time.strftime('%Y-%m-%d %H:%M:%S %Z'))
+def verify(root, name, *, cache_allowlist=_INHERIT_ENV, restored_archive=None):
+    """Read back every byte of one or more inventories, binding each to the
+    kept output only if all subprocesses succeeded and its files are verified."""
+    names = [name] if isinstance(name, str) else list(name)
+    if restored_archive is not None and names != [restored_archive]:
+        raise ValueError('a restored archive must name the one verified inventory')
+    inventories = []
+    for item in names:
+        record, problems = one(root, item)
+        if record is None:
+            return problems
+        inventories.append((record, sorted(record['files'])))
+    if not inventories:
+        return []
+    if cache_allowlist is _INHERIT_ENV and restored_archive is None and isinstance(name, str):
+        said, failed = bucket(root, 'verify', *inventories[0])
+    else:
+        said, failed = bucket(root, 'verify', inventories, None, cache_allowlist=cache_allowlist,
+                              restored_archive=restored_archive)
+    problems = []
+    passed_at = time.strftime('%Y-%m-%d %H:%M:%S %Z')
+    for item in names:
+        kept = Path(root) / archives.REGISTRY / VERIFICATIONS / (item[:-len('.json')] + '.txt')
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        kept.write_text(said)
+        if failed:
+            problems.append(f'input archive {item}: {failed} verify call(s) failed; what the tool said is in {kept.relative_to(root)}')
+        else:
+            problems.extend(attach(root, item, said, f'the bucket tool\'s traces verify on each file of {item}; '
+                f'its output: {kept.relative_to(root).as_posix()}', passed_at))
+    return problems
 
 
 def release(root, name, active=None):
@@ -398,7 +491,7 @@ def release(root, name, active=None):
     `active` names the runs that are executing or still to read: a file at or below a declared input or target of one of them stays,
     whole, whatever copy the bucket holds (a copy and a release are two decisions). A storage-only backup is released only with it
     given, an empty list when no run is active; the receipt keeps the names."""
-    record, problems = archives.one(root, name)
+    record, problems = one(root, name)
     if record is None:
         return None, problems
     if active is None and (record.get('artifact'), record.get('storage_role')) == storage.BACKUP:

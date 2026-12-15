@@ -1,0 +1,362 @@
+{
+  "method_step": 3,
+  "operation": "subspace-prechoice-trace-gradient-calibration",
+  "declared_at": "2026-11-24T09:47:29.590938-06:00",
+  "status": "prepared",
+  "description": "Read-only generation-0 gradient-cone calibration measuring exact 538-tensor gradients for unbanded two-group subspace-signal/2 L_sig (rho[312, 61] = 0, rho[:172, :] = 0) and raw FFN20 pre-choice squared residual at pristine stock.",
+  "why_this_direction": "Spherical L_trace + L_pre (cont5 cum Step 287) achieved 13/14 (92.9%) unseen wrong descent transfer and 27/30 (90%) physics-correct across development prompts, but plateaued after ~227 updates under heading oscillation and left 2 preservation regressions. Before launching Stage A of unbanded subspace-signal/2 (which isolates the recurring two-group signal axis and hands cell (312, 61) exclusively to L_pre), we must measure exact Gen-0 gradients of L_sig and raw s_pre^2 on pristine stock to derive lambda_prechoice without guessing.",
+  "repeating_pattern_check": "Spherical L_trace had slightly negative Gen-0 gradient cosine with L_pre (cos = -0.0203) in part because both terms pulled cell (312, 61) toward different targets (-0.1045 vs -0.1371) and spherical L_trace pulled non-signal heading dimensions. subspace-signal/2 sets rho[312, 61] = 0 and isolates recurring signal axes via unbanded rho_sum; measuring exact Gen-0 cosine and norms verifies dual-descent admissibility before any weight edit.",
+  "hypothesis": "At pristine stock on discovery-05-channel-h1, the exact 538-tensor gradients of unbanded subspace-signal/2 L_sig and raw FFN20 pre-choice squared error s_pre^2 are jointly descendable (expected cos(g_sig, g_pre) > -1, likely positive once cell (312, 61) target conflict and non-signal heading noise are removed), admitting a finite balanced bisector lambda_balanced = ||g_sig||_2 / ||g_pre||_2.",
+  "prediction": "Fresh native stock generation corroborates reference position 312 at merge 61, yields exact STE-graph vs native L_sig parity, produces cos(g_sig, g_pre) > -0.0203 (likely positive), and emits an admissible policy.json for Stage A subspace-signal/2 training.",
+  "would_weaken_it": "Failure to corroborate (312, 61) at stock, STE-graph vs native L_sig mismatch, any disconnected eligible tensor, or antiparallel gradients (admissible == False) would block Stage A launch.",
+  "whole_build_review": {
+    "record": "records/retrospectives/2026-11-23-review-prechoice-trace-loop-review.md",
+    "sha256": "0c3714d3f5b8eb555003e32d5bc129c93bf56ba792d03b29baf9c70138ec3641"
+  },
+  "program": {
+    "record": "code/signal-trace/pipeline/weight_edit/subspace_trace_calibrate.py",
+    "sha256": "8bc2c365556b25fc0c72c9e322764faad00c4a068cf648e694ae8bb5371c9b2d"
+  },
+  "outputs": [
+    "studies/04-round-2-overlap/runs/subspace-trace-stock-calibration"
+  ],
+  "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+  "original_model": {
+    "record": "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+    "sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c"
+  },
+  "reference": {
+    "record": "studies/04-round-2-overlap/runs/vector-chance-original/reference.json",
+    "sha256": "26b338685cad5fe5367c8bec91693f1e2374d6f5a836b62462924c5e44b7bee4"
+  },
+  "tolerance": {
+    "record": "studies/04-round-2-overlap/runs/vector-chance-original/chance.npy",
+    "sha256": "0e5975708d8e1c8c6409aa8000180c847af52ea27a3cd30b0b9fbe89baf73d48",
+    "shape": [
+      560,
+      105
+    ],
+    "dtype": "float64"
+  },
+  "tolerance_policy": "retained-original-chance",
+  "loss_identity": {
+    "loss_version": "subspace-signal-v2",
+    "reference_sha256": "26b338685cad5fe5367c8bec91693f1e2374d6f5a836b62462924c5e44b7bee4",
+    "tolerance_sha256": "93b5ee5d8d7592b97acf85b76c88dada4b885bf26ab0a79b1e6864ce42b5955f",
+    "tolerance_policy": "unbanded-signal-field-rho-sum"
+  },
+  "native_inputs": {
+    "record": "studies/04-round-2-overlap/runs/vector-chance-loss-rise-diagnosis/native-held/inputs.json",
+    "sha256": "4d925865fe54fe66f3b578613e78fbe5eb994d903c16cdd0cb91cb4582c2b53c"
+  },
+  "native_reading": {
+    "record": "studies/04-round-2-overlap/runs/vector-chance-working-from-update-3/loop/9/reading/reading.json",
+    "sha256": "bdcb750aa79e48c5ab34a01b010d31f7722c313e417abd5dccc621cadc9ed30b"
+  },
+  "tensors": {
+    "record": "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+    "sha256": "e3f6750ce74ba78508c7f58cc9cde0e4fc0af1513fd40bdedaf5a36fb277d355"
+  },
+  "architecture": {
+    "record": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+    "sha256": "1905c24e43a943d2c20683f13c5538944281c2a9b939001cbfc5f746cbc5afde"
+  },
+  "cpu_threads": 1,
+  "native_context": 2048,
+  "ffn_precision_policy": {
+    "batch_single_column": true,
+    "allow_bf16_reduced_precision_reduction": false,
+    "derivative": "Explicit identity-through-operand-rounding STE at rounded operands; not native discrete differentiation",
+    "evidence": {
+      "record": "studies/04-round-2-overlap/runs/vector-chance-loss-rise-diagnosis/per-merge-response/ffn-precision-full-response/result.json",
+      "sha256": "7778fee9898bfa9f4434d1081fc35391e1018e79dfdbdc6c64523d93fb4971c3"
+    },
+    "limits": "Existing FFN grouping remains. Attention and third projection products now use the separately qualified explicit operand/JVP/VJP adapter; this is an experimental surrogate, not the derivative of discrete native rounding."
+  },
+  "hardware": {
+    "native_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82",
+    "gradient_gpu_uuid": "GPU-b6d3869b-4794-4ff4-0398-47df517a8c82"
+  },
+  "storage": {
+    "free_floor_bytes": 40000000000,
+    "capture_reserve_bytes": 3671754752,
+    "sizing": {
+      "record": "studies/04-round-2-overlap/runs/vector-chance-ffn-resume-174/storage-sizing.json",
+      "sha256": "632e432ea92b1a9bac6576af676aa25bc4cfad2a6ab66b423b114faa1d719214"
+    }
+  },
+  "native_key_anchor": {
+    "format": "native-precache-key-anchoring/1",
+    "driver": {
+      "record": "code/signal-trace/pipeline/weight_edit/native_key_driver.py",
+      "sha256": "28769cf86d66edd11d2b254a24490338ec949e8735c08e37f0690c842c213fa0"
+    },
+    "wrapper": {
+      "record": "code/signal-trace/pipeline/weight_edit/native_key_anchor.py",
+      "sha256": "d5c0326eb7121375e9c87ddea18a37bbb16f1ae3801072216e908134614c5325"
+    },
+    "sizing": {
+      "record": "records/development/2026-11-18-installed-native-key-anchor/sizing.json",
+      "sha256": "0ce28c681171417e81bb68db3528ddbd16f1203d1dccacca2753dc5b7e4b7b3c"
+    },
+    "capture_labels": "((inp_scaled|attn_post_norm|attn_out|ffn_post_norm|pe_in|per_layer_embd_out|pe_out|l_out|Kcur_pos)-[0-9]+|inp_scaled|result_norm)",
+    "producers": 15,
+    "max_context": 2048,
+    "native_f32_payload_bytes": 37748736,
+    "additional_index_allowance_bytes": 27617280,
+    "additional_capture_allowance_bytes": 65366016,
+    "persistent_cpu_anchor_payload_bytes": 75497472,
+    "scope": "Exact maximum K data payload for this context; index reserve scales the largest complete integer-widened metadata charge per position. Full training peak host/device memory remains unmeasured."
+  },
+  "resume_checkpoint": {
+    "record": "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/final-state.json",
+    "sha256": "57c0e4adb73ed9b5d0ed0ea0dcd9cca3be10087fbfe60a929db36ff3b3cd9617"
+  },
+  "start_fresh": {
+    "record": "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/loop/0/measurement.json",
+    "sha256": "9332344b1f03468910cd11a7a486af53bf3fa114a105deaf3286a4cf1634f031"
+  },
+  "retired_input_admission": {
+    "archive": {
+      "record": "studies/04-round-2-overlap/input-archives/42646d7012c5-model.gguf.json",
+      "sha256": "93a5c0a6f3d2afd71db064314350683605b724069fe712f4b632edcec860d52a"
+    },
+    "driver": {
+      "record": "code/signal-trace/pipeline/weight_edit/retired_admission.py",
+      "sha256": "21760140e88887d4b4dffabbd4ccd55e01963cb592f14864b7ff14ea2162ee32"
+    }
+  },
+  "calibration_target": {
+    "member": "discovery-05-channel-h1",
+    "reference_position": 312,
+    "merge": 61,
+    "target": {
+      "record": "studies/04-round-2-overlap/runs/descent-presign-witness-target/target.json",
+      "sha256": "cbfa147f2a757e69c65e26cdcc6ffbb1f7abb85f8bf8cdca59996efb0eedb147"
+    },
+    "axis": {
+      "record": "records/retrospectives/2026-11-17-native-tolerance-recurrence/axis-row312-merge61.npy",
+      "sha256": "4d4e9dd87d570040f9e727996598ac914d1ade1f37cd3d54280ed1e56ce3814f"
+    },
+    "matcher": {
+      "program": {
+        "record": "records/development/2026-11-18-downhill-operation-field/matcher.py",
+        "sha256": "8c8bb9a45bfb106445d0a343a5b823a40120fa3165414357380f43eba3b6fde3"
+      },
+      "policy": {
+        "record": "studies/04-round-2-overlap/runs/joint-stock-target/downhill-matcher.json",
+        "sha256": "e3bfb955e5845eaee9b14276736da9d855489f39224323df30f61d3531b40506"
+      },
+      "stage": {
+        "phase": "symbolic",
+        "offset": -1
+      }
+    }
+  },
+  "implementation": [
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/subspace_trace_calibrate.py",
+      "sha256": "8bc2c365556b25fc0c72c9e322764faad00c4a068cf648e694ae8bb5371c9b2d"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/subspace_signal.py",
+      "sha256": "1837f65ccb853f1749aa1b179d2ed9505186011c0a5a3e09ed8f3a48a2abfd7e"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/subspace_trace_driver.py",
+      "sha256": "4c85f21285ce3ea464f186842b79289d714417ecd164e758ac683d17201e2b35"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/subspace_trace_experiment.py",
+      "sha256": "222b3be7964531c631f01ba750e40b6e3ac2a4bb54aae3b02eba624fdd58646d"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/prechoice_trace_driver.py",
+      "sha256": "b41bfe2788468cb74aecb1233a81987c6472dd5876c5c834f0638474c8ec9963"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/prechoice_trace_objective.py",
+      "sha256": "17451f5c8a0850045e4371e9b49c93d47b04ca8e78a18ab72ffacc1a7f2fb1ec"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/carried_ledger.py",
+      "sha256": "ce872a10dcab0353697e98e4c68fa411e8935210a8f368ab66003ad0f109cc4d"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/common_prefix_driver.py",
+      "sha256": "942a79c3afaa511db380309da7d3b4cbb16eb5221e2487701b1f4b5143b5c6d9"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/common_prefix_objective.py",
+      "sha256": "1c494e3f1483ddfdb2699a13310289306d9c46dd361a288d91a64c71a60a35f8"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/final_experiment.py",
+      "sha256": "f0a1c5da4f71ac0e5c22fa9dab50ed7569e5dcea14563dd0fef64e50564263f8"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/native_key_experiment.py",
+      "sha256": "66a9901d3f5a6065a670e1bc26f13f838541acf40becdb4ad69656ba99f9c463"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/native_key_driver.py",
+      "sha256": "360a210ed312f51e3021f67f6e8de7ddf0209d3db91ffc1cff0b67a17dedaae4"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/native_key_anchor.py",
+      "sha256": "33d59ec1be43685de220150e290cd3c36ed771f85922f210d3b19609cd19ca00"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/native_key_finite.py",
+      "sha256": "90c563674eb5b6b06d8494c273130305a3c5b78cc0cef32214e1ed2cb737d6cb"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/retired_admission.py",
+      "sha256": "21760140e88887d4b4dffabbd4ccd55e01963cb592f14864b7ff14ea2162ee32"
+    },
+    {
+      "record": "records/development/2026-11-18-downhill-operation-field/matcher.py",
+      "sha256": "8c8bb9a45bfb106445d0a343a5b823a40120fa3165414357380f43eba3b6fde3"
+    }
+  ],
+  "inputs": [
+    "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+    "studies/04-round-2-overlap/runs/descent-presign-witness-target/target.json",
+    "studies/04-round-2-overlap/runs/directional-intervention-original-producer-keys/result.json",
+    "studies/04-round-2-overlap/runs/functional-layout-original/definition.json",
+    "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/cases.json",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/final-checkpoint/native.bin",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/final-checkpoint/remainder.f32",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/final-checkpoint/state.json",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/final-state.json",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/loop/0/capture/capture.json",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/loop/0/measurement.json",
+    "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/origin.json",
+    "studies/04-round-2-overlap/runs/joint-stock-target/downhill-matcher.json",
+    "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+    "studies/04-round-2-overlap/runs/subspace-signal-target-original/artifact/metadata.json",
+    "studies/04-round-2-overlap/runs/subspace-signal-target-original/artifact/stock_ref_aligned_turns.f32.npy",
+    "studies/04-round-2-overlap/runs/turn-reference-original/original-turns/expanded-004-h1.npy",
+    "studies/04-round-2-overlap/runs/vector-chance-ffn-resume-174/storage-sizing.json",
+    "studies/04-round-2-overlap/runs/vector-chance-loss-rise-diagnosis/native-held/inputs.json",
+    "studies/04-round-2-overlap/runs/vector-chance-original/chance.npy",
+    "studies/04-round-2-overlap/runs/vector-chance-original/reference.json",
+    "studies/04-round-2-overlap/runs/vector-chance-working-from-update-3/loop/9/reading/reading.json",
+    "studies/04-round-2-overlap/runs/vector-chance-working-from-update-3/working/model.gguf",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-00-channel-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-01-channel-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-06-channel-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-08-channel-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-10-channel-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-11-channel-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-15-channel-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/discovery-17-channel-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-001-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-020-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-023-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-029-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-034-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-042-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-045-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-046-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-064-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-068-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-070-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-076-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-078-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-087-h3/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-092-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-094-h1/turns.npy",
+    "studies/04-round-2-overlap/runs/wide-overlap/exported/expanded-095-h1/turns.npy"
+  ],
+  "parameters": {
+    "prechoice_site": {
+      "value": {
+        "reference_position": 312,
+        "merge": 61
+      },
+      "measured_from": "studies/04-round-2-overlap/runs/descent-presign-witness-target/target.json",
+      "derivation": "Fixed pre-choice FFN20 event and unit axis from the audited witness target.",
+      "scales_with": "Base model merge inventory and witness reference alignment."
+    },
+    "storage_reserve": {
+      "value": 3671754752,
+      "measured_from": "studies/04-round-2-overlap/runs/vector-chance-ffn-resume-174/storage-sizing.json",
+      "derivation": "Measured capture reserve plus exact native pre-cache key payload and index allowance.",
+      "scales_with": "Declared native_context and producer key dimensions."
+    },
+    "subspace_rho_sum": {
+      "value": "max(1 - (C_gap + v_pool_g) / ||mu_w - mu_c||^2, 0)",
+      "measured_from": "studies/04-round-2-overlap/runs/subspace-signal-target-original/artifact/metadata.json",
+      "derivation": "max(1 - (C_gap + v_pool_g) / ||mu_w - mu_c||^2, 0), combining Paper 3 Eq. 2-3 finite-sample D-dimensional mean-difference noise C_gap = S_c^2/K_c + S_w^2/K_w plus population directional overlap variance v_pool_g (enforcing d_prime > 1 single-trace separability as K_c, K_w -> inf)",
+      "scales_with": "(K_c, K_w, D), witness cohort, and merge layer"
+    },
+    "subspace_prompt_mask_len": {
+      "value": 172,
+      "measured_from": "studies/04-round-2-overlap/runs/subspace-signal-target-original/artifact/metadata.json",
+      "derivation": "Prompt positions 0..prompt_mask_len-1 masked to rho=0 under full R-row weights.",
+      "scales_with": "Coordinate reference prompt token length."
+    }
+  },
+  "what_went_wrong_before": "The November 18-19 joint group loop excluded the whole-trace loss from the gradient and dropped unmatched operations from its reported objective, allowing logged loss to fall while whole-trace loss rose 13-fold and all three answers failed descent.",
+  "rule": "One native-K-anchored free generation from pristine stock, corroboration of FFN20 reference position 312 at merge 61 by both landmark matcher and native full-trace correspondence, exact 538-tensor gradients of unbanded subspace-signal/2 L_sig (rho[312, 61] = 0) and raw s_pre^2, STE-vs-native origin parity check, dual-descent cone check, and zero weight edits installed.",
+  "card": 0,
+  "engine_qualification": {
+    "record": "records/maintenance-runs/2026-11-23-libgomp-16-2-engine-qualification/qualification.json",
+    "sha256": "7fb269c9bcb78ad461b4b89ec2d4cca7634a6d8be058b54b6b5e17e8253b24b0"
+  },
+  "loss_version_transition": {
+    "from_loss_version": "single-original-vector-chance/1",
+    "to_loss_version": "subspace-signal-v2",
+    "prior_loss_identity": {
+      "loss_version": "single-original-vector-chance/1",
+      "reference_sha256": "26b338685cad5fe5367c8bec91693f1e2374d6f5a836b62462924c5e44b7bee4",
+      "tolerance_sha256": "0e5975708d8e1c8c6409aa8000180c847af52ea27a3cd30b0b9fbe89baf73d48",
+      "tolerance_policy": "retained-original-chance"
+    },
+    "reason": "Read-only Gen-0 calibration transitioning from pristine stock single-original-vector-chance/1 origin to unbanded subspace-signal-v2."
+  },
+  "subspace_signal_objective": {
+    "format": "subspace-signal/2",
+    "loss_version": "subspace-signal-v2",
+    "tolerance_policy": "unbanded-signal-field-rho-sum",
+    "artifact_metadata": {
+      "record": "studies/04-round-2-overlap/runs/subspace-signal-target-original/artifact/metadata.json",
+      "sha256": "93b5ee5d8d7592b97acf85b76c88dada4b885bf26ab0a79b1e6864ce42b5955f"
+    },
+    "stock_ref_aligned_turns": {
+      "record": "studies/04-round-2-overlap/runs/subspace-signal-target-original/artifact/stock_ref_aligned_turns.f32.npy",
+      "sha256": "73e03d9dd387e50a6a5110b8aa07b22b9b7883add5e27c727e8335f84949244a"
+    },
+    "prompt_mask_len": 172,
+    "excluded_cells": [
+      [
+        312,
+        61
+      ]
+    ],
+    "reference": {
+      "record": "studies/04-round-2-overlap/runs/turn-reference-original/original-turns/expanded-004-h1.npy",
+      "sha256": "1b7ccbe9996af857f98d8a213fa3461e3cdd42f57906d4518f2b2f775184b2af"
+    },
+    "sources": [
+      {
+        "record": "code/signal-trace/pipeline/weight_edit/subspace_trace_calibrate.py",
+        "sha256": "8bc2c365556b25fc0c72c9e322764faad00c4a068cf648e694ae8bb5371c9b2d"
+      },
+      {
+        "record": "code/signal-trace/pipeline/weight_edit/subspace_signal.py",
+        "sha256": "1837f65ccb853f1749aa1b179d2ed9505186011c0a5a3e09ed8f3a48a2abfd7e"
+      },
+      {
+        "record": "code/signal-trace/pipeline/weight_edit/subspace_trace_driver.py",
+        "sha256": "4c85f21285ce3ea464f186842b79289d714417ecd164e758ac683d17201e2b35"
+      },
+      {
+        "record": "code/signal-trace/pipeline/weight_edit/subspace_trace_experiment.py",
+        "sha256": "222b3be7964531c631f01ba750e40b6e3ac2a4bb54aae3b02eba624fdd58646d"
+      }
+    ]
+  }
+}

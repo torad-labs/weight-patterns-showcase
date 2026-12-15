@@ -1,0 +1,52 @@
+{
+ "format": "synthetic-input-action/1",
+ "declared_utc": "2026-12-14T06:17:33.974927+00:00",
+ "why_this_direction": "Contrast one fixed output removal with the same action restricted by incoming computation. Evaluate causal suffix response as well as direct cancellation.",
+ "repeating_pattern_check": "Equal fitting action need not generalize and input nulls may duplicate a covariance penalty. Use both complementary answer folds, both channels, controls and the common ungated reference.",
+ "hypothesis": "The conditional right action reduces collateral while retaining the desired response.",
+ "prediction": "Control movement falls on held histories, with lower active trace error than unchanged, at and after the synthetic defect. A moment built entirely on hard-null inputs gives no extra selectivity.",
+ "would_weaken_it": "Matching the fitting action but losing it outside the fitted span, inducing more drift, or one channel improving at the cost of the other.",
+ "scope": "No real data, model, hypothesis change, training, checkpoint, or outcome-based selection. The generator exposes one planted direction to define the common intervention only.",
+ "inputs": [
+  "records/development/2026-12-14-conditional-unblocking-design/action.py",
+  "records/development/2026-12-14-conditional-unblocking-design/fixture.py",
+  "records/development/2026-12-14-conditional-unblocking-design/ConditionalAction.lean",
+  "records/development/2026-12-14-conditional-unblocking-design/proof.txt",
+  "records/development/2026-12-14-conditional-unblocking-design/proof.py",
+  "records/development/2026-12-14-conditional-unblocking-design/test_action.py",
+  "records/development/2026-12-14-conditional-unblocking-design/tests.json",
+  "records/development/2026-12-14-conditional-unblocking-design/design-plan.md",
+  "records/development/2026-12-14-conditional-unblocking-design/run_fixture.py",
+  "code/signal-trace/pipeline/weight_edit/a2.py",
+  "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+  "code/signal-trace/pipeline/weight_edit/trace_simulator.py",
+  "code/signal-trace/pipeline/native_records/run_declaration.py",
+  "code/signal-trace/pipeline/research_guard/verify_round2.py",
+  "code/signal-trace/pipeline/observability/recorder.py"
+ ],
+ "worker_sha256": "14e9d17f532013c0895a1332f62e4d0fdae2fcb78a087f41ecf3568593116bec",
+ "parameters": {
+  "simulation": {
+   "measured_from": "Frozen simulator defaults; original architecture and fitting counts in design-plan.md",
+   "derivation": "Width 1536, 70 merges, 15 clean and 15 wrong. Defect at 2 * 13 (first eligible attention index). All other generator defaults unchanged.",
+   "scales_with": "Model depth, input width and fitting cohort."
+  },
+  "metric": {
+   "measured_from": "Fitting synthetic clean, intact wrong, and prompt rows only",
+   "derivation": "Mean of the three uncentered group second moments plus trace divided by dimension times identity (canonical trace ridge); compare identity, no null vs intact null vs full null. No extra scale.",
+   "scales_with": "Number and scale of input groups and width."
+  },
+  "groups": {
+   "measured_from": "trace_simulator.make_simulation fold and fault metadata",
+   "derivation": "Each preassigned fold predicts the other. Active versus spotless; clean, intact wrong and prompt versus unchanged. RMS Euclidean turn error and signed-gain RMS error per row and site, separately.",
+   "scales_with": "Rows of the held group and sites in the interval."
+  }
+ },
+ "observability": {
+  "operation": "conditional-action-synthetic",
+  "phase_name": "synthetic_comparison",
+  "bindings": "bindings.json",
+  "bindings_sha256": "2a47f39e01d6b43d7cca3574ed9d7e206361e1396dcfc846eaffda12897ba0dc",
+  "events": "events.jsonl"
+ }
+}

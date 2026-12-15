@@ -1,0 +1,6 @@
+{
+  "prediction_vs_result": "Failed before Step 0 baseline measurement at 2:15:58 AM CT (0 installed updates, exit_code = 1, last_measurement = null): native_key_driver.py opened $XDG_RUNTIME_DIR/gpu0.lock in 'r+' mode and raised FileNotFoundError because /run/user/1000 is tmpfs and the lockfile was cleared by the 2:09 AM CT host reboot.",
+  "failures_only": "Pre-Step-0 operational failure (FileNotFoundError on $XDG_RUNTIME_DIR/gpu0.lock; launcher-exit.json sha256 2c6a08dc9f01663e52c7df708621b8242636e12a766b2f7eef3c1aefe3bad06f). No native generation or weight update ran; cont2's Step 57 checkpoint remained untouched.",
+  "what_this_changes": "Recreated $XDG_RUNTIME_DIR/gpu0.lock and established verifying lockfile existence before GPU 0 launches after host reboots; superseded by prechoice-trace-stock-stage-a-cont5 resuming from cont2's verified Step 57 checkpoint on zero-spill build bc55da15.",
+  "completed_updates": 0
+}

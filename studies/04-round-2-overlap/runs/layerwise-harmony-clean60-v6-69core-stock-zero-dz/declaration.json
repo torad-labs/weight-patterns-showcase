@@ -1,0 +1,557 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "layerwise-harmony-pass",
+ "run_by": "weight-research peer: Clean-60-v2 open-ended Track I-D 69-Core Single-Answer-Floored Pass-0 Stock-Anchored Zero-Dead-Zone Multi-Context Fisher Layer-by-Layer Harmony v6 (0a -> 0f -> 1a -> ... -> 34f, 0a == 0.0 exact Control C1, strict 1-variable ablation of Track I-C layerwise-harmony-clean60-v5-69core-floored-ridge setting clean_bg_anchor_mode=\"stock_zero_deadzone\" [r_dz,c == 0.0 and r_dz,bg == 0.0 anchored to immutable Pass-0 Stock across all ~7,500 spotless Clean-60-v2 steps and 2,672 Prose-8 background steps, keeping the dead-zone convex-hull manifold tube ONLY on the diverging wrong target r_w], ridge_grid=[0.1, 1.0, 10.0, 100.0] unchanged, tensor_scope=\"core69_output_only\" [69 disjoint 2D BF16 block-output matrices: 34 attn_output + 35 ffn_down], strict_fold_isolated_cv=True, ZERO intact-wrong pinning, ZERO separate protection veto gates), derived from Lean 4 ComputationalTraining.lean (48 theorems a-j5) + InfluenceOrganization.lean (16 theorems m1-m11) + EquivariantRelayAndExecution.lean (20 theorems r1a-r9d) + DeadZoneCvAndRelationalStars.lean (4 theorems s1-s4) + StockZeroDzAndReceiverStars.lean (7 theorems t1-t7, 100 total theorems, 0 sorry), directly testing Track I-C would_weaken_it (2026-12-13-track1c-v5-floored-ridge-eval/README.md Section 4.2) on dedicated CloudRift RTX 5090 (082d39fa-f75b-11f1-bee9-d3319a5218de) with telemetry synced to canonical port 8793, MLflow, and ports 8794/8797.",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "Replacing Track I-C's nonzero clean/background dead-zone slack (clean_bg_anchor_mode=\"stock_loo_deadzone\", r_dz,c = r_hull/sqrt(N_c) > 0, r_dz,bg = sqrt(V_bg/N_bg) > 0) with exact Pass-0 Stock-Anchored Zero-Dead-Zone restoring regularization (clean_bg_anchor_mode=\"stock_zero_deadzone\", r_dz,c == 0.0 and r_dz,bg == 0.0 anchored to immutable Pass-0 Stock, StockZeroDzAndReceiverStars.lean Theorems t1-t3) while holding every other Track I-C setting strictly identical (tensor_scope=\"core69_output_only\", target_mode=\"manifold_tube\" on diverging wrong target r_w, ridge_grid=[0.1, 1.0, 10.0, 100.0], strict_fold_isolated_cv=True, open-ended wrong_trace_approximated_correct_trace stop signal) eliminates the free inside-ball clean/background drift band that allowed unseen right_step_rms to reach ~0.0910 in both Track I-B and Track I-C without reverting to Track I-A's per-pass re-centered forgetting (Lean t1, t3) \u2014 cutting unseen Half-1 clean right-answer drift below Track I-C (< 0.072 vs 0.0910) and recovering delicate zero-shot Antiparallel DNA Indel survival (>= 5/10 vs 1-2/10 in Tracks I-B/I-C), while avoiding Track I-A's multi-pass climb_add creep (<= 1 climb_add and >= 10/16 Faraday P2 vs Track I-A Pass 4's 4 climb_add) and testing whether real 9B Gemma 4's 1536x6144 nullspace retains > +30% unseen Half-1 (Turn, Gain) tube excess closure and >= 17/30 unseen Clean-60-v2 greedy completion under exact zero-radius Stock anchoring.",
+ "what_went_wrong_before": "(1) Track I-A (layerwise-harmony-clean60-v3-69core-fisher, clean_bg_anchor_mode=\"pass_recentered\", r_c(W_base) == 0 every pass) held unseen clean right-answer drift low (0.0652, bg_rms = 0.0268) and lifted zero-shot DNA Indel 4/10 -> 7/10 with +40.17% (P2) / +44.91% (P4) unseen Half-1 tube closure, because r_dz == 0 supplied immediate Clean+Prose-8 Fisher curvature on Pass 1; however, re-centering r_c = 0 at the start of Pass 2..4 forgot prior-pass drift (Lean t1 xRec2 > xS0), letting unanchored multi-pass ffn_down movement double climb_add from 2 to 4. (2) Track I-B (layerwise-harmony-clean60-v4-69core-stock-deadzone, r_dz > 0 at Pass-0 Stock, unfloored [1e-4..100]) and pre-specified Track I-C (layerwise-harmony-clean60-v5-69core-floored-ridge, r_dz > 0 at Pass-0 Stock, floored [0.1, 1.0, 10.0, 100.0]) achieved record +50.22% -> +53.22% unseen Half-1 tube excess closure, 21/30 (3.0x Stock) unseen Clean-60-v2 greedy completion, 0.99402 Pass-5-to-Pass-7 stability, and Pass-7 10/16 Faraday P2 (7/8 Tier A, sub_err=0, req_err=0, climb_add=1); however, even with 0 sub-0.1 ridges across all 7 passes in Track I-C, unseen right_rms converged to 0.0910 (matching Track I-B's 0.0909) and zero-shot DNA Indel remained 1-2/10, ruling out sub-0.1 ridge noise and isolating the nonzero dead-zone slack r_dz > 0 (zero restoring gradient inside the ball across all passes, Lean t1 & t3) vs Pass-0 Stock anchoring.",
+ "why_this_direction": "Direct 1-variable mechanistic isolation mandated by Track I-C's prospective audit (2026-12-13-track1c-v5-floored-ridge-eval/README.md Section 4.2) and proven in Lean 4 (StockZeroDzAndReceiverStars.lean Theorems t1-t3) and the 3-seed coupled BF16 simulator (records/development/2026-12-13-track1d-and-relational-stars/simulation_results.json): between Track I-A (pass_recentered, r_dz = 0) and Track I-C (stock_loo_deadzone, r_dz > 0 at Pass-0 Stock, ridge_grid=[0.1, 1.0, 10.0, 100.0]), two variables still differed \u2014 nonzero dead-zone radius r_dz > 0 vs r_dz = 0, and Pass-0 Stock anchoring vs per-pass re-centering. Setting clean_bg_anchor_mode=\"stock_zero_deadzone\" (r_dz,c = 0, r_dz,bg = 0 around immutable Pass-0 Stock, keeping the dead-zone convex-hull manifold tube r_w unchanged on diverging wrong steps so valid clean operand diversity is never collapsed to a point, unlike Run C) changes strictly ONE variable relative to Track I-C (cut unseen clean drift -58.3% from 0.1092 -> 0.0455 and doubled delicate DNA margin survival 1.33 -> 3.0 in simulation_results.json).",
+ "repeating_pattern_check": "(1) Nonzero dead-zone free-drift band (Tracks I-B and I-C both converging to right_rms ~ 0.0910 and 1-2/10 DNA Indel regardless of whether ridges < 0.1 are permitted or floored): tested directly by setting r_dz,c = 0 and r_dz,bg = 0 around immutable Pass-0 Stock (Lean t1, t3), restoring immediate Pass-1 and multi-pass full quadratic pull toward Stock on clean and Prose-8 states. (2) Per-pass re-centered multi-pass drift accumulation (Track I-A Pass 2 -> 4 climb_add 2 -> 4): prevented by anchoring r_c and r_bg to immutable Pass-0 Stock rather than re-centering at Pass p (Lean t1: xS0 < xRec2). (3) Run C zero-radius wrong-target stall (~18%-20% closure when wrong targets collapse to a single shrunk donor point against stiff staying penalties): avoided by keeping the asymmetric convex-hull + LOO resolution-ball manifold tube on r_w (Lean t2) while setting r_dz = 0 only on clean and background anchors. (4) PLE shortcut & inner-factor collateral damage (v1/v2) and sub-single-answer ridge noise: prevented by keeping tensor_scope=\"core69_output_only\" and ridge_grid=[0.1, 1.0, 10.0, 100.0] strictly unchanged from Track I-C.",
+ "rule": {
+  "method": "layerwise-harmony/6",
+  "objective_mode": "manifold_tube_stock_zero_deadzone_fisher_69core",
+  "tensor_scope": "core69_output_only",
+  "clean_bg_anchor_mode": "stock_zero_deadzone",
+  "iterative": true,
+  "stopping_mode": "wrong_trace_approximated_correct_trace",
+  "freeze_any_block_weight": false,
+  "protection_terms_enabled": false,
+  "reuse_stock_half0_baseline": true,
+  "stock_half0_reference_baseline": "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "stock_half0_baseline_manifest": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "architecture_json": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+  "computation_only_evaluation": true,
+  "identical_tokens_evaluation": true,
+  "cohort_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "cohort_tokens_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "background_anchor_source": "studies/04-round-2-overlap/inputs/clean-60-v2/background-anchor-8.json",
+  "observable": "Exact post-merge directional turn T_k(theta) = m_k/||m_k|| - h_k/||h_k|| and radial log-gain L_k(theta) = log||m_k|| - log||h_k|| across all 70 attention+FFN blocks (inside the complete 105-merge 35-layer Gemma 4 E2B native-anchored graph) on identical fixed conditional tokens.",
+  "objective": "Joint Pass-0 Stock-Anchored Zero-Dead-Zone Multi-Context objective J_s0(W_k) = ||r_w(W_k)||^2 + beta_eff * ||r_c^stock(W_k)||^2 + beta_bg_eff * ||r_bg^stock(W_k)||^2 over the 69 disjoint sublayer-output influence matrices (core69_output_only): r_w is the wrong-only donor-mean centered convex-hull + spotless LOO resolution-ball dead-zone tube discrepancy (Lean j1-j3, m8b, m9a-b, t2; P_out=I, ZERO intact-wrong pinning), while r_c^stock = z_c(W_k) - z_c,stock and r_bg^stock = z_bg(W_k) - z_bg,stock are exact zero-dead-zone (r_dz,c == 0.0, r_dz,bg == 0.0) residuals anchored to immutable Pass-0 Stock (T_stock, L_stock) (Lean t1-t3), weighted by derived Hutchinson trace-ratios beta_eff = tr(J_w^T J_w)/tr(J_c^T J_c) and beta_bg_eff = tr(J_w^T J_w)/tr(J_bg^T J_bg) across all ~7,500 spotless Clean-60-v2 steps and 2,672 Prose-8 background steps (P_in=I).",
+  "solver": "Causal layer-by-layer forward sweep (0a untouched Control C1 -> 0f -> 1a -> ... -> 34f) solving each editable block over its single 2D sublayer-output matrix (blk.1..34.attn_output.weight or blk.0..34.ffn_down.weight; 69 disjoint matrices total, 0-ULP pre-cached upstream activations Lean m11) via Single-Answer-Floored Pass-0 Stock-Anchored Zero-Dead-Zone Fisher Gauss-Newton PCG (J_w^T J_w + beta_eff * J_c^T J_c + beta_bg_eff * J_bg^T J_bg + lam D_floor^-1) d = -(J_w^T r_w + beta_eff * J_c^T r_c^stock + beta_bg_eff * J_bg^T r_bg^stock) (exact Gauss-Newton normal equation of 0.5 * J_s0 with r_dz == 0.0 around immutable Pass-0 Stock, Lean t1-t3; K=8 seeded Rademacher Hutchinson probes, strict fold-isolated 2-fold CV [8W+8C+4Bg <-> 7W+7C+4Bg] over single-answer-floored ridge_grid=[0.1, 1.0, 10.0, 100.0] where lam >= 1 / N_{W,Half0} = 1/15, cg_iters=8), fast 0-ULP GPU BF16 preview during CV and exact post-BF16 nonlinear descent line search (J_s0(W_cand) < J_s0(W_base)), exact CPU BF16 F64 error-feedback conservation on disk installs (Lean h3), immediate real causal forward propagation across all three streams (wrong, clean, prose-8 background) into block b+1 (Lean i1), and fresh native observe-stream re-anchoring of all 38 sequences at every pass boundary.",
+  "stopping": "Open-ended computational-trace stop signal wrong_trace_approximated_correct_trace (zero pass cap, zero protection veto gate, strict Control C1: identical tokens SHA-256 across all 38 wrong/clean/bg sequences and 0a == 0.0 verified every pass): stops strictly on (a) wrong_trace_approximated_correct_trace, (b) zero-change fixed point, or (c) 2 consecutive passes without improving distance_to_correct_answer_trace.",
+  "localized_stay_terms": false,
+  "localized_unshrunk_donor": true,
+  "localized_live_differential": false,
+  "ridge_grid": [
+   0.1,
+   1.0,
+   10.0,
+   100.0
+  ],
+  "cg_iters": 8,
+  "hutchinson_probes": 8,
+  "hutchinson_seed": 20261212,
+  "target_mode": "manifold_tube",
+  "clean_fisher_enabled": true,
+  "clean_fisher_beta_mult": 1.0,
+  "clean_microbatch": 5,
+  "background_fisher_enabled": true,
+  "background_fisher_beta_mult": 1.0,
+  "background_microbatch": 4,
+  "strict_fold_isolated_cv": true,
+  "hull_iters": 80,
+  "hull_loo_stride": 5
+ },
+ "parameters": {
+  "editable_disjoint_layer_tensors": {
+   "value": 69,
+   "measured_from": "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+   "derivation": "core69_output_only sublayer-output influence scope across all 69 editable blocks 0f..34f: 35 FFN output matrices blk.0..34.ffn_down.weight (35) + 34 Attention output matrices blk.1..34.attn_output.weight (34) = 69 disjoint 2D BF16 matrices. Control C1 keeps 0a (blk.0.attn_*) and token_embd untouched; all 105 PLE shortcut tensors, 216 1D norm/scale gains, and 132 co-adapted inner Q/K/V and gate/up matrices stay frozen at Stock (InfluenceOrganization.lean Theorems m3, m4).",
+   "scales_with": "2 * n_layers - 1 sublayer-output projection matrices (excluding untouched Control C1 0a)."
+  },
+  "bf16_curvature_floor": {
+   "value": "h_floor = (2^-7)^2 * median_pos(h_t)",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Exact BF16 hardware machine epsilon squared (eps_bf16 = 2^-7 = 1/128) times the block median positive curvature (Lean Theorem i4 floored_block_metric_pd_and_ridge_lower_bound), preventing lam / D_t = lam * h_t from collapsing at near-zero curvature while leaving active tensors above h_floor identically invariant.",
+   "scales_with": "Hardware floating-point mantissa precision (BF16 7 bits) and block median curvature."
+  },
+  "block_hutchinson_probes": {
+   "value": 8,
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "8 seeded Rademacher probes per block (Lean h4 hutchinson_block_trace_identity), computed once per block and reused identically across both 2-fold CV splits and the full-block refit.",
+   "scales_with": "Block Jacobian rank / variance of trace estimator (2 ||J^T J||_F^2 / K)."
+  },
+  "minimum_dimensionless_ridge": {
+   "value": "lam_min = 1 / N_{W,Half0} = 1 / 15",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+   "derivation": "Each single Half-0 wrong trajectory (N_{W,Half0} = 15) carries an expected 1 / N_{W,Half0} = 1/15 (~0.06667) share of the normalized wrong-tube curvature trace tr(J_w^T J_w); flooring dimensionless ridge at lam >= 1 / N_{W,Half0} prevents PCG from amplifying sub-single-answer singular modes under dead-zone-attenuated clean CV cost across all passes (1,000x worst-case modal gain bound reduction relative to 1e-4 while retaining >= 15/16 = 93.75% of full cohort-supported mode steps at sigma_tilde^2 >= 1; EquivariantRelayAndExecution.lean Theorem r9c & DeadZoneCvAndRelationalStars.lean Theorems s1-s3, 0 borrowed constants).",
+   "scales_with": "Inverse fitting wrong-cohort cardinality 1 / N_{W,fit}."
+  },
+  "dimensionless_ridge_grid": {
+   "value": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+   ],
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+   "derivation": "Exact subset of DEFAULT_RIDGE_GRID = [1e-4, 1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0] (ComputationalTraining.lean Theorem i3 dimensionless curvature ratio) satisfying the derived single-answer curvature-share floor lam >= 1 / N_{W,Half0} = 1/15 (~0.06667) -> {0.1, 1.0, 10.0, 100.0}, selected strictly by held-out 2-fold answer-isolated nonlinear BF16 CV (retaining 10.0 and 100.0 for gentle Early O routing while removing sub-single-answer {1e-4, 1e-3, 1e-2}).",
+   "scales_with": "Inverse fitting wrong-cohort cardinality 1 / N_{W,fit} and dimensionless ratio of metric ridge to block average curvature (invariant to width/scale)."
+  },
+  "pcg_iterations": {
+   "value": 8,
+   "measured_from": "records/development/2026-11-30-lean-harmony-simulator/simulate_layerwise_fullblock.py",
+   "derivation": "D-preconditioned CG cap of 8 iterations with relative preconditioned residual early-exit rz_new <= 1e-6 * rz_init (1e-3 relative residual), verified in Lean (i2)/(i4) and simulate_layerwise_fullblock.py.",
+   "scales_with": "Effective preconditioned condition number of single-block J_b^T J_b + lam D_b^-1."
+  },
+  "wrong_only_trajectory_unit_weights": {
+   "value": "omega_{k,m,r} = (gamma_{k,m,r} / sum_r gamma_{k,m,r}) / N_div_units",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Equal weight 1/N_div_units across every supported diverging (block, wrong_answer) trajectory unit (sum omega = 1.0, invariant to trace length L, zero protection rows).",
+   "scales_with": "Count of diverging blocks and wrong answers with nonzero causal support."
+  },
+  "step_level_clean_loo_spread": {
+   "value": "S_T, S_L = ((n_c / (n_c - 1))^2 / n_c) * sum_{r in C} w_r sum_k ||x_{r,k} - mean_r||^2",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Exact Lean Theorem (e2) leave_one_out_spread on matched per-step spotless Clean-60-v2 Half-0 donor rows.",
+   "scales_with": "Clean cohort size n_c >= 2 and per-step clean trace variance."
+  },
+  "consecutive_non_improving_steps_before_stop": {
+   "value": 2,
+   "measured_from": "studies/04-round-2-overlap/round-2-method.json",
+   "derivation": "Minimum causal observation-and-reaction interval of 2 consecutive steps.",
+   "scales_with": "Discrete causal step-reaction interval (2 steps)."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon from GGUF metadata.",
+   "scales_with": "Fixed model architecture constant."
+  },
+  "clean_fisher_trace_ratio_beta": {
+   "value": "beta_eff = 1.0 * tr(J_w^T J_w) / tr(J_c^T J_c)",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Dimensionless parameter-space metric ratio derived per block from the same K=8 Rademacher Hutchinson probes (Lean h4 & j5): equalizes the expected Fisher curvature trace of all ~7,500 spotless clean steps against the diverging wrong-tube Jacobian trace with zero arbitrary multiplier (beta_mult = 1.0).",
+   "scales_with": "Per-block ratio of wrong-tube Jacobian Frobenius norm squared to clean-computation Jacobian Frobenius norm squared."
+  },
+  "background_fisher_trace_ratio_beta": {
+   "value": "beta_bg_eff = 1.0 * tr(J_w^T J_w) / tr(J_bg^T J_bg)",
+   "measured_from": "spec/lean/InfluenceOrganization.lean",
+   "derivation": "Dimensionless parameter-space metric ratio derived per block from K=8 seeded Rademacher Hutchinson probes over the 8 non-numeric ordinary-prose background-anchor-8.json sequences (2,672 response steps; Lean Theorems m7 & m10a), equalizing ordinary-prose background Fisher curvature trace against the diverging wrong-tube Jacobian trace with zero arbitrary multiplier (bg_fisher_beta_mult = 1.0).",
+   "scales_with": "Per-block ratio of wrong-tube Jacobian Frobenius norm squared to ordinary-prose Jacobian Frobenius norm squared."
+  },
+  "strict_fold_isolated_cv_split": {
+   "value": "Fold 0: 8W + 8C + 4Bg (even indices) <-> Fold 1: 7W + 7C + 4Bg (odd indices)",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+   "derivation": "Deterministic alternating index split within Half 0 (15W + 15C) and background-anchor-8.json (8Bg), running completely independent localize_cohort_steps, donor convex hulls (69/69 disjoint donor sets), LOO radii, Stock dead-zone radii, Hutchinson probes, and PCG solves per fold with exact subset weight cancellation (Lean m10a).",
+   "scales_with": "Half-0 fitting cohort cardinality (N_W, N_C) and background anchor cardinality N_Bg split 50/50."
+  },
+  "manifold_hull_loo_radii": {
+   "value": "r_hull_turn = RMS_LOO(dist(T_c, conv(C_{-c}))), r_hull_gain = max(RMS_LOO(dist(L_c, conv(C_{-c}))), sqrt(S_L))",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+   "derivation": "Per-block leave-own-clean-answer-out Euclidean distance to the convex hull of the other n_c - 1 = 14 spotless Clean-60-v2 donors (Lean j1-j3, r_scale = 1.0, stride=5 across ~7,500 clean steps, 80 FISTA+eigvalsh iterations); 1D gain radius floored at sqrt(S_L).",
+   "scales_with": "Clean cohort size n_c, block turn/gain dimension, and spotless donor LOO manifold thickness."
+  },
+  "clean_stock_deadzone_radii": {
+   "value": "r_dz_clean_turn(k) = 0.0, r_dz_clean_gain(k) = 0.0",
+   "measured_from": "spec/lean/StockZeroDzAndReceiverStars.lean",
+   "derivation": "Exact zero-radius Pass-0 Stock anchor r_dz,c = 0 on spotless Clean-60-v2 Half-0 trajectories (StockZeroDzAndReceiverStars.lean Theorems t1-t3): at unmodified Pass-0 Stock W_0, z_c(W_0) - z_c,stock == 0 identically (zero bias at initialization), and on every subsequent block/pass any nonzero displacement from Pass-0 Stock receives unattenuated quadratic restoring pull without a free-drift dead-zone band (0 borrowed constants).",
+   "scales_with": "Exact zero invariance threshold around immutable Pass-0 Stock clean trajectories (scale-free 0.0)."
+  },
+  "bg_stock_deadzone_radii": {
+   "value": "r_dz_bg_turn(k) = 0.0, r_dz_bg_gain(k) = 0.0",
+   "measured_from": "spec/lean/StockZeroDzAndReceiverStars.lean",
+   "derivation": "Exact zero-radius Pass-0 Stock anchor r_dz,bg = 0 on non-numeric ordinary-prose background-anchor-8.json trajectories (StockZeroDzAndReceiverStars.lean Theorems t1-t3): z_bg(W_0) - z_bg,stock == 0 identically at Pass-0 Stock and supplies unattenuated restoring pull across all passes without free-drift dead-zone slack (0 borrowed constants).",
+   "scales_with": "Exact zero invariance threshold around immutable Pass-0 Stock ordinary-prose trajectories (scale-free 0.0)."
+  }
+ },
+ "prediction": {
+  "controls": "(C1) Identical fixed Clean-60-v2 + background-anchor-8.json input token histories verified by SHA-256 across all 38 sequences AND exact untouched 0a (max |turn diff| <= 1e-5, max |gain diff| <= 1e-5) on every pass. (C2) Manifest-verified byte integrity across all 140 reused Stock Half-0 .f32 files (plus same-card RTX 5090 Stock Half-0 baseline verification), 69/69 strictly disjoint Fold-0 and Fold-1 donor sets, exact 0.0 clean/bg dead-zone radii across all 70 blocks in full and fold tables, zero sub-0.1 ridge selections (0 blocks at lam < 0.1 across all passes), zero Half-1 access during fitting/stopping, zero reserved-40b access. (C3) Byte-exact preservation of all 532 non-core69 GGUF tensors (including all 105 PLE tensors and 216 1D gains), Lean (h3) F64 error-feedback conservation err < 1e-10, 0 NaN/Inf, exact 0.0 Stock anchor residual at unmodified W_0, and finite derived beta_eff / beta_bg_eff across blocks.",
+  "expected_observation": "(P1) Eliminating the r_dz > 0 free-drift band while keeping Pass-0 Stock anchoring cuts strictly unseen Clean-60-v2 Half-1 clean right-answer drift below Track I-C's 0.0910 down to < 0.072 (and bg_rms < 0.038 vs Track I-C's 0.0485) while lifting active/right selectivity above Track I-C's 1.77x to > 1.95x and maintaining multi-pass Stock-anchored stability (best-to-final delta cosine > 0.96). (P2) Real 9B Gemma 4's high-dimensional 1536x6144 sublayer-output nullspace retains > +30% unseen Half-1 identical-token (Turn, Gain) tube excess closure (with word-conditioned permutation p <= 0.001) and >= 17/30 unseen Clean-60-v2 native greedy completion (>= 2.4x Stock's 7/30). (P3) Cutting inside-ball clean/background drift recovers delicate zero-shot Antiparallel DNA Indel survival from Track I-C's 1-2/10 to >= 5/10 while holding $-safe Faraday P2 >= 10/16 with <= 1 climb_add (avoiding Track I-A Pass 4's 4 climb_add), 30/30 Conditional-30, and 18/18 Ordinary-30.",
+  "failures_only": "Report every pass distance_to_correct, distance_to_wrong, closed_pct, sq_closed_pct, inside_resolution count, control_0a_turn, read-only right/intact/prompt/bg RMS, median beta_eff and beta_bg_eff, dz_restoring_blocks, blocks_written, tensors_changed, med/max dW/W, median trust_ratio_rho, ridge distribution, and stop_reason with exact unrounded numbers."
+ },
+ "would_weaken_it": "If setting r_dz,c = 0 and r_dz,bg = 0 around immutable Pass-0 Stock (stock_zero_deadzone) either (a) over-brakes unseen Half-1 (Turn, Gain) tube excess closure below +28% and drops unseen Clean-60-v2 greedy completion below 15/30 (reproducing the 24-dim simulator's +42.67% -> +25.94% compression and proving nonzero dead-zone slack r_dz > 0 is essential even in 9B's 1536x6144 nullspace for +50% tube closure and 21/30 completion), OR (b) reduces unseen clean drift (< 0.072) yet still fails to recover zero-shot DNA Indel (<= 3/10) or leaves Faraday P2 below 10/16 with persistent A02 initial-KE / B02 available-vs-required cross-talk \u2014 proving scalar anchor tightness alone cannot separate competing K / A / R receivers and requiring explicit equivariant multi-receiver relational-star training (Front 2, StockZeroDzAndReceiverStars.lean Theorems t4-t7).",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "268526b4ec00d4d043faa3f4d3f30a0b8669f6c0242db924e77bd5d265201a0d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__init__.py",
+   "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__main__.py",
+   "sha256": "741d2ab3d6b8d868ad44aab81112dd9604e1972b887283da7a0765b8c74190c7"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+   "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/lean_spec.py",
+   "sha256": "e174ced851146a954d925471e177f49165a7261571e935a54d5df505b148e4d9"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/purity_guard.py",
+   "sha256": "f012be46d79b10a2dc2873aa702916e35d36397b01cd4f2283990feb619be754"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+   "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+   "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+   "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+   "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/gemma4_trace_graph.py",
+   "sha256": "62dc15e5c0dccff5ed37db22b3772c3a91242a1d96804a03059c0bf6ff45b3ec"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/harmony_experiment.py",
+   "sha256": "9b1531ed6784e8b71667c44cb595ce1c2d730a23a9c82c72387d182ca49737ad"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/harmony_path.py",
+   "sha256": "9b97945b3d04bb4e9df882dbcc939c2708fa3b47983818c5d86469eb901f2eb9"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "b614fb352ec2dd5c66851c407e96cd59f227b3e5a2293a22d7aa8230f3a3d715"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_ops.py",
+   "sha256": "3661dada48a372d437c1524778ed44fdf59392b50a04327eef527fc4e2092a08"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+   "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+   "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+   "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_experiment.py",
+   "sha256": "d2a3310d3d82247c277ac6e8f998288167d13e4da2e6ca817d4a2722b5a09070"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_path.py",
+   "sha256": "4dc47e68f0e90c0cbc67bbf2f824e31081e241f6065a3370685cc3da5afface0"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+   "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+   "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+   "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+   "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+   "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+   "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+   "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+   "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+   "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+   "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+   "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+   "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+   "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+   "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+   "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+   "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+   "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+   "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+   "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+  },
+  {
+   "record": "spec/lean/ComputationalTraining.lean",
+   "sha256": "a2c5a12fdad5892d46e46058098f5fb851935387a6b3d0a7ac9d73b234ae939c"
+  },
+  {
+   "record": "spec/lean/DeadZoneCvAndRelationalStars.lean",
+   "sha256": "2a9dd6789f200df1ae05a8c17bfc1af7e10e4fcced7d1e26642047d9772514c6"
+  },
+  {
+   "record": "spec/lean/EquivariantRelayAndExecution.lean",
+   "sha256": "57df360a0fe33a8806410bb97ea2fbef3a74dbca732594ec134a4552a0dfa451"
+  },
+  {
+   "record": "spec/lean/InfluenceOrganization.lean",
+   "sha256": "5acd6e51bf3bd17b825eb1a873884232dc3af2c5c9bd27233e887c9beb1bace7"
+  },
+  {
+   "record": "spec/lean/StockZeroDzAndReceiverStars.lean",
+   "sha256": "408c52d167c5de7290cc6da5bb084d2bbee446ffaa6ccdff8bdf21db267dac0f"
+  },
+  {
+   "record": "tools/box-image/bin/wp_trace_export.py",
+   "sha256": "b64e6cbac5044a00743f59bff0de42460d50f9e04a1b805a274a8973415f38cc"
+  }
+ ],
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/background-anchor-8.json"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/baseline-bg",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/passes",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/working",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/harmony-targets-meta.json",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/observability",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/working/best.gguf",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/result.json",
+  "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/live-progress.json"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_experiment.py",
+  "sha256": "d2a3310d3d82247c277ac6e8f998288167d13e4da2e6ca817d4a2722b5a09070"
+ },
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "entrypoint": "pipeline.weight_edit.layerwise_harmony_experiment",
+  "events": "observability/events.jsonl",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/__init__.py",
+    "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/__main__.py",
+    "sha256": "741d2ab3d6b8d868ad44aab81112dd9604e1972b887283da7a0765b8c74190c7"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+    "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+    "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+    "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+    "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+    "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/harmony_experiment.py",
+    "sha256": "9b1531ed6784e8b71667c44cb595ce1c2d730a23a9c82c72387d182ca49737ad"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "b614fb352ec2dd5c66851c407e96cd59f227b3e5a2293a22d7aa8230f3a3d715"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+    "sha256": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+    "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+    "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+    "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_experiment.py",
+    "sha256": "d2a3310d3d82247c277ac6e8f998288167d13e4da2e6ca817d4a2722b5a09070"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_path.py",
+    "sha256": "4dc47e68f0e90c0cbc67bbf2f824e31081e241f6065a3370685cc3da5afface0"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+    "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+    "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+    "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+    "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+    "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+    "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+    "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+    "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+    "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+    "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+    "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+    "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+    "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+    "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+    "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+    "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+    "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+    "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+    "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_launch_review",
+  "record": "records/retrospectives/2026-12-13-review-harmony-69core-stock-zero-dz-launch-review.md",
+  "sha256": "0c75064c328f06604a98bdd23538baebf1bf7cd4e923bfba71afd1a629bdae26"
+ }
+}

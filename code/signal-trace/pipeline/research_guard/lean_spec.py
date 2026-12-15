@@ -32,7 +32,7 @@ import tempfile
 SPEC = Path('spec/lean/ComputationalTraining.lean')
 
 # Bind the reviewed definitions and statements, not just their names.
-FROZEN_CODE_SHA256 = '5b6781c3a3793e651e484a4df70f186020b4f479be7eae2ce6ba5acb940e6e0e'
+FROZEN_CODE_SHA256 = '7d220434ff0d75be6eb2fc9356cc96d67efa00d38cdd0c5f43553b664c51e8f7'
 
 THEOREMS = (
     # (a) MergeIO tangent orthogonality, forward/adjoint exactness, and weight pullback
@@ -53,6 +53,27 @@ THEOREMS = (
     'per_answer_signal_noncancelling', 'pooled_signed_error_cancels',
     'per_answer_loo_gate_rejects_cancelling_errors', 'leave_one_out_identity',
     'leave_one_out_spread',
+    # (f) preconditioner solution-invariance and ridge-independent Kronecker reuse
+    'pcg_preconditioner_downhill', 'gn_solution_preconditioner_invariant',
+    'kronecker_ridge_reuse_pd',
+    # (g) full-parameter harmony (no frozen participating weights, no separate protection)
+    'frozen_subset_blocked_full_unlocks', 'full_parameter_harmony_min_norm',
+    'wrong_only_unprotected_dynamics',
+    # (h) coupled full-parameter VJP+JVP directional step, BF16 conservation & Block-Jacobi curvature
+    'coupled_jvp_step_downhill', 'coupled_harmony_unfreezing_strict_slope',
+    'error_feedback_bf16_conservation',
+    'hutchinson_block_trace_identity', 'block_jacobi_reparameterization_invariant',
+    # (i) layer-by-layer causal forward sweep with full-block scale-invariant Gauss-Newton harmony
+    'causal_forward_sweep_eliminates_cross_layer_overshoot',
+    'block_metric_gn_pd_and_descent',
+    'block_metric_gn_reparameterization_invariant',
+    'floored_block_metric_pd_and_ridge_lower_bound',
+    # (j) spotless correct manifold (convex-hull) + clean-resolution-ball projection & Clean-Fisher Natural GN
+    'convex_hull_projection_beats_centroid_and_discards_mode_collapse',
+    'convex_hull_projection_zero_on_clean_manifold',
+    'resolution_ball_residual_exact_equivalence',
+    'manifold_tube_floored_gn_zero_inside_and_descent_outside',
+    'clean_fisher_natural_gn_zero_gradient_and_descent',
 )
 
 FORBIDDEN = (
@@ -126,7 +147,7 @@ def lean_binary() -> str | None:
     found = shutil.which('lean')
     if found:
         return found
-    candidate = Path(os.path.expanduser('~/.elan/bin/lean'))
+    candidate = Path.home() / '.elan/bin/lean'
     return str(candidate) if candidate.is_file() else None
 
 
@@ -144,7 +165,11 @@ def _verify_kernel_axioms(lean: str, raw_text: str, root: Path, problems: list[s
     finally:
         tmp_path.unlink(missing_ok=True)
 
-    combined = (res.stdout + '\n' + res.stderr).strip()
+    stderr_clean = '\n'.join(
+        ln for ln in res.stderr.splitlines()
+        if not ln.strip().startswith('info: Version ') or ' of elan is available!' not in ln
+    )
+    combined = (res.stdout + '\n' + stderr_clean).strip()
     if res.returncode != 0:
         first = combined.splitlines()[0] if combined else f'exit {res.returncode}'
         problems.append(f'{SPEC}: does not check under {lean}: {first}')

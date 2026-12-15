@@ -1,0 +1,6 @@
+{
+  "prediction_vs_result": "Resumed bit-for-bit from cont2 Step 57 on zero-spill commit bc55da15 and completed 5 measured updates (local Steps 1-5, cumulative 58-62) plus Step 6 weights.install before an unexpected host reboot at 2:09 AM CT terminated the in-memory run before final-checkpoint could be written. Zero-spill improvements were verified live: 0 B/step temp NVMe writes, weights.install dropped from 16-20s to 3.6-8.1s, JVP #1/#2 dropped to 10.5s each, VJP dropped to 25-27s, and full steps ran in 151-159s.",
+  "failures_only": "Host rebooted at 2:09 AM CT during local Step 6 before exit_checkpoint_saved could write final-checkpoint (progress.jsonl tail truncated with 1,774 null bytes); therefore training resumes cleanly from cont2's complete Step 57 checkpoint in prechoice-trace-stock-stage-a-cont4.",
+  "what_this_changes": "Confirms live zero-spill stability and 3x faster weights.install (3.6-8.1s) on RTX 5080; preserves cont3's partial run record intact while resuming open-ended training from cont2's verified Step 57 checkpoint in cont4.",
+  "completed_updates": 5
+}

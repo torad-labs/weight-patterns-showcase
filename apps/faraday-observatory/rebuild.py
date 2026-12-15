@@ -138,6 +138,22 @@ def build_bundle(lean_sim: dict) -> dict:
             "meaning": "Exact quadratic expansion and regularized Gauss-Newton descent theorem for the combined star-alignment, nuisance-rejection, and readout-anchor objective.",
             "scene_mode": "equivariant_star",
         },
+        {
+            "id": "k7",
+            "name": "k7_global_negation_preserves_rotation_invariants",
+            "title": "Chirality Safeguard: Global Negation Preserves All O(D) Angle/Distance Invariants",
+            "equation": "‖-R‖² = ‖R‖²  ∧  ⟨-R₁, -R₂⟩ = ⟨R₁, R₂⟩   yet   (-R)_sign = -R_sign",
+            "meaning": "Pure rotation-invariant angle/distance matching is blind to a global sign flip (+mgd -> -mgd), proving why an asymmetric anchor (preserved friction -Q or Dual Four-Mate readout) is required.",
+            "scene_mode": "equivariant_star",
+        },
+        {
+            "id": "k8",
+            "name": "k8_capability_invariance_preserves_wording_and_allows_rotation",
+            "title": "Orthogonal Frame Freedom Preserves Zero-Nuisance Wording Invariance",
+            "equation": "R(Δ_nuis) = 0  ⇒  (Q R)(Δ_nuis) = 0   ∧   ⟨Q R₁, Q R₂⟩ = ⟨R₁, R₂⟩   (Q ∈ O(D))",
+            "meaning": "Orthogonal rotations preserve wording invariance and relative relational geometry while aligning post-bank query frames (Q23..25) to frozen shared-KV memory banks (Bank 13/14).",
+            "scene_mode": "equivariant_star",
+        },
     ]
 
     checkpoints = [
@@ -203,6 +219,24 @@ def build_bundle(lean_sim: dict) -> dict:
             "novel_unseen": "1.16x selectivity",
             "general": "11 / 18 ordinary",
             "status": "contrast",
+        },
+        {
+            "name": "3-Matrix Hub Q23..25 + Dual R+A (Arm S5)",
+            "method": "3/538 tensors (0.16% of 5.1B), 0-ULP Bank 13/14",
+            "dev_wrong": "21 / 30 C60-H1 (3.0x Stock)",
+            "dev_right": "req 26/30, climb_add 0/30",
+            "novel_unseen": "13 / 16 P2 (8/8 Tier A)",
+            "general": "30/30 Cond · 18/18 Ord",
+            "status": "generalized",
+        },
+        {
+            "name": "Second-Domain Symbolic Post-Bank (Arm B3)",
+            "method": "100% vocab-free Op+Time+FourMate on Q20..26",
+            "dev_wrong": "15 / 24 SymH1 (6k+9g-0l)",
+            "dev_right": "M_op 16 / 24 (8k+8g-0l)",
+            "novel_unseen": "Hub3 B2 -> 14/30 Physics!",
+            "general": "0 losses · 18/18 Ord",
+            "status": "generalized",
         },
     ]
 

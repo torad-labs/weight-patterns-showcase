@@ -1,17 +1,15 @@
 # Capability Relationships: Formal Lean 4 Counterexamples, Proofs & Exact-`Rat` Faraday Simulation
 
 **Specification & executable simulator:** [`CapabilityRelationships.lean`](CapabilityRelationships.lean) (`leanprover/lean4:v4.36.0`, pinned in [`lean-toolchain`](../../lean-toolchain))  
-**Kernel & simulation auditor:** [`capability_relationships_spec.py`](../../code/signal-trace/pipeline/research_guard/capability_relationships_spec.py)  
 **Interactive 3D Faraday Observatory (offline HTML):** [`apps/faraday-observatory/index.html`](../../apps/faraday-observatory/index.html)  
-**Research direction memo:** [`journal/2026-12-02-capability-relationships-and-faraday-observatory.md`](../../journal/2026-12-02-capability-relationships-and-faraday-observatory.md)
+**Kernel & simulation auditor:** [`capability_relationships_spec.py`](../../code/signal-trace/pipeline/research_guard/capability_relationships_spec.py)  
+**Research direction memos:** [`journal/2026-12-01-faraday-and-the-border-collie.md`](../../journal/2026-12-01-faraday-and-the-border-collie.md) · [`journal/2026-12-06-capability-shaping-third-technique.md`](../../journal/2026-12-06-capability-shaping-third-technique.md) · [`journal/2026-12-14-milestone-checkpoint-and-architecture.md`](../../journal/2026-12-14-milestone-checkpoint-and-architecture.md)
 
-This companion specification formalizes the shift from **pointwise trace/footprint matching** to **equivariant capability relationships** ("seeing the stars, not copying footprints in the forest"). Like [`ComputationalTraining.lean`](ComputationalTraining.lean), it is **self-contained core Lean 4** (zero `import`, zero Mathlib, zero `sorry`, zero `admit`, zero user `axiom`, zero `native_decide`) over exact rational arithmetic (`Rat`).
+This specification formalizes the shift from **pointwise trace/footprint matching** to **equivariant capability relationships** ("seeing the stars, not copying footprints in the forest"). Like [`ComputationalTraining.lean`](ComputationalTraining.lean), it is **self-contained core Lean 4** (zero `import`, zero Mathlib, zero `sorry`, zero `admit`, zero user `axiom`, zero `native_decide`) over exact rational arithmetic (`Rat`).
 
 ---
 
 ## Standalone Verification & Simulation
-
-With Lean 4 (`v4.36.0` via [`elan`](https://github.com/leanprover/elan) and [`lean-toolchain`](../../lean-toolchain)):
 
 ```bash
 # 1. Direct Lean 4 kernel check (exit 0, no output)
@@ -19,18 +17,13 @@ lean spec/lean/CapabilityRelationships.lean
 ```
 
 ```bash
-# 2. Full lexical + Lean compiler + `#print axioms` audit + executable exact-Rat simulation check
-python3 code/signal-trace/pipeline/research_guard/capability_relationships_spec.py
+# 2. Full lexical + Lean compiler + `#print axioms` audit (k1..k8) + exact-Rat simulation check
+PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/capability_relationships_spec.py
 ```
 
 ```bash
 # 3. Run the executable exact-rational 3D Faraday simulation directly inside Lean 4
 lean --run spec/lean/CapabilityRelationships.lean
-```
-
-```bash
-# 4. Run all Lean 4 checks across both specifications via Make
-make test-lean
 ```
 
 ---
@@ -41,17 +34,17 @@ For a model $\theta$, an execution event $e$ on problem $x$, and a controlled ph
 
 $$R_{\theta,e}(x;\delta) = z_{\theta,e}(x+\delta) - z_{\theta,e}(x), \qquad C_e(x;\delta) = R_{\theta_1,e}(x;\delta) - R_{\theta_0,e}(x;\delta).$$
 
-- $R_{\theta,e}(x;\delta)$ is the **equivariant response signature** (how the internal computation reacts to changing the physical problem by $\delta$, such as $+\Delta d$ downhill work, $+\Delta Q$ friction loss, equal-and-opposite $+\Delta d$ & $+\Delta Q$, $+\Delta H$ climb, or a nuisance paraphrase `"block" -> "cart"`).
-- $C_e(x;\delta)$ is the **difference-of-differences** between a working checkpoint $\theta_1$ and a failing baseline $\theta_0$, which cancels prompt- and trail-specific baseline offsets identically.
+- $R_{\theta,e}(x;\delta)$ is the **equivariant response signature** (how the internal computation reacts to changing the problem by $\delta$, such as $+\Delta d$ downhill work, $+\Delta Q$ friction loss, $+\Delta H$ climb requirement, or a nuisance surface paraphrase `"block" -> "cart"`).
+- $C_e(x;\delta)$ is the **difference-of-differences** between a working checkpoint $\theta_1$ and a failing baseline $\theta_0$, cancelling prompt- and trail-specific baseline offsets identically.
 - The combined **Equivariant Star + Nuisance Invariance + Readout-Anchor** objective is:
 
 $$L_{\mathrm{star}}(w) = \|R_w(\Delta_{\mathrm{cap}}) - R^*\|_2^2 + \gamma \|R_w(\Delta_{\mathrm{nuis}})\|_2^2 + \mu \|P_{\mathrm{read}}(z_w - z^*)\|_2^2, \qquad \gamma,\mu \ge 0.$$
 
 ---
 
-## Eight Kernel-Audited Theorems (`#print axioms` Clean)
+## Ten Kernel-Audited Theorems (`k1`–`k8`, `#print axioms` Clean)
 
-Every theorem below depends **only** on Lean's three standard logic axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero `sorryAx`, zero `Lean.ofReduceBool`, zero custom axioms.
+Every theorem below (`25` total theorems/lemmas in the file) depends **only** on Lean's standard logic axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 | ID | Lean theorem | Mathematical invariant / counterexample proved |
 | :--- | :--- | :--- |
@@ -63,6 +56,8 @@ Every theorem below depends **only** on Lean's three standard logic axioms (`pro
 | **(k5)** | `k5_forest_and_stars_coherence` | Travelers on arbitrarily far-apart forest trails following one shared star `s*` (`R_i = α_i s*`, `α_i > 0`) achieve exact rank-1 coherence `⟨R₁, R₂⟩² = ‖R₁‖² ‖R₂‖²` with `⟨R₁, R₂⟩ > 0`, while an inverted model satisfies `⟨-β s*, s*⟩ < 0`. |
 | **(k6a)** | `k6a_star_objective_expansion` | Exact quadratic expansion of `L_star` under any linear perturbation `(dS, dN, dA)` into current loss, exact gradient inner product, and PSD Gauss-Newton curvature. |
 | **(k6b)** | `k6b_star_gn_strict_descent` | For any nonzero step `dw` solving the regularized Gauss-Newton normal equation (`λ > 0`, `γ, μ ≥ 0`), `L_star` strictly contracts by `‖dS‖² + γ‖dN‖² + μ‖dA‖² + 2λ‖dw‖² > 0`. |
+| **(k7)** | `k7_global_negation_preserves_rotation_invariants` | Global sign negation `R ↦ -R` preserves all norms, pairwise inner products, and cosine angles (`O(D)` invariants) identically while inverting physical polarity (`+mgd ↦ -mgd`) — proving why rotation-invariant distance/angle matching alone needs an asymmetric anchor (such as preserved rough-patch friction `-Q` or downstream receiver readout). |
+| **(k8)** | `k8_capability_invariance_preserves_wording_and_allows_rotation` | Orthogonal transformations on internal representation coordinates preserve zero-nuisance wording invariance (`R(Δ_nuis) = 0`) and relative relational structure while rotating the coordinate frame — foreshadowing the post-bank query-key rotational coupling formalized in `PostBankQueriesAndRAnchor.lean` and `DualFourMateAndThreeMatrixHub.lean`. |
 
 ---
 
@@ -75,5 +70,3 @@ Every theorem below depends **only** on Lean's three standard logic axioms (`pro
 | **1. Footprint L2** | `6.9773 → 0.0173` | `-0.8600 → +0.3700` | `0.5551` | `0.1715` | `0.6603` (`413×` worse) |
 | **2. Convex Hull** | `6.9773 → 0.0058` | `-0.8600 → +0.3944` | `0.5148` | `0.2188` | `0.3011` (`188×` worse) |
 | **3. Equivariant Star (`L_star`)** | `6.9773 → 0.0013` | `-0.8600 → +1.0061` | **`0.0011`** | **`0.0004`** | **`0.0016`** |
-
-Convex-hull matching drives its seen hull residual down `1,200×` (`6.9773 → 0.0058`) while leaving unseen generalization error `188×` higher than `L_star` — directly visible in 3D inside [`apps/faraday-observatory/index.html`](../../apps/faraday-observatory/index.html).

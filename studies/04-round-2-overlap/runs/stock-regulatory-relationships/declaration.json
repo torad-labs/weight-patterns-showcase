@@ -1,0 +1,105 @@
+{
+  "method_step": 3,
+  "scope": "Standalone CPU discovery instrument, not training, transfer evaluation, a capability locator, or an extension of a repair procedure.",
+  "why_this_direction": "A quiet write changed the gain of a later read. Determine where that interaction is a common scalar, where it changes the response to the same incoming vector, and whether the weights contain recurring sites with that arrangement.",
+  "repeating_pattern_check": "Keep visible amplitude, raw weight, composite weight, and actual finite influence separate. A different incoming perturbation can mimic a change in receiver sensitivity; replay an identical vector in both receiver contexts. Having identified a site does not establish what capability uses it.",
+  "what_went_wrong_before": "A large difference before normalization need not survive normalization. A rise in a normalized share need not mean its raw term increased. Apparent importance of a single diagonal gain can be reversed by the next projection.",
+  "hypothesis": "Some apparently nested gain effects will reduce to a scalar from RMS normalization; genuinely selective effects, if present, should survive taking out a common multiplier and appear on fixed incoming directions or in normalized downstream queries.",
+  "prediction": "Compare all blocks’ matched read and write weights. At the observed FFN20 site, identify the inputs and gated units carrying the denominator and how its leverage changes under an upstream normalization intervention. Test the previously seen 8% interaction before/after each next read, then test fixed native-sized operand vectors through the nonlinear read and every query head.",
+  "would_weaken_it": "An exact common rescaling, vanishing changes after head normalization, changes confined to unresolved arithmetic noise, a nonselective response across directions, or patterns no stronger at adjacent blocks than at distant blocks favor a simpler account. An interesting negative can be a result.",
+  "rule": "Stock only. For final-prompt measurements use all eight original factorial formulations, on their verified last prefill rows. Use all common suffix positions where needed to distinguish a shared final marker from a general pattern. No generated history or labels enter selection. Census is over all 35 blocks; a next-layer comparison is only defined on 0..33. Name post-hoc cases as such; never use AUROC, repair counts, or text as the mechanism.",
+  "inputs": [
+    "studies/04-round-2-overlap/runs/frozen-energy-generalization/panel.json",
+    "studies/04-round-2-overlap/runs/frozen-energy-generalization/paired-outcomes.json",
+    "studies/04-round-2-overlap/runs/silent-coordinate-normalization-split/declaration.json",
+    "studies/04-round-2-overlap/runs/silent-coordinate-normalization-split/measurements.json",
+    "studies/04-round-2-overlap/runs/silent-coordinate-normalization-split/read-through.json",
+    "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+  ],
+  "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+  "parameters": {
+    "outgoing_coordinate": {
+      "measured_from": "studies/04-round-2-overlap/runs/silent-coordinate-normalization-split/measurements.json",
+      "derivation": "1207 is the previously identified hidden-in-the-denominator channel; 195 is its previously identified loud comparison. Do not reselect from outcomes.",
+      "scales_with": "Frozen Stock block 20 and these inputs."
+    },
+    "incoming_coordinate": {
+      "measured_from": "studies/04-round-2-overlap/runs/frozen-energy-generalization/paired-outcomes.json",
+      "derivation": "Rank all incoming coordinates by their mean fractional contribution to the pre-FFN input RMS sum over all eight endpoints. Use the largest for the local upstream split irrespective of its identity or effect.",
+      "scales_with": "Observed block input and cohort."
+    },
+    "doses": {
+      "measured_from": "studies/04-round-2-overlap/runs/silent-coordinate-normalization-split/declaration.json",
+      "derivation": "Presence once, removal or a second copy of the squared term are path controls. Physical perturbation size and direction come from the paired native endpoints; both directions and wordings are kept.",
+      "scales_with": "The local denominator, actual physical pair, and unchanged direct write."
+    }
+  },
+  "observability": {
+    "mode": "Local Recorder, research.invocation; no arrays or network logging in computation.",
+    "events": "observability/events.jsonl",
+    "sources": [
+      {
+        "record": "studies/04-round-2-overlap/runs/stock-regulatory-relationships/study.py",
+        "sha256": "b6bd37da742200e0d201ab3d4f33dae2abf92cdfdcc77d14cece3a729e2853f1"
+      },
+      {
+        "record": "code/signal-trace/pipeline/observability/recorder.py",
+        "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+      }
+    ],
+    "format": "weight-patterns-observability/1",
+    "organization": "research-operations/1"
+  },
+  "outputs": [
+    "studies/04-round-2-overlap/runs/stock-regulatory-relationships/census.json",
+    "studies/04-round-2-overlap/runs/stock-regulatory-relationships/coordinate-weight-norms.npz",
+    "studies/04-round-2-overlap/runs/stock-regulatory-relationships/drivers.json",
+    "studies/04-round-2-overlap/runs/stock-regulatory-relationships/sensitivity.json",
+    "studies/04-round-2-overlap/runs/stock-regulatory-relationships/result.json",
+    "studies/04-round-2-overlap/runs/stock-regulatory-relationships/README.md",
+    "studies/04-round-2-overlap/runs/stock-regulatory-relationships/observability/"
+  ],
+  "source_bindings": [
+    {
+      "record": "studies/04-round-2-overlap/runs/stock-regulatory-relationships/study.py",
+      "sha256": "b6bd37da742200e0d201ab3d4f33dae2abf92cdfdcc77d14cece3a729e2853f1"
+    },
+    {
+      "record": "studies/04-round-2-overlap/runs/stock-regulatory-relationships/common.py",
+      "sha256": "1e434813232078b1520c0b683f097228ed69be9c21835f47a61ffcb7a0280c41"
+    },
+    {
+      "record": "studies/04-round-2-overlap/runs/stock-regulatory-relationships/census.py",
+      "sha256": "f3316aa13202694c81b4ccef19a2e2089fcef504c85eca305ef7e69ea661831c"
+    },
+    {
+      "record": "studies/04-round-2-overlap/runs/stock-regulatory-relationships/drivers.py",
+      "sha256": "804546badaab3609993dcc0b61ae025841a273480cf12934f414c6413cbf6135"
+    },
+    {
+      "record": "studies/04-round-2-overlap/runs/stock-regulatory-relationships/sensitivity.py",
+      "sha256": "1caa323376a1931f340f28d1276d5c0e55b0b62c0b19be9d3f92b4ab4fdff7f3"
+    },
+    {
+      "record": "studies/04-round-2-overlap/runs/stock-regulatory-relationships/Relationships.lean",
+      "sha256": "a2f6b92b5de47d85f77cdf601f45e266eb535b73a5fc96d235157b51706474e5"
+    },
+    {
+      "record": "studies/04-round-2-overlap/runs/silent-coordinate-normalization-split/replay.py",
+      "sha256": "20399fbb58436b8ed228748d0c760315ed82f084102a00746d0ac96d9de2ce8a"
+    },
+    {
+      "record": "records/development/2026-12-02-frozen-panel-relationships/read_panel.py",
+      "sha256": "2d3839f64200ef5605622df90dc31024867b705578daf89acb20ff3b39aeb47c"
+    },
+    {
+      "record": "code/signal-trace/pipeline/observability/recorder.py",
+      "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+    },
+    {
+      "record": "code/signal-trace/pipeline/weight_edit/gemma4_trace_graph.py",
+      "sha256": "62dc15e5c0dccff5ed37db22b3772c3a91242a1d96804a03059c0bf6ff45b3ec"
+    }
+  ],
+  "arithmetic": "Full-dimensional finite vectors at measured sizes in both smooth and BF16-operand CPU arithmetic; local analytic tangents for smooth arithmetic only. Compare the true adjacent rank pairing to circular re-pairings and to per-coordinate depth demeaning. No native perturbation, projected chart or behavioral readout."
+}

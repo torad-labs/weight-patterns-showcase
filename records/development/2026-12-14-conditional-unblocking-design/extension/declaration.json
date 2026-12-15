@@ -1,0 +1,58 @@
+{
+ "format": "synthetic-extension/1",
+ "declared_utc": "2026-12-14T06:19:40.869947+00:00",
+ "why_this_direction": "Exact fitting nulls raised clean movement about threefold in both folds. Separate matching on observed rows from arbitrary extrapolation to unobserved inputs.",
+ "repeating_pattern_check": "Do not reselect a mechanism from a panel. Hold the same fitting action, controls, generator, two folds and BF16 measurement as identity_joint_null; change only the unconstrained extension.",
+ "hypothesis": "Discarding the existing action off the observed span contributes to the transfer penalty.",
+ "prediction": "Retaining that action reduces both held active and held clean downstream turn errors vs identity_joint_null.",
+ "would_weaken_it": "Failure on either fold or group weakens this account. Compare against blind too; report every tradeoff, not just intended gains.",
+ "parameters": {
+  "simulation": {
+   "measured_from": "Frozen simulator defaults; original architecture and fitting counts in design-plan.md",
+   "derivation": "Width 1536, 70 merges, 15 clean and 15 wrong. Defect at 2 * 13 (first eligible attention index). All other generator defaults unchanged.",
+   "scales_with": "Model depth, input width and fitting cohort."
+  },
+  "metric": {
+   "measured_from": "Fitting synthetic clean, intact wrong, and prompt rows only",
+   "derivation": "Mean of the three uncentered group second moments plus trace divided by dimension times identity (canonical trace ridge); compare identity, no null vs intact null vs full null. No extra scale.",
+   "scales_with": "Number and scale of input groups and width."
+  },
+  "groups": {
+   "measured_from": "trace_simulator.make_simulation fold and fault metadata",
+   "derivation": "Each preassigned fold predicts the other. Active versus spotless; clean, intact wrong and prompt versus unchanged. RMS Euclidean turn error and signed-gain RMS error per row and site, separately.",
+   "scales_with": "Rows of the held group and sites in the interval."
+  }
+ },
+ "variant": "Only the Euclidean all-controls case, retaining the proposal outside the row span. No scale parameter.",
+ "inputs": [
+  "records/development/2026-12-14-conditional-unblocking-design/action.py",
+  "records/development/2026-12-14-conditional-unblocking-design/fixture.py",
+  "records/development/2026-12-14-conditional-unblocking-design/ConditionalAction.lean",
+  "records/development/2026-12-14-conditional-unblocking-design/proof.txt",
+  "records/development/2026-12-14-conditional-unblocking-design/proof.py",
+  "records/development/2026-12-14-conditional-unblocking-design/test_action.py",
+  "records/development/2026-12-14-conditional-unblocking-design/tests.json",
+  "records/development/2026-12-14-conditional-unblocking-design/design-plan.md",
+  "records/development/2026-12-14-conditional-unblocking-design/run_fixture.py",
+  "code/signal-trace/pipeline/weight_edit/a2.py",
+  "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+  "code/signal-trace/pipeline/weight_edit/trace_simulator.py",
+  "code/signal-trace/pipeline/native_records/run_declaration.py",
+  "code/signal-trace/pipeline/research_guard/verify_round2.py",
+  "code/signal-trace/pipeline/observability/recorder.py",
+  "records/development/2026-12-14-conditional-unblocking-design/extension/Extension.lean",
+  "records/development/2026-12-14-conditional-unblocking-design/extension/proof.txt",
+  "records/development/2026-12-14-conditional-unblocking-design/extension/compare.py",
+  "records/development/2026-12-14-conditional-unblocking-design/extension/extension_action.py",
+  "records/development/2026-12-14-conditional-unblocking-design/extension/test_extension.py",
+  "records/development/2026-12-14-conditional-unblocking-design/declaration.json",
+  "records/development/2026-12-14-conditional-unblocking-design/simulation.json",
+  "records/development/2026-12-14-conditional-unblocking-design/bindings.json",
+  "records/development/2026-12-14-conditional-unblocking-design/run_fixture.py"
+ ],
+ "bindings_sha256": "b6163041a1614bd8179dc202fcd008d68068e746ed6cd19aebbb52569bfc9c67",
+ "worker_sha256": "d325a78120a153b21a7ae073db5a7a7f71500e6d7a5592c1b429d3dc795a07ee",
+ "test_sha256": "b036dd45b7fe52c4ec0f36fa804be2580d125b3b0a7d6c8d7cd49cba972aa0bf",
+ "events": "events.jsonl",
+ "operation": "conditional-extension-synthetic"
+}

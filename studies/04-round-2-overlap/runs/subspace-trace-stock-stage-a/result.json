@@ -1,0 +1,6 @@
+{
+  "prediction_vs_result": "Installed 1 update from pristine stock (Step 0 L_sig=0.0021027 -> Step 1 L_sig=0.0015983 [-24.0%], combined_carried=0.0023840 -> 0.0018795 [-21.2%], changed_values=300224 [5.31x spherical Stage A Step 1], read-only L_O_rms=0.001504 -> 0.006333, coherent Point A physics answer) before pausing at Step 2 proposal in storage.check_publication waiting for weight-patterns-tracking.service to publish loop/0/diagnostics.",
+  "failures_only": "subspace_trace_experiment.py exec'd [python, -m, pipeline.weight_edit.subspace_trace_experiment, run-direct, run] instead of the 3-arg direct script invocation [python, subspace_trace_experiment.py, run] expected by tools/box-image/bin/wp_training.py:declared_script. Because wp_training.processes() did not recognize the -m invocation as live, local_loss_diagnostics publication stayed pending and archive_source.archive_previous waited at Step 1->2 until user cancellation at 10:18 AM CT. Fixed in subspace_trace_experiment.py (3-arg execve matching prechoice_trace_experiment.py:320); superseded by subspace-trace-stock-stage-a-v2.",
+  "what_this_changes": "Fixes live tracker recognition for subspace_trace_experiment.py without modifying any MLflow observer code, and cleanly supersedes this 1-update paused run with bounded 11-update subspace-trace-stock-stage-a-v2.",
+  "completed_updates": 1
+}

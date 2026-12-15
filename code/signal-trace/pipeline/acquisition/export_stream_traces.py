@@ -23,6 +23,7 @@ class StreamRows:
         self.data = np.memmap(self.source/'stream.f32', dtype='<f4', mode='r')
         self.rows = {}
         self.metadata = {}
+        self._label_records = {}
         wanted = set(positions)
         with (self.source/'stream.jsonl').open() as records:
             for line in records:
@@ -43,26 +44,106 @@ class StreamRows:
                     native_type=r['native_type'], operation=r['operation']))
                 if old['width'] != width or old['native_type'] != r['native_type']:
                     raise ValueError(f'Changed native shape/type for {label}')
+                offset_f4 = offset // 4
+                rec_rows = []
+                rec_positions = []
+                block_u4 = None
                 for row, position in enumerate(r['positions']):
                     if position not in wanted:
                         continue
-                    entry = (offset//4, count, shape, axis, row, r['operation'], r['source_names'])
+                    entry = (offset_f4, count, shape, axis, row, r['operation'], r['source_names'])
                     key = (label, position)
                     if key in self.rows:
-                        if not np.array_equal(self._values(self.rows[key]).view('u4'), self._values(entry).view('u4')):
+                        if block_u4 is None:
+                            block_u4 = self._record_block_u4(offset_f4, count, shape, axis)
+                        if not np.array_equal(self._values_u4(self.rows[key]), block_u4[row]):
                             raise ValueError(f'Conflicting native rows: {key}')
-                    self.rows[key] = entry
+                        self.rows[key] = entry
+                    else:
+                        self.rows[key] = entry
+                        rec_rows.append(row)
+                        rec_positions.append(position)
+                if rec_rows:
+                    self._label_records.setdefault(label, []).append(
+                        (offset_f4, count, shape, axis, rec_rows, rec_positions)
+                    )
+
+    def _record_block_u4(self, offset, count, shape, axis):
+        width = count // shape[axis]
+        raw_u4 = self.data[offset:offset+count].view('<u4')
+        return np.moveaxis(raw_u4.reshape(shape, order='F'), axis, -1).reshape(width, shape[axis], order='F').T
+
+    def _values_u4(self, entry):
+        offset, count, shape, axis, row = entry[:5]
+        tensor_u4 = self.data[offset:offset+count].view('<u4').reshape(shape, order='F')
+        slicer = [slice(None)] * len(shape)
+        slicer[axis] = row
+        return tensor_u4[tuple(slicer)].ravel(order='F')
 
     def _values(self, entry):
-        offset, count, shape, axis, row = entry[:5]
-        tensor = self.data[offset:offset+count].reshape(shape, order='F')
-        return np.take(tensor, row, axis=axis).ravel(order='F')
+        return np.array(self._values_u4(entry), copy=True).view('<f4')
 
     def values(self, label, position):
         try:
             return self._values(self.rows[label, position])
         except KeyError as error:
             raise ValueError(f'Missing native row {label} at {position}') from error
+
+    def copy_positions_into(self, label, positions, out, dst_indices):
+        """Copy bit-identical raw uint32 rows for `label` at `positions` into `out[dst_indices]`.
+
+        Reads each matching native record once as a block view and copies maximal contiguous
+        runs directly into the preallocated C-order output buffer without per-row `np.take`
+        or intermediate stacks. Preserves signed zeros, subnormals, infinities, and NaN payloads.
+        """
+        if len(positions) != len(dst_indices):
+            raise ValueError('positions and dst_indices must have the same length')
+        if not positions:
+            return
+        if label not in self.metadata:
+            raise ValueError(f'Missing native row {label} at {positions[0]}')
+        width = int(self.metadata[label]['width'])
+        if out.dtype != np.dtype('<f4') or out.ndim != 2 or out.shape[1] != width:
+            raise ValueError(f'Invalid output buffer for {label}: shape={out.shape} dtype={out.dtype} expected=(*, {width}) <f4')
+        n_out = out.shape[0]
+        pos_to_dsts = {}
+        for pos, dst in zip(positions, dst_indices):
+            if dst < 0 or dst >= n_out:
+                raise ValueError(f'Destination row {dst} out of bounds for output buffer with {n_out} rows')
+            if (label, pos) not in self.rows:
+                raise ValueError(f'Missing native row {label} at {pos}')
+            pos_to_dsts.setdefault(pos, []).append(dst)
+        out_u4 = out.view('<u4')
+        for offset, count, shape, axis, rec_rows, rec_positions in self._label_records.get(label, ()):
+            pairs = []
+            for src_row, pos in zip(rec_rows, rec_positions):
+                dsts = pos_to_dsts.get(pos)
+                if dsts is not None:
+                    for dst_row in dsts:
+                        pairs.append((src_row, dst_row))
+            if not pairs:
+                continue
+            block_u4 = self._record_block_u4(offset, count, shape, axis)
+            # Emit maximal contiguous runs where both src and dst increment by +1;
+            # fall back to indexed scatter for scattered/shuffled singletons.
+            scatter_src = []
+            scatter_dst = []
+            i = 0
+            n_pairs = len(pairs)
+            while i < n_pairs:
+                s0, d0 = pairs[i]
+                j = i + 1
+                while j < n_pairs and pairs[j][0] == s0 + (j - i) and pairs[j][1] == d0 + (j - i):
+                    j += 1
+                run_len = j - i
+                if run_len >= 2 or (run_len == 1 and n_pairs == 1):
+                    out_u4[d0:d0 + run_len] = block_u4[s0:s0 + run_len]
+                else:
+                    scatter_src.append(s0)
+                    scatter_dst.append(d0)
+                i = j
+            if scatter_src:
+                out_u4[np.asarray(scatter_dst, dtype=np.intp)] = block_u4[np.asarray(scatter_src, dtype=np.intp)]
 
     def close(self):
         self.data._mmap.close()

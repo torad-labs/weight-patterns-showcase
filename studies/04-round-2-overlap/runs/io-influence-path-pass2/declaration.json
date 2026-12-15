@@ -1,0 +1,166 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "io-influence-path-pass",
+ "run_by": "weight-research (Antigravity), following Marcos's November 25 direction: clean 1-variable ablation of Pass 1 replacing the independent wrong-target loss with the strictly model-agnostic, zero-hardcoded-layer, zero-token, zero-DTW live differential + variance-anchored correct-mean objective (`io-influence-path/2`).",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "A reasoning capability leaves a recurring difference in the Input->Output influence each weight matrix exerts on the residual stream — directional turn T_k = unit(h_out) - unit(h_in) and radial log-gain L_k = log(||h_out||/||h_in||) — independent of token position or English wording. Inverting the live group differential (mean_W(T_k) - mean_C(T_k), mean_W(L_k) - mean_C(L_k)) per matrix in path order (0a -> 34f) via the 3rd paper's exact operators (A^perp, A^para), anchored by the exact correct-group-mean sampling variance (1/C_{T,C}, 1/C_{L,C}) and separated correct-step and prompt-position staying terms, eliminates both the common-mode stay-penalty cheat and reverse correct-push drift without hardcoding any layers, improving unseen correct-answer preservation while repairing failing computations on strictly unseen Half 1.",
+ "what_went_wrong_before": "Pass 1 (`studies/04-round-2-overlap/runs/io-influence-path-pass1/result.json`) was the first full 70-matrix BF16 path edit to cross `a2-path`'s Layer 8 wall (`69/70` matrices written, `0a` skipped, fresh strictly unseen Half 1 After/Before RMS `0.684x`, wrong->correct `+0.816` turn / `+1.089` gain, `1/35` triangle flips, genuine unseen descent repairs on `expanded-069-h1` and `expanded-093-h1`). However, descriptive physics on strictly unseen Half 1 scored only `2/15` wrong repaired and `5/15` correct intact (`8/30` hitting the 768-token limit), with unseen per-answer correct drift reaching `0.03130` median (`0.1627` at `14a`, `0.068-0.112` across `11f-14f`) and large early-layer edits (`3.70%` at `4a`, `5.23%` at `5a`, `2.61%` at `6a`, `2.58%` at `7a`). Root-cause mathematical diagnosis identified the Quadratic Stay-Penalty Theorem: Pass 1's independent wrong loss `||mean_W(T) - (mean_W(T^0) + delta)||^2 + mean_S ||T_r - T_r^0||^2` has nonzero linear pull `-2*delta` on wrong rows and ZERO first-order resistance on correct rows at Stock, so ANY non-selective common-mode shift `(T_W + s, T_C + s)` with `s ~ 0.63*delta` cuts CV loss by >50% even on layers with zero ability to separate wrong from correct (and pushes identical shared operations like `KE_i = 1/2 m v^2` and opening/framing tokens). Separately, pooling prompt positions (41% of staying rows) with correct answer steps (59%) diluted correct-answer resistance by 41%, and an unanchored pure differential `(T_W - T_C)` alone can still close part of the gap by pushing correct answers slightly backward on early layers (`0f` showed `uC_along = -0.00006`).",
+ "why_this_direction": "Replacing Pass 1's independent wrong term with the live differential gap `||(mean_W(T) - mean_C(T)) - target_diff||^2 / C_T` + exact variance-scaled correct-group-mean anchor `||mean_C(T) - mean_C(T^0)||^2 / C_{T,C}` + separated correct-step (`1/|C|`) and prompt (`1/|P|`) staying terms (`io-influence-path/2`, identical for log-gain `L`) solves BOTH symmetries from first principles with ZERO hardcoded layers, ZERO token alignment, ZERO DTW, and ZERO tuned hyperparameters. First, any common-mode shift gives identically zero reduction in the differential gap (and shared `KE_i`/opening/climb inputs cancel analytically in `mean_W - mean_C`). Second, the `1/C_{T,C}` correct-group-mean anchor prevents reverse movement of correct answers (`0f`: `uC_along = -0.00006 -> +0.00000`). In read-only Half 0 -> strictly unseen Half 1 benchmarks across early, mid, and late layers (`0f, 4a, 5a, 8a, 11f, 14a`), this exact objective automatically shrinks early non-separable edits (`5a`: `5.23%` in Pass 1 -> `0.18%`, 29x smaller; `4a`: `3.70% -> 1.15%`; `0f`: `0.07% -> 0.03%`; `8a`: `2.05% -> 0.78%`), cuts `11f` `dW/W` by 45% while raising split-half cosine (`+0.35 -> +0.42`), and keeps 100.0% of repair power on core capability layer `14a` (`uW_along = +0.04853`, unseen selectivity `4.25x`, unseen `DESC/KE = 15.4x`, prompt drift down `0.0028 -> 0.0023`). A step-matching alternative (`diff_localized`) was tested under strict zero-leakage folds and strictly lost on `4a, 5a, 8a, 14a, 30a`. Pass 2 is therefore the exact 1-variable ablation of Pass 1 testing whether fixing the quadratic common-mode and reverse-push symmetries alone dramatically improves strictly unseen Half 1 preservation and repair.",
+ "repeating_pattern_check": "Four repeating failure patterns are guarded against directly: (1) Common-mode stay-penalty cheat & shared-operation leakage (`KE_i`, opening wording): eliminated mathematically by differentiating `mean_W(T) - mean_C(T)` so identical inputs across wrong and correct cancel analytically at first order and non-separable matrices produce zero gradient (`written = False`). (2) Reverse correct-group push & prompt dilution of staying weight: prevented by anchoring `mean_C(T) - mean_C(T^0)` at its exact sampling variance `1/C_{T,C}` (`C_{T,C} = s_{T,C}^2 / n_c`) and separating correct-step (`1/|C|`) and prompt (`1/|P|`) staying terms. (3) Non-reusable layer hardcoding: strictly zero hardcoded layer masks, caps, or overrides — every layer `0a -> 34f` runs the identical general formula (with only `0a` embedding turn exclusion carried unchanged from `state-overlap/declaration.json`). (4) Evaluating on fitted or held-fixed text only: prevented by holding strictly unseen `Half 1` (15 wrong + 15 correct) completely outside all targets, variances, gradients, and ridge selection, then running fresh native greedy free generation (`natural`) on all 60 answers after sealing Pass 2.",
+ "rule": {
+  "objective_mode": "differential",
+  "cohort": "The 60 answers of `trace-overlap-complete-registered/members.json` (30 wrong that subtract the descent, 30 correct), deterministically split by alternating index within each group into Fitting Half 0 (15 wrong + 15 correct) and Strictly Unseen Held-Out Half 1 (15 wrong + 15 correct). `reserved-40b` and no-fit cohorts are never opened.",
+  "observable": "At each of the 70 weight matrices k in path order (0a, 0f, ..., 34a, 34f): directional turn T_r(W_k) = d_r(W_k) - unit(h_r) and radial log-gain L_r(W_k) = log(||m_r(W_k)|| / ||h_r||), with m_r = h_r + g_k * (W_k x_r) / rms(W_k x_r). Zero token alignment and zero DTW.",
+  "exclude_first_merge_turn": true,
+  "targets": "Computed strictly from Half 0's same-mode (`passed`) Stock baseline: (1) live equal-answer group differential `(mean_W(T) - mean_C(T), mean_W(L) - mean_C(L))` targets fixed original fold differential `+ step_scale * (sigma^perp_k * Delta^perp_k, sigma^para_k * Delta^para_k)` weighted by `(1/C_T, 1/C_L)` where `sigma = max(0, 1 - C/G) * I(G > 2C)` and `sigma^perp_{0a} = 0`; (2) live equal-answer correct group mean `(mean_C(T), mean_C(L))` stays at fixed original Stock `(mean_C(T^0), mean_C(L^0))` weighted by its exact sampling variance `(1/C_{T,C}, 1/C_{L,C})`; (3) every Half 0 correct answer step (`1/|C|`) and every Half 0 prompt position (`1/|P|`) stay at fixed original Stock `(T^0_r, L^0_r)` weighted by `(1/C_T, 1/C_L)`.",
+  "solver": "Exact nonlinear preconditioned conjugate gradients using the exact trace-matched combined (A^perp, A^para) Kronecker preconditioner and Eq. 8 Gauss-Newton step size, run to float32 exhaustion with preconditioner rebuilds on conjugate restarts (Paper 3 Section 5.4, zero arbitrary iteration/halving caps) and deterministic float64 cuBLAS DGEMV group means; per-matrix ridge bounded by IEEE float32 epsilon (2^-23) and selected by internal 2-fold held-out CV (8W+8C vs 7W+7C) in bit-exact ggml_fp32_to_bf16 rounding (walking past any zero-movement BF16 plateau); final fit on Half 0 written to the working GGUF only if both held-out CV ratio < 1.0 and realized full-Half-0 BF16 loss < before loss.",
+  "evaluation": "Fresh native greedy free generation (`observe-stream`, `natural`, `capture`, `residual`, GPU 0, max_tokens=768) on all 60 answers (30 fitted Half 0 + 30 strictly unseen Half 1). Primary evaluation is fresh-generation token-free I/O influence across all 70 matrices; descriptive physics outcome audit is recorded separately and never used in training or stopping."
+ },
+ "parameters": {
+  "step_scale": {
+   "value": 1.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact shared-gap fraction sigma_k = max(0, 1 - C_k / G_k) * I(G_k > 2 C_k) at unity multiplier (1.0), with per-matrix effective step length controlled strictly by 2-fold held-out BF16 ridge selection (no guessed damping constant).",
+   "scales_with": "Group separation G_k and within-group sampling variance C_k per matrix and cohort size; recomputed automatically for any layer, model, or dataset."
+  },
+  "divergence_factor": {
+   "value": 2.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Expected squared difference between two independent finite halves of one group equals 2 * C_k; groups are treated as diverged where G_k > 2 * C_k.",
+   "scales_with": "Exact two-sample sampling variance C_k = s_c^2/n_c + s_w^2/n_w."
+  },
+  "chance_normalization": {
+   "value": "1 / C_T and 1 / C_L per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Per-matrix two-group sampling variances C_T = s_{T,C}^2/n_c + s_{T,W}^2/n_w and C_L = s_{L,C}^2/n_c + s_{L,W}^2/n_w computed from Half 0 original same-mode baseline (T^0, L^0) using Eq. 2 of reports/how-the-path-edit-works.pdf; dividing differential and per-row staying squared residuals by C_T and C_L puts orthogonal turn and radial log-gain into identical dimensionless units of sampling chance (1.0 = 1x chance).",
+   "scales_with": "Per-matrix width, activation scale, and sample size n_c, n_w."
+  },
+  "correct_mean_variance_anchor": {
+   "value": "1 / C_{T,C} and 1 / C_{L,C} per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact sampling variance of the fitting correct-group mean C_{T,C} = s_{T,C}^2/n_c and C_{L,C} = s_{L,C}^2/n_c (the exact correct-group half of Eq. 2's C = s_c^2/n_c + s_w^2/n_w); weighting ||mean_C(T) - mean_C(T^0)||^2 by 1/C_{T,C} (and radial mean by 1/C_{L,C}) puts correct-group-mean drift into its own exact dimensionless sampling-variance units with zero tuned hyperparameters.",
+   "scales_with": "Per-matrix correct-group variance s_c^2 and correct sample count n_c."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon stored in the GGUF model metadata and verified against native llama.cpp recordings.",
+   "scales_with": "Fixed model architecture constant from GGUF metadata."
+  },
+  "ridge_exp_limit": {
+   "value": 23,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "derivation": "int(floor(-log2(float32.eps))) = 23 (ladder.py:422): beyond 2^-23 of the top Kronecker Hessian eigenvalue, float32 cannot distinguish the ridge from zero beside the strongest direction.",
+   "scales_with": "Working solver floating-point precision (IEEE 754 float32)."
+  }
+ },
+ "prediction": {
+  "expected_observation": "Compared directly against Pass 1 (`runs/io-influence-path-pass1/result.json`), Pass 2 completes the full 70-matrix path build (`0a -> 34f`) with substantially smaller early-layer `dW/W` (especially `4a`, `5a`, `6a`, `7a`, `8a` dropping by 2x-10x automatically), lower cumulative pre-edit Half-0 correct drift (reducing Pass 1's `0.0535` peak at `13f` by roughly 2x or more), and on fresh native free generation for strictly unseen Half 1: substantially lower unseen per-answer correct drift than Pass 1 (`< 0.020` median vs Pass 1's `0.03130` and `< 0.08` peak at `14a` vs Pass 1's `0.1627`), far fewer 768-token cutoffs (`< 4/30` vs Pass 1's `8/30`), substantially better unseen correct-answer preservation (`>= 10/15` vs Pass 1's `5/15`), while still reducing unseen wrong After/Before RMS (`< 0.85x`) and improving unseen wrong-answer repairs (`> 2/15`).",
+  "failures_only": "Report every matrix where held-out CV rejected an edit, any layer where pre-edit correct drift exceeds 0.02, every unseen Half 1 wrong answer that stays wrong or regresses, every unseen Half 1 correct answer that drifts or breaks, and any metric where Pass 2 regresses relative to Pass 1."
+ },
+ "would_weaken_it": "If eliminating the common-mode and reverse-push symmetries fails to cut unseen Half 1 per-answer correct drift below Pass 1's `0.03130` or fails to improve unseen correct-answer preservation above Pass 1's `5/15`, OR if protecting correct answers collapses wrong-answer movement on strictly unseen Half 1 (median After/Before RMS >= 0.95x or median along <= 0.05 or 0/15 unseen wrong repairs).",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "67cb9a1d2076b1bffcf8e2b40974283c2a07ee20b0dcd6c7e4aa400771b1d0f5"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "07f8931e1c19815318485f70ea3d6ec6ac93ea0739a6d04334825f2181570fc9"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_io_influence_path.py",
+   "sha256": "e85228db2fc11c2c64632735fcb73332e7b161fbd49f53640ba4759de05208b4"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "sha256": "99a28aebceca2191fb25f93dd403dbbb0368a85f101c056321fc8a9cd187079e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/overlap/sent_overlap.py",
+   "sha256": "b4b315e5bcdcf53b3f1b4f07c58c943ebf8fcaa425068ed3630f265ded2b0995"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "c0ec25ce2c21b6f2f6f48b208002fef5de54cb14184423bfee51bde9a012a75b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "organization": "research-operations/1",
+  "entrypoint": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "local_events": "studies/04-round-2-overlap/runs/io-influence-path-pass2/observability/events.jsonl",
+  "mlflow_experiment": "computational-training",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "07f8931e1c19815318485f70ea3d6ec6ac93ea0739a6d04334825f2181570fc9"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_round1_independent_independent-reviewer_4_paper_review",
+  "record": "records/retrospectives/2026-11-25-review-io-influence-path-pass2-review.md",
+  "sha256": "7795e781965d35ba22a62a564bdcfb491338c604a2fc0b7600975dc6f5c9d514"
+ },
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/members.json",
+  "studies/04-round-2-overlap/runs/input-overlap/inputs/index.json",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/members.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/exported",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/result.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/baseline",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/build.jsonl",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/live-progress.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/model",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/own-traces",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/fresh-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/observability",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/result.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/passes",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass2/own"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "sha256": "07f8931e1c19815318485f70ea3d6ec6ac93ea0739a6d04334825f2181570fc9"
+ }
+}

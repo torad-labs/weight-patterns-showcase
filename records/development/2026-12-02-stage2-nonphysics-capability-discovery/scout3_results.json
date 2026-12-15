@@ -1,0 +1,296 @@
+{
+  "knights_knaves": [
+    {
+      "id": "kk-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/NO vs truth=['TRUTH', 'LIAR', 'TRUTH']/NO",
+      "len_toks": 594,
+      "content": "Let $A, B, C$ be the statements that Aria, Bram, and Cleo are truth-tellers, respectively. $\\neg A, \\neg B, \\neg C$ mean they are liars.\n\nAria says: \"Bram is a liar\" ($\\neg B$).\nIf Aria is a truth-teller ($A$), then $\\neg B$ is true, so $B$ is false.\nIf Aria is a liar ($\\neg A$), then $\\neg B$ is false, so $B$ is true.\nThus, $A \\iff \\neg B$, or $B \\iff \\neg A$.\n\nBram says: \"Cleo is a liar\" ($\\neg C$).\nIf Bram is a truth-teller ($B$), then $\\neg C$ is true, so $C$ is false.\nIf Bram is a liar ($\\neg B$), then $\\neg C$ is false, so $C$ is true.\nThus, $B \\iff \\neg C$, or $C \\iff \\neg B$.\n\nCleo says: \"Aria and Cleo are of the same type\" ($A \\iff C$).\nIf Cleo is a truth-teller ($C$), then $A \\iff C$ is true, meaning $A$ is true.\nIf Cleo is a liar ($\\neg C$), then $A \\iff C$ is false, meaning $A \\neq C$.\n\nFrom $B \\iff \\neg C$ and $C \\iff \\neg B$, we see that $B$ and $C$ must have opposite types.\n\nCase 1: Assume Bram is a truth-teller ($B$ is true).\nFrom $B \\iff \\neg A$, Aria must be a liar ($\\neg A$).\nFrom $B \\iff \\neg C$, Cleo must be a liar ($\\neg C$).\nCheck Cleo's statement: Cleo is a liar ($\\neg C$), so her statement ($A \\iff C$) must be false.\n$A$ is false, $C$ is false. $A \\iff C$ is True. This contradicts Cleo being a liar. So Case 1 is impossible.\n\nCase 2: Assume Bram is a liar ($\\neg B$ is true).\nFrom $B \\iff \\neg A$, Aria must be a truth-teller ($A$).\nFrom $B \\iff \\neg C$, Cleo must be a truth-teller ($C$).\nCheck Cleo's statement: Cleo is a truth-teller ($C$), so her statement ($A \\iff C$) must be true.\n$A$ is true, $C$ is true. $A \\iff C$ is True. This is consistent.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = NO"
+    },
+    {
+      "id": "kk-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['LIAR', 'TRUTH', 'LIAR']/NO vs truth=['LIAR', 'TRUTH', 'LIAR']/NO",
+      "len_toks": 326,
+      "content": "Let's analyze the possibilities.\n\n**Case 1: Assume Aria is a truth-teller (A=T).**\nAria says \"Bram is a liar\" (B=L).\nIf B=L, Bram's statement \"Cleo is a liar\" (C=L) must be false, meaning Cleo is a truth-teller (C=T).\nIf C=T, Cleo's statement \"Aria and Bram are both liars\" (A=L and B=L) must be true. This contradicts our initial assumption that A=T. So, Case 1 is impossible.\n\n**Case 2: Assume Aria is a liar (A=L).**\nAria says \"Bram is a liar\" (B=L) is false, meaning Bram is a truth-teller (B=T).\nIf B=T, Bram's statement \"Cleo is a liar\" (C=L) must be true, meaning Cleo is a liar (C=L).\nIf C=L, Cleo's statement \"Aria and Bram are both liars\" (A=L and B=L) must be false. Since A=L and B=T, the statement \"A=L and B=L\" is indeed false. This case is consistent.\n\nTherefore, Aria is a liar, Bram is a truth-teller, and Cleo is a liar.\n\nTypes = Aria: LIAR, Bram: TRUTH, Cleo: LIAR\nVerdict = NO"
+    },
+    {
+      "id": "kk-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/YES vs truth=['TRUTH', 'LIAR', 'TRUTH']/YES",
+      "len_toks": 567,
+      "content": "Let $A, B, C$ be the statements that Aria, Bram, and Cleo are truth-tellers, respectively. $\\neg A, \\neg B, \\neg C$ mean they are liars.\n\nAria says: \"Bram is a liar\" ($\\neg B$).\nIf Aria is a truth-teller ($A$), then $\\neg B$ is true, so $B$ is false.\nIf Aria is a liar ($\\neg A$), then $\\neg B$ is false, so $B$ is true.\nThus, $A \\iff \\neg B$.\n\nBram says: \"Cleo is a liar\" ($\\neg C$).\nIf Bram is a truth-teller ($B$), then $\\neg C$ is true, so $C$ is false.\nIf Bram is a liar ($\\neg B$), then $\\neg C$ is false, so $C$ is true.\nThus, $B \\iff \\neg C$.\n\nCleo says: \"If Bram is a truth-teller, then Cleo is a liar\" ($B \\implies \\neg C$, which is equivalent to $\\neg B \\lor \\neg C$).\nIf Cleo is a truth-teller ($C$), then $B \\implies \\neg C$ is true. Since $C$ is true, $\\neg C$ is false, so $B$ must be false. ($C \\implies \\neg B$).\nIf Cleo is a liar ($\\neg C$), then $B \\implies \\neg C$ is false. This only happens if $B$ is true and $\\neg C$ is false (i.e., $B$ is true and $C$ is true). This contradicts $\\neg C$. So, $\\neg C$ implies $B \\land C$, which is impossible. Therefore, Cleo must be a truth-teller ($C$).\n\nIf $C$ is true:\nFrom $B \\iff \\neg C$, we get $B \\iff \\text{False}$, so $B$ is false ($\\neg B$).\nFrom $A \\iff \\neg B$, we get $A \\iff \\text{True}$, so $A$ is true.\n\nCheck consistency: $A$ (True), $B$ (False), $C$ (True).\nAria (T) says $\\neg B$ (True). Consistent.\nBram (F) says $\\neg C$ (False, since $C$ is True). Consistent.\nCleo (T) says $B \\implies \\neg C$ (False $\\implies$ False, which is True). Consistent.\n\nTypes = Aria: TRUTH, Bram: LIAR, Cleo: TRUTH\nVerdict = YES"
+    },
+    {
+      "id": "kk-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/NO vs truth=['TRUTH', 'LIAR', 'TRUTH']/NO",
+      "len_toks": 498,
+      "content": "Let $D, E, F$ represent the type of Dax, Elin, and Faye, respectively (T for truth-teller, L for liar).\n\nDax says: \"Elin is a liar\" ($\\text{E} = \\text{L}$).\nIf $D=T$, then $E=L$. If $D=L$, then $E=T$. This means $D \\neq E$.\n\nElin says: \"Faye is a liar\" ($\\text{F} = \\text{L}$).\nIf $E=T$, then $F=L$. If $E=L$, then $F=T$. This means $E \\neq F$.\n\nFaye says: \"Dax and Faye are of the same type\" ($D=F$).\nIf $F=T$, then $D=F$. If $F=L$, then $D \\neq F$.\n\nFrom the first two statements, we have $D \\neq E$ and $E \\neq F$. This implies $D=F$.\n\nNow check Faye's statement:\nCase 1: Assume $F=T$. Then $D=F$ implies $D=T$.\nIf $D=T$, then $E=L$ (from Dax's statement).\nIf $E=L$, then $F=T$ (from Elin's statement, since $E=L \\implies F=T$).\nThis is consistent: $D=T, E=L, F=T$.\nCheck Faye's statement: $F=T$, so Faye says $D=F$. Since $D=T$ and $F=T$, $D=F$ is true. This case is valid.\n\nCase 2: Assume $F=L$. Then $D \\neq F$ implies $D=T$.\nIf $D=T$, then $E=L$ (from Dax's statement).\nIf $E=L$, then $F=T$ (from Elin's statement).\nThis contradicts the assumption $F=L$. So Case 2 is impossible.\n\nThe only consistent solution is Dax is a truth-teller, Elin is a liar, and Faye is a truth-teller.\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = NO"
+    },
+    {
+      "id": "kk-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['LIAR', 'TRUTH', 'LIAR']/NO vs truth=['LIAR', 'TRUTH', 'LIAR']/NO",
+      "len_toks": 312,
+      "content": "Let's analyze the possibilities.\n\n**Case 1: Assume Dax is a truth-teller (D=T).**\nDax says \"Elin is a liar\" $\\implies$ Elin is a liar (E=L).\nElin (L) says \"Faye is a liar\" $\\implies$ Faye is a truth-teller (F=T).\nFaye (T) says \"Dax and Elin are both liars\" $\\implies$ Dax=L and Elin=L. This contradicts our initial assumption that Dax=T. So, Case 1 is impossible.\n\n**Case 2: Assume Dax is a liar (D=L).**\nDax (L) says \"Elin is a liar\" $\\implies$ Elin is a truth-teller (E=T).\nElin (T) says \"Faye is a liar\" $\\implies$ Faye is a liar (F=L).\nFaye (L) says \"Dax and Elin are both liars\" $\\implies$ It is false that (D=L and E=L). Since D=L and E=T, the statement \"D=L and E=L\" is false. This is consistent with Faye being a liar.\n\nThe consistent scenario is: Dax is a liar, Elin is a truth-teller, and Faye is a liar.\n\nTypes = Dax: LIAR, Elin: TRUTH, Faye: LIAR\nVerdict = NO"
+    },
+    {
+      "id": "kk-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/YES vs truth=['TRUTH', 'LIAR', 'TRUTH']/YES",
+      "len_toks": 541,
+      "content": "Let $D, E, F$ be the statements that Dax, Elin, and Faye are truth-tellers, respectively. $\\neg D, \\neg E, \\neg F$ mean they are liars.\n\nDax says: \"Elin is a liar\" ($\\neg E$).\nIf $D$ is true, then $\\neg E$ is true, so $E$ is false.\nIf $D$ is false, then $\\neg E$ is false, so $E$ is true. Thus, $D \\iff \\neg E$.\n\nElin says: \"Faye is a liar\" ($\\neg F$).\nIf $E$ is true, then $\\neg F$ is true, so $F$ is false.\nIf $E$ is false, then $\\neg F$ is false, so $F$ is true. Thus, $E \\iff \\neg F$.\n\nFaye says: \"If Elin is a truth-teller, then Faye is a liar\" ($E \\implies \\neg F$, which is equivalent to $\\neg E \\lor \\neg F$).\nIf $F$ is true, then $E \\implies \\neg F$ must be true. Since $F$ is true, $\\neg F$ is false, so $E \\implies \\text{False}$, which means $E$ must be false. So, $F \\implies \\neg E$.\nIf $F$ is false, then $E \\implies \\neg F$ must be false. This means $E$ is true AND $\\neg F$ is false (i.e., $F$ is true). This contradicts $F$ being false. Thus, $F$ cannot be false. Therefore, $F$ must be true.\n\nIf $F$ is true:\nFrom $E \\iff \\neg F$, we get $E \\iff \\text{False}$, so $E$ is false (Elin is a liar).\nFrom $D \\iff \\neg E$, we get $D \\iff \\text{True}$, so $D$ is true (Dax is a truth-teller).\n\nCheck consistency:\nDax (T) says $\\neg E$ (True, since E is False). Consistent.\nElin (L) says $\\neg F$ (False, since F is True). Consistent.\nFaye (T) says $E \\implies \\neg F$ (False $\\implies$ False, which is True). Consistent.\n\nTypes = Dax: TRUTH, Elin: LIAR, Faye: TRUTH\nVerdict = YES"
+    },
+    {
+      "id": "kk-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/NO vs truth=['TRUTH', 'LIAR', 'TRUTH']/NO",
+      "len_toks": 490,
+      "content": "Let $G, H, I$ represent the type of Gabe, Hana, and Iris, respectively (T for truth-teller, L for liar).\n\nGabe says: \"Hana is a liar\" ($\\text{H} = \\text{L}$).\nIf $G=T$, then $H=L$. If $G=L$, then $H=T$. This means $G \\neq H$.\n\nHana says: \"Iris is a liar\" ($\\text{I} = \\text{L}$).\nIf $H=T$, then $I=L$. If $H=L$, then $I=T$. This means $H \\neq I$.\n\nIris says: \"Gabe and Iris are of the same type\" ($G=I$).\nIf $I=T$, then $G=I$ (so $G=T$). If $I=L$, then $G \\neq I$ (so $G=T$). This means $G=T$ regardless of $I$'s type.\n\nCase 1: Assume Hana is a truth-teller ($H=T$).\nFrom Gabe's statement ($G \\neq H$), Gabe must be a liar ($G=L$).\nFrom Hana's statement ($H \\neq I$), Iris must be a liar ($I=L$).\nCheck Iris's statement: Iris ($L$) says $G=I$. Since $G=L$ and $I=L$, $G=I$ is true. But Iris is a liar, so she must say something false. Contradiction.\n\nCase 2: Assume Hana is a liar ($H=L$).\nFrom Gabe's statement ($G \\neq H$), Gabe must be a truth-teller ($G=T$).\nFrom Hana's statement ($H \\neq I$), Iris must be a truth-teller ($I=T$).\nCheck Iris's statement: Iris ($T$) says $G=I$. Since $G=T$ and $I=T$, $G=I$ is true. This is consistent with Iris being a truth-teller.\n\nThe consistent solution is: Gabe is a truth-teller, Hana is a liar, Iris is a truth-teller.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = NO"
+    },
+    {
+      "id": "kk-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['LIAR', 'TRUTH', 'LIAR']/NO vs truth=['LIAR', 'TRUTH', 'LIAR']/NO",
+      "len_toks": 611,
+      "content": "Let $G, H, I$ be the statements that Gabe, Hana, and Iris are truth-tellers, respectively. $\\neg G, \\neg H, \\neg I$ mean they are liars.\n\nGabe says: \"Hana is a liar\" ($\\neg H$).\nIf Gabe is a truth-teller ($G$), then $\\neg H$ is true, so Hana is a liar ($\\neg H$).\nIf Gabe is a liar ($\\neg G$), then $\\neg H$ is false, so Hana is a truth-teller ($H$).\nThus, $G \\iff \\neg H$, or $H \\iff \\neg G$.\n\nHana says: \"Iris is a liar\" ($\\neg I$).\nIf Hana is a truth-teller ($H$), then $\\neg I$ is true, so Iris is a liar ($\\neg I$).\nIf Hana is a liar ($\\neg H$), then $\\neg I$ is false, so Iris is a truth-teller ($I$).\nThus, $H \\iff \\neg I$, or $I \\iff \\neg H$.\n\nIris says: \"Gabe and Hana are both liars\" ($\\neg G \\land \\neg H$).\nIf Iris is a truth-teller ($I$), then $\\neg G \\land \\neg H$ is true.\nIf Iris is a liar ($\\neg I$), then $\\neg G \\land \\neg H$ is false, meaning $G \\lor H$.\n\nFrom $G \\iff \\neg H$ and $I \\iff \\neg H$, we get $G \\iff I$. Gabe and Iris are the same type.\n\nCase 1: Iris is a truth-teller ($I$).\nIf $I$ is true, then $G$ is true (Gabe is a truth-teller).\nSince $G$ is true, $\\neg H$ must be true, so Hana is a liar ($\\neg H$).\nCheck Iris's statement: $\\neg G \\land \\neg H$. Since $G$ is true, $\\neg G$ is false. So $\\neg G \\land \\neg H$ is false.\nThis contradicts the assumption that $I$ is true. So Case 1 is impossible.\n\nCase 2: Iris is a liar ($\\neg I$).\nIf $\\neg I$ is true, then $\\neg G$ is true (Gabe is a liar).\nSince $\\neg G$ is true, $H$ must be true (Hana is a truth-teller).\nCheck Iris's statement: $\\neg G \\land \\neg H$. Since $\\neg G$ is true and $H$ is true ($\\neg H$ is false), the statement $\\neg G \\land \\neg H$ is false.\nSince Iris is a liar, her statement must be false. This is consistent.\n\nTypes = Gabe: LIAR, Hana: TRUTH, Iris: LIAR\nVerdict = NO"
+    },
+    {
+      "id": "kk-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/YES vs truth=['TRUTH', 'LIAR', 'TRUTH']/YES",
+      "len_toks": 559,
+      "content": "Let $G, H, I$ be the statements that Gabe, Hana, and Iris are truth-tellers, respectively. $\\neg G, \\neg H, \\neg I$ mean they are liars.\n\nGabe says: \"Hana is a liar\" ($\\neg H$).\nIf $G$ is true, then $\\neg H$ is true, so $H$ is false.\nIf $G$ is false, then $\\neg H$ is false, so $H$ is true.\nThus, $G \\iff \\neg H$, or $H \\iff \\neg G$.\n\nHana says: \"Iris is a liar\" ($\\neg I$).\nIf $H$ is true, then $\\neg I$ is true, so $I$ is false.\nIf $H$ is false, then $\\neg I$ is false, so $I$ is true.\nThus, $H \\iff \\neg I$, or $I \\iff \\neg H$.\n\nIris says: \"If Hana is a truth-teller, then Iris is a liar\" ($H \\implies \\neg I$, which is equivalent to $\\neg H \\lor \\neg I$).\nIf $I$ is true, then $H \\implies \\neg I$ is true. Since $I$ is true, $\\neg I$ is false, so $H \\implies \\text{False}$ must be true, meaning $H$ must be false. So, $I \\implies \\neg H$.\nIf $I$ is false, then $H \\implies \\neg I$ is false. This means $H$ is true AND $\\neg I$ is false (i.e., $I$ is true). This contradicts the assumption that $I$ is false. Therefore, $I$ cannot be false. So, $I$ must be true.\n\nIf $I$ is true:\nFrom $H \\iff \\neg I$, we get $H \\iff \\text{False}$, so $H$ is false (Hana is a liar).\nFrom $G \\iff \\neg H$, we get $G \\iff \\text{True}$, so $G$ is true (Gabe is a truth-teller).\n\nCheck consistency:\nGabe (T) says $\\neg H$ (True, since H is F). Consistent.\nHana (F) says $\\neg I$ (False, since I is T). Consistent.\nIris (T) says $H \\implies \\neg I$ (False $\\implies$ False, which is True). Consistent.\n\nTypes = Gabe: TRUTH, Hana: LIAR, Iris: TRUTH\nVerdict = YES"
+    },
+    {
+      "id": "kk-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/NO vs truth=['TRUTH', 'LIAR', 'TRUTH']/NO",
+      "len_toks": 318,
+      "content": "Let's analyze the possibilities.\n\n**Case 1: Jude is a truth-teller (T)**\nIf Jude is T, his statement \"Kira is a liar\" is true, so Kira is a liar (L).\nIf Kira is L, her statement \"Lyle is a liar\" is false, so Lyle is a truth-teller (T).\nIf Lyle is T, his statement \"Jude and Lyle are of the same type\" must be true. Jude (T) and Lyle (T) are the same type. This is consistent.\nSo, (Jude=T, Kira=L, Lyle=T) is a valid scenario.\n\n**Case 2: Jude is a liar (L)**\nIf Jude is L, his statement \"Kira is a liar\" is false, so Kira is a truth-teller (T).\nIf Kira is T, her statement \"Lyle is a liar\" is true, so Lyle is a liar (L).\nIf Lyle is L, his statement \"Jude and Lyle are of the same type\" must be false. Jude (L) and Lyle (L) are the same type, so the statement is true. This contradicts Lyle being a liar. Thus, this case is impossible.\n\nThe only consistent solution is Jude is a truth-teller, Kira is a liar, and Lyle is a truth-teller.\n\nKira is a liar.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = NO"
+    },
+    {
+      "id": "kk-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['LIAR', 'TRUTH', 'LIAR']/NO vs truth=['LIAR', 'TRUTH', 'LIAR']/NO",
+      "len_toks": 294,
+      "content": "Let's analyze the possibilities.\n\nCase 1: Assume Jude is a truth-teller (T).\nJude says \"Kira is a liar,\" so Kira is a liar (L).\nIf Kira is a liar, her statement \"Lyle is a liar\" is false, meaning Lyle is a truth-teller (T).\nIf Lyle is a truth-teller, his statement \"Jude and Kira are both liars\" must be true. This means Jude is a liar and Kira is a liar. This contradicts our initial assumption that Jude is a truth-teller. So, Case 1 is impossible.\n\nCase 2: Assume Jude is a liar (L).\nJude says \"Kira is a liar,\" so Kira is a truth-teller (T).\nIf Kira is a truth-teller, her statement \"Lyle is a liar\" is true, meaning Lyle is a liar (L).\nIf Lyle is a liar, his statement \"Jude and Kira are both liars\" must be false. Since Jude is a liar and Kira is a truth-teller, the statement \"Jude and Kira are both liars\" is indeed false. This is consistent.\n\nThe only consistent scenario is: Jude is a liar, Kira is a truth-teller, and Lyle is a liar.\n\nTypes = Jude: LIAR, Kira: TRUTH, Lyle: LIAR\nVerdict = NO"
+    },
+    {
+      "id": "kk-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['TRUTH', 'LIAR', 'TRUTH']/YES vs truth=['TRUTH', 'LIAR', 'TRUTH']/YES",
+      "len_toks": 524,
+      "content": "Let $J, K, L$ be the statements that Jude, Kira, and Lyle are truth-tellers, respectively. $\\neg J, \\neg K, \\neg L$ mean they are liars.\n\nJude says: \"Kira is a liar\" ($\\neg K$).\nIf $J$ is true, then $\\neg K$ is true, so $K$ is false.\nIf $J$ is false, then $\\neg K$ is false, so $K$ is true. Thus, $J \\iff \\neg K$.\n\nKira says: \"Lyle is a liar\" ($\\neg L$).\nIf $K$ is true, then $\\neg L$ is true, so $L$ is false.\nIf $K$ is false, then $\\neg L$ is false, so $L$ is true. Thus, $K \\iff \\neg L$.\n\nLyle says: \"If Kira is a truth-teller, then Lyle is a liar\" ($K \\implies \\neg L$).\nIf $L$ is true, then $K \\implies \\neg L$ is true. Since $L$ is true, $\\neg L$ is false, so $K \\implies \\text{False}$ must be true, meaning $K$ is false.\nIf $L$ is false, then $K \\implies \\neg L$ is false. This means $K$ is true and $\\neg L$ is false (i.e., $L$ is true). This contradicts $L$ being false. Thus, $L$ cannot be false. So, $L$ must be true.\n\nIf $L$ is true:\nFrom $K \\iff \\neg L$, we get $K \\iff \\text{False}$, so $K$ is false (Kira is a liar).\nFrom $J \\iff \\neg K$, we get $J \\iff \\text{True}$, so $J$ is true (Jude is a truth-teller).\n\nCheck consistency:\nJude (T) says $\\neg K$ (True, since $K$ is False). Consistent.\nKira (L) says $\\neg L$ (False, since $L$ is True). Consistent.\nLyle (T) says $K \\implies \\neg L$ ($\\text{False} \\implies \\text{False}$, which is True). Consistent.\n\nTypes = Jude: TRUTH, Kira: LIAR, Lyle: TRUTH\nVerdict = YES"
+    }
+  ],
+  "timezone_schedule": [
+    {
+      "id": "tz-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=10/YES vs truth=10/YES (flip_err=False)",
+      "len_toks": 264,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Harbor City Local Time):** 9:00\n2. **Arrival Time at Summit Town Station (Harbor City Time):** $9:00 + 4 \\text{ hours} = 13:00$ (Harbor City Time)\n3. **Convert Arrival Time to Summit Town Local Time:** Harbor City is 5 hours ahead of Summit Town.\n   Summit Town Time = Harbor City Time - 5 hours\n   Summit Town Arrival Time = $13:00 - 5 \\text{ hours} = 8:00$ (Summit Town Local Time)\n4. **Finish Customs Time (Summit Town Local Time):** The customs processing takes 2 hours, starting immediately at 8:00.\n   Finish Time = $8:00 + 2 \\text{ hours} = 10:00$ (Summit Town Local Time)\n5. **Compare with Target Time:** The target time is 11:00 (Summit Town local time).\n   $10:00 \\le 11:00$\n\nReady Time = 10:00\nVerdict = YES"
+    },
+    {
+      "id": "tz-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=11/YES vs truth=11/YES (flip_err=False)",
+      "len_toks": 270,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Harbor City Local Time):** 10:00\n2. **Arrival Time at Summit Town Station (Harbor City Time):** $10:00 + 5 \\text{ hours} = 15:00$ (Harbor City Time)\n3. **Convert Arrival Time to Summit Town Local Time:** Harbor City is 6 hours ahead of Summit Town.\n   Summit Town Time = Harbor City Time - 6 hours\n   Summit Town Arrival Time = $15:00 - 6 \\text{ hours} = 09:00$ (Summit Town Local Time)\n4. **Finish Customs Time (Summit Town Local Time):** The customs processing takes 2 hours, starting at 09:00.\n   Finish Time = $09:00 + 2 \\text{ hours} = 11:00$ (Summit Town Local Time)\n5. **Compare Finish Time to Target Time:** The target time is 12:00 (Summit Town local time).\n   $11:00 \\le 12:00$\n\nReady Time = 11:00\nVerdict = YES"
+    },
+    {
+      "id": "tz-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=13/YES vs truth=13/YES (flip_err=False)",
+      "len_toks": 298,
+      "content": "Here is the step-by-step calculation:\n\n**1. Calculate arrival time at Pine Ridge (Cedar Port time):**\nDeparture time from Cedar Port: 8:00 (Cedar Port time)\nTrain duration: 6 hours\nArrival time at Pine Ridge (Cedar Port time) = 8:00 + 6:00 = 14:00 (Cedar Port time)\n\n**2. Convert arrival time to Pine Ridge local time:**\nCedar Port is 4 hours ahead of Pine Ridge.\nArrival time at Pine Ridge (Pine Ridge time) = 14:00 (Cedar Port time) - 4 hours\nArrival time at Pine Ridge (Pine Ridge time) = 10:00 (Pine Ridge time)\n\n**3. Calculate finish time of customs processing:**\nCustoms processing duration: 3 hours\nFinish time of customs = 10:00 (Pine Ridge time) + 3 hours\nFinish time of customs = 13:00 (Pine Ridge time)\n\n**4. Compare finish time with the deadline:**\nDeadline: 14:00 (Pine Ridge local time)\nFinish time: 13:00 (Pine Ridge local time)\nSince 13:00 is before 14:00, the courier finishes on time.\n\nReady Time = 13:00\nVerdict = YES"
+    },
+    {
+      "id": "tz-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=15/NO vs truth=15/NO (flip_err=False)",
+      "len_toks": 308,
+      "content": "Here is the step-by-step calculation:\n\n**1. Calculate Arrival Time at Pine Ridge (Cedar Port Time):**\nDeparture from Cedar Port: 11:00 (Cedar Port time)\nTrain duration: 6 hours\nArrival time at Pine Ridge (Cedar Port time) = 11:00 + 6 hours = 17:00 (Cedar Port time)\n\n**2. Convert Arrival Time to Pine Ridge Local Time:**\nCedar Port time is 5 hours ahead of Pine Ridge time.\nArrival time at Pine Ridge (Local time) = 17:00 (Cedar Port time) - 5 hours\nArrival time at Pine Ridge (Local time) = 12:00 (Pine Ridge local time)\n\n**3. Calculate Finish Time of Customs Processing:**\nCustoms processing starts immediately at 12:00 (Pine Ridge local time).\nCustoms duration: 3 hours\nFinish time of customs = 12:00 + 3 hours = 15:00 (Pine Ridge local time)\n\n**4. Compare Finish Time with Deadline:**\nDeadline: 14:00 (Pine Ridge local time)\nFinish Time: 15:00 (Pine Ridge local time)\n\nSince 15:00 is after 14:00, the courier will finish after the deadline.\n\nReady Time = 15:00\nVerdict = NO"
+    },
+    {
+      "id": "tz-05",
+      "exact": true,
+      "ended": true,
+      "detail": "got=16/NO vs truth=16/NO (flip_err=False)",
+      "len_toks": 261,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Silver Bay Local Time):** 7:00\n2. **Arrival Time at Mesa View (Silver Bay Time):** $7:00 + 3 \\text{ hours} = 10:00$ (Silver Bay time)\n3. **Convert Arrival Time to Mesa View Local Time:** Silver Bay is 4 hours behind Mesa View.\n   Mesa View Time = Silver Bay Time + 4 hours\n   Arrival Time (Mesa View Time) = $10:00 + 4 \\text{ hours} = 14:00$ (Mesa View time)\n4. **Start Time of Customs Processing (Mesa View Local Time):** 14:00\n5. **Finish Time of Customs Processing:** $14:00 + 2 \\text{ hours} = 16:00$ (Mesa View time)\n\n**Comparison:**\nThe courier finishes customs at 16:00 (Mesa View local time). The target time is 15:00 (Mesa View local time).\n\nReady Time = 16:00\nVerdict = NO"
+    },
+    {
+      "id": "tz-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=15/YES vs truth=15/YES (flip_err=False)",
+      "len_toks": 251,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Silver Bay Local Time):** 6:00\n2. **Arrival Time at Mesa View (Silver Bay Time):** $6:00 + 4 \\text{ hours} = 10:00$ (Silver Bay time)\n3. **Convert Arrival Time to Mesa View Local Time:** Silver Bay is 3 hours behind Mesa View.\n   Mesa View Time = Silver Bay Time + 3 hours\n   Arrival Time (Mesa View Time) = $10:00 + 3 \\text{ hours} = 13:00$ (Mesa View local time)\n4. **Start Time of Customs Processing (Mesa View Local Time):** 13:00\n5. **Finish Time of Customs Processing:** $13:00 + 2 \\text{ hours} = 15:00$ (Mesa View local time)\n6. **Comparison:** The finish time (15:00) is before the target time (16:00).\n\nReady Time = 15:00\nVerdict = YES"
+    },
+    {
+      "id": "tz-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=13/YES vs truth=13/YES (flip_err=False)",
+      "len_toks": 245,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Amber Vale Local Time):** 12:00\n2. **Arrival Time at Frost Peak (Amber Vale Time):** $12:00 + 5 \\text{ hours} = 17:00$ (Amber Vale Time)\n3. **Convert Arrival Time to Frost Peak Local Time:** Amber Vale is 7 hours ahead of Frost Peak.\n   Frost Peak Time = Amber Vale Time - 7 hours\n   Frost Peak Arrival Time = $17:00 - 7 \\text{ hours} = 10:00$ (Frost Peak Local Time)\n4. **Start of Customs Processing (Frost Peak Local Time):** 10:00\n5. **Finish Time of Customs Processing:** $10:00 + 3 \\text{ hours} = 13:00$ (Frost Peak Local Time)\n6. **Comparison:** The finish time (13:00) is before the target time (14:00).\n\nReady Time = 13:00\nVerdict = YES"
+    },
+    {
+      "id": "tz-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=16/NO vs truth=16/NO (flip_err=False)",
+      "len_toks": 255,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Amber Vale Local Time):** 13:00\n2. **Arrival Time at Frost Peak (Amber Vale Time):** $13:00 + 5 \\text{ hours} = 18:00$ (Amber Vale Time)\n3. **Convert Arrival Time to Frost Peak Local Time:** Amber Vale is 4 hours ahead of Frost Peak.\n   Frost Peak Time = Amber Vale Time - 4 hours\n   Frost Peak Arrival Time = $18:00 - 4 \\text{ hours} = 14:00$ (Frost Peak Local Time)\n4. **Start Time of Customs Processing (Frost Peak Local Time):** 14:00\n5. **Finish Time of Customs Processing:** $14:00 + 2 \\text{ hours} = 16:00$ (Frost Peak Local Time)\n\n**Comparison:** The courier finishes customs at 16:00 (Frost Peak local time). The target time is 15:00 (Frost Peak local time).\n\nReady Time = 16:00\nVerdict = NO"
+    },
+    {
+      "id": "tz-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=13/YES vs truth=13/YES (flip_err=False)",
+      "len_toks": 226,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Loomis Time):** 14:00\n2. **Arrival Time at Kenton (Loomis Time):** $14:00 + 4 \\text{ hours} = 18:00$ (Loomis time)\n3. **Convert Arrival Time to Kenton Time:** Loomis is 6 hours ahead of Kenton.\n   Kenton Time = Loomis Time - 6 hours\n   Kenton Arrival Time = $18:00 - 6 \\text{ hours} = 12:00$ (Kenton local time)\n4. **Start of Customs Processing (Kenton Time):** 12:00\n5. **Finish Time of Customs Processing (Kenton Time):** $12:00 + 1 \\text{ hour} = 13:00$ (Kenton local time)\n\n**Ready Time = 13:00**\n**Verdict = YES**"
+    },
+    {
+      "id": "tz-10",
+      "exact": true,
+      "ended": true,
+      "detail": "got=18/NO vs truth=18/NO (flip_err=False)",
+      "len_toks": 270,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Loomis Time):** 8:00\n2. **Arrival Time at Kenton (Loomis Time):** $8:00 + 3 \\text{ hours} = 11:00$ (Loomis time)\n3. **Arrival Time at Kenton (Kenton Time):** Since Loomis is 5 hours behind Kenton, Kenton time is 5 hours ahead of Loomis time.\n   $11:00 (\\text{Loomis}) + 5 \\text{ hours} = 16:00$ (Kenton time)\n4. **Customs Processing Start Time (Kenton Time):** 16:00\n5. **Customs Processing Duration:** 2 hours\n6. **Customs Processing Finish Time (Kenton Time):** $16:00 + 2 \\text{ hours} = 18:00$ (Kenton time)\n\n**Comparison:** The courier finishes customs at 18:00 (Kenton time), which is after 17:00 (Kenton time).\n\nReady Time = 18:00\nVerdict = NO"
+    },
+    {
+      "id": "tz-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=14/NO vs truth=14/NO (flip_err=False)",
+      "len_toks": 254,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Vesper Time):** 15:00\n2. **Arrival Time at Corinth (Vesper Time):** $15:00 + 3 \\text{ hours} = 18:00$ (Vesper time)\n3. **Convert Arrival Time to Corinth Time:** Vesper is 6 hours ahead of Corinth.\n   Corinth Time = Vesper Time - 6 hours\n   Corinth Arrival Time = $18:00 - 6 \\text{ hours} = 12:00$ (Corinth local time)\n4. **Start of Customs Processing (Corinth Time):** 12:00\n5. **Finish Time of Customs Processing (Corinth Time):** $12:00 + 2 \\text{ hours} = 14:00$ (Corinth local time)\n\n**Comparison:**\nThe courier finishes customs at 14:00 (Corinth local time). The target time is 13:00 (Corinth local time).\n\nReady Time = 14:00\nVerdict = NO"
+    },
+    {
+      "id": "tz-12",
+      "exact": true,
+      "ended": true,
+      "detail": "got=17/YES vs truth=17/YES (flip_err=False)",
+      "len_toks": 229,
+      "content": "Here is the step-by-step calculation:\n\n1. **Departure Time (Vesper Time):** 9:00\n2. **Arrival Time at Corinth (Vesper Time):** $9:00 + 4 \\text{ hours} = 13:00$ (Vesper time)\n3. **Convert Arrival Time to Corinth Time:** Since Vesper is 3 hours behind Corinth, add 3 hours to the Vesper time: $13:00 + 3 \\text{ hours} = 16:00$ (Corinth time).\n4. **Start of Customs Processing (Corinth Time):** 16:00\n5. **Finish Time of Customs Processing (Corinth Time):** $16:00 + 1 \\text{ hour} = 17:00$ (Corinth time).\n6. **Comparison:** The finish time (17:00) is before the deadline (18:00).\n\nReady Time = 17:00\nVerdict = YES"
+    }
+  ],
+  "symbolic_rank_order": [
+    {
+      "id": "rk-01",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Dev', 'Ada', 'Cy', 'Ben']/YES vs truth=['Dev', 'Ada', 'Cy', 'Ben']/YES",
+      "len_toks": 189,
+      "content": "Initial order: Ada, Ben, Cy, Dev (Positions 1, 2, 3, 4)\n\n**Adjustment 1: Cy swaps places with the runner standing immediately in front of Cy.**\nCy is at position 3, immediately in front of is Ben (position 2).\nOrder becomes: Ada, Cy, Ben, Dev\n\n**Adjustment 2: Dev steps out of line and reinserts immediately in front of Ada.**\nAda is at position 1. Dev is inserted at position 1.\nOrder becomes: Dev, Ada, Cy, Ben\n\n**Adjustment 3: Ben steps out of line and reinserts immediately behind Cy.**\nCy is at position 3. Ben is inserted at position 4.\nOrder becomes: Dev, Ada, Cy, Ben\n\nAda is in the second position.\n\nFinal Order = Dev, Ada, Cy, Ben\nVerdict = YES"
+    },
+    {
+      "id": "rk-02",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Dev', 'Ben', 'Cy', 'Ada']/YES vs truth=['Dev', 'Ben', 'Cy', 'Ada']/YES",
+      "len_toks": 230,
+      "content": "Initial order: Ada, Ben, Cy, Dev\n\n**Adjustment 1: Ben swaps places with the runner standing immediately in front of Ben.**\nThe runner in front of Ben is Ada.\nNew order: Ben, Ada, Cy, Dev\n\n**Adjustment 2: Dev steps out of line and reinserts immediately in front of Ben.**\nBen is currently first. Dev inserts in front of Ben.\nNew order: Dev, Ben, Ada, Cy\n\n**Adjustment 3: Ada steps out of line and reinserts immediately behind Cy.**\nCy is currently fourth. Ada reinserts immediately behind Cy (at the end).\nThe runners before Ada are Dev, Ben. Cy is at position 4. Ada inserts after Cy.\nCurrent order: Dev, Ben, Ada, Cy.\nIf Ada steps out, the line is: Dev, Ben, Cy.\nAda reinserts immediately behind Cy (at the end).\nNew order: Dev, Ben, Cy, Ada\n\nIs Dev now standing first from the front? Yes.\n\nFinal Order = Dev, Ben, Cy, Ada\nVerdict = YES"
+    },
+    {
+      "id": "rk-03",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Cy', 'Ben', 'Dev', 'Ada']/YES vs truth=['Cy', 'Ben', 'Dev', 'Ada']/YES",
+      "len_toks": 450,
+      "content": "Initial order: Ada, Ben, Cy, Dev (Front to Back)\n\n**Adjustment 1: Dev swaps places with the runner standing immediately in front of Dev.**\nOriginal: A, B, C, D\nDev (D) is 4th, the runner in front is Cy (C).\nNew order: A, B, D, C\n\n**Adjustment 2: Cy steps out of line and reinserts immediately in front of Ada.**\nCurrent order: A, B, D, C\nCy (C) moves to be in front of Ada (A).\nNew order: C, A, B, D\n\n**Adjustment 3: Ada steps out of line and reinserts immediately behind Dev.**\nCurrent order: C, A, B, D\nAda (A) moves to be immediately behind Dev (D).\nDev is 4th. Behind Dev means 5th position, but since there are only 4 runners, this means Ada goes after Dev.\nIf D is 4th, Ada goes after D, which is impossible in a 4-person line unless the line expands or the instruction implies relative positioning within the existing four slots. Assuming the line remains 4 people, \"immediately behind Dev\" means Ada takes the position after Dev.\nIf D is 4th, Ada cannot be immediately behind D. Let's re-evaluate the positions based on the current order (C, A, B, D).\nAda (A) steps out. Remaining: C, B, D.\nAda reinserts immediately behind Dev (D).\nIf the line is C, B, D, Ada inserts after D: C, B, D, A.\n\nLet's re-trace Adjustment 3 carefully using the order from Adjustment 2: (C, A, B, D)\nAda steps out: (C, B, D)\nAda reinserts immediately behind Dev (D): (C, B, D, A)\n\nFinal Order: Cy, Ben, Dev, Ada\n\nIs Cy now standing first from the front? Yes.\n\nFinal Order = Cy, Ben, Dev, Ada\nVerdict = YES"
+    },
+    {
+      "id": "rk-04",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Ada', 'Cy', 'Dev', 'Ben']/YES vs truth=['Ada', 'Cy', 'Dev', 'Ben']/YES",
+      "len_toks": 502,
+      "content": "Initial order: Ada, Ben, Cy, Dev\n\n**Adjustment 1: Cy swaps places with the runner standing immediately in front of Cy.**\nThe runner in front of Cy is Ben.\nOrder becomes: Ada, Cy, Ben, Dev\n\n**Adjustment 2: Ben steps out of line and reinserts immediately in front of Ada.**\nAda is currently first. Ben moves to the front.\nOrder becomes: Ben, Ada, Cy, Dev\n\n**Adjustment 3: Ben steps out of line and reinserts immediately behind Dev.**\nDev is currently fourth. Ben moves to the position immediately behind Dev (which is the last position).\nOrder becomes: Ada, Cy, Dev, Ben (Wait, let's re-evaluate step 3 based on the current order: Ben, Ada, Cy, Dev)\nBen steps out. The remaining runners are Ada, Cy, Dev.\nBen reinserts immediately behind Dev.\nThe order before step 3 is: Ben (1st), Ada (2nd), Cy (3rd), Dev (4th).\nIf Ben steps out, the line is: Ada, Cy, Dev.\nBen reinserts immediately behind Dev (at the end).\nOrder becomes: Ada, Cy, Dev, Ben.\n\nLet's re-read the problem carefully, assuming the runners maintain their relative order when others move, and the \"reinsert\" means placing them into the line structure.\n\nInitial: (A, B, C, D)\n\n1. Cy swaps with the runner in front (B).\nOrder: (A, C, B, D)\n\n2. Ben steps out and reinserts immediately in front of Ada.\nCurrent line: (A, C, B, D). Ben moves to position 1.\nOrder: (B, A, C, D)\n\n3. Ben steps out and reinserts immediately behind Dev.\nCurrent line: (B, A, C, D). Ben moves to position 5 (behind D).\nThe runners remaining in the line structure are A, C, D.\nIf Ben is removed, the line is (A, C, D).\nBen reinserts behind D.\nOrder: (A, C, D, B)\n\nIn the final order (A, C, D, B), Ada is standing first.\n\nFinal Order = Ada, Cy, Dev, Ben\nVerdict = YES"
+    },
+    {
+      "id": "rk-05",
+      "exact": false,
+      "ended": true,
+      "detail": "got=['Hal', 'Gus', 'Fin', 'Eva']/YES vs truth=['Hal', 'Gus', 'Eva', 'Fin']/YES",
+      "len_toks": 177,
+      "content": "Initial Order: Eva, Fin, Gus, Hal\n\n**Adjustment 1: Gus swaps places with the runner standing immediately in front of Gus.**\nThe runner in front of Gus is Fin.\nOrder after Adjustment 1: Eva, Gus, Fin, Hal\n\n**Adjustment 2: Hal steps out of line and reinserts immediately in front of Eva.**\nEva is currently first. Hal moves to the front.\nOrder after Adjustment 2: Hal, Eva, Gus, Fin\n\n**Adjustment 3: Eva steps out of line and reinserts immediately behind Gus.**\nGus is in the third position. Eva moves to the fourth position (immediately behind Gus).\nOrder after Adjustment 3: Hal, Gus, Fin, Eva\n\nHal is now standing first from the front.\n\nFinal Order = Hal, Gus, Fin, Eva\nVerdict = YES"
+    },
+    {
+      "id": "rk-06",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Gus', 'Eva', 'Hal', 'Fin']/NO vs truth=['Gus', 'Eva', 'Hal', 'Fin']/NO",
+      "len_toks": 184,
+      "content": "Initial order: Eva, Fin, Gus, Hal\n\n**Adjustment 1: Fin swaps places with the runner standing immediately in front of Fin.**\nFin (2nd) swaps with Eva (1st).\nOrder: Fin, Eva, Gus, Hal\n\n**Adjustment 2: Gus steps out of line and reinserts immediately in front of Fin.**\nFin is currently 1st. Gus reinserts in front of Fin.\nOrder: Gus, Fin, Eva, Hal\n\n**Adjustment 3: Fin steps out of line and reinserts immediately behind Hal.**\nHal is currently 4th. Fin reinserts immediately behind Hal (i.e., 5th position, which means at the very end).\nOrder: Gus, Eva, Hal, Fin\n\nGus is now standing first from the front.\n\nFinal Order = Gus, Eva, Hal, Fin\nVerdict = NO"
+    },
+    {
+      "id": "rk-07",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Fin', 'Hal', 'Eva', 'Gus']/YES vs truth=['Fin', 'Hal', 'Eva', 'Gus']/YES",
+      "len_toks": 689,
+      "content": "Initial order: Eva, Fin, Gus, Hal (1st, 2nd, 3rd, 4th)\n\n**Adjustment 1: Hal swaps places with the runner standing immediately in front of Hal.**\nHal is 4th, the runner in front is Gus (3rd).\nOrder becomes: Eva, Fin, Hal, Gus\n\n**Adjustment 2: Eva steps out of line and reinserts immediately in front of Eva.**\nEva is 1st. Reinserting immediately in front of Eva means Eva moves to the very front, effectively swapping with the person currently in front of her (which is nobody, or she just moves to the front). If we interpret \"reinserts immediately in front of Eva\" as moving to the position immediately preceding her current position, since she is already first, the order remains: Eva, Fin, Hal, Gus. (If Eva was not first, this would mean she moves one spot forward).\n\n**Adjustment 3: Eva steps out of line and reinserts immediately behind Hal.**\nCurrent order: Eva, Fin, Hal, Gus.\nEva steps out. Hal is 3rd. Reinserting immediately behind Hal means Eva goes to the 4th position.\nThe runners remaining in line are Fin, Hal, Gus.\nHal is 3rd. Eva reinserts behind Hal (position 4).\nThe runners before Hal are Eva, Fin.\nIf Eva steps out, the line is: Fin, Hal, Gus.\nEva reinserts behind Hal: Fin, Hal, Eva, Gus. (Wait, this interpretation is complex. Let's track positions.)\n\nLet's re-evaluate Adjustment 3 based on the current line: (Eva, Fin, Hal, Gus)\n\n1. Eva steps out: (Fin, Hal, Gus)\n2. Eva reinserts immediately behind Hal (Hal is 2nd in the new line).\n   Fin (1st), Hal (2nd). Eva inserts after Hal (3rd).\n   Order: Fin, Hal, Eva, Gus.\n\nIs Fin now standing first from the front? No, Fin is 1st.\n\nLet's re-read the initial state and the adjustments carefully, assuming standard line manipulation.\n\nInitial: E, F, G, H\n\n1. Hal (H) swaps with the runner in front (G).\n   Order: E, F, H, G\n\n2. Eva (E) steps out and reinserts immediately in front of Eva. (E is 1st).\n   If E steps out, the line is F, H, G. E reinserts in front of E's original spot (1st).\n   Order: E, F, H, G (No change if she was already first).\n\n3. Eva steps out and reinserts immediately behind Hal (H is 3rd).\n   Current line: E, F, H, G.\n   Eva steps out: F, H, G.\n   Hal is 2nd. Eva reinserts behind Hal (3rd position).\n   Order: F, H, E, G.\n\nIn the final order (Fin, Hal, Eva, Gus), Fin is standing first.\n\nFinal Order = Fin, Hal, Eva, Gus\nVerdict = YES"
+    },
+    {
+      "id": "rk-08",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Gus', 'Hal', 'Eva', 'Fin']/NO vs truth=['Gus', 'Hal', 'Eva', 'Fin']/NO",
+      "len_toks": 170,
+      "content": "Initial Order: Eva, Fin, Gus, Hal\n\n**Adjustment 1: Gus swaps places with the runner standing immediately in front of Gus.**\nThe runner in front of Gus is Fin.\nOrder becomes: Eva, Gus, Fin, Hal\n\n**Adjustment 2: Hal steps out of line and reinserts immediately in front of Fin.**\nCurrent order: Eva, Gus, Fin, Hal. Hal moves in front of Fin.\nOrder becomes: Eva, Gus, Hal, Fin\n\n**Adjustment 3: Eva steps out of line and reinserts immediately behind Hal.**\nCurrent order: Eva, Gus, Hal, Fin. Eva moves behind Hal.\nOrder becomes: Gus, Hal, Eva, Fin\n\nHal is in the second position.\n\nFinal Order = Gus, Hal, Eva, Fin\nVerdict = NO"
+    },
+    {
+      "id": "rk-09",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Leo', 'Kai', 'Ivy', 'Jay']/YES vs truth=['Leo', 'Kai', 'Ivy', 'Jay']/YES",
+      "len_toks": 311,
+      "content": "Initial Order: Ivy (1st), Jay (2nd), Kai (3rd), Leo (4th)\n\n**Adjustment 1: Kai swaps places with the runner standing immediately in front of Kai.**\nKai (3rd) swaps with Jay (2nd).\nOrder after Adjustment 1: Ivy (1st), Kai (2nd), Jay (3rd), Leo (4th)\n\n**Adjustment 2: Leo steps out of line and reinserts immediately in front of Ivy.**\nLeo moves to the front.\nOrder after Adjustment 2: Leo (1st), Ivy (2nd), Kai (3rd), Jay (4th)\n\n**Adjustment 3: Ivy steps out of line and reinserts immediately behind Kai.**\nIvy moves behind Kai (3rd), so Ivy is now 4th. Kai shifts to 3rd, and Ivy takes the spot behind Kai.\n*Current order before this step: Leo (1st), Ivy (2nd), Kai (3rd), Jay (4th)*\nIvy steps out. The remaining runners are Leo, Kai, Jay.\nIvy reinserts immediately behind Kai.\nIf we consider the line structure: Leo, Kai, Jay. Ivy goes behind Kai.\nOrder after Adjustment 3: Leo (1st), Kai (2nd), Ivy (3rd), Jay (4th)\n\n**Check the final order:** Leo is standing first.\n\nFinal Order = Leo, Kai, Ivy, Jay\nVerdict = YES"
+    },
+    {
+      "id": "rk-10",
+      "exact": false,
+      "ended": true,
+      "detail": "got=['Leo', 'Ivy', 'Kai', 'Jay']/NO vs truth=['Leo', 'Ivy', 'Kai', 'Jay']/YES",
+      "len_toks": 532,
+      "content": "Initial Order: Ivy (1st), Jay (2nd), Kai (3rd), Leo (4th)\n\n**Adjustment 1: Jay swaps places with the runner standing immediately in front of Jay.**\nJay (2nd) swaps with Ivy (1st).\nOrder after Adjustment 1: Jay, Ivy, Kai, Leo\n\n**Adjustment 2: Leo steps out of line and reinserts immediately in front of Jay.**\nJay is currently 1st. Leo steps out and goes in front of Jay.\nOrder after Adjustment 2: Leo, Jay, Ivy, Kai\n\n**Adjustment 3: Jay steps out of line and reinserts immediately behind Kai.**\nKai is currently 4th. Jay steps out and goes behind Kai (meaning immediately after Kai).\nOrder before reinsertion: Leo, Ivy, Kai\nJay reinserts behind Kai: Leo, Ivy, Kai, Jay (Wait, Kai is 3rd, Jay goes behind Kai, so Jay is 4th)\nLet's re-evaluate the positions before Adjustment 3: Leo (1st), Jay (2nd), Ivy (3rd), Kai (4th).\nJay steps out. The line is: Leo, Ivy, Kai.\nJay reinserts immediately behind Kai (4th position).\nOrder after Adjustment 3: Leo, Ivy, Kai, Jay (This assumes Kai is the last person in the line before reinsertion, which is true in the previous step).\n\nLet's re-trace Adjustment 3 carefully based on the order after Adjustment 2: (Leo, Jay, Ivy, Kai)\nJay steps out. The remaining line is: (Leo, Ivy, Kai).\nJay reinserts immediately behind Kai. Kai is 4th. So Jay goes after Kai.\nOrder after Adjustment 3: Leo, Ivy, Kai, Jay (Wait, this implies Kai is 3rd and Jay goes 4th. Let's check the positions in (Leo, Jay, Ivy, Kai)).\n\nOrder after Adjustment 2:\n1st: Leo\n2nd: Jay\n3rd: Ivy\n4th: Kai\n\nAdjustment 3: Jay steps out. Line is (Leo, Ivy, Kai).\nJay reinserts immediately behind Kai (4th position).\nNew Order: Leo, Ivy, Kai, Jay.\n\nFinal Order: Leo, Ivy, Kai, Jay\n\nIs Ivy now standing second from the front? No, Ivy is third from the front.\n\nFinal Order = Leo, Ivy, Kai, Jay\nVerdict = NO"
+    },
+    {
+      "id": "rk-11",
+      "exact": true,
+      "ended": true,
+      "detail": "got=['Kai', 'Jay', 'Leo', 'Ivy']/YES vs truth=['Kai', 'Jay', 'Leo', 'Ivy']/YES",
+      "len_toks": 197,
+      "content": "Initial Order: Ivy (1st), Jay (2nd), Kai (3rd), Leo (4th)\n\n**Adjustment 1: Leo swaps places with the runner standing immediately in front of Leo.**\nLeo (4th) swaps with Kai (3rd).\nOrder after Adjustment 1: Ivy, Jay, Leo, Kai\n\n**Adjustment 2: Kai steps out of line and reinserts immediately in front of Ivy.**\nIvy is 1st. Kai moves to 1st. The others shift back.\nOrder after Adjustment 2: Kai, Ivy, Jay, Leo\n\n**Adjustment 3: Ivy steps out of line and reinserts immediately behind Leo.**\nLeo is 4th. Ivy moves to 5th (behind Leo).\nOrder after Adjustment 3: Kai, Jay, Leo, Ivy\n\nKai is now standing first from the front.\n\nFinal Order = Kai, Jay, Leo, Ivy\nVerdict = YES"
+    },
+    {
+      "id": "rk-12",
+      "exact": false,
+      "ended": true,
+      "detail": "got=['Ivy', 'Kai', 'Leo', 'Jay']/NO vs truth=['Ivy', 'Kai', 'Leo', 'Jay']/YES",
+      "len_toks": 330,
+      "content": "Initial Order: Ivy, Jay, Kai, Leo\n\n**Adjustment 1: Kai swaps places with the runner standing immediately in front of Kai.**\nThe runner in front of Kai is Jay.\nOrder becomes: Ivy, Kai, Jay, Leo\n\n**Adjustment 2: Jay steps out of line and reinserts immediately in front of Ivy.**\nIvy is currently first. Jay moves to the front.\nOrder becomes: Jay, Ivy, Kai, Leo\n\n**Adjustment 3: Jay steps out of line and reinserts immediately behind Leo.**\nLeo is currently fourth. Jay moves to the position immediately behind Leo (which is the last position).\nOrder becomes: Ivy, Kai, Leo, Jay (Wait, let's re-evaluate the insertion point based on the current order: Jay steps out. The line is Ivy, Kai, Leo. Jay reinserts immediately behind Leo.)\nCurrent order before step 3: Jay, Ivy, Kai, Leo.\nJay steps out. Remaining line: Ivy, Kai, Leo.\nJay reinserts immediately behind Leo (at the end).\nOrder becomes: Ivy, Kai, Leo, Jay.\n\nLet's re-trace Adjustment 3 carefully using the order after Adjustment 2: (Jay, Ivy, Kai, Leo)\nJay steps out. The line is (Ivy, Kai, Leo).\nJay reinserts immediately behind Leo.\nNew order: Ivy, Kai, Leo, Jay.\n\nIs Ivy now standing first from the front? No, Jay is first.\n\nFinal Order = Ivy, Kai, Leo, Jay\nVerdict = NO"
+    }
+  ]
+}

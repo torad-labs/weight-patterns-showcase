@@ -1,6 +1,6 @@
 # Manuscripts, Specifications & Interactive Explorers
 
-**Marcos Damasceno · Torad Labs (November 2026)**
+**Marcos Damasceno · Torad Labs (November – December 2026)**
 
 This directory collects the working papers, method guides, formal specifications, empirical tables, and interactive visualizers for the **computational trace repair** research program on **Gemma 4 E2B** (native BF16 / FP32 in `llama.cpp`).
 
@@ -41,13 +41,15 @@ Every recording is captured bit-identically from `llama.cpp` graph callbacks (ve
 | **Final Experiment Research Record** | [`../final-experiment/README.md`](../final-experiment/README.md) | Chronological dossier of the November 17–18 experiments: [training & stopping](../final-experiment/training-and-stopping.md), [descent-sign mechanism](../final-experiment/descent-sign-mechanism.md), [operand identity (descent vs. friction)](../final-experiment/operand-identity.md), [one-update experiment](../final-experiment/one-update-experiment.md), [multiple-trace signals](../final-experiment/multiple-trace-signals.md), [accumulating climb + descent repairs](../final-experiment/accumulating-repairs.md), and [joint fit & transfer](../final-experiment/joint-fit-and-transfer.md). |
 | **Independent Scientific & Build Reviews** | [`descent-trace-repair/review.md`](descent-trace-repair/review.md) · [`descent-trace-repair/unified-review.md`](descent-trace-repair/unified-review.md) | Source-bound audits verifying SHA-256 digests, checkpoint-blind arithmetic gradings, alignment-conditional lower bounds, Q/K/V native replay factorials, and negative precursor findings. |
 | **Prospective Forecast Protocol & Scorer** | [`descent-trace-repair/transfer-protocol.md`](descent-trace-repair/transfer-protocol.md) · [`descent-trace-repair/score_forecasts.py`](descent-trace-repair/score_forecasts.py) | Preregistered protocol and standalone Python scorer for testing before-edit operation-level forecasts (`repair`, `preserve`, `persist`, `regress`, `abstain`) on unseen cohorts. |
+| **Capability Geometry & Receiver Report Suite (Dec 2–12)** | [`capability-geometry/README.md`](capability-geometry/README.md) · [`historical-review.md`](capability-geometry/historical-review.md) · [`investigations.md`](capability-geometry/investigations.md) · [`peer-comparisons.md`](capability-geometry/peer-comparisons.md) · [`blind-edit-forecast.md`](capability-geometry/blind-edit-forecast.md) | Eight-study mechanistic synthesis separating memory retrieval from downstream projection (`D1`), silent RMS normalizer coordinate `1207`, `L13/14` shared-KV natural memory regulation, prospective `19->24` address relay (`126/128`), and `Frame.lean` query-key rotation (`29%` value-influence swing). |
+| **Formal Lean 4 Suite & Phase I–V Synthesis (Dec 14)** | [`../spec/lean/EQUATIONS.md`](../spec/lean/EQUATIONS.md) · [`../spec/lean/CAPABILITY-RELATIONSHIPS.md`](../spec/lean/CAPABILITY-RELATIONSHIPS.md) · [`../records/retrospectives/2026-12-14-goal-jepa-rotation-and-synthesis.md`](../records/retrospectives/2026-12-14-goal-jepa-rotation-and-synthesis.md) | All 11 core Lean 4 specifications (`210` core theorems; `428` kernel-audited theorems across `37` files) and theoretical unification of post-bank `Q23..25` coupling with JEPA spectral convergence and spherical Procrustes rotation. |
 | **Consolidated Round-1 & Early Findings** | [`../publications/findings/FINDINGS.md`](../publications/findings/FINDINGS.md) · [`EXPERIMENTS.md`](../publications/findings/EXPERIMENTS.md) · [`TABLES.md`](../publications/findings/TABLES.md) | Cross-study summaries, 22-study chronological index, and unpooled per-population score tables. |
 
 ---
 
 ## Interactive HTML Explorers & Visualizers
 
-Both explorers run directly in a browser using committed display artifacts, with no GPU, model checkpoint, or inference server required.
+All three explorers run directly in a browser using committed display artifacts, with no GPU, model checkpoint, or inference server required.
 
 1. **[Paired Weight-Slice & 105-Merge Trace Explorer](../studies/04-round-2-overlap/runs/one-pair-landscape-and-traces/explorer.html)**
    *Self-contained single-file HTML interactive figure accompanying Paper 4 (§6).*
@@ -56,6 +58,10 @@ Both explorers run directly in a browser using committed display artifacts, with
 2. **[Decode Machine: Inside Gemma 4 E2B (`../apps/decode-machine/`)](../apps/decode-machine/README.md)**
    *Interactive 3D/2D execution observatory and profiling inspector ([`index.html`](../apps/decode-machine/index.html) · [`teaching.html`](../apps/decode-machine/teaching.html)).*
    Visualizes token-by-token signal flow across Gemma 4 E2B's 35 layers, 8 query heads, owned vs. shared KV caches (layers 13–14 feeding 15–34), GeGLU feed-forward branches, BF16/quantized rounding gauges, and worker/warp execution timelines, linking directly to the early physics-trace and persistent weight-edit studies.
+
+3. **[3D Faraday Observatory: Forest & Stars Capability Relationships (`../apps/faraday-observatory/`)](../apps/faraday-observatory/README.md)**
+   *Zero-dependency, zero-CDN offline 3D WebGL/Canvas observatory ([`index.html`](../apps/faraday-observatory/index.html) · [`rebuild.py`](../apps/faraday-observatory/rebuild.py)).*
+   Driven directly by `lean --run spec/lean/CapabilityRelationships.lean`, pairing interactive 3D trajectories (Footprint L2 vs. Convex Hull vs. Equivariant Star), clickable proof cards (`k1`–`k8`), and real Gemma 4 E2B measurements through the `3`-Matrix Receiver Hub (`Q23..25`).
 
 ---
 

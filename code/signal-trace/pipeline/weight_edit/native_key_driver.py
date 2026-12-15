@@ -117,7 +117,11 @@ def connected(app, declaration):
     def graph_for(model,state,history,native,raw,declaration):
         graph_type=app.full_graph.Graph
         def anchored_graph(wrapped, tokens, source):
-            return graph_type(native_key_anchor.wrap(wrapped,tokens,source,raw),tokens,source)
+            records_fn = getattr(app, 'current_k_stream_records', None)
+            records = records_fn(raw) if callable(records_fn) else None
+            reuse = {'stream_records': records} if records is not None else {}
+            anchored = native_key_anchor.wrap(wrapped, tokens, source, raw, **reuse)
+            return graph_type(anchored, tokens, source)
         # graph_for constructs the original ParameterModel, FFN and projection adapters.
         # Substitute only its final constructor, before it computes the mathematical origin.
         with patch.object(app,'full_graph',SimpleNamespace(Graph=anchored_graph)):

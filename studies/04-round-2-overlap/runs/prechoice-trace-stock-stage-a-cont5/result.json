@@ -1,0 +1,37 @@
+{
+  "prediction_vs_result": "Resumed cont2 Step 38 (cumulative Step 57) bit-for-bit at Step 0 (L_trace=0.00020188383363776397, signed_error=+0.24733358128094182, corroborated=1) on zero-spill commit bc55da15 and installed 230 updates (cumulative Steps 58-287) before a planned SIGUSR1 stop on a clean After Descent 91 J + YES low at local Step 230 (cum 287: L_trace=0.00021142478067894853, 77.89% inside tolerance, signed_error=+0.12133743168852149 [-57.55% vs stock, new all-time best], corroborated=1, carried_charge=0, combined_carried_objective=0.00022155129683560664, complete BF16 final-checkpoint saved). Across Steps 0..230 (231 measurements): 193/231 (83.5%) corroborated, 147/231 (63.6%) produced 91 J + YES, 61/231 (26.4%) sat below stock L_trace (0.00029234), and triple best hit at local Step 227 (cum 284: L_trace=0.000178085 [-39.1% vs stock], combined=0.000188249, signed_error=+0.12156).",
+  "failures_only": "After cumulative Step ~227, spherical L_trace gains largely plateaued around ~0.000178-0.000211 while oscillation persisted between the clean After Descent 91 J basin (L_trace ~0.000178-0.000211) and longer Point A heading wordings (L_trace ~0.001365-0.001757, 38/231 uncorroborated steps caught by CarriedLedger). The planned SIGUSR1 fired during consumed-trace archival of local Step 229 (exit_code=1, InterruptedError during archive_previous) after Step 230's complete measurement and final-checkpoint/state.json (status=complete, iteration=230) were already sealed with zero extra weight install.",
+  "what_this_changes": "Closes the spherical L_trace + L_pre cont5 lineage on a clean, verified 91 J + YES BF16 checkpoint at cumulative Step 287 (all-time best signed_error=+0.121337, -57.55% vs stock) for immediate read-only 30-prompt development preservation & transfer evaluation, and frees GPU 0 for Gen-0 gradient calibration and the bounded 11-update Stage A test of the unbanded subspace-signal/2 objective.",
+  "completed_updates": 230,
+  "cumulative_generation": 287,
+  "best_l_trace": {
+    "value": 0.000178085,
+    "local_step": 227,
+    "cumulative_step": 284
+  },
+  "best_signed_error": {
+    "value": 0.12133743168852149,
+    "local_step": 230,
+    "cumulative_step": 287
+  },
+  "launcher_exit": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont5/launcher-exit.json",
+    "sha256": "edabadea055c0ada96d1048efab8e782efd7ce0a21e54c8bd02a9ec6754a5993"
+  },
+  "final_state": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont5/final-state.json",
+    "sha256": "c023a85ce01aa7a386be1c92fba8a6b530e816a651cd0121d621bd868cb42af4"
+  },
+  "final_checkpoint": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont5/final-checkpoint/state.json",
+    "sha256": "2b9f585a80560975b8e7c2fba423b2b0b8c8cc28706fd0b1f200b83c26666757"
+  },
+  "final_measurement": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont5/loop/230/measurement.json",
+    "sha256": "a13eadfece5b4ee1d669ff05f63805238e0c1aa7d178efed293ef40e84de255b"
+  },
+  "final_carried_ledger": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont5/loop/230/carried-ledger.json",
+    "sha256": "8f95232dfec2091390d94d0ae378cac2bdc470bea8ac8126d1e204026f6a96aa"
+  }
+}

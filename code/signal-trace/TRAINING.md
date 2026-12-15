@@ -1,6 +1,6 @@
 # Running the installed-weight baseline
 
-The Gemma 4 E2B experiment edits the weights to bring one regenerated case closer to one fixed original reference trace. Local generations 0–42 in the [recorded continuation](../../studies/04-round-2-overlap/runs/vector-chance-final-experiment-installed-348-recovery/declaration.json) correspond to historical steps 348–390. The [systems architecture guide](ARCHITECTURE.md), [experiment specification](../../FINAL-EXPERIMENT.md), and [working paper](../../reports/descent-trace-repair/README.md) describe the implementation and empirical findings.
+The Gemma 4 E2B experiment edits the weights to bring one regenerated case closer to one fixed original reference trace. Local generations 0–42 in the [recorded continuation](../../studies/04-round-2-overlap/runs/vector-chance-final-experiment-installed-348-recovery/declaration.json) correspond to historical steps 348–390. The [experiment document](../../FINAL-EXPERIMENT.md) and [paper](../../reports/descent-trace-repair/) describe the research.
 
 ## What an update does
 
@@ -47,14 +47,7 @@ The native controller runs the project verifier, validates its input and source 
 ## Bounded CPU verification
 
 ```bash
-CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 "${py[@]}" -m unittest tests.test_final_experiment
-```
-
-Or using the `pyproject.toml` project configuration inside `code/signal-trace/`:
-
-```bash
-cd code/signal-trace
-CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run python -m unittest tests.test_final_experiment
+"${py[@]}" -m unittest tests.test_final_experiment
 ```
 
 The test builds a tiny 35-block model with the same parameter families and native storage types. It decodes from the same prompt on independently reopened bytes, applies two trace-derived updates, and compares the frozen reference and calibrated radii after each. At the boundary it rejects a deliberately corrupted remainder before installation, restores a complete checkpoint into the original seed, and compares native and remainder bytes. This exercises the learner plumbing on CPU. The scientific measurements and the CUDA/native recorder evidence come from the recorded continuation above.

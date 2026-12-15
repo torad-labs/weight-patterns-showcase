@@ -1,0 +1,36 @@
+{
+  "format": "host-libgomp-engine-qualification/1",
+  "qualified_at": "2026-11-23T19:03:45-06:00",
+  "reason": "Ubuntu package upgrade of libgomp1:amd64 from 15.2.0-4ubuntu4 to 16.2.0-3ubuntu1 on 2026-11-21 02:07:00 CT (/var/log/dpkg.log) changed /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0 while all five research engine libraries and observe-stream-workers remained bit-for-bit identical.",
+  "base_reading": {
+    "record": "studies/04-round-2-overlap/runs/vector-chance-working-from-update-3/loop/9/reading/reading.json",
+    "sha256": "bdcb750aa79e48c5ab34a01b010d31f7722c313e417abd5dccc621cadc9ed30b"
+  },
+  "prior_generation_sha256": "27544c96710f23cb2a2d166b6d1d2b65990ea9dd4e618bf299fc4dc2b2e4ddeb",
+  "prior_libraries_sha256": "8c8b96aaa287bf890a7fcbc5af91197cf045b379865c69c2df16a962598c4fab",
+  "prior_libgomp_sha256": "fa075918dc2eae2dfcaccce487fa65034a9e046d0009cd99c55f0a0cc9314c36",
+  "qualified_generation_sha256": "957eba6782bd1dbe2cdfc098311503c0448ce3bd0c3773e00b1daff8d79c1fdf",
+  "qualified_libraries_sha256": "7d7e25e980ab2ff038cbbcfa836e00d17dbbb24f4020919dcb364cc8beb34783",
+  "libgomp_file": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+  "libgomp_package": "libgomp1:amd64 16.2.0-3ubuntu1",
+  "libgomp_sha256": "8a858bb9acb10c0c91eb39e1119f3f0b7cadd84102e9362e73c0fda3db3cb85b",
+  "unchanged_research_libraries": {
+    "libggml-base.so.0": "de163ac072154fd89c4a19ec8db00c6df711570c09ba442a8ca2d9c19dd6b47d",
+    "libggml-cpu.so.0": "5ebdeeca24df630d270f225115e41e3dba0c401a893b434e309365cdcb91f8ab",
+    "libggml-cuda.so.0": "7f865cd7aeedf126ce545994c7518dd4e0ef512b574fc0e6e0788e2e37b0be74",
+    "libggml.so.0": "a860ac65306fe35f24fb126bd56a6d78ed58f77de041459a1b52eeaf47a48260",
+    "libllama.so.0": "43678f6f3bc3ec8e82e3aa4c076d031062be9b9fbf1fd41c06a29c5a7b7002d7"
+  },
+  "recorder_sha256": "5c893cd713e352d05725c369e554238613fe0d3790633e23944c99e9d2f7b883",
+  "bitwise_parity_reference": {
+    "capture": {
+      "record": "studies/04-round-2-overlap/runs/joint-pristine-stock-origin/loop/0/capture/capture.json",
+      "sha256": "ef835087000ce6e23f89c60619259be9cff9ee4327dd2a1830141d9229cd98c1a"
+    },
+    "member": "discovery-05-channel-h1",
+    "device": "GPU0 (NVIDIA GeForce RTX 5080, CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0)",
+    "stream_f32_sha256": "4cd515c89ce6ece7b7b00b4c0ff3960ee1238f53985ac268fd443840a55c6980",
+    "stream_jsonl_sha256": "b7e277ff9e1ecc35bf0bd90a0b9dfd3153ce9045a247ddb6f24f287c6bb78756",
+    "bitwise_equal": true
+  }
+}

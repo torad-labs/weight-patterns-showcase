@@ -1,0 +1,66 @@
+{
+  "schema": "r2-verified-checkpoint-fd-and-backing-release/1",
+  "released_at_ct": "2026-12-12T23:25:35-06:00",
+  "mechanism": "Unmounted idle ro-checkpoint-fs-weightspace.service (<home>/Documents/dev/research/researcher-weightspace/checkpoints) releasing 5 open-unlinked 9.31 GB GGUF descriptors (already R2-verified via archive_inputs.py), then verified both operator backing/*.gguf checkpoints byte-for-byte against Cloudflare R2 via torad-research verify before unlinking local copies.",
+  "total_files": 7,
+  "total_bytes_freed": 65179134272,
+  "total_gib_freed": 60.703,
+  "checkpoints": [
+    {
+      "name": "a2-path.gguf",
+      "former_local_path": "studies/04-round-2-overlap/runs/a2-path/model/a2-path.gguf",
+      "r2_key": "traces/04-round-2-overlap/runs/a2-path/model/a2-path.gguf",
+      "input_archive_record": "studies/04-round-2-overlap/input-archives/aea0e0743cc1-a2-path.gguf.json",
+      "bytes": 9311304896,
+      "sha256": "b46dcd1049d74115b3fa9a0b9626cdabb9147e439f1b3ca6a92417b1c0f0b4b0"
+    },
+    {
+      "name": "io-influence-path-iter1.gguf",
+      "former_local_path": "studies/04-round-2-overlap/runs/io-influence-path-iter1/model/io-influence-path-iter1.gguf",
+      "r2_key": "traces/04-round-2-overlap/runs/io-influence-path-iter1/model/io-influence-path-iter1.gguf",
+      "input_archive_record": "studies/04-round-2-overlap/input-archives/a40f35d10c60-io-influence-path-iter1.gguf.json",
+      "bytes": 9311304896,
+      "sha256": "ecbcebac92c216afba39394423bf4e53dbbe5bdc1960962bed80a3a2073b9f4f"
+    },
+    {
+      "name": "io-influence-path-iter3.gguf",
+      "former_local_path": "studies/04-round-2-overlap/runs/io-influence-path-iter3/model/io-influence-path-iter3.gguf",
+      "r2_key": "traces/04-round-2-overlap/runs/io-influence-path-iter3/model/io-influence-path-iter3.gguf",
+      "input_archive_record": "studies/04-round-2-overlap/input-archives/54bea60cfa31-io-influence-path-iter3.gguf.json",
+      "bytes": 9311304896,
+      "sha256": "e9a158f5878030ef302d440f0df17eabb474a16a63a2fbf64baacb0cc5c21694"
+    },
+    {
+      "name": "layerwise-harmony-clean60-v1-best.gguf",
+      "former_local_path": "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v1/working/best.gguf",
+      "r2_key": "traces/04-round-2-overlap/runs/layerwise-harmony-clean60-v1/working/best.gguf",
+      "input_archive_record": "studies/04-round-2-overlap/input-archives/fc232acce620-best.gguf.json",
+      "bytes": 9311304896,
+      "sha256": "315425b0e52c2e98269a45ed216de09423d8fea25dcef7a625a5e24fc1d94b9e"
+    },
+    {
+      "name": "layerwise-harmony-clean60-v2-best.gguf",
+      "former_local_path": "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v2/working/best.gguf",
+      "r2_key": "traces/04-round-2-overlap/runs/layerwise-harmony-clean60-v2/working/best.gguf",
+      "input_archive_record": "studies/04-round-2-overlap/input-archives/c7cb650e5261-best.gguf.json",
+      "bytes": 9311304896,
+      "sha256": "8d28d4a6f0c49d1d7ebc608cdaccf8f8604e12d2a498ae4ca1b56acdb80843cf"
+    },
+    {
+      "name": "io-influence-path-localized.gguf",
+      "former_local_path": "<home>/.local/share/weightspace-study-ops/backing/io-influence-path-localized.gguf",
+      "r2_key": "traces/04-round-2-overlap/runs/io-influence-path-localized/model/io-influence-path-localized.gguf",
+      "verified_via": "TORAD_RESEARCH_TRACES=$PWD/studies torad-research traces verify 04-round-2-overlap/runs/io-influence-path-localized/model/io-influence-path-localized.gguf",
+      "bytes": 9311304896,
+      "sha256": "3ad3827f7f2de6f35243a23b557afd1411ea333c5354bc678509d120d95acdab"
+    },
+    {
+      "name": "d1-attention-output-16.gguf",
+      "former_local_path": "<home>/.local/share/weightspace-study-ops/backing/d1-attention-output-16.gguf",
+      "r2_key": "checkpoints/gemma4/gemma4-e2b/round-1/D-background-sensitivity/attention-output-16.gguf",
+      "verified_via": "torad-research verify gemma4/gemma4-e2b/gguf-bf16-physics-background-edit-2026-11-07/attention-output-16.gguf",
+      "bytes": 9311304896,
+      "sha256": "5c33e46d51db6d2ac8dc1551078663ab97b7eebc67b51b493f9bdea8b2f805f2"
+    }
+  ]
+}

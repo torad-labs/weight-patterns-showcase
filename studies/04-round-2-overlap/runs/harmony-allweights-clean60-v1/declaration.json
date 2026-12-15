@@ -1,0 +1,436 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "harmony-allweights-pass",
+ "run_by": "weight-research peer: Clean-60-v2 open-ended all-participating-weights (538 tensors, ZERO frozen participating weights, ZERO protection terms/gates) harmony run derived directly from Lean 4 Sections (a)-(h) (60 theorems / 37 kernel-audited) on CloudRift RTX 5090, streaming live 3-trace convergence to canonical port 8793 and MLflow training + system/* metrics.",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "Unfreezing ALL 538 participating Gemma 4 E2B weights (Q/K/V/O, gate/up/down, all RMS norms, per-layer-input gates/projections, layer output scales, and active rows of shared embedding tables) to move together in minimum-Euclidean-norm harmony via pure coupled reverse-mode VJP (g = J^T r), exact coupled forward-mode JVP line search (alpha* = -<r,q>/||q||^2), and exact F64 BF16 error-feedback conservation (w_{t+1} + e_{t+1} = w_t + e_t + alpha * S) on wrong-only diverging steps of spotless Clean-60-v2 Half 0 (ZERO freezing, ZERO separate protection terms or gates, ZERO pass caps) will move wrong-answer computational traces smoothly toward the spotless Correct Answer Trace (including across the 13a/14a/15a shared-KV seam and early blocks 2a-8a that stalled v2) with dramatically smaller peak per-tensor weight distortion dW/W (predicted < 6% vs v2 18.74%), avoiding v2 arithmetic breakdown while generalizing to strictly unseen Half 1.",
+ "what_went_wrong_before": "In io-influence-path-clean60-unified-revision-v2 (completed Nov 30, Steps 1-3, natural stop at dist=1.1865 after Step 1 best 1.1561), editing ONLY the 69 output projections (attn_output + ffn_down) while freezing the other 469 participating tensors forced narrow output weights to over-twist up to 18.74% dW/W (31a, 18.15% 6a, 17.93% 30a), left 13a/14a/15a KV-sharing boundary and 5 early blocks (2a, 2f, 3a, 3f, 8a) stuck at a BF16 fixed point (Steps 2-3 only changed 9 and 8 tiny 1-ULP matrices), and caused 0.2335 ordinary arithmetic spillover (peak 0.3886 at 11a), 12/18 ordinary verifiable (6 arithmetic regressions to ~120), and 0/30 unseen greedy avail_ok despite +68.01% unseen trace sq-err closure.",
+ "why_this_direction": "The research lead identified the structural cause directly (Nov 30): leaving participating weights frozen forces the edited subset to pull apart from frozen partners in latent space, breaking model harmony. Following the Lean-First Research Workflow, we proved Lean Sections (g)-(h) (frozen_subset_blocked_full_unlocks, full_parameter_harmony_min_norm, wrong_only_unprotected_dynamics, coupled_jvp_step_downhill, coupled_harmony_unfreezing_strict_slope, error_feedback_bf16_conservation; 60 theorems / 37 kernel-audited) and verified on the coupled nonlinear 5-block multi-weight BF16 simulator that pure Euclidean VJP + exact JVP step length + F64 error-feedback with ZERO freezing and ZERO protection cuts peak single-tensor dW/W 5x (31.65% -> 6.46%) and achieves lower ordinary spillover (0.1618) than even clean-anchored output-only (0.2538), with zero free hyperparameters and ~50x faster steps (~2 min/step on RTX 5090).",
+ "repeating_pattern_check": "(1) Frozen-subset over-twisting (18.74% dW/W in v2) & KV-sharing deadlock at 13a/14a/15a: eliminated by unfreezing ALL 538 participating tensors simultaneously in NativeAnchoredGraph (0 frozen participating weights; exact 0.000e+00 forward parity vs torch_forward across all 35 layers and 105 merges). (2) Sub-ULP BF16 stall (v2 Steps 2-3): eliminated by exact F64 error-feedback conservation (Lean h3, max err < 1e-12 verified). (3) 12288x12288 float64 eigh bottleneck (61.2% of v2 wall time): eliminated by matrix-free coupled VJP+JVP with runtime adjoint parity check (Lean h1, rel err < 1e-4 verified). (4) Separate protection terms/gates vetoing progress or fighting wrong-trace repair: zero protection rows (protection_rows=0) and zero protection veto gates. (5) Missing MLflow system/* hardware metrics: wired in recorder.py and harmony_experiment.py.",
+ "rule": {
+  "method": "harmony-allweights/1",
+  "objective_mode": "wrong_only_harmony",
+  "iterative": true,
+  "stopping_mode": "wrong_trace_approximated_correct_trace",
+  "freeze_any_participating_weight": false,
+  "protection_terms_enabled": false,
+  "reuse_stock_half0_baseline": true,
+  "stock_half0_reference_baseline": "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "stock_half0_baseline_manifest": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "architecture_json": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+  "computation_only_evaluation": true,
+  "identical_tokens_evaluation": true,
+  "cohort_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "cohort_tokens_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "observable": "Exact post-merge directional turn T_k(theta) = m_k/||m_k|| - h_k/||h_k|| and radial log-gain L_k(theta) = log||m_k|| - log||h_k|| across all 70 attention+FFN blocks (inside the complete 105-merge 35-layer Gemma 4 E2B native-anchored graph) on identical fixed conditional tokens.",
+  "objective": "Wrong-only squared dimensionless computational trace discrepancy L(theta) = ||r(theta)||^2 = sum_{(k,m,r) in W_div} omega_{k,m,r} [ ||T_{k,m,r}(theta) - T*_{k,m,r}||^2 / S_{T,k} + (L_{k,m,r}(theta) - L*_{k,m,r})^2 / S_{L,k} ], with equal weight 1/N_units per diverging (block, wrong_answer) unit (sum omega = 1.0), exact Lean (e2) step-level spotless clean LOO spread (S_T, S_L), and ZERO protection/staying rows.",
+  "solver": "Exact coupled 538-tensor reverse-mode VJP g = J^T r (pure Euclidean minimum-norm harmony S = -g, Lean g2 & h2) + exact coupled forward-mode JVP q = J S step length alpha* = -<r,q>/||q||^2 (Lean h1) + exact nonlinear BF16-installed decrease verification (halving only on nonlinear overshoot) + exact F64 BF16 error-feedback conservation w_{t+1} + e_{t+1} = w_t + e_t + alpha * S (Lean h3) installed via sparse 4 KiB page-diff GGUF writes.",
+  "stopping": "Open-ended computational-trace stop signal wrong_trace_approximated_correct_trace (zero pass cap, zero protection veto gate, identical tokens verified by SHA-256 of fixed token histories): stops strictly on (a) wrong_trace_approximated_correct_trace (closer to correct than original wrong and inside matched clean LOO resolution on every diverging block), (b) zero gradient / zero step fixed point, or (c) 2 consecutive causal steps without improving distance_to_correct_answer_trace.",
+  "localized_stay_terms": false,
+  "localized_unshrunk_donor": true,
+  "localized_live_differential": false
+ },
+ "parameters": {
+  "eligible_participating_tensors": {
+   "value": 538,
+   "measured_from": "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+   "derivation": "All 601 physical Gemma 4 E2B tensors minus 63 physically unread/constant tensors (1 rope_freqs, 60 unused late KV tensors for layers 15..34, 2 post-last-merge tensors output_norm and blk.34.layer_output_scale). Zero participating weights frozen.",
+   "scales_with": "Model architecture layer count and KV-sharing producer count."
+  },
+  "wrong_only_trajectory_unit_weights": {
+   "value": "omega_{k,m,r} = (gamma_{k,m,r} / sum_r gamma_{k,m,r}) / N_div_units",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Equal weight 1/N_div_units across every supported diverging (block, wrong_answer) trajectory unit (sum omega = 1.0, invariant to trace length L, zero protection rows).",
+   "scales_with": "Count of diverging blocks and wrong answers with nonzero causal support."
+  },
+  "step_level_clean_loo_spread": {
+   "value": "S_T, S_L = ((n_c / (n_c - 1))^2 / n_c) * sum_{r in C} w_r sum_k ||x_{r,k} - mean_r||^2",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Exact Lean Theorem (e2) leave_one_out_spread on matched per-step spotless Clean-60-v2 Half-0 donor rows.",
+   "scales_with": "Clean cohort size n_c >= 2 and per-step clean trace variance."
+  },
+  "jvp_exact_step_length": {
+   "value": "alpha* = -<r, q> / ||q||^2 with exact nonlinear BF16 decrease halving only on overshoot",
+   "measured_from": "spec/lean/ComputationalTraining.lean",
+   "derivation": "Exact Lean Theorem (h1) coupled_jvp_step_downhill minimizer of ||r + alpha q||^2 where q = J(-g), zero free learning-rate hyperparameter.",
+   "scales_with": "Exact local Jacobian curvature ||J g||^2 / ||g||^2 of the coupled model."
+  },
+  "consecutive_non_improving_steps_before_stop": {
+   "value": 2,
+   "measured_from": "studies/04-round-2-overlap/round-2-method.json",
+   "derivation": "Minimum causal observation-and-reaction interval of 2 consecutive steps.",
+   "scales_with": "Discrete causal step-reaction interval (2 steps)."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon from GGUF metadata.",
+   "scales_with": "Fixed model architecture constant."
+  }
+ },
+ "prediction": {
+  "controls": "(C1) Identical fixed Clean-60-v2 input token histories verified by SHA-256 on every step (0a moves freely as a participating layer and is logged transparently). (C2) Manifest-verified byte integrity across all 140 reused Stock Half-0 .f32 files, zero Half-1 access during fitting/stopping, zero reserved-40b access. (C3) Runtime VJP/JVP adjoint parity rel err < 1e-3 and Lean (h3) F64 error-feedback conservation err < 1e-10 on every step; 0 NaN/Inf across all 538 installed tensors.",
+  "expected_observation": "(P1) Half-0 mean_distance_to_correct_answer_trace decreases smoothly across multiple causal steps from Stock 3.7505 without freezing at a 1-step BF16 fixed point, closing > 50% of distance with progress across 13a/14a/15a and early blocks 2a-8a. (P2) Total and peak single-tensor distortion stay dramatically calmer than v2 (peak tensor dW/W < 6% vs v2 18.74%), distributed smoothly across attn_qkv, attn_output, ffn_gate_up, ffn_down, norms, per_layer_gate_proj, and embeddings. (P3) Post-run strictly unseen Half-1 trace closure and 90-question native diagnostic (read-only after stop) improve arithmetic/general integrity over v2 Step 1 (12/18 ordinary, 0/30 unseen avail_ok).",
+  "failures_only": "Report every step distance_to_correct, distance_to_wrong, closed_pct, inside_resolution count, read-only right/intact/prompt RMS, per-family dW/W, max_tensor dW/W, adjoint_rel_err, backtracks, and stop_reason with exact unrounded numbers."
+ },
+ "would_weaken_it": "If all-538-tensor wrong-only harmony fails to reduce Half-0 distance_to_correct below 2.0, OR if runtime VJP/JVP adjoint parity fails (> 1e-2), OR if peak single-tensor dW/W exceeds v2 (18.74%) or native post-run evaluation still collapses ordinary arithmetic to <= 12/18 and unseen avail_ok to 0/30, then unfreezing all participating weights with wrong-only Euclidean VJP+JVP alone is insufficient without additional multi-trace structure.",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "268526b4ec00d4d043faa3f4d3f30a0b8669f6c0242db924e77bd5d265201a0d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__init__.py",
+   "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__main__.py",
+   "sha256": "741d2ab3d6b8d868ad44aab81112dd9604e1972b887283da7a0765b8c74190c7"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+   "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/lean_spec.py",
+   "sha256": "5cdfcaa52965f4df1df761f3b9137e77e0a98471fb38100cd007f9d17fd8d741"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/purity_guard.py",
+   "sha256": "195cea9658f7139700a34584488d0ccbdb03ef012fe78e988b9e242bb7a4ae7b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+   "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+   "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+   "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+   "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/gemma4_trace_graph.py",
+   "sha256": "40488720bee6826147fe4c5aee5563a656ac32f03dd21349de66c6169a945a61"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/harmony_experiment.py",
+   "sha256": "d69a16751d536b9b1510d567966e67bd2036d30c69ca56ad560643584e406fad"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/harmony_path.py",
+   "sha256": "156b4a35d26b3f5b8ad983b8406a698d479615460914fcdab71f2fd92a7c0447"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "b614fb352ec2dd5c66851c407e96cd59f227b3e5a2293a22d7aa8230f3a3d715"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_ops.py",
+   "sha256": "3661dada48a372d437c1524778ed44fdf59392b50a04327eef527fc4e2092a08"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+   "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+   "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+   "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+   "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+   "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+   "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+   "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+   "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+   "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+   "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+   "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+   "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+   "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+   "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+   "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+   "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+   "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+   "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+   "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+   "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+   "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+   "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+  },
+  {
+   "record": "spec/lean/ComputationalTraining.lean",
+   "sha256": "f4e20ad87d86bb023d274367ef55734c1c07159cb7acdebb4870e1cf983dceee"
+  },
+  {
+   "record": "tools/box-image/bin/wp_trace_export.py",
+   "sha256": "b64e6cbac5044a00743f59bff0de42460d50f9e04a1b805a274a8973415f38cc"
+  }
+ ],
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1",
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1/passes",
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1/working",
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1/stock-path-profile.json",
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1/harmony-targets-meta.json",
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1/observability",
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1/best_model.gguf",
+  "studies/04-round-2-overlap/runs/harmony-allweights-clean60-v1/result.json"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/harmony_experiment.py",
+  "sha256": "d69a16751d536b9b1510d567966e67bd2036d30c69ca56ad560643584e406fad"
+ },
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "entrypoint": "pipeline.weight_edit.harmony_experiment",
+  "events": "observability/events.jsonl",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/__init__.py",
+    "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/__main__.py",
+    "sha256": "741d2ab3d6b8d868ad44aab81112dd9604e1972b887283da7a0765b8c74190c7"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+    "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+    "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+    "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+    "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+    "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/harmony_experiment.py",
+    "sha256": "d69a16751d536b9b1510d567966e67bd2036d30c69ca56ad560643584e406fad"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "b614fb352ec2dd5c66851c407e96cd59f227b3e5a2293a22d7aa8230f3a3d715"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+    "sha256": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+    "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+    "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+    "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+    "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+    "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+    "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+    "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+    "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+    "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+    "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+    "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+    "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+    "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+    "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+    "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+    "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+    "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+    "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+    "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+    "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+    "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+    "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_launch_review_round2",
+  "record": "records/retrospectives/2026-11-30-review-harmony-allweights-launch-review.md",
+  "sha256": "c45dcdc73adc162a57f1d36e571d512f98843103af8e96a0e32a5aac2bee5c52"
+ }
+}

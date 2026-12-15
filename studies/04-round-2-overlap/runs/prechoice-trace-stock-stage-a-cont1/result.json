@@ -1,0 +1,23 @@
+{
+  "prediction_vs_result": "Completed 8 updates cleanly (cumulative Steps 12-19) with bit-exact baseline resume from Stage A Step 11 (resumed_baseline=true) and 8/8 consecutive steps corroborated (carried_charge=0 throughout). Cumulative Steps 14-16 dropped L_trace 25% to 0.001004 (combined_carried=0.001061), and Step 8 (cumulative Step 19) ended at L_trace=0.00138510, L_pre=5.5448e-5 (signed_error=+0.28393, corroborated=1, carried_charge=0). At 21:15:52 CT, a stop signal interrupted consumed-trace publication wait after Step 8; run.py saved a complete resumable checkpoint (state_status=complete, exit_code=1) and retained local Step 7/8 files safely.",
+  "failures_only": "Interrupted during consumed-trace publication wait after Step 8 (exit_code=1, state_status=complete); scientifically, L_trace and signed_error have not yet crossed stock baseline or 0, so open-ended training continues cleanly from Step 19 in cont2 on the independently approved A1-A6 speedup build.",
+  "what_this_changes": "Confirms sustained 8/8 corroboration (zero carried charge) and deeper post-Stage-A L_trace lows (0.001004) across cumulative Steps 12-19, and provides the exact Step 19 checkpoint (final-state.json) and loop/8/carried-ledger.json for sped-up continuation prechoice-trace-stock-stage-a-cont2.",
+  "completed_updates": 8,
+  "launcher_exit": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont1/launcher-exit.json",
+    "sha256": "0c776f45eb39e7b1917abede3cc3691052081bf448915cefc232b6b09cc21c5"
+  },
+  "final_state": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont1/final-state.json",
+    "sha256": "e806a7e2ddbe775f1917abede3cc3691052081bf448915cefc232b6b09cc21c5"
+  },
+  "final_measurement": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont1/loop/8/measurement.json",
+    "sha256": "779d70c1d781b48c072c62f0618358c6263a392562fefa6233b7765f55b1cb5f"
+  },
+  "final_carried_ledger": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a-cont1/loop/8/carried-ledger.json",
+    "sha256": "4ca838c489bdad3e146087346dc9392edd7740173f9d48e32b90275bced9cc8c"
+  },
+  "mlflow_run_id": "aa77f3be126b428cae83b3c5dae10423"
+}

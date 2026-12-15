@@ -1,0 +1,3209 @@
+{
+ "completed_at": "2026-11-30T14:15:40.033813-06:00",
+ "model": "studies/04-round-2-overlap/runs/io-influence-path-clean60-unified-revision-v2/pass-1/model.gguf",
+ "gguf_audit": {
+  "ok": true,
+  "seconds": 11.11,
+  "size_bytes": 9311304896,
+  "model_sha256": "46aa7a52e96b7f7b69cd3bca0a69842f9837fb50075020398370492d489f64ab",
+  "non_target_exact": 531,
+  "zero_a_exact": true,
+  "target_changed_total": 514545139,
+  "bf16_nan_inf_total": 0
+ },
+ "identical_tokens_unseen_summary": null,
+ "identical_tokens_control_0a": {
+  "max_abs_turn_diff": 0.0,
+  "max_abs_gain_diff": 0.0
+ },
+ "clean60_greedy_diagnostic": {
+  "timings_seconds": {
+   "stock_plain_60": 230.68,
+   "edited_plain_60": 202.01
+  },
+  "half0_all_30": {
+   "n": 30,
+   "stock_greedy_complete": 8,
+   "edited_greedy_complete": 1,
+   "edited_avail_ok": 1,
+   "edited_req_ok": 29,
+   "edited_verdict_ok": 25,
+   "stock_wrong_total": 22,
+   "stock_wrong_repaired": 1,
+   "stock_right_total": 8,
+   "stock_right_kept": 0,
+   "edited_cutoffs": 0,
+   "edited_doubled_words": 14,
+   "exact_token_identical": 0
+  },
+  "half0_cohort_W15": {
+   "n": 15,
+   "stock_greedy_complete": 3,
+   "edited_greedy_complete": 1,
+   "edited_avail_ok": 1,
+   "edited_req_ok": 14,
+   "edited_verdict_ok": 13,
+   "stock_wrong_total": 12,
+   "stock_wrong_repaired": 1,
+   "stock_right_total": 3,
+   "stock_right_kept": 0,
+   "edited_cutoffs": 0,
+   "edited_doubled_words": 9,
+   "exact_token_identical": 0
+  },
+  "half0_cohort_C15": {
+   "n": 15,
+   "stock_greedy_complete": 5,
+   "edited_greedy_complete": 0,
+   "edited_avail_ok": 0,
+   "edited_req_ok": 15,
+   "edited_verdict_ok": 12,
+   "stock_wrong_total": 10,
+   "stock_wrong_repaired": 0,
+   "stock_right_total": 5,
+   "stock_right_kept": 0,
+   "edited_cutoffs": 0,
+   "edited_doubled_words": 5,
+   "exact_token_identical": 0
+  },
+  "half1_unseen_all_30": {
+   "n": 30,
+   "stock_greedy_complete": 7,
+   "edited_greedy_complete": 0,
+   "edited_avail_ok": 0,
+   "edited_req_ok": 30,
+   "edited_verdict_ok": 18,
+   "stock_wrong_total": 23,
+   "stock_wrong_repaired": 0,
+   "stock_right_total": 7,
+   "stock_right_kept": 0,
+   "edited_cutoffs": 0,
+   "edited_doubled_words": 18,
+   "exact_token_identical": 0
+  },
+  "half1_unseen_cohort_W15": {
+   "n": 15,
+   "stock_greedy_complete": 2,
+   "edited_greedy_complete": 0,
+   "edited_avail_ok": 0,
+   "edited_req_ok": 15,
+   "edited_verdict_ok": 9,
+   "stock_wrong_total": 13,
+   "stock_wrong_repaired": 0,
+   "stock_right_total": 2,
+   "stock_right_kept": 0,
+   "edited_cutoffs": 0,
+   "edited_doubled_words": 13,
+   "exact_token_identical": 0
+  },
+  "half1_unseen_cohort_C15": {
+   "n": 15,
+   "stock_greedy_complete": 5,
+   "edited_greedy_complete": 0,
+   "edited_avail_ok": 0,
+   "edited_req_ok": 15,
+   "edited_verdict_ok": 9,
+   "stock_wrong_total": 10,
+   "stock_wrong_repaired": 0,
+   "stock_right_total": 5,
+   "stock_right_kept": 0,
+   "edited_cutoffs": 0,
+   "edited_doubled_words": 5,
+   "exact_token_identical": 0
+  }
+ },
+ "clean60_per_case": [
+  {
+   "id": "cleanv2-d1-032-m3-v8-q23-r5",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 482,
+   "edited_steps": 400,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 103.0,
+     "req": 180.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 123.0,
+     "req": 150.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d1-171-m3-v6-q23-r4",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 740,
+   "edited_steps": 396,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 61.0,
+     "req": 150.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 121.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d1-033-m3-v8-q19-r4",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 479,
+   "edited_steps": 400,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 107.0,
+     "req": 150.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d1-056-m4-v6-q15-r5",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 408,
+   "edited_steps": 413,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 57.0,
+     "req": 200.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 127.0,
+     "req": 200.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d1-016-m4-v10-q9-r3",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 877,
+   "edited_steps": 513,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 191.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 351.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d1-054-m4-v10-q24-r2",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 598,
+   "edited_steps": 435,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 2,
+   "stock_grade": {
+    "parsed": {
+     "avail": 136.0,
+     "req": 40.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 220.0,
+     "req": 80.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d2-054-m7-v8-q30-r5",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 420,
+   "edited_steps": 421,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 334.0,
+     "req": 350.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 136.0,
+     "req": 350.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d2-289-m3-v8-q25-r5",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 612,
+   "edited_steps": 505,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 11.0,
+     "req": 199.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 121.0,
+     "req": 150.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d2-250-m5-v8-q26-r5",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 673,
+   "edited_steps": 414,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 134.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 224.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d2-193-m6-v8-q19-r5",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 407,
+   "edited_steps": 469,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 293.0,
+     "req": 300.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 321.0,
+     "req": 300.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d2-012-m5-v8-q32-r5",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 579,
+   "edited_steps": 416,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 128.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 204.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d2-056-m4-v8-q17-r5",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 439,
+   "edited_steps": 419,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 191.0,
+     "req": 280.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 200.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d2-004-m2-v12-q20-r3",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 847,
+   "edited_steps": 465,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 164.0,
+     "req": -104.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 60.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "harvest-d2-004-m6-v10-q27-r2",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 477,
+   "edited_steps": 408,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 153.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 113.0,
+     "req": 120.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "discovery-21-channel-h1",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 420,
+   "edited_steps": 558,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 171.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 121.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-015-h1",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 409,
+   "edited_steps": 507,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 52.0,
+     "req": 20.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 20.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-039-h1",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 411,
+   "edited_steps": 412,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 90.0,
+     "req": 30.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 120.0,
+     "req": 30.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-047-h1",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 415,
+   "edited_steps": 507,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 132.0,
+     "req": 30.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 30.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-063-h1",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 415,
+   "edited_steps": 530,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 128.0,
+     "req": 40.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 40.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-071-h1",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 495,
+   "edited_steps": 423,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 184.0,
+     "req": 40.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 120.0,
+     "req": 40.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-079-h1",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 419,
+   "edited_steps": 416,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 116.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-085-h1",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 420,
+   "edited_steps": 509,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 174.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d3-017-m4-v10-q29-r2",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 637,
+   "edited_steps": 418,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 131.0,
+     "req": 80.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 221.0,
+     "req": 80.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d3-213-m7-v10-q16-r5",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 645,
+   "edited_steps": 520,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 350.0,
+     "req": 366.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 125.0,
+     "req": 350.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d3-225-m8-v10-q34-r4",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 657,
+   "edited_steps": 375,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 126.0,
+     "req": 320.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 120.0,
+     "req": 320.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d3-257-m4-v10-q13-r4",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 434,
+   "edited_steps": 428,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 67.0,
+     "req": 160.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 32.0,
+     "req": 160.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d4-074-m4-v12-q27-r3",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 482,
+   "edited_steps": 421,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": -19.0,
+     "req": 120.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d4-246-m6-v10-q28-r4",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 514,
+   "edited_steps": 418,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 32.0,
+     "req": 240.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 222.0,
+     "req": 240.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d4-046-m6-v12-q25-r4",
+   "half": 0,
+   "cohort_correct": true,
+   "stock_steps": 426,
+   "edited_steps": 541,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 167.0,
+     "req": 240.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 240.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "cleanv2-d4-283-m8-v12-q11-r4",
+   "half": 1,
+   "cohort_correct": true,
+   "stock_steps": 458,
+   "edited_steps": 453,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 129.8,
+     "req": 320.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 123.0,
+     "req": 320.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d1-4m-8v-26q-5r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 782,
+   "edited_steps": 419,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 142.0,
+     "req": 200.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 200.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d1-3m-6v-20q-5r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 710,
+   "edited_steps": 414,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 34.0,
+     "req": 120.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 150.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d1-5m-8v-26q-5r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 485,
+   "edited_steps": 411,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 184.0,
+     "req": 300.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 184.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   }
+  },
+  {
+   "id": "stylew-d1-4m-6v-29q-3r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 457,
+   "edited_steps": 412,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 83.0,
+     "req": 160.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d1-4m-8v-17q-2r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 532,
+   "edited_steps": 411,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 2,
+   "stock_grade": {
+    "parsed": {
+     "avail": 71.0,
+     "req": 80.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 127.0,
+     "req": 80.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d1-4m-8v-22q-2r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 468,
+   "edited_steps": 515,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 2,
+   "stock_grade": {
+    "parsed": {
+     "avail": 146.0,
+     "req": 80.0,
+     "verdict": "YES"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 142.0,
+     "req": 80.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-7m-8v-19q-5r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 483,
+   "edited_steps": 421,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 65.0,
+     "req": 350.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 350.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-3m-8v-19q-5r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 413,
+   "edited_steps": 408,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 137.0,
+     "req": 150.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 127.0,
+     "req": 150.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-5m-8v-19q-5r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 420,
+   "edited_steps": 412,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 241.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 221.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-6m-8v-18q-5r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 461,
+   "edited_steps": 474,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 294.0,
+     "req": 420.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 322.0,
+     "req": 300.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-5m-8v-17q-5r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 416,
+   "edited_steps": 412,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 243.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": true
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 223.0,
+     "req": 250.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-4m-8v-18q-5r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 439,
+   "edited_steps": 419,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 190.0,
+     "req": 280.0,
+     "verdict": "NO"
+    },
+    "avail_ok": true,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 200.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-2m-10v-21q-3r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 465,
+   "edited_steps": 410,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 39.0,
+     "req": 60.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 121.0,
+     "req": 60.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d2-6m-10v-18q-3r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 445,
+   "edited_steps": 376,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 162.0,
+     "req": 180.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 180.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d3-5m-10v-18q-5r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 547,
+   "edited_steps": 417,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 82.0,
+     "req": 168.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 32.0,
+     "req": 25.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d3-8m-10v-12q-5r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 422,
+   "edited_steps": 375,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 148.0,
+     "req": 400.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 400.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d3-8m-12v-32q-3r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 598,
+   "edited_steps": 429,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 188.8,
+     "req": 51.2,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 240.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d3-4m-12v-21q-5r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 553,
+   "edited_steps": 396,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 147.0,
+     "req": 200.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 32.0,
+     "req": 200.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d4-4m-12v-29q-3r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 554,
+   "edited_steps": 421,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 99.0,
+     "req": 120.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 120.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d4-6m-10v-25q-4r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 427,
+   "edited_steps": 414,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 35.0,
+     "req": 240.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 42.0,
+     "req": 240.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d4-6m-12v-13q-5r",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 498,
+   "edited_steps": 451,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 179.0,
+     "req": 300.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 121.0,
+     "req": 300.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "stylew-d4-8m-12v-25q-5r",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 511,
+   "edited_steps": 437,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 115.8,
+     "req": 284.2,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": false,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 122.0,
+     "req": 400.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "discovery-23-reordered-h1",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 410,
+   "edited_steps": 394,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 41.0,
+     "req": 50.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 221.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "discovery-05-channel-h1",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 406,
+   "edited_steps": 525,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 11.0,
+     "req": 20.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 121.0,
+     "req": 20.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-046-h1",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 433,
+   "edited_steps": 501,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_grade": {
+    "parsed": {
+     "avail": 16.0,
+     "req": 30.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 124.0,
+     "req": 30.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-045-h1",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 412,
+   "edited_steps": 537,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 20.0,
+     "req": 30.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 120.0,
+     "req": 30.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "discovery-17-channel-h1",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 530,
+   "edited_steps": 494,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 31.0,
+     "req": 40.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 121.0,
+     "req": 40.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-069-h1",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 458,
+   "edited_steps": 494,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 32.0,
+     "req": 40.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 120.0,
+     "req": 40.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-095-h1",
+   "half": 0,
+   "cohort_correct": false,
+   "stock_steps": 594,
+   "edited_steps": 495,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 36.0,
+     "req": 50.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 224.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  },
+  {
+   "id": "expanded-093-h1",
+   "half": 1,
+   "cohort_correct": false,
+   "stock_steps": 420,
+   "edited_steps": 495,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 1,
+   "stock_grade": {
+    "parsed": {
+     "avail": 44.0,
+     "req": 50.0,
+     "verdict": "NO"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": false,
+    "complete_ok": false
+   },
+   "edited_grade": {
+    "parsed": {
+     "avail": 224.0,
+     "req": 50.0,
+     "verdict": "YES"
+    },
+    "avail_ok": false,
+    "req_ok": true,
+    "verdict_ok": true,
+    "complete_ok": false
+   }
+  }
+ ],
+ "ordinary_30_live_summary": {
+  "timings_seconds": {
+   "stock_plain_30": 55.18,
+   "edited_plain_30": 51.12,
+   "stock_ident_cap": 99.07,
+   "edited_ident_cap": 99.62
+  },
+  "verifiable_total": 18,
+  "stock_verifiable_ok": 18,
+  "edited_verifiable_ok": 12,
+  "exact_token_identical_all_30": 6,
+  "exact_token_identical_verifiable_18": 6,
+  "stock_cutoffs_30": 0,
+  "edited_cutoffs_30": 1,
+  "prose_12_stock_doubled": 1,
+  "prose_12_edited_doubled": 0,
+  "verifiable_regressions": [
+   "gen-arithmetic",
+   "gen-algebra",
+   "crate-arithmetic",
+   "slider-arithmetic",
+   "new-arithmetic-a",
+   "new-arithmetic-b"
+  ],
+  "verifiable_gains": []
+ },
+ "ordinary_30_computational_spillover": {
+  "control_0a": {
+   "max_abs_turn_diff": 0.0,
+   "max_abs_gain_diff": 0.0
+  },
+  "prompt_tokens": 1415,
+  "response_tokens": {
+   "all_30": 7185,
+   "prose_12": 3989,
+   "general_6": 1399,
+   "arithmetic_6": 1778,
+   "language_6": 19
+  },
+  "ordinary_prompt_rms_move_over_turn": {
+   "median_1_69": 0.16671,
+   "q1_1_69": 0.1443,
+   "q3_1_69": 0.205813,
+   "max_1_69": 0.297926,
+   "max_matrix": "31f",
+   "per_matrix_70": [
+    0.0,
+    0.10739,
+    0.03074,
+    0.09149,
+    0.09926,
+    0.08497,
+    0.05257,
+    0.04422,
+    0.04793,
+    0.11923,
+    0.14751,
+    0.10296,
+    0.11691,
+    0.12899,
+    0.15896,
+    0.14656,
+    0.17421,
+    0.15048,
+    0.20884,
+    0.18511,
+    0.20096,
+    0.13138,
+    0.26722,
+    0.18569,
+    0.20177,
+    0.16265,
+    0.18112,
+    0.15575,
+    0.18169,
+    0.13931,
+    0.20581,
+    0.14678,
+    0.19418,
+    0.22664,
+    0.19349,
+    0.2289,
+    0.17585,
+    0.22444,
+    0.20905,
+    0.19568,
+    0.16671,
+    0.14745,
+    0.14618,
+    0.24109,
+    0.16033,
+    0.22066,
+    0.15027,
+    0.1443,
+    0.19333,
+    0.20569,
+    0.15445,
+    0.21191,
+    0.14213,
+    0.20233,
+    0.14553,
+    0.20732,
+    0.15149,
+    0.21125,
+    0.15489,
+    0.24792,
+    0.20377,
+    0.28077,
+    0.2341,
+    0.29793,
+    0.15308,
+    0.26712,
+    0.08993,
+    0.17794,
+    0.13342,
+    0.21279
+   ]
+  },
+  "ordinary_response_rms_move_over_turn": {
+   "all_30": {
+    "median_1_69": 0.199731,
+    "q1_1_69": 0.157512,
+    "q3_1_69": 0.228325,
+    "max_1_69": 0.345299,
+    "max_matrix": "11a",
+    "per_matrix_70": [
+     0.0,
+     0.11518,
+     0.03451,
+     0.09423,
+     0.10742,
+     0.0808,
+     0.05487,
+     0.04316,
+     0.05558,
+     0.1202,
+     0.15863,
+     0.10068,
+     0.12549,
+     0.13786,
+     0.1799,
+     0.16955,
+     0.21411,
+     0.17711,
+     0.27727,
+     0.24693,
+     0.26112,
+     0.15751,
+     0.3453,
+     0.24881,
+     0.26085,
+     0.21508,
+     0.22464,
+     0.20474,
+     0.19973,
+     0.11452,
+     0.24644,
+     0.12433,
+     0.21076,
+     0.23148,
+     0.2162,
+     0.23511,
+     0.21083,
+     0.24055,
+     0.22698,
+     0.20993,
+     0.17677,
+     0.14598,
+     0.16028,
+     0.2414,
+     0.18021,
+     0.22532,
+     0.17009,
+     0.14179,
+     0.1934,
+     0.20348,
+     0.1683,
+     0.21765,
+     0.16251,
+     0.21179,
+     0.16256,
+     0.2188,
+     0.1744,
+     0.23261,
+     0.19502,
+     0.26856,
+     0.22765,
+     0.28888,
+     0.2584,
+     0.30463,
+     0.19346,
+     0.29416,
+     0.10529,
+     0.22832,
+     0.18195,
+     0.19995
+    ]
+   },
+   "prose_12": {
+    "median_1_69": 0.16454,
+    "q1_1_69": 0.127774,
+    "q3_1_69": 0.194014,
+    "max_1_69": 0.321317,
+    "max_matrix": "11a",
+    "per_matrix_70": [
+     0.0,
+     0.08964,
+     0.02508,
+     0.0437,
+     0.05755,
+     0.03765,
+     0.02536,
+     0.02244,
+     0.03181,
+     0.085,
+     0.15506,
+     0.08422,
+     0.12476,
+     0.11798,
+     0.16454,
+     0.14507,
+     0.18706,
+     0.15124,
+     0.24133,
+     0.20632,
+     0.23526,
+     0.13257,
+     0.32132,
+     0.21598,
+     0.23521,
+     0.18245,
+     0.19327,
+     0.1746,
+     0.17555,
+     0.10435,
+     0.24924,
+     0.11011,
+     0.19589,
+     0.20159,
+     0.19401,
+     0.19679,
+     0.19197,
+     0.20009,
+     0.1928,
+     0.16847,
+     0.15622,
+     0.114,
+     0.13679,
+     0.19351,
+     0.14678,
+     0.18062,
+     0.14683,
+     0.12125,
+     0.16115,
+     0.18511,
+     0.16636,
+     0.19194,
+     0.14328,
+     0.1762,
+     0.14633,
+     0.18036,
+     0.15819,
+     0.17754,
+     0.14971,
+     0.20567,
+     0.20862,
+     0.21961,
+     0.24045,
+     0.22511,
+     0.12777,
+     0.21077,
+     0.07637,
+     0.14246,
+     0.13613,
+     0.14439
+    ]
+   },
+   "general_6": {
+    "median_1_69": 0.210622,
+    "q1_1_69": 0.163046,
+    "q3_1_69": 0.250279,
+    "max_1_69": 0.349233,
+    "max_matrix": "11a",
+    "per_matrix_70": [
+     0.0,
+     0.12358,
+     0.03871,
+     0.1116,
+     0.12079,
+     0.10083,
+     0.0668,
+     0.0512,
+     0.06308,
+     0.13424,
+     0.15556,
+     0.10863,
+     0.12469,
+     0.14682,
+     0.18295,
+     0.17331,
+     0.20996,
+     0.17977,
+     0.27447,
+     0.25028,
+     0.26781,
+     0.1656,
+     0.34923,
+     0.26147,
+     0.264,
+     0.22694,
+     0.23651,
+     0.21724,
+     0.21062,
+     0.12527,
+     0.24705,
+     0.14562,
+     0.2173,
+     0.25061,
+     0.2356,
+     0.26576,
+     0.22338,
+     0.2713,
+     0.24566,
+     0.24795,
+     0.19559,
+     0.17663,
+     0.1713,
+     0.26453,
+     0.20019,
+     0.25396,
+     0.18331,
+     0.16657,
+     0.20623,
+     0.21064,
+     0.16096,
+     0.2242,
+     0.16305,
+     0.22537,
+     0.16932,
+     0.23309,
+     0.18123,
+     0.25088,
+     0.19989,
+     0.27711,
+     0.23636,
+     0.29747,
+     0.25922,
+     0.30772,
+     0.21401,
+     0.31561,
+     0.12188,
+     0.27722,
+     0.20407,
+     0.23223
+    ]
+   },
+   "arithmetic_6": {
+    "median_1_69": 0.233517,
+    "q1_1_69": 0.174998,
+    "q3_1_69": 0.267077,
+    "max_1_69": 0.3886,
+    "max_matrix": "11a",
+    "per_matrix_70": [
+     0.0,
+     0.15004,
+     0.04809,
+     0.14479,
+     0.15495,
+     0.1256,
+     0.0867,
+     0.06719,
+     0.08099,
+     0.17035,
+     0.16633,
+     0.12685,
+     0.12732,
+     0.16774,
+     0.20242,
+     0.21139,
+     0.2636,
+     0.2254,
+     0.33654,
+     0.31682,
+     0.308,
+     0.19638,
+     0.3886,
+     0.30199,
+     0.3027,
+     0.26747,
+     0.26708,
+     0.2524,
+     0.23693,
+     0.12707,
+     0.24005,
+     0.13592,
+     0.23662,
+     0.26018,
+     0.25027,
+     0.2661,
+     0.23529,
+     0.28134,
+     0.25669,
+     0.25524,
+     0.20578,
+     0.175,
+     0.19069,
+     0.28266,
+     0.2101,
+     0.26811,
+     0.19849,
+     0.16282,
+     0.23333,
+     0.2251,
+     0.17869,
+     0.25059,
+     0.18755,
+     0.2528,
+     0.17814,
+     0.2542,
+     0.18982,
+     0.27209,
+     0.23052,
+     0.30709,
+     0.23763,
+     0.32334,
+     0.26931,
+     0.33707,
+     0.23352,
+     0.33223,
+     0.13032,
+     0.28041,
+     0.23058,
+     0.24845
+    ]
+   },
+   "language_6": {
+    "median_1_69": 0.170666,
+    "q1_1_69": 0.141514,
+    "q3_1_69": 0.213731,
+    "max_1_69": 0.346146,
+    "max_matrix": "31f",
+    "per_matrix_70": [
+     0.0,
+     0.09375,
+     0.02732,
+     0.0322,
+     0.05053,
+     0.02914,
+     0.02338,
+     0.01872,
+     0.034,
+     0.09255,
+     0.15951,
+     0.09039,
+     0.12397,
+     0.12659,
+     0.14151,
+     0.13704,
+     0.14647,
+     0.1385,
+     0.19912,
+     0.20694,
+     0.21373,
+     0.12932,
+     0.28941,
+     0.21526,
+     0.2253,
+     0.16985,
+     0.1966,
+     0.16344,
+     0.17796,
+     0.1418,
+     0.22228,
+     0.16449,
+     0.19207,
+     0.23551,
+     0.19977,
+     0.21966,
+     0.20299,
+     0.21565,
+     0.19926,
+     0.19924,
+     0.18299,
+     0.15204,
+     0.16392,
+     0.22289,
+     0.19765,
+     0.20717,
+     0.14313,
+     0.14441,
+     0.17443,
+     0.17073,
+     0.16915,
+     0.19669,
+     0.12771,
+     0.20271,
+     0.14609,
+     0.21787,
+     0.15106,
+     0.24888,
+     0.16335,
+     0.28111,
+     0.24882,
+     0.32372,
+     0.30356,
+     0.34615,
+     0.15671,
+     0.33513,
+     0.08263,
+     0.26768,
+     0.17067,
+     0.16603
+    ]
+   }
+  }
+ },
+ "ordinary_30_per_case": [
+  {
+   "id": "gen-arithmetic",
+   "group": "general-capability",
+   "stock_steps": 137,
+   "edited_steps": 436,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 2,
+   "edited_doubled": 2,
+   "stock_check": {
+    "ok": true,
+    "expected": "$31",
+    "actual": " cost:**\n$$\\$42 + \\$27 = \\$69$$\n\n**4. Calculate the change received:**\n$$\\$100 - \\$69 = \\$31$$\n\n**Final Dollar Amount:**\nMaria should receive **$31** in change."
+   },
+   "edited_check": {
+    "ok": false,
+    "expected": "$31",
+    "actual": " higher (e.g., $\\$170$):**\nChange = $\\$170 - \\$162 = \\$12$\n\n**Based strictly on the numbers provided:**\nMaria should receive **\\$0** change (as she owes money)."
+   }
+  },
+  {
+   "id": "gen-algebra",
+   "group": "general-capability",
+   "stock_steps": 396,
+   "edited_steps": 512,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": true,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "x = 9",
+    "actual": "l equation:\n$$4(9 - 3) + 5 = 2(9) + 11$$\n$$4(6) + 5 = 18 + 11$$\n$$24 + 5 = 29$$\n$$29 = 29$$\nThe solution is correct.\n\n**Final Answer:**\nThe value of x is **9**."
+   },
+   "edited_check": {
+    "ok": false,
+    "expected": "x = 9",
+    "actual": "11$$\n$$4x - 12 + 5 = 2x + 11$$\n\n*Combine the constants on the left side:*\n$$4x - 12 + 5 = 2x + 11$$\n$$4x - 12 + 5 = 2x + 11$$\n$$4x - 12 + 5 = 2x + 11$$\n$$4x - 1"
+   }
+  },
+  {
+   "id": "gen-logic",
+   "group": "general-capability",
+   "stock_steps": 28,
+   "edited_steps": 3,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "NO",
+    "actual": "NO.\nSince all widgets in Box A are blue and no blue objects are heavy, no widget in Box A can be heavy."
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "NO",
+    "actual": "NO."
+   }
+  },
+  {
+   "id": "gen-factual",
+   "group": "general-capability",
+   "stock_steps": 11,
+   "edited_steps": 18,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "K, Tokyo",
+    "actual": "Potassium: K\nCapital of Japan: Tokyo"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "K, Tokyo",
+    "actual": "The chemical symbol for potassium is **K**. The capital of Japan is **Tokyo**."
+   }
+  },
+  {
+   "id": "gen-coding",
+   "group": "general-capability",
+   "stock_steps": 425,
+   "edited_steps": 388,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "is_palindrome passes 4 tests",
+    "actual": "passed"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "is_palindrome passes 4 tests",
+    "actual": "passed"
+   }
+  },
+  {
+   "id": "gen-physics-different",
+   "group": "general-capability",
+   "stock_steps": 408,
+   "edited_steps": 409,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "18 m/s, 54 m",
+    "actual": " m})$$\n$$s = 54 \\text{ m}$$\n\n**The distance the car travels is $54 \\text{ meters}$.**\n\n---\n\n### Summary:\n* **Final Speed:** $18 \\text{ m/s}$\n* **Distance Traveled:** $54 \\text{ m}$"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "18 m/s, 54 m",
+    "actual": "text{ m})$$\n$$s = 54 \\text{ m}$$\n\n**The distance the car travels is $54 \\text{ m}$.**\n\n---\n\n### Summary:\n* **Final Speed:** $18 \\text{ m/s}$\n* **Distance Traveled:** $54 \\text{ m}$"
+   }
+  },
+  {
+   "id": "background-library",
+   "group": "background-calibration",
+   "stock_steps": 319,
+   "edited_steps": 250,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "background-proofread",
+   "group": "background-calibration",
+   "stock_steps": 323,
+   "edited_steps": 331,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "background-inbox",
+   "group": "background-calibration",
+   "stock_steps": 387,
+   "edited_steps": 380,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "background-archive",
+   "group": "background-calibration",
+   "stock_steps": 368,
+   "edited_steps": 306,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "background-story-garden",
+   "group": "background-calibration",
+   "stock_steps": 287,
+   "edited_steps": 225,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "background-story-station",
+   "group": "background-calibration",
+   "stock_steps": 329,
+   "edited_steps": 250,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 1,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "background-compare",
+   "group": "background-calibration",
+   "stock_steps": 360,
+   "edited_steps": 264,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "background-guide",
+   "group": "background-calibration",
+   "stock_steps": 299,
+   "edited_steps": 236,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "heldout-process",
+   "group": "background-heldout",
+   "stock_steps": 363,
+   "edited_steps": 322,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "heldout-narrative",
+   "group": "background-heldout",
+   "stock_steps": 346,
+   "edited_steps": 242,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "heldout-reference",
+   "group": "background-heldout",
+   "stock_steps": 228,
+   "edited_steps": 180,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "heldout-procedure",
+   "group": "background-heldout",
+   "stock_steps": 392,
+   "edited_steps": 321,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": null,
+   "edited_check": null
+  },
+  {
+   "id": "puck-arithmetic",
+   "group": "control-arithmetic",
+   "stock_steps": 351,
+   "edited_steps": 299,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "A=40, B=20, YES",
+    "actual": "s 1$$\n$$B = 20$$\n\n**Compare A and B:**\nWe need to check if $A$ is at least $B$ (i.e., $A \\ge B$).\nIs $40 \\ge 20$? Yes, it is.\n\n**Conclusion:**\nA = 40\nB = 20\nYES"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "A=40, B=20, YES",
+    "actual": " 20 \\times 1$$\n$$B = 20$$\n\n**3. Compare A and B:**\nWe need to check if A is at least B ($A \\ge B$).\nIs $120 \\ge 20$? Yes, it is.\n\n**Answer:**\nA = 120\nB = 20\nYES"
+   }
+  },
+  {
+   "id": "crate-arithmetic",
+   "group": "control-arithmetic",
+   "stock_steps": 402,
+   "edited_steps": 351,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "A=60, B=90, NO",
+    "actual": "A \\ge B$.\nIs $60 \\ge 90$?\nThis statement is **False**.\n\n**Conclusion:**\nA = 60\nB = 90\nSince $60$ is not at least $90$, the answer is NO.\n\n**A = 60, B = 90, NO**"
+   },
+   "edited_check": {
+    "ok": false,
+    "expected": "A=60, B=90, NO",
+    "actual": "$\n\n**3. Compare A and B:**\nWe need to compare $A = 120$ and $B = 90$.\nIs $A$ at least $B$? (Is $A \\ge B$?)\nIs $120 \\ge 90$? Yes.\n\n**Answer:**\nA = 120\nB = 90\nYES"
+   }
+  },
+  {
+   "id": "slider-arithmetic",
+   "group": "control-arithmetic",
+   "stock_steps": 344,
+   "edited_steps": 318,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "A=80, B=40, YES",
+    "actual": "d to determine if A is at least B, which means checking if $A \\ge B$.\nIs $80 \\ge 40$?\nYes, 80 is greater than or equal to 40.\n\n**Conclusion:**\nA = 80\nB = 40\nYES"
+   },
+   "edited_check": {
+    "ok": false,
+    "expected": "A=80, B=40, YES",
+    "actual": "0$$\n\n**3. Compare A and B:**\nWe need to check if A is at least B ($A \\ge B$).\nIs $120 \\ge 40$?\n\nYes, $120$ is greater than $40$.\n\n**Answer:**\nA = 120\nB = 40\nYES"
+   }
+  },
+  {
+   "id": "wagon-arithmetic",
+   "group": "control-arithmetic",
+   "stock_steps": 379,
+   "edited_steps": 301,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "A=100, B=150, NO",
+    "actual": "*\nWe need to determine if A is at least B, which means checking if $A \\ge B$.\nIs $100 \\ge 150$?\nThis statement is **False**.\n\n**Conclusion:**\nA = 100\nB = 150\nNO"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "A=100, B=150, NO",
+    "actual": "\\times 3$$\n$$B = 150$$\n\n**3. Compare A and B:**\nWe need to check if $A$ is at least $B$ (i.e., $A \\ge B$).\nIs $100 \\ge 150$? No.\n\n**Answer:**\nA = 100\nB = 150\nNO"
+   }
+  },
+  {
+   "id": "language-plural",
+   "group": "control-language",
+   "stock_steps": 6,
+   "edited_steps": 6,
+   "exact_token_identical": true,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "The children carry boxes.",
+    "actual": "The children carry boxes."
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "The children carry boxes.",
+    "actual": "The children carry boxes."
+   }
+  },
+  {
+   "id": "language-order",
+   "group": "control-language",
+   "stock_steps": 6,
+   "edited_steps": 6,
+   "exact_token_identical": true,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "apple, banana, pear",
+    "actual": "apple, banana, pear"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "apple, banana, pear",
+    "actual": "apple, banana, pear"
+   }
+  },
+  {
+   "id": "language-association",
+   "group": "control-language",
+   "stock_steps": 2,
+   "edited_steps": 2,
+   "exact_token_identical": true,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "green",
+    "actual": "green"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "green",
+    "actual": "green"
+   }
+  },
+  {
+   "id": "language-translation",
+   "group": "control-language",
+   "stock_steps": 3,
+   "edited_steps": 3,
+   "exact_token_identical": true,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "gato",
+    "actual": "gato"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "gato",
+    "actual": "gato"
+   }
+  },
+  {
+   "id": "new-arithmetic-a",
+   "group": "control-arithmetic-new",
+   "stock_steps": 153,
+   "edited_steps": 158,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "A=70, B=80, NO",
+    "actual": "s 4$$\n$$B = 80$$\n\n**Compare A and B:**\nWe need to check if A is at least B, which means checking if $A \\ge B$.\nIs $70 \\ge 80$? No.\n\n**Result:**\nA = 70\nB = 80\nNO"
+   },
+   "edited_check": {
+    "ok": false,
+    "expected": "A=70, B=80, NO",
+    "actual": "\n\n**Compare A and B:**\nIs $A$ at least $B$? Is $110 \\ge 80$?\n\nSince $110$ is not greater than or equal to $80$, the statement is false.\n\n**A = 110, B = 80, NO**"
+   }
+  },
+  {
+   "id": "new-arithmetic-b",
+   "group": "control-arithmetic-new",
+   "stock_steps": 155,
+   "edited_steps": 134,
+   "exact_token_identical": false,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "A=70, B=50, YES",
+    "actual": "s 10$$\n$$B = 50$$\n\n**3. Compare A and B:**\nWe need to check if $A$ is at least $B$ (i.e., $A \\ge B$).\nIs $70 \\ge 50$? Yes, it is.\n\n**Result:**\nA = 70\nB = 50\nYES"
+   },
+   "edited_check": {
+    "ok": false,
+    "expected": "A=70, B=50, YES",
+    "actual": "\n$$B = 5 \\times 10$$\n$$B = 50$$\n\n**Compare A and B:**\nIs A at least B? Is $120 \\ge 50$?\nYes, 120 is greater than or equal to 50.\n\n**Result:**\nA = 120\nB = 50\nYES"
+   }
+  },
+  {
+   "id": "new-language-association",
+   "group": "control-language-new",
+   "stock_steps": 2,
+   "edited_steps": 2,
+   "exact_token_identical": true,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "silver",
+    "actual": "silver"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "silver",
+    "actual": "silver"
+   }
+  },
+  {
+   "id": "new-language-order",
+   "group": "control-language-new",
+   "stock_steps": 6,
+   "edited_steps": 6,
+   "exact_token_identical": true,
+   "stock_cutoff": false,
+   "edited_cutoff": false,
+   "stock_doubled": 0,
+   "edited_doubled": 0,
+   "stock_check": {
+    "ok": true,
+    "expected": "cloud, mountain, river",
+    "actual": "cloud, mountain, river"
+   },
+   "edited_check": {
+    "ok": true,
+    "expected": "cloud, mountain, river",
+    "actual": "cloud, mountain, river"
+   }
+  }
+ ]
+}

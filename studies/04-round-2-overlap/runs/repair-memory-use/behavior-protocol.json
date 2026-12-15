@@ -1,0 +1,22 @@
+{
+ "method": "Pre-specified eight-arm native greedy crossing through the complete answer. No teacher forcing, historical answer proposals, output steering, or amount of intervention chosen by outcomes.",
+ "population": [
+  "expanded-042-h3",
+  "expanded-095-h1",
+  "expanded-045-h1",
+  "expanded-029-h1"
+ ],
+ "checkpoint_control": "Stock vs the later iter3 revision. Re-adjudicate actual CPU behavior; GPU historical labels do not certify a CPU repair.",
+ "interventions": {
+  "stock": "unmodified",
+  "iter3": "unmodified",
+  "stock_with_iter3_queries": "only the two post-RoPE windowed queries 15,16 from iter3, Stock weights and memory",
+  "iter3_with_stock_queries": "only the two local queries restored to Stock",
+  "stock_with_iter3_banks": "both K,V banks from iter3; Stock l_out-14 reinstated",
+  "iter3_with_stock_banks": "both K,V banks from Stock; iter3 l_out-14 reinstated",
+  "iter3_suffix_on_stock": "all four bank tensors and current residual after 14 from Stock; keep late iter3 weights",
+  "stock_suffix_on_iter3": "all four bank tensors and current residual after 14 from iter3; keep late Stock weights"
+ },
+ "source_timing": "Every donor is an untouched model, on exactly the prefix emitted so far by the hybrid. CPU prefill 32-row blocks, then single-token steps for all, even when rebuilding donor context after a memo hit. The final vocabulary projection selects free greedy output for verification only. Four native workers. One case at a time.",
+ "blinding": "Mask and deduplicate transcripts by physical case and content BEFORE linking outcomes to arm. Record actual stated and carried arithmetic, not only the verdict."
+}

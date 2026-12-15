@@ -5,13 +5,13 @@ are retained. Expensive repeated operations get independent, correlated traces.
 """
 from contextlib import contextmanager
 from functools import wraps
-import importlib
 import os
+import sys
 import time
 
 
 # module, attribute, span name, independent trace. No per-tensor/operator hooks.
-TARGETS = (
+VECTOR_TARGETS = (
     ('vector_loop', 'Backend.__init__', 'run.bind', True),
     ('vector_loop', 'Backend._model', 'model.load', False),
     ('vector_loop', 'Backend._state', 'state.verify', False),
@@ -73,6 +73,38 @@ TARGETS = (
     ('pair_loop', 'iterate', 'training.loop', True),
 )
 
+# The active computational-training path (`io-influence-path`, Canonical Active Method). Every
+# `io_influence_experiment` run activates these by default (`run_experiment`), so each matrix
+# solve, ridge candidate and Gauss-Newton refinement is a span without inline boilerplate.
+IO_INFLUENCE_TARGETS = (
+    ('io_influence_path', 'localize_cohort_steps', 'reference.localize_cohort_steps', False),
+    ('io_influence_path', 'make_problem', 'solver.make_problem', False),
+    ('io_influence_path', 'build_preconditioner', 'solver.build_preconditioner', False),
+    ('io_influence_path', 'solve_matrix_bf16', 'solver.solve_matrix_bf16', False),
+    ('io_influence_path', 'refine_io', 'solver.refine_io', False),
+    ('io_influence_experiment', '_evaluate_localized_half0_dirs', 'native.evaluate_half0_trace', False),
+)
+
+TARGETS = VECTOR_TARGETS + IO_INFLUENCE_TARGETS
+
+REFINE_STATUS_FIELDS = (
+    'steps', 'shortened', 'restarts', 'ended', 'grad_ratio',
+    'final_objective', 'bf16_rounding_energy', 'installed_changed',
+)
+SOLVE_RECORD_FIELDS = (
+    'solver', 'selected', 'written', 'ridge_exp', 'ridge', 'held_total_ratio', 'held_plain_ratio',
+    'held_rounding', 'halves_agree_cos', 'dw_over_w_pct', 'dw_stable_rank', 'changed_values',
+    'candidates_evaluated',
+)
+CANDIDATE_FIELDS = (
+    'held_total_ratio', 'held_plain_ratio', 'held_rounding', 'held_turn_left', 'held_gain_left',
+    'dw_over_w', 'halves_agree',
+)
+PROBLEM_FIELDS = (
+    'objective_mode', 'w_perp', 'w_para', 'n_traces', 'n_wrong', 'n_wrong_active', 'n_correct',
+    'path_gap_rms', 'spread_turn', 'spread_gain', 'ask_turn_rms', 'ask_gain',
+)
+
 
 def _observed(recorder, call):
     try:
@@ -119,6 +151,10 @@ def wrapped(function, recorder, name, *, detached=False):
             step = args[3] if len(args) > 3 else kwargs.get('step')
             if type(step) is int:
                 context['training_step'] = step
+        if name == 'solver.refine_io':
+            ridge = args[2] if len(args) > 2 else kwargs.get('ridge')
+            if isinstance(ridge, float):
+                context['solver_ridge'] = ridge
         if name == 'solver.solve':
             context.update(solver_accepted_iteration=0, solver_product_index=0)
         elif name in ('solver.jvp', 'solver.vjp'):
@@ -222,18 +258,54 @@ def summarize(recorder, name, result, outcome):
         outcome['storage.policy'] = 'one current working model; historical metadata only'
     elif name == 'reference.select':
         outcome['reference'] = result.reference
+    elif name == 'solver.refine_io' and isinstance(result, tuple) and len(result) == 2:
+        status = result[1]
+        outcome.update({key: status[key] for key in REFINE_STATUS_FIELDS if key in status})
+        outcome['measurement_kind'] = 'exact_gauss_newton_refinement'
+    elif name == 'solver.solve_matrix_bf16' and isinstance(result, tuple) and len(result) == 3:
+        record = result[2]
+        outcome.update({key: record[key] for key in SOLVE_RECORD_FIELDS if key in record})
+        for index, candidate in enumerate(record.get('candidates', ())):
+            attributes = {'ridge_exp': candidate.get('ridge_exp'), 'ridge': candidate.get('ridge'),
+                          'candidate_index': index}
+            for key in CANDIDATE_FIELDS:
+                if key in candidate:
+                    recorder.metric(f'solver.candidate.{key}', candidate[key], step=index, attributes=attributes)
+    elif name == 'solver.make_problem' and isinstance(result, dict):
+        outcome.update({key: result[key] for key in PROBLEM_FIELDS if key in result})
+        outcome['rows'] = int(result['x'].shape[0])
+    elif name == 'solver.build_preconditioner' and isinstance(result, tuple) and len(result) == 4:
+        outcome.update({'input_width': int(result[0].shape[0]), 'output_width': int(result[2].shape[0]),
+                        'input_top_eigenvalue': float(result[0].max()),
+                        'output_top_eigenvalue': float(result[2].max())})
+    elif name == 'reference.localize_cohort_steps' and isinstance(result, dict):
+        outcome.update({key: result[key] for key in ('steps_total', 'tau_emerge') if key in result})
+        if 'gamma' in result:
+            outcome['active_steps'] = int((result['gamma'] > 0).sum())
+    elif name == 'native.evaluate_half0_trace' and isinstance(result, dict):
+        outcome.update({key: value for key, value in result.items()
+                        if isinstance(value, (bool, int, float, str))})
     elif name == 'training.loop' and isinstance(result, dict):
         outcome.update({key: result[key] for key in ('status', 'closure', 'updates', 'repair_claim')
                         if key in result})
 
 
 @contextmanager
-def instrument(recorder, targets=TARGETS):
+def instrument(recorder, targets=TARGETS, *, modules=None):
+    """Wrap each target for the duration of the block and restore it after.
+
+    A target's module is `modules[name]` when given (a runner passes its own module, which is
+    `__main__` under `python -m`), else the already imported `pipeline.weight_edit.<name>`.
+    Loading modules is the caller's job (`python -m pipeline.observability` preloads them), so
+    this file never imports dynamically and stays inside the active modules' purity scan.
+    """
     restored = []
     try:
         for module_name, path, name, detached in targets:
             try:
-                owner = importlib.import_module('pipeline.weight_edit.' + module_name)
+                owner = (modules or {}).get(module_name) or sys.modules.get('pipeline.weight_edit.' + module_name)
+                if owner is None:
+                    raise LookupError(f'pipeline.weight_edit.{module_name} is not loaded')
                 parts = path.split('.')
                 for part in parts[:-1]:
                     owner = getattr(owner, part)

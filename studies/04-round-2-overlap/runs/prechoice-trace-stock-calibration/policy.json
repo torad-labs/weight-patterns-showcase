@@ -1,0 +1,40 @@
+{
+  "format": "prechoice-trace-objective/1",
+  "member": "discovery-05-channel-h1",
+  "operation": "downhill_prechoice",
+  "role": "failing",
+  "reference_position": 312,
+  "merge": 61,
+  "target": {
+    "record": "studies/04-round-2-overlap/runs/descent-presign-witness-target/target.json",
+    "sha256": "cbfa147f2a757e69c65e26cdcc6ffbb1f7abb85f8bf8cdca59996efb0eedb147"
+  },
+  "axis": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-calibration/axis-row312-merge61.npy",
+    "sha256": "4d4e9dd87d570040f9e727996598ac914d1ade1f37cd3d54280ed1e56ce3814f"
+  },
+  "matcher": {
+    "program": {
+      "record": "records/development/2026-11-18-downhill-operation-field/matcher.py",
+      "sha256": "8c8bb9a45bfb106445d0a343a5b823a40120fa3165414357380f43eba3b6fde3"
+    },
+    "policy": {
+      "record": "studies/04-round-2-overlap/runs/joint-stock-target/downhill-matcher.json",
+      "sha256": "e3bfb955e5845eaee9b14276736da9d855489f39224323df30f61d3531b40506"
+    },
+    "stage": {
+      "phase": "symbolic",
+      "offset": -1
+    }
+  },
+  "inputs": [
+    {
+      "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-calibration/loop/0/measurement.json",
+      "sha256": "ad3c10505fc5bc8e777b4294f1f956d4d81d5442f85b8bcaea952f890013d135"
+    }
+  ],
+  "calibration": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-calibration/gradient-calibration.json",
+    "sha256": "026d2ea1beaa0ff98b52d4c352cfeec0ea101c35d707012ce75910d30cd2a7e1"
+  }
+}

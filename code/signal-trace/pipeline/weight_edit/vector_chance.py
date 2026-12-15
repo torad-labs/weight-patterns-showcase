@@ -7,7 +7,7 @@ import torch
 from pipeline.overlap.complete_overlap import validate_pairs
 
 from .reference_rule import Outside
-from .turn_pair import Turns
+from .turn_pair import Turns, row_threads
 
 
 def outside(delta: torch.Tensor, chance: torch.Tensor, mass: torch.Tensor) -> Outside:
@@ -16,6 +16,11 @@ def outside(delta: torch.Tensor, chance: torch.Tensor, mass: torch.Tensor) -> Ou
     At zero radius the residual is delta itself, including its Jacobian at zero.
     Positive-radius interiors have zero request and zero local response.
     """
+    with row_threads(delta):
+        return _outside(delta, chance, mass)
+
+
+def _outside(delta, chance, mass):
     delta = delta.double()
     chance, mass = chance.detach().double(), mass.detach().double()
     if delta.ndim != 2 or chance.shape != delta.shape[:1] or mass.shape != delta.shape[:1]:

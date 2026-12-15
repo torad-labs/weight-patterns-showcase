@@ -1,0 +1,11 @@
+# Follow-up within the fixed relay tables
+
+This is exploratory. After seeing [the receiver ratios](effects.json), I found a problem with the route prediction: at 19→24 a reversal of fact order, which does not change the requested rule, gives as much or more read/direct energy as a request change. The historical grades and the example 00000 are already known. Before inspecting the signed factorial results, I want to ask a narrower question: does the **sign of the effect of requesting the other person flip when the two facts are reassigned**? A constant preference, a preference for one name, or a binding preference alone cannot do that. A cue × binding shortcut still could.
+
+Use all old single-property rows, [factor order](../../../studies/04-round-2-overlap/runs/next-address-relay/puzzles.py) (fact order i, person-to-feature binding u, rule order o, action mapping v, request j). No new model calls. For G = gap in printed row order, measure
+
+    B(i,o,v) = (-1)^o (G00 − G01 − G10 + G11) / 4,
+
+where subscripts are (u,j). This is the mean product with the ±1 request × binding sign, after bringing the two printed rows into the same feature order. Positive means the first feature has gained relative preference under requests that refer to it. Alignment uses fixed stimulus assignments, not model outcomes. Keep all eight contexts rather than trimming or pooling by number of successes. Compare this with the analogous i × j nuisance contrast (presentation order instead of binding), the two cue motions and the four actual margins. Compare the **change** in B to historical first-field changes; record the cases where they disagree. Compare the old separate and joined forecasts (before Q24) as well as the actual native gap and the zero/self and three historical exchanges. For those exchanges also subtract the prior pressure of the exchanged heads, with no learned scale, to predict the sign of the native change in cue motion and B. Treat the two projections of O19 as computational-only pulses, never as having exchange grades.
+
+These are within-table contrasts, not a new prediction of a single unknown row, held-out validation, a label-free discovery of which features matter, or a training proposal. Other comparisons in [the primary plan](readout-plan.md) stay as specified.

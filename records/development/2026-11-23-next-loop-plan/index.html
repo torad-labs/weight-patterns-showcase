@@ -1,0 +1,1875 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next Training Loop Specification — Whole-Trace + Pre-Choice Descent + Carried Loss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #EEF1F4;
+      --surface: #F8FAFC;
+      --surface-inset: #E4E9EF;
+      --ink: #131B26;
+      --ink-muted: #4A5565;
+      --ink-subtle: #687588;
+      --hairline: #CBD4DF;
+      --hairline-strong: #9AA8BA;
+      --cobalt: #1B4FD8;
+      --cobalt-soft: #DCE6FD;
+      --ochre: #B45309;
+      --ochre-soft: #FDECD8;
+      --pine: #0F6E56;
+      --pine-soft: #D6F2EA;
+      --crimson: #A61B29;
+      --crimson-soft: #FADCE0;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --measure: 68ch;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    :target {
+      scroll-margin-top: 4.5rem;
+    }
+
+    /* Top provenance bar — compact (<10% viewport), auto-hides on downward scroll */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      border-block-end: 1px solid var(--hairline);
+      transition: transform 0.22s ease;
+    }
+
+    .top-bar.is-hidden:not(:focus-within) {
+      transform: translateY(-100%);
+    }
+
+    .top-bar-inner {
+      max-inline-size: 1260px;
+      margin-inline: auto;
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .repo-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .status-pill.private {
+      background: var(--pine-soft);
+      color: var(--pine);
+      border-color: rgba(15, 110, 86, 0.25);
+    }
+
+    .status-pill.pending {
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      border-color: rgba(180, 83, 9, 0.25);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88em;
+    }
+
+    .rewind-chip {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--surface-inset);
+      color: var(--ink);
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Studio layout: left index rail + primary specification sheet */
+    .workspace {
+      max-inline-size: 1260px;
+      margin-inline: auto;
+      padding: 2.25rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    .index-rail {
+      position: sticky;
+      top: 4.25rem;
+      border-inline-start: 2px solid var(--hairline);
+      padding-inline-start: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .index-rail {
+        position: static;
+        border-inline-start: none;
+        border-block-end: 1px solid var(--hairline);
+        padding-inline-start: 0;
+        padding-block-end: 1rem;
+      }
+    }
+
+    .rail-heading {
+      margin: 0 0 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    .rail-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    @media (max-width: 960px) {
+      .rail-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+      }
+    }
+
+    .rail-list a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      display: block;
+      padding-block: 0.15rem;
+    }
+
+    .rail-list a:hover {
+      color: var(--cobalt);
+    }
+
+    .rail-list a[aria-current="true"] {
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .rail-meta {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--hairline);
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 960px) {
+      .rail-meta { display: none; }
+    }
+
+    /* Main column */
+    .spec-sheet {
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.25rem;
+    }
+
+    .doc-header {
+      border-block-end: 2px solid var(--ink);
+      padding-block-end: 1.75rem;
+    }
+
+    .doc-title {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1.16;
+      letter-spacing: -0.024em;
+      font-weight: 700;
+      max-inline-size: 26ch;
+    }
+
+    .doc-lead {
+      margin: 0;
+      max-inline-size: var(--measure);
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .hypothesis-strip {
+      margin-block-start: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--surface);
+      border-inline-start: 3px solid var(--cobalt);
+      border-block: 1px solid var(--hairline);
+      border-inline-end: 1px solid var(--hairline);
+      font-size: 0.93rem;
+      max-inline-size: 76ch;
+    }
+
+    .hypothesis-strip strong {
+      color: var(--ink);
+    }
+
+    /* Sections */
+    .spec-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -0.018em;
+      font-weight: 700;
+    }
+
+    .section-prose {
+      margin: 0;
+      max-inline-size: var(--measure);
+      color: var(--ink-muted);
+    }
+
+    /* Instrument Plate (Hero Interactive Trajectory) */
+    .instrument-plate {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+    }
+
+    .plate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+      padding-block-end: 0.75rem;
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .plate-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .swatch {
+      inline-size: 14px;
+      block-size: 3px;
+      display: inline-block;
+    }
+
+    .swatch.carried { background: var(--ochre); block-size: 3px; }
+    .swatch.logged { background: var(--cobalt); border-block-start: 2px dashed var(--cobalt); background: transparent; block-size: 0; }
+    .swatch.common { background: var(--pine); }
+
+    .chart-stage {
+      inline-size: 100%;
+      overflow-x: auto;
+    }
+
+    .trajectory-svg {
+      inline-size: 100%;
+      min-inline-size: 620px;
+      block-size: auto;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .scrubber-bar {
+      margin-block-start: 0.9rem;
+      padding-block-start: 0.9rem;
+      border-block-start: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .scrubber-bar label {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .scrubber-bar input[type="range"] {
+      inline-size: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    .readout-grid {
+      margin-block-start: 1rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 760px) {
+      .readout-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .readout-cell {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+    }
+
+    .readout-label {
+      font-size: 0.78rem;
+      color: var(--ink-subtle);
+      margin-block-end: 0.2rem;
+    }
+
+    .readout-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .readout-delta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      margin-block-start: 0.15rem;
+    }
+
+    .delta-bad { color: var(--crimson); }
+    .delta-good { color: var(--pine); }
+    .delta-warn { color: var(--ochre); }
+
+    .revision-note {
+      margin-block-start: 0.85rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-inset);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Equation & Architecture Blocks */
+    .equation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .equation-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .eq-panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .eq-panel.full-span {
+      grid-column: 1 / -1;
+      border-color: var(--cobalt);
+      background: #F4F7FE;
+    }
+
+    .eq-heading {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .eq-formula {
+      margin: 0;
+      padding: 0.65rem 0.85rem;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .eq-panel p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sequential Causal Loop Steps (genuinely ordered 1..6) */
+    .loop-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 880px) {
+      .loop-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .loop-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .loop-step {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+
+    .step-index {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 0.08rem 0.42rem;
+      border-radius: 3px;
+    }
+
+    .step-name {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .loop-step p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .step-module {
+      margin-block-start: auto;
+      padding-block-start: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-subtle);
+    }
+
+    /* Gradient Cone Simulator */
+    .cone-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .cone-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .cone-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .cone-verdict {
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      border: 1px solid var(--hairline);
+    }
+
+    .cone-verdict.ok {
+      background: var(--pine-soft);
+      border-color: rgba(15, 110, 86, 0.3);
+      color: #094838;
+    }
+
+    .cone-verdict.fail {
+      background: var(--crimson-soft);
+      border-color: rgba(166, 27, 41, 0.3);
+      color: #6E101A;
+    }
+
+    /* Accessible Tablist (modern-web-guidance compliant) */
+    .tabs-block {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-block-end: 1px solid var(--hairline);
+      padding-inline: 0.75rem;
+      gap: 0.25rem;
+    }
+
+    .tablist [role="tab"] {
+      appearance: none;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 0.8rem 0.95rem;
+      cursor: pointer;
+      position: relative;
+      flex: none;
+    }
+
+    .tablist [role="tab"]:hover {
+      color: var(--ink);
+    }
+
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--cobalt);
+    }
+
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--cobalt);
+    }
+
+    .tabpanels-stack {
+      display: grid;
+    }
+
+    .tabpanels-stack > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .tabpanel-inner {
+      padding: 1.25rem 1.4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 760px) {
+      .tabpanel-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Responsive Sticky Table (modern-web-guidance compliant) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.87rem;
+    }
+
+    caption {
+      text-align: start;
+      padding: 0.85rem 1.1rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      background: var(--surface);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    thead th {
+      background: var(--surface-inset);
+      color: var(--ink);
+      font-weight: 600;
+      text-align: start;
+      padding: 0.65rem 0.9rem;
+      border-block-end: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+    }
+
+    tbody th, tbody td {
+      padding: 0.75rem 0.9rem;
+      border-block-end: 1px solid var(--hairline);
+      vertical-align: top;
+      text-align: start;
+    }
+
+    tbody tr:last-child th, tbody tr:last-child td {
+      border-block-end: none;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      border-inline-end: 1px solid var(--hairline);
+    }
+
+    tbody td:nth-child(2) { min-inline-size: 155px; }
+    tbody td:nth-child(3) { min-inline-size: 185px; max-inline-size: 220px; overflow-wrap: anywhere; font-size: 0.79rem; }
+    tbody td:nth-child(4) { min-inline-size: 220px; }
+    tbody td:nth-child(5) { min-inline-size: 175px; }
+
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        border-block-end: 2px solid var(--hairline-strong);
+        padding-block: 0.35rem;
+      }
+      tbody th {
+        position: static;
+        background: var(--surface-inset);
+        border-inline-end: none;
+      }
+      td:nth-child(2)::before { content: "Value / Rule: "; font-weight: 600; color: var(--ink); }
+      td:nth-child(3)::before { content: "measured_from: "; font-weight: 600; color: var(--ink); }
+      td:nth-child(4)::before { content: "derivation: "; font-weight: 600; color: var(--ink); }
+      td:nth-child(5)::before { content: "scales_with: "; font-weight: 600; color: var(--ink); }
+    }
+
+    /* Interactive Review Decision Selector */
+    .decision-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .decision-fieldset {
+      margin: 0;
+      padding: 1.1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .decision-fieldset legend {
+      padding-inline: 0.35rem;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .choice-grid {
+      margin-block-start: 0.65rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 720px) {
+      .choice-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .choice-option {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      cursor: pointer;
+    }
+
+    .choice-option:has(input:checked) {
+      border-color: var(--cobalt);
+      background: #F2F6FE;
+    }
+
+    .choice-option input {
+      margin-block-start: 0.25rem;
+      accent-color: var(--cobalt);
+    }
+
+    .choice-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: block;
+    }
+
+    .choice-desc {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-block-start: 0.2rem;
+    }
+
+    .directive-output {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .directive-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .directive-pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--cobalt);
+      border: 1px solid var(--cobalt);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.95rem;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: #153FB0;
+    }
+
+    /* Pre-flight Checklist & Details */
+    .gate-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .gate-item {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.85rem;
+      align-items: baseline;
+    }
+
+    @media (max-width: 640px) {
+      .gate-item {
+        grid-template-columns: auto 1fr;
+      }
+    }
+
+    .gate-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    details.provenance-drawer {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+    }
+
+    details.provenance-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    details.provenance-drawer .drawer-body {
+      margin-block-start: 0.75rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--hairline);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="repo-identity">
+        <span class="status-pill private">Private repo verified</span>
+        <span class="mono">torad-labs/weight-patterns</span>
+        <span class="status-pill pending">Plan for review — no loop code modified</span>
+      </div>
+      <div class="rewind-chip" title="Annotated tag pushed to private GitHub remote before any loop work">
+        Rewind tag: public-showcase-snapshot-2026-11-22 @ aaa89ac8
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <nav class="index-rail" aria-label="Specification sections">
+      <p class="rail-heading">Plan contents</p>
+      <ul class="rail-list">
+        <li><a href="#postmortem" aria-current="true">Why the joint loop failed</a></li>
+        <li><a href="#objective">Combined objective &amp; carried loss</a></li>
+        <li><a href="#calibration">Dual-descent weight calibration</a></li>
+        <li><a href="#cycle">Six-step native update cycle</a></li>
+        <li><a href="#cohorts">Candidate training scopes</a></li>
+        <li><a href="#parameters">Record-derived parameters</a></li>
+        <li><a href="#preflight">Pre-flight gates before GPU rent</a></li>
+        <li><a href="#decisions">Decisions to confirm</a></li>
+      </ul>
+      <div class="rail-meta">
+        <div><strong>Model:</strong> Gemma 4 E2B BF16</div>
+        <div><strong>Scope:</strong> 35 blocks, 105 merges</div>
+        <div><strong>Eligible tensors:</strong> 538 (278 BF16, 260 FP32)</div>
+        <div><strong>Sealed holdout:</strong> <span class="mono">reserved-40b</span> (000)</div>
+      </div>
+    </nav>
+
+    <main class="spec-sheet">
+      <header class="doc-header">
+        <h1 class="doc-title">Whole-Trace Reference + Pre-Choice Descent + Carried-Loss Training Loop</h1>
+        <p class="doc-lead">
+          Engineering and mathematical plan for the loop chosen on November 22, 2026: restore the full 105-merge computational trace anchor to the weight gradient alongside a calibrated pre-choice descent residual, and charge every unmatched operation cell its last measured value so losing correspondence can never masquerade as learning.
+        </p>
+        <div class="hypothesis-strip">
+          <strong>Hypothesis under test:</strong> Differentiating the whole-trace computational residual together with the corroborated pre-choice descent projection — at a relative weight verified to descend both terms simultaneously — repairs wrong downhill subtraction from stock/early weights while keeping valid friction, climb, and the 44 J reference intact.
+        </div>
+      </header>
+
+      <!-- SECTION 1: POSTMORTEM & INTERACTIVE TRAJECTORY -->
+      <section class="spec-section" id="postmortem" aria-labelledby="h-postmortem">
+        <h2 class="section-title" id="h-postmortem">Why the previous joint loop failed while its logged loss fell</h2>
+        <p class="section-prose">
+          Across the ten installed updates of <span class="mono">joint-stock-prechoice-training</span> (revisions 0–3) and <span class="mono">streamed-recovery-5</span> (revisions 4–10), two structural omissions interacted: first, the gradient held only sparse labelled-operation cells while omitting the whole-trace reference anchor (allowing whole-trace divergence on the 91 J fit to climb 13-fold, from <span class="mono">0.000292</span> to <span class="mono">0.00387</span>); second, <span class="mono">group_contrast_objective.py</span> assigned zero loss whenever a drifted generation caused the stage matcher to lose an operation. Scrub across all eleven measured revisions below to inspect the divergence between what the run logged and what actually happened.
+        </p>
+
+        <div class="instrument-plate">
+          <div class="plate-header">
+            <h3 class="plate-title">Measured 10-update joint lineage (<span class="mono">records/development/2026-11-22-joint-loss-recheck/lineage.json</span>)</h3>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch carried"></span>Carried loss (lost cells charged last value)</span>
+              <span class="legend-item"><span class="swatch logged"></span>As-logged loss (found cells only)</span>
+              <span class="legend-item"><span class="swatch common"></span>3,845 common cells</span>
+            </div>
+          </div>
+
+          <div class="chart-stage">
+            <svg id="trajectory-svg" class="trajectory-svg" viewBox="0 0 760 250" role="img" aria-label="Carried loss versus logged loss across revisions 0 to 10"></svg>
+          </div>
+
+          <div class="scrubber-bar">
+            <label for="rev-slider">Inspect revision:</label>
+            <input type="range" id="rev-slider" min="0" max="10" step="1" value="3">
+            <span id="rev-badge" class="mono">Revision 3 (stock rev 3)</span>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-cell">
+              <div class="readout-label">Carried loss (next-loop rule)</div>
+              <div class="readout-value" id="ro-carried">0.0286672</div>
+              <div class="readout-delta delta-bad" id="ro-carried-vs">+5.4% vs stock</div>
+            </div>
+            <div class="readout-cell">
+              <div class="readout-label">As-logged loss (unmatched = 0)</div>
+              <div class="readout-value" id="ro-logged">0.0174012</div>
+              <div class="readout-delta delta-warn" id="ro-logged-vs">-36.0% illusion</div>
+            </div>
+            <div class="readout-cell">
+              <div class="readout-label">Failing / Preserved carried split</div>
+              <div class="readout-value" id="ro-split">0.01476 / 0.01391</div>
+              <div class="readout-delta" id="ro-split-note">Preserved 40.7x stock</div>
+            </div>
+            <div class="readout-cell">
+              <div class="readout-label">Registered cells (found / lost)</div>
+              <div class="readout-value" id="ro-cells">6,182 / 2,830</div>
+              <div class="readout-delta" id="ro-prechoice">91 J pre-choice: LOST (+0.00735)</div>
+            </div>
+          </div>
+
+          <div class="revision-note" id="ro-narrative">
+            <span><strong>Physical audit at Revision 3:</strong> All 3 of 3 answers subtract downhill work (even the 44 J preservation control drops to 4 J).</span>
+            <span class="mono">91 J trace loss: 0.00387 (13.2x stock)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: COMBINED OBJECTIVE & CARRIED LOSS -->
+      <section class="spec-section" id="objective" aria-labelledby="h-objective">
+        <h2 class="section-title" id="h-objective">Combined objective and carried-loss accounting</h2>
+        <p class="section-prose">
+          The new loop separates what enters backpropagation (which can only differentiate through matched computation nodes in the current forward graph) from what governs progress measurement and stopping (which must account for every cell ever registered across the lineage).
+        </p>
+
+        <div class="equation-grid">
+          <div class="eq-panel">
+            <h3 class="eq-heading">
+              <span>Whole-trace reference anchor</span>
+              <span class="mono">L_trace</span>
+            </h3>
+            <pre class="eq-formula">T[t,m] = u(h_out) - u(h_in),  m = 0..104
+d      = || T_cur[j,m] - T_ref[i,m] ||_2
+r_tr   = sqrt(w) * max(1 - tau/d, 0) * delta
+L_tr   = sum_{(i,j) in P, m} || r_tr ||_2^2</pre>
+            <p>
+              Aligns all 105 residual merges against fixed reference <span class="mono">expanded-004-h1</span> (<span class="mono">R = 560</span> positions, <span class="mono">w = 1/(R*105*n_i)</span>). Keeps shared weights anchored across the entire trajectory, which repaired 91 J at checkpoint 390 (−78.09% loss) but had zero direct gradient at row 312, merge 61.
+            </p>
+          </div>
+
+          <div class="eq-panel">
+            <h3 class="eq-heading">
+              <span>Corroborated pre-choice descent term</span>
+              <span class="mono">L_pre</span>
+            </h3>
+            <pre class="eq-formula">s_pre  = dot(T_cur[j*,61], a_312_61) - theta*
+r_pre  = sqrt(lambda_pre) * s_pre
+L_pre  = lambda_pre * (s_pre)^2
+theta* = -0.1370641  (stock: +0.1487992)</pre>
+            <p>
+              Active at block 20 FFN (<span class="mono">merge = 61</span>) strictly when the landmark stage matcher (<span class="mono">symbolic, offset -1</span>) and the whole-trace DTW mate <span class="mono">j*</span> agree (<span class="mono">confirm_full_trace = True</span>). Supplies the missing pre-sign gradient before discrete token emission.
+            </p>
+          </div>
+
+          <div class="eq-panel full-span">
+            <h3 class="eq-heading">
+              <span>Differentiated pullback vs. Carried stopping objective</span>
+              <span class="mono">recheck.py invariant</span>
+            </h3>
+            <pre class="eq-formula">Differentiated pullback:  L_diff(s)    = L_trace(s) + sum_{c in Found(s)} lambda_c * ell_c(s)
+Monitored &amp; stop metric:  L_carried(s) = L_diff(s)  + sum_{c in Seen(&lt;s) \ Found(s)} lambda_c * ell_c(last_seen(c))</pre>
+            <p>
+              Every registered operation cell <span class="mono">c = (member, operation, source_event, merge)</span> retains its most recent measured weighted squared error <span class="mono">ell_c(last_seen(c))</span> in a persistent lineage ledger (<span class="mono">carried-ledger.json</span>). If a step causes the matcher to abstain on <span class="mono">downhill_prechoice</span>, <span class="mono">L_carried</span> keeps charging its last measured penalty while <span class="mono">L_trace</span> pulls the drifted trajectory back toward the reference correspondence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: DUAL-DESCENT WEIGHT CALIBRATION -->
+      <section class="spec-section" id="calibration" aria-labelledby="h-calibration">
+        <h2 class="section-title" id="h-calibration">Calibrating the descent weight (<span class="mono">lambda_pre</span>) from starting gradients</h2>
+        <p class="section-prose">
+          Every prior run that added a descent signal failed at one of two extremes: on November 17 the single-cell term was ~0.001% of the loss and was overpowered by the global gradient (<span class="mono">dot(g_trace, g_pre) &lt; 0</span>); in <span class="mono">390-&gt;401</span> unit weights started on an already-repaired answer where 4 of 11 combined steps pointed uphill on the auxiliary term. Before taking update 1, a read-only preflight computes the exact 538-tensor gradients <span class="mono">g_tr = dL_trace/dW</span> and <span class="mono">g_pre = d(s_pre^2)/dW</span> on the starting failing state and places <span class="mono">lambda_pre</span> inside the strict dual-descent cone.
+        </p>
+
+        <div class="instrument-plate">
+          <div class="cone-layout">
+            <div class="cone-controls">
+              <div class="eq-formula" style="margin:0;">Dual first-order descent condition for g(lambda) = g_tr + lambda * g_pre:
+  dot(g_tr,  g_tr + lambda * g_pre) &gt; 0   =&gt;  L_trace decreases
+  dot(g_pre, g_tr + lambda * g_pre) &gt; 0   =&gt;  s_pre^2 decreases
+
+When c = cos(g_tr, g_pre) &lt; 0 (opposing components, |c| &lt; 1):
+  lambda_min = (-c) * (||g_tr|| / ||g_pre||)
+  lambda_max = (1 / -c) * (||g_tr|| / ||g_pre||)
+  lambda_bal = ||g_tr|| / ||g_pre||   (equal cosine angle to both gradients)</div>
+
+              <div class="slider-group">
+                <label for="cos-slider">
+                  <span>Observed gradient cosine <span class="mono">cos(g_tr, g_pre)</span></span>
+                  <span id="cos-val" class="mono">-0.18</span>
+                </label>
+                <input type="range" id="cos-slider" min="-0.75" max="0.40" step="0.01" value="-0.18">
+              </div>
+
+              <div class="slider-group">
+                <label for="ratio-slider">
+                  <span>Normalized multiplier <span class="mono">k = lambda * ||g_pre|| / ||g_tr||</span></span>
+                  <span id="ratio-val" class="mono">1.00 (balanced bisector)</span>
+                </label>
+                <input type="range" id="ratio-slider" min="0.02" max="4.00" step="0.02" value="1.00">
+              </div>
+
+              <div id="cone-verdict" class="cone-verdict ok">
+                Both objectives descend to first order: cos(-g, -g_tr) = +0.640, cos(-g, -g_pre) = +0.640.
+              </div>
+            </div>
+
+            <div>
+              <svg id="cone-svg" viewBox="0 0 320 260" style="inline-size:100%; max-inline-size:340px; display:block; margin-inline:auto;" role="img" aria-label="2D plane spanned by whole-trace gradient and pre-choice descent gradient"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SIX-STEP NATIVE UPDATE CYCLE -->
+      <section class="spec-section" id="cycle" aria-labelledby="h-cycle">
+        <h2 class="section-title" id="h-cycle">Six-step native update cycle</h2>
+        <p class="section-prose">
+          Each iteration runs entirely in RAM on a single dedicated GPU (rented RTX 5090, 32 GB VRAM) with native BF16/FP32 storage and changed-page-only installation, extending <span class="mono">common_prefix_driver.py</span> and <span class="mono">final_experiment.py</span>.
+        </p>
+
+        <ol class="loop-steps">
+          <li class="loop-step">
+            <div class="step-head">
+              <span class="step-index">1</span>
+              <h3 class="step-name">Unconditional native capture</h3>
+            </div>
+            <p>Generate each declared prompt one token at a time from the current native GGUF state after clearing KV caches; record all 105 residual merges (<span class="mono">h_in, h_out</span>) and all 15 KV-producer keys.</p>
+            <div class="step-module">recorder/observe_stream.cpp</div>
+          </li>
+          <li class="loop-step">
+            <div class="step-head">
+              <span class="step-index">2</span>
+              <h3 class="step-name">Correspond &amp; charge ledger</h3>
+            </div>
+            <p>Compute monotonic full-trace DTW pairs <span class="mono">P</span> and landmark stage registration. Update <span class="mono">carried-ledger.json</span>: found cells take fresh <span class="mono">ell_c</span>; unmatched prior cells retain <span class="mono">ell_c(last)</span>.</p>
+            <div class="step-module">complete_overlap.py + carried_ledger.py</div>
+          </li>
+          <li class="loop-step">
+            <div class="step-head">
+              <span class="step-index">3</span>
+              <h3 class="step-name">538-tensor joint pullback</h3>
+            </div>
+            <p>Verify bitwise forward anchor equality at all 105 merges, then differentiate <span class="mono">L_trace + L_pre</span> through attention, KV reuse, FFN, per-layer inputs, and sparse accessed embeddings.</p>
+            <div class="step-module">full_graph.py (_derivative)</div>
+          </li>
+          <li class="loop-step">
+            <div class="step-head">
+              <span class="step-index">4</span>
+              <h3 class="step-name">Response scale &amp; K-anchor read</h3>
+            </div>
+            <p>Compute JVP <span class="mono">q = J_r S</span> along <span class="mono">S = -g</span>, stationary step <span class="mono">alpha = -&lt;r,q&gt;/&lt;q,q&gt;</span>, preview rounded displacement <span class="mono">D_native</span> at <span class="mono">eta * alpha</span>, and record native-K-anchored finite forecast.</p>
+            <div class="step-module">trace_response.py + native_key_driver.py</div>
+          </li>
+          <li class="loop-step">
+            <div class="step-head">
+              <span class="step-index">5</span>
+              <h3 class="step-name">Changed-only BF16/FP32 install</h3>
+            </div>
+            <p>Accumulate <span class="mono">U64 = W + E + (eta*alpha)*S</span>, round 278 BF16 and 260 FP32 tensors, update dense FP32 remainders <span class="mono">E</span>, and write only modified model pages in place.</p>
+            <div class="step-module">full_state.py</div>
+          </li>
+          <li class="loop-step">
+            <div class="step-head">
+              <span class="step-index">6</span>
+              <h3 class="step-name">Observability &amp; plateau check</h3>
+            </div>
+            <p>Emit separate <span class="mono">native.objective</span>, <span class="mono">native.prechoice</span>, <span class="mono">native.carried</span>, and coverage metrics to MLflow (<span class="mono">research-operations/1</span>); archive verified consumed streams to R2.</p>
+            <div class="step-module">pipeline/observability</div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECTION 5: CANDIDATE COHORT SCOPES (TABS) -->
+      <section class="spec-section" id="cohorts" aria-labelledby="h-cohorts">
+        <h2 class="section-title" id="h-cohorts">Comparing the three candidate starting &amp; cohort configurations</h2>
+        <p class="section-prose">
+          Revision 3's weights are among the 63 permanently lost files, and <span class="mono">streamed-recovery-3</span> update 4 already has all three descents broken. That leaves two clean, verified origins on disk (<span class="mono">joint-pristine-stock-origin</span> and <span class="mono">prefix-balance-known-error-origin</span> at checkpoint 27) and a choice between proving multi-step descent repair on the single wrong-descent pair first versus coupling all three joint members immediately.
+        </p>
+
+        <div class="tabs-block">
+          <div class="tablist" role="tablist" aria-label="Candidate training scopes">
+            <button type="button" role="tab" id="tab-staged" aria-selected="true">Staged: 1-pair proof -&gt; 3-member joint (Recommended)</button>
+            <button type="button" role="tab" id="tab-joint" aria-selected="false">Direct 3-member stock joint loop</button>
+            <button type="button" role="tab" id="tab-early27" aria-selected="false">Checkpoint-27 wrong-descent origin</button>
+          </div>
+
+          <div class="tabpanels-stack">
+            <div role="tabpanel" id="panel-staged" aria-labelledby="tab-staged" tabindex="0">
+              <div class="tabpanel-inner">
+                <div>
+                  <h3 style="margin:0 0 0.5rem; font-size:1rem;">Stage A (11–20 updates) isolates the untested question cleanly</h3>
+                  <p style="margin:0 0 0.65rem; font-size:0.9rem; color:var(--ink-muted);">
+                    As <span class="mono">journal/2026-11-21-consolidation-takeover.md</span> established, <em>no run has ever run whole-trace loss + calibrated pre-choice descent for multiple updates from a wrong descent</em>. Running Stage A from pristine stock on <span class="mono">discovery-05-channel-h1</span> (91 J wrong descent) against fixed reference <span class="mono">expanded-004-h1</span> (44 J) directly tests whether adding <span class="mono">L_pre</span> at <span class="mono">lambda_bal</span> repairs 91 J in ~10–25 updates (versus 388 updates without <span class="mono">L_pre</span>) while keeping 44 J intact.
+                  </p>
+                  <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">
+                    <strong>Stage B</strong> then adds <span class="mono">discovery-13-channel-h1</span> (95 J climb error + reciprocal valid descent) using the exact same carried-loss and whole-trace anchor rules, followed by the 14 historical FK cases and the frozen 16-prompt transfer panel.
+                  </p>
+                </div>
+                <div class="eq-formula" style="margin:0; align-self:start;">Origin: runs/joint-pristine-stock-origin
+SHA256: 6a737131...b575c (0-byte remainder)
+Stage A active generation:
+  - discovery-05-channel-h1 (91 J fit)
+  - expanded-004-h1 (44 J check)
+Compute cost per update (RTX 5090):
+  ~75–110 s/update (15–20 updates ~ 30 min)
+Eliminates confound:
+  Separates pre-choice gradient efficacy
+  from 95 J friction curvature (91.6% of q).</div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-joint" aria-labelledby="tab-joint" hidden="until-found">
+              <div class="tabpanel-inner">
+                <div>
+                  <h3 style="margin:0 0 0.5rem; font-size:1rem;">Immediate 3-member stock cohort (<span class="mono">91 J + 95 J + 44 J</span>)</h3>
+                  <p style="margin:0 0 0.65rem; font-size:0.9rem; color:var(--ink-muted);">
+                    Starts from <span class="mono">joint-pristine-stock-origin</span> and regenerates all three cohort members on every step, adding <span class="mono">L_trace</span> on each member plus the joint operation fields (91 J downhill + pre-choice, 95 J climb + friction/downhill preservation, 44 J preservation) with carried-loss accounting.
+                  </p>
+                  <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">
+                    <strong>Known risk from records:</strong> In <span class="mono">joint-stock-climb-descent-training</span> update 1, 95 J's friction preservation contributed <span class="mono">1,416.01 / 1,546.56</span> (91.6%) of total directional curvature <span class="mono">&lt;q,q&gt;</span>, shrinking global step length <span class="mono">alpha</span> for both repairs unless per-role curvature scaling is accounted for.
+                  </p>
+                </div>
+                <div class="eq-formula" style="margin:0; align-self:start;">Origin: runs/joint-pristine-stock-origin
+Members regenerated each step:
+  1. discovery-05-channel-h1 (91 J descent)
+  2. discovery-13-channel-h1 (95 J climb)
+  3. expanded-004-h1 (44 J control)
+Compute cost per update (RTX 5090):
+  ~4.5–6 min/update in RAM
+Endpoint:
+  14 FK fit cases + 16-prompt transfer panel.</div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-early27" aria-labelledby="tab-early27" hidden="until-found">
+              <div class="tabpanel-inner">
+                <div>
+                  <h3 style="margin:0 0 0.5rem; font-size:1rem;">Typed checkpoint-27 development origin</h3>
+                  <p style="margin:0 0 0.65rem; font-size:0.9rem; color:var(--ink-muted);">
+                    Starts from <span class="mono">runs/prefix-balance-known-error-origin</span> (538 typed native tensors, zero-byte remainder), where the pure FFN20 pullback was previously benchmarked (narrowing fixed-history sign margin from <span class="mono">-2.524</span> to <span class="mono">-0.0465</span>).
+                  </p>
+                  <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">
+                    <strong>Limitation noted in <span class="mono">joint-fit-and-transfer.md</span>:</strong> Checkpoint 27 already answers the 115 J development question's climb correctly, making it useful as a fast local calibration control but unsuitable for claiming newly repaired climb + descent from unedited Gemma stock.
+                  </p>
+                </div>
+                <div class="eq-formula" style="margin:0; align-self:start;">Origin: prefix-balance-known-error-origin
+Role: Fast calibration / positive control
+Advantage:
+  Direct comparison against pure pullback
+  (2026-11-18-pure-descent-native-read)
+  and unbanded-group-training-27.
+Disadvantage:
+  Cannot substitute for stock-origin
+  milestone on 115 J / 95 J climb.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: RECORD-DERIVED PARAMETER LEDGER -->
+      <section class="spec-section" id="parameters" aria-labelledby="h-parameters">
+        <h2 class="section-title" id="h-parameters">Parameter derivation ledger (zero guessed constants)</h2>
+        <p class="section-prose">
+          Every numerical setting entering <span class="mono">declaration.json</span> satisfies <span class="mono">verify_round2.py</span>'s three-field rule (<span class="mono">measured_from</span>, <span class="mono">derivation</span>, <span class="mono">scales_with</span>). No threshold, weight, or step fraction is borrowed or rounded by hand.
+        </p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="param-caption">
+          <table>
+            <caption id="param-caption">Prospective <span class="mono">declaration.json</span> parameters and their source bindings</caption>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Value / Formula</th>
+                <th scope="col">measured_from</th>
+                <th scope="col">derivation</th>
+                <th scope="col">scales_with</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">prechoice_target</th>
+                <td class="mono">-0.13706413096992426</td>
+                <td class="mono">studies/04-round-2-overlap/runs/descent-presign-witness-target/target.json</td>
+                <td>Equal-family mean projection along frozen FFN20 axis across 10 phase-confirmed correct witnesses in 8 energy families (excluding the 64 J / 40 J fit family).</td>
+                <td>Normalized merge-61 turn geometry and witness family count on the base model.</td>
+              </tr>
+              <tr>
+                <th scope="row">lambda_prechoice</th>
+                <td class="mono">||g_trace||_2 / ||g_pre||_2<br>(verified in (lambda_min, lambda_max))</td>
+                <td class="mono">&lt;preflight-run&gt;/gradient-calibration.json</td>
+                <td>Ratio of exact 538-tensor L2 gradient norms on generation 0 so unit-normalized directions bisect the dual-descent cone; halts if |cos(g_tr, g_pre)| &gt;= 1 prevents joint descent.</td>
+                <td>Ratio of whole-trace residual norm across R*105 cells to single-cell pre-choice residual norm at generation 0.</td>
+              </tr>
+              <tr>
+                <th scope="row">eta_multiplier</th>
+                <td class="mono">0.26989262219171917</td>
+                <td class="mono">studies/04-round-2-overlap/runs/vector-chance-loss-rise-diagnosis/native-first-bad/residual-decomposition.json</td>
+                <td>sqrt(anchored_actual_bf16_jvp.curvature / total.finite_squared_residual_change) = sqrt(9.48412255e-9 / 1.30201243e-7), applied to response-stationary step alpha = -&lt;r,q&gt;/&lt;q,q&gt;.</td>
+                <td>Ratio of linearized JVP curvature to realized finite BF16 native residual gain across 105 merges.</td>
+              </tr>
+              <tr>
+                <th scope="row">trace_cell_mass</th>
+                <td class="mono">1 / (560 * 105 * n_i)</td>
+                <td class="mono">studies/04-round-2-overlap/runs/vector-chance-original/reference.json</td>
+                <td>Uniform mass 1/(R*M) across R=560 reference events and M=105 merges, split equally across the n_i DTW matches of reference event i.</td>
+                <td>Reference trajectory length R, architecture merge count M, and current DTW multiplicity n_i.</td>
+              </tr>
+              <tr>
+                <th scope="row">carried_cell_charge</th>
+                <td class="mono">ell_c(last_seen(c))</td>
+                <td class="mono">records/development/2026-11-22-joint-loss-recheck/recheck.py</td>
+                <td>Each registered cell c = (member, op, source_event, merge) absent at step s retains its weighted squared loss from the latest step &lt; s where it was matched.</td>
+                <td>Declared donor support mass and last observed squared residual of unmatched operations.</td>
+              </tr>
+              <tr>
+                <th scope="row">evaluation_interval</th>
+                <td class="mono">11 updates per check window<br>(manual plateau / repair check)</td>
+                <td class="mono">studies/04-round-2-overlap/runs/vector-chance-final-experiment-installed-348-recovery/final-state.json</td>
+                <td>validation_stopping.recovered_delay: one update longer than the longest dry spell ending at a new low in the 348–390 fitted trajectory (10 updates + 1 = 11), with manual research judgment on carried-loss curve.</td>
+                <td>Observed multi-step excursion recovery length of the native BF16 response-scaled learner.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="provenance-drawer">
+          <summary>Inspect immutable input SHA-256 digests bound by this plan</summary>
+          <div class="drawer-body mono">
+            <div>Read-only model (Gemma 4 E2B BF16): 6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c</div>
+            <div>Fixed reference record (expanded-004-h1): 26b338685cad5fe5367c8bec91693f1e2374d6f5a836b62462924c5e44b7bee4</div>
+            <div>Reference turn array (560 x 105 x 1536): 1b7ccbe9996af857f98d8a213fa3461e3cdd42f57906d4518f2b2f775184b2af</div>
+            <div>Pre-choice witness target (target.json): cbfa147f2a757e69c65e26cdcc6ffbb1f7abb85f8bf8cdca59996efb0eedb147</div>
+            <div>Frozen FFN20 axis (axis-row312-merge61.npy): 4d4e9dd87d570040f9e727996598ac914d1ade1f37cd3d54280ed1e56ce3814f</div>
+            <div>Private GitHub rewind tag: public-showcase-snapshot-2026-11-22 -&gt; aaa89ac814ac6cc86c5c69959395f2416a5a86d3</div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 7: ORDERED PRE-FLIGHT GATES -->
+      <section class="spec-section" id="preflight" aria-labelledby="h-preflight">
+        <h2 class="section-title" id="h-preflight">Ordered pre-flight sequence before renting an RTX 5090</h2>
+        <p class="section-prose">
+          No GPU box is rented until all five engineering and scientific gates pass locally and in remote CPU fixtures.
+        </p>
+
+        <ol class="gate-list">
+          <li class="gate-item">
+            <span class="gate-num">Step 1</span>
+            <div>
+              <strong>Independent source-bound review of <span class="mono">recorded_losses.py</span> &amp; <span class="mono">round-2-method.json</span></strong> — Supply all four foundational papers and <span class="mono">STATE.md</span> to close the unreviewed November 22 gate accommodation.
+            </div>
+            <span class="status-pill pending">Pending</span>
+          </li>
+          <li class="gate-item">
+            <span class="gate-num">Step 2</span>
+            <div>
+              <strong>Clear <span class="mono">tools/remote-tests.sh</span> rsync exit 75</strong> — Exclude unreadable mode-<span class="mono">000</span> <span class="mono">reserved-40b</span> from remote test sync without changing its permissions, then pass the 4 torch-dependent guard tests (<span class="mono">test_rented_solve_bundle</span>, <span class="mono">test_vector_recovery</span>, <span class="mono">test_working_capture</span>, <span class="mono">test_final_experiment</span>).
+            </div>
+            <span class="status-pill pending">Pending</span>
+          </li>
+          <li class="gate-item">
+            <span class="gate-num">Step 3</span>
+            <div>
+              <strong>Build &amp; unit-test <span class="mono">carried_ledger.py</span> + combined pullback driver</strong> — Verify on synthetic 35-block fixtures that (a) unmatched cells retain their last loss in <span class="mono">L_carried</span>, (b) <span class="mono">L_trace + L_pre</span> matches exact finite differences, and (c) MLflow <span class="mono">research-operations/1</span> logs <span class="mono">native.carried</span> separately from <span class="mono">native.objective</span>.
+            </div>
+            <span class="status-pill pending">Pending</span>
+          </li>
+          <li class="gate-item">
+            <span class="gate-num">Step 4</span>
+            <div>
+              <strong>Run generation-0 gradient-cone preflight &amp; the independent reviewer whole-build review</strong> — Measure exact <span class="mono">||g_trace||_2</span>, <span class="mono">||g_pre||_2</span>, and <span class="mono">cos(g_trace, g_pre)</span> on stock generation 0 to freeze <span class="mono">lambda_prechoice</span> in <span class="mono">gradient-calibration.json</span>; have independent review the complete loop against the four papers.
+            </div>
+            <span class="status-pill pending">Pending</span>
+          </li>
+          <li class="gate-item">
+            <span class="gate-num">Step 5</span>
+            <div>
+              <strong>Declare run, pass <span class="mono">verify_round2.py</span>, start <span class="mono">weight-patterns-tracking.service</span>, and launch on RTX 5090</strong> — Ship only public model + bound solver + cohort arrays to the rented box via <span class="mono">the remote runner vast lab --gpu RTX_5090</span>.
+            </div>
+            <span class="status-pill pending">Pending</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECTION 8: INTERACTIVE REVIEW DECISIONS -->
+      <section class="spec-section" id="decisions" aria-labelledby="h-decisions">
+        <h2 class="section-title" id="h-decisions">Three decisions to confirm before implementation begins</h2>
+        <p class="section-prose">
+          Select your preferred options below to assemble the exact implementation brief, or reply directly in chat with any adjustments.
+        </p>
+
+        <div class="decision-deck">
+          <fieldset class="decision-fieldset">
+            <legend>1. Cohort staging from pristine stock</legend>
+            <div class="choice-grid">
+              <label class="choice-option">
+                <input type="radio" name="d_scope" value="Stage A (91 J fit + 44 J ref from pristine stock) first to prove multi-update descent repair, then Stage B adding 95 J climb" checked>
+                <span>
+                  <span class="choice-title">Staged: 1-pair descent proof -&gt; 3-member joint (Recommended)</span>
+                  <span class="choice-desc">Proves <span class="mono">L_trace + lambda_pre * L_pre</span> repairs 91 J from stock without 95 J's friction dominating curvature, then adds 95 J in Stage B.</span>
+                </span>
+              </label>
+              <label class="choice-option">
+                <input type="radio" name="d_scope" value="Direct 3-member cohort (91 J + 95 J + 44 J) from pristine stock in a single run">
+                <span>
+                  <span class="choice-title">Direct 3-member joint run from stock</span>
+                  <span class="choice-desc">Trains 91 J descent + 95 J climb + 44 J control simultaneously from update 1, adding whole-trace anchors on all three members.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="decision-fieldset">
+            <legend>2. Whole-trace reference tolerance (<span class="mono">tau[i,m]</span>)</legend>
+            <div class="choice-grid">
+              <label class="choice-option">
+                <input type="radio" name="d_tau" value="Retain immutable Nov 16-18 original radii tau = sqrt(2*C) from vector-chance-original/reference.json for L_trace, unbanded squared error on L_pre" checked>
+                <span>
+                  <span class="choice-title">Nov 16–18 <span class="mono">L_trace</span> radii + unbanded <span class="mono">L_pre</span> (Recommended)</span>
+                  <span class="choice-desc">Exact reproduction of the 390 learner's whole-trace anchor (which preserved 44 J and repaired 91 J), while <span class="mono">L_pre</span> has zero band at the sign-choice cell.</span>
+                </span>
+              </label>
+              <label class="choice-option">
+                <input type="radio" name="d_tau" value="Unbanded (tau = 0) on both L_trace and L_pre">
+                <span>
+                  <span class="choice-title">Unbanded (<span class="mono">tau = 0</span>) everywhere</span>
+                  <span class="choice-desc">Pulls every merge on the failing prompt toward <span class="mono">expanded-004-h1</span> with zero tolerance radius (higher risk of over-constraining benign phrasing variation).</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="decision-fieldset">
+            <legend>3. Execution hardware &amp; storage-backup patch</legend>
+            <div class="choice-grid">
+              <label class="choice-option">
+                <input type="radio" name="d_infra" value="Run full-RAM trainer on rented RTX 5090 via the remote runner vast; keep make-storage.patch separate unless needed" checked>
+                <span>
+                  <span class="choice-title">Rent RTX 5090 (full RAM, no host paging)</span>
+                  <span class="choice-desc">Avoids the 64 GB local page-cache refault thrashing documented on November 19 and runs ~3–4x faster per update.</span>
+                </span>
+              </label>
+              <label class="choice-option">
+                <input type="radio" name="d_infra" value="Run 1-pair Stage A locally on GPU 0 (RTX 5080, in-RAM single-member footprint) and rent RTX 5090 only for multi-member Stage B">
+                <span>
+                  <span class="choice-title">Local GPU 0 (RTX 5080) for 1-pair, RTX 5090 for multi-member</span>
+                  <span class="choice-desc">Uses idle local RTX 5080 + 529 GB free NVMe if single-member RAM stays well below the host resource governor's 30.25 GiB available floor.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="directive-output">
+            <div class="directive-bar">
+              <strong>Selected review directives (paste into chat to approve)</strong>
+              <button type="button" class="action-btn" id="copy-btn">Copy selected plan directives</button>
+            </div>
+            <pre class="directive-pre" id="directive-text"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    // 1. Compact top-bar scroll-direction hide (modern-web-guidance fallback)
+    const bar = document.querySelector('.top-bar');
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(window.scrollY, maxScroll));
+      if (Math.abs(y - lastY) < 6) return;
+      bar?.classList.toggle('is-hidden', y > lastY && y > bar.offsetHeight * 1.5);
+      lastY = y;
+    }, { passive: true });
+
+    // 2. Real 11-revision lineage dataset from records/development/2026-11-22-joint-loss-recheck/lineage.json
+    const REVISIONS = [
+      {
+        rev: 0, label: "Revision 0 (pristine stock)",
+        logged: 0.0271872, carried: 0.0271872, common: 0.0088873,
+        failing: 0.0268457, preserved: 0.0003416, found: 8899, lost: 0,
+        prechoice: "91 J pre-choice: FOUND (error +0.2859)",
+        audit: "Stock baseline: 91 J subtracts descent (11 J); 95 J adds descent rightly but gets 120 J climb; 44 J correct (1/3 wrong descents).",
+        trace: "91 J trace loss: 0.000292 (1.0x stock)"
+      },
+      {
+        rev: 1, label: "Revision 1 (stock update 1 — only real gain)",
+        logged: 0.0179418, carried: 0.0194170, common: 0.0071092,
+        failing: 0.0131885, preserved: 0.0062285, found: 6842, lost: 2059,
+        prechoice: "91 J pre-choice: FOUND (sq. err -28.0%)",
+        audit: "Update 1: 91 J pre-choice error falls 28.03% (still subtracts); 95 J climb repaired (120 -> 40 J) while descent breaks (95 -> 15 J); 44 J kept.",
+        trace: "91 J trace loss: 0.00269 (9.2x stock)"
+      },
+      {
+        rev: 2, label: "Revision 2 (stock update 2 — pre-choice lost)",
+        logged: 0.0200033, carried: 0.0297364, common: 0.0101127,
+        failing: 0.0168411, preserved: 0.0128953, found: 6707, lost: 2305,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Update 2: Matcher loses 91 J pre-choice & downhill (332 cells vanish from logged loss). Carried loss rises +9.4% above stock.",
+        trace: "91 J trace loss: 0.00387 (13.2x stock)"
+      },
+      {
+        rev: 3, label: "Revision 3 (stock update 3 — 3/3 descents wrong)",
+        logged: 0.0174012, carried: 0.0286672, common: 0.0104518,
+        failing: 0.0147613, preserved: 0.0139059, found: 6182, lost: 2830,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Physical audit at Revision 3: All 3 of 3 answers subtract downhill work — including the 44 J preservation control (drops to 4 J).",
+        trace: "91 J trace loss: 0.00387 (13.2x stock)"
+      },
+      {
+        rev: 4, label: "Revision 4 (streamed-5 update 1)",
+        logged: 0.0204714, carried: 0.0310614, common: 0.0115269,
+        failing: 0.0147587, preserved: 0.0163027, found: 6834, lost: 2178,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Continuation from rev 3 without whole-trace gradient: preserved-op carried loss surpasses failing-op loss (0.01630 vs 0.01476).",
+        trace: "91 J trace loss: 0.00387 (flat)"
+      },
+      {
+        rev: 5, label: "Revision 5 (streamed-5 update 2)",
+        logged: 0.0204625, carried: 0.0310525, common: 0.0115181,
+        failing: 0.0147555, preserved: 0.0162970, found: 6834, lost: 2178,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Stalled plateau on drifted history: 2,178 cells remain unmatched while whole-trace loss stays 13.2x above stock.",
+        trace: "91 J trace loss: 0.00387 (flat)"
+      },
+      {
+        rev: 6, label: "Revision 6 (streamed-5 update 3)",
+        logged: 0.0192227, carried: 0.0309633, common: 0.0110164,
+        failing: 0.0159000, preserved: 0.0150633, found: 6359, lost: 2653,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Logged loss drops by losing 475 more cells (44 J friction loses 420 cells worth 0.00103); carried loss holds at +13.9% above stock.",
+        trace: "91 J trace loss: 0.00387 (flat)"
+      },
+      {
+        rev: 7, label: "Revision 7 (streamed-5 update 4)",
+        logged: 0.0192118, carried: 0.0309523, common: 0.0110060,
+        failing: 0.0158975, preserved: 0.0150549, found: 6359, lost: 2653,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Identical matched support to Revision 6; microscopic 1e-5 step movement with no descent recovery.",
+        trace: "91 J trace loss: 0.0038746 (flat)"
+      },
+      {
+        rev: 8, label: "Revision 8 (streamed-5 update 5)",
+        logged: 0.0192020, carried: 0.0309426, common: 0.0109968,
+        failing: 0.0158945, preserved: 0.0150481, found: 6359, lost: 2653,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Fifth streamed start passes historical update 4; descent remains unmeasured and unrecovered.",
+        trace: "91 J trace loss: 0.0038739 (flat)"
+      },
+      {
+        rev: 9, label: "Revision 9 (streamed-5 update 6)",
+        logged: 0.0170373, carried: 0.0313133, common: 0.0110706,
+        failing: 0.0157918, preserved: 0.0155215, found: 6161, lost: 2851,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "Lowest logged number of the entire lineage (0.01704) caused by losing 95 J climb cells (386 cells, 0.00333); carried loss rises to +15.2%.",
+        trace: "91 J trace loss: 0.0038746 (flat)"
+      },
+      {
+        rev: 10, label: "Revision 10 (streamed-5 update 7 — final)",
+        logged: 0.0201945, carried: 0.0333207, common: 0.0126170,
+        failing: 0.0157891, preserved: 0.0175316, found: 6638, lost: 2374,
+        prechoice: "91 J pre-choice: LOST (charged 0.00735)",
+        audit: "End of lineage: logged loss claims -25.7% below stock, while carried loss ends +22.6% above stock and common cells end +42.0% above stock.",
+        trace: "91 J trace loss: 0.0038732 (13.2x stock)"
+      }
+    ];
+
+    const svg = document.getElementById('trajectory-svg');
+    const slider = document.getElementById('rev-slider');
+    const W = 760, H = 250, PAD = { l: 58, r: 24, t: 20, b: 34 };
+    const plotW = W - PAD.l - PAD.r;
+    const plotH = H - PAD.t - PAD.b;
+    const yMax = 0.036;
+
+    const xOf = (i) => PAD.l + (i / 10) * plotW;
+    const yOf = (v) => PAD.t + plotH - (v / yMax) * plotH;
+
+    function pathFor(key) {
+      return REVISIONS.map((d, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(d[key]).toFixed(1)}`).join(' ');
+    }
+
+    function renderTrajectory(activeIdx) {
+      const stockY = yOf(REVISIONS[0].carried);
+      const ticks = [0, 0.01, 0.02, 0.0271872, 0.035];
+      let html = '';
+
+      // Grid lines
+      for (const t of ticks) {
+        const y = yOf(t).toFixed(1);
+        const isStock = Math.abs(t - 0.0271872) < 1e-5;
+        html += `<line x1="${PAD.l}" y1="${y}" x2="${W - PAD.r}" y2="${y}" stroke="${isStock ? '#9AA8BA' : '#E2E8F0'}" stroke-dasharray="${isStock ? '3,3' : 'none'}" stroke-width="1"/>`;
+        html += `<text x="${PAD.l - 8}" y="${Number(y) + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="${isStock ? '#131B26' : '#687588'}">${isStock ? 'stock' : t.toFixed(3)}</text>`;
+      }
+
+      // Shaded gap between carried and logged (the hidden matcher-loss debt)
+      const areaPts = [
+        ...REVISIONS.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.carried).toFixed(1)}`),
+        ...REVISIONS.slice().reverse().map((d, i) => `${xOf(10 - i).toFixed(1)},${yOf(d.logged).toFixed(1)}`)
+      ].join(' ');
+      html += `<polygon points="${areaPts}" fill="rgba(180, 83, 9, 0.11)"/>`;
+
+      // Lines
+      html += `<path d="${pathFor('common')}" fill="none" stroke="#0F6E56" stroke-width="1.8"/>`;
+      html += `<path d="${pathFor('logged')}" fill="none" stroke="#1B4FD8" stroke-width="2" stroke-dasharray="5,4"/>`;
+      html += `<path d="${pathFor('carried')}" fill="none" stroke="#B45309" stroke-width="2.6"/>`;
+
+      // Active cursor
+      const ax = xOf(activeIdx).toFixed(1);
+      html += `<line x1="${ax}" y1="${PAD.t}" x2="${ax}" y2="${H - PAD.b}" stroke="#131B26" stroke-width="1.2"/>`;
+
+      // Revision dots & x labels
+      REVISIONS.forEach((d, i) => {
+        const cx = xOf(i).toFixed(1);
+        const isSel = i === activeIdx;
+        html += `<circle cx="${cx}" cy="${yOf(d.carried).toFixed(1)}" r="${isSel ? 5.5 : 3.5}" fill="#B45309" stroke="#F8FAFC" stroke-width="1.5"/>`;
+        html += `<circle cx="${cx}" cy="${yOf(d.logged).toFixed(1)}" r="${isSel ? 5 : 3}" fill="#1B4FD8" stroke="#F8FAFC" stroke-width="1.5"/>`;
+        html += `<circle cx="${cx}" cy="${yOf(d.common).toFixed(1)}" r="${isSel ? 4.5 : 2.5}" fill="#0F6E56"/>`;
+        html += `<text x="${cx}" y="${H - 11}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${isSel ? '600' : '400'}" fill="${isSel ? '#131B26' : '#687588'}">r${i}</text>`;
+      });
+
+      // Annotation on rev 1 (placed cleanly above r1 in clear air)
+      html += `<line x1="${xOf(1).toFixed(1)}" y1="${(yOf(REVISIONS[1].carried) - 6).toFixed(1)}" x2="${xOf(1).toFixed(1)}" y2="${(yOf(REVISIONS[1].carried) - 24).toFixed(1)}" stroke="#0F6E56" stroke-width="1"/>`;
+      html += `<text x="${(xOf(1) - 4).toFixed(1)}" y="${(yOf(REVISIONS[1].carried) - 28).toFixed(1)}" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#0F6E56" font-weight="600">Rev 1: -28.6% real gain</text>`;
+      html += `<text x="${xOf(6.5)}" y="${yOf(0.0246)}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#B45309">Uncharged lost-cell debt</text>`;
+
+      svg.innerHTML = html;
+
+      // Update numeric readouts
+      const cur = REVISIONS[activeIdx];
+      const stock = REVISIONS[0].carried;
+      const cPct = ((cur.carried / stock - 1) * 100);
+      const lPct = ((cur.logged / stock - 1) * 100);
+      const pMult = (cur.preserved / REVISIONS[0].preserved);
+
+      document.getElementById('rev-badge').textContent = cur.label;
+      document.getElementById('ro-carried').textContent = cur.carried.toFixed(7);
+      const cEl = document.getElementById('ro-carried-vs');
+      cEl.textContent = activeIdx === 0 ? 'Baseline (0.0%)' : `${cPct >= 0 ? '+' : ''}${cPct.toFixed(1)}% vs stock`;
+      cEl.className = `readout-delta ${cPct < 0 ? 'delta-good' : activeIdx === 0 ? '' : 'delta-bad'}`;
+
+      document.getElementById('ro-logged').textContent = cur.logged.toFixed(7);
+      const lEl = document.getElementById('ro-logged-vs');
+      lEl.textContent = activeIdx === 0 ? 'Baseline (0.0%)' : `${lPct >= 0 ? '+' : ''}${lPct.toFixed(1)}% (${cur.lost > 0 && cPct > 0 ? 'matcher-loss illusion' : 'with lost cells'})`;
+      lEl.className = `readout-delta ${cur.lost > 0 && cPct > 0 ? 'delta-warn' : 'delta-good'}`;
+
+      document.getElementById('ro-split').textContent = `${cur.failing.toFixed(5)} / ${cur.preserved.toFixed(5)}`;
+      document.getElementById('ro-split-note').textContent = activeIdx === 0 ? 'Stock role balance' : `Preserved loss ${pMult.toFixed(1)}x stock`;
+      document.getElementById('ro-cells').textContent = `${cur.found.toLocaleString()} / ${cur.lost.toLocaleString()}`;
+      const preEl = document.getElementById('ro-prechoice');
+      preEl.textContent = cur.prechoice;
+      preEl.className = `readout-delta ${cur.prechoice.includes('LOST') ? 'delta-bad' : 'delta-good'}`;
+
+      document.getElementById('ro-narrative').innerHTML = `<span><strong>Audit:</strong> ${cur.audit}</span><span class="mono">${cur.trace}</span>`;
+    }
+
+    slider.addEventListener('input', () => renderTrajectory(Number(slider.value)));
+    svg.addEventListener('click', (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const relX = ((ev.clientX - rect.left) / rect.width) * W;
+      const idx = Math.max(0, Math.min(10, Math.round(((relX - PAD.l) / plotW) * 10)));
+      slider.value = String(idx);
+      renderTrajectory(idx);
+    });
+    renderTrajectory(3);
+
+    // 3. Dual-Descent Gradient Cone Explorer
+    const cosSlider = document.getElementById('cos-slider');
+    const ratioSlider = document.getElementById('ratio-slider');
+    const coneSvg = document.getElementById('cone-svg');
+    const coneVerdict = document.getElementById('cone-verdict');
+
+    function updateCone() {
+      const c = Number(cosSlider.value); // cos(g_tr, g_pre)
+      const k = Number(ratioSlider.value); // normalized multiplier k = lambda * ||g_pre|| / ||g_tr||
+      document.getElementById('cos-val').textContent = (c >= 0 ? '+' : '') + c.toFixed(2);
+      document.getElementById('ratio-val').textContent = Math.abs(k - 1) < 0.03 ? `${k.toFixed(2)} (balanced bisector)` : k.toFixed(2);
+
+      // Unit vectors in 2D: u_tr = (1, 0), u_pre = (c, sin(acos(c)))
+      const sinC = Math.sqrt(Math.max(0, 1 - c * c));
+      // Combined normalized gradient u_comb = (u_tr + k * u_pre) / norm
+      const gx = 1 + k * c;
+      const gy = k * sinC;
+      const gNorm = Math.hypot(gx, gy) || 1e-9;
+      // First-order directional derivative of L_tr along -g is proportional to -dot(u_tr, g) = -gx
+      // Directional derivative of L_pre along -g is proportional to -dot(u_pre, g) = -(c + k)
+      const cosTr = gx / gNorm;
+      const cosPre = (c + k) / gNorm;
+      const bothOk = cosTr > 0.001 && cosPre > 0.001;
+
+      const kMin = c < 0 ? -c : 0;
+      const kMax = c < 0 ? (1 / -c) : Infinity;
+
+      if (bothOk) {
+        coneVerdict.className = 'cone-verdict ok';
+        coneVerdict.textContent = `Admissible dual descent (k in ${kMin.toFixed(2)}..${Number.isFinite(kMax) ? kMax.toFixed(2) : 'inf'}): step descends L_trace (cos +${cosTr.toFixed(3)}) and L_pre (cos +${cosPre.toFixed(3)}).`;
+      } else if (cosPre <= 0.001) {
+        coneVerdict.className = 'cone-verdict fail';
+        coneVerdict.textContent = `Pre-choice term goes UPHILL (cos ${cosPre.toFixed(3)}): k=${k.toFixed(2)} is below k_min=${kMin.toFixed(2)} (repeats Nov 17 / 390->401 conflict).`;
+      } else {
+        coneVerdict.className = 'cone-verdict fail';
+        coneVerdict.textContent = `Whole-trace anchor goes UPHILL (cos ${cosTr.toFixed(3)}): k=${k.toFixed(2)} exceeds k_max=${kMax.toFixed(2)} (repeats unanchored drift).`;
+      }
+
+      // Draw SVG vector diagram centered at (160, 145), radius 92
+      const cx = 160, cy = 145, R = 92;
+      // Plot descent directions (-u_tr, -u_pre, -u_comb). Put -u_tr pointing up-left, -u_pre up-right for intuitive reading:
+      // Rotate frame so bisector points straight UP (0, -1):
+      const halfAngle = Math.acos(Math.max(-1, Math.min(1, c))) / 2;
+      const trDir = { x: -Math.sin(halfAngle), y: -Math.cos(halfAngle) };
+      const preDir = { x: Math.sin(halfAngle), y: -Math.cos(halfAngle) };
+      const stepRaw = { x: trDir.x + k * preDir.x, y: trDir.y + k * preDir.y };
+      const stepLen = Math.hypot(stepRaw.x, stepRaw.y) || 1;
+      const stepDir = { x: stepRaw.x / stepLen, y: stepRaw.y / stepLen };
+
+      // Dual-descent sector: vectors v with dot(v, trDir) > 0 and dot(v, preDir) > 0
+      // Boundary 1 (perp to trDir, on preDir side): angle where dot(v, trDir) = 0 => (cos(halfAngle), -sin(halfAngle))? Check: (-sin*cos + -cos*-sin) = 0, and dot with preDir = sin*cos + (-cos)(-sin) = sin(2*halfAngle) >= 0!
+      const b1 = { x: Math.cos(halfAngle), y: -Math.sin(halfAngle) };
+      const b2 = { x: -Math.cos(halfAngle), y: -Math.sin(halfAngle) };
+
+      coneSvg.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="#EEF1F4" stroke="#CBD4DF" stroke-width="1"/>
+        <path d="M ${cx} ${cy} L ${(cx + R * b2.x).toFixed(1)} ${(cy + R * b2.y).toFixed(1)} A ${R} ${R} 0 0 1 ${(cx + R * b1.x).toFixed(1)} ${(cy + R * b1.y).toFixed(1)} Z"
+              fill="rgba(15, 110, 86, 0.14)" stroke="rgba(15, 110, 86, 0.35)" stroke-dasharray="3,3"/>
+        <text x="${cx}" y="${cy - R - 10}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#0F6E56" font-weight="600">Dual-descent cone</text>
+
+        <!-- -g_trace -->
+        <line x1="${cx}" y1="${cy}" x2="${(cx + R * trDir.x).toFixed(1)}" y2="${(cy + R * trDir.y).toFixed(1)}" stroke="#1B4FD8" stroke-width="2.2"/>
+        <circle cx="${(cx + R * trDir.x).toFixed(1)}" cy="${(cy + R * trDir.y).toFixed(1)}" r="3.5" fill="#1B4FD8"/>
+        <text x="${(cx + (R + 14) * trDir.x).toFixed(1)}" y="${(cy + (R + 14) * trDir.y).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1B4FD8">-g_tr</text>
+
+        <!-- -g_pre -->
+        <line x1="${cx}" y1="${cy}" x2="${(cx + R * preDir.x).toFixed(1)}" y2="${(cy + R * preDir.y).toFixed(1)}" stroke="#B45309" stroke-width="2.2"/>
+        <circle cx="${(cx + R * preDir.x).toFixed(1)}" cy="${(cy + R * preDir.y).toFixed(1)}" r="3.5" fill="#B45309"/>
+        <text x="${(cx + (R + 16) * preDir.x).toFixed(1)}" y="${(cy + (R + 14) * preDir.y).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#B45309">-g_pre</text>
+
+        <!-- Combined step S = -g(lambda) -->
+        <line x1="${cx}" y1="${cy}" x2="${(cx + R * stepDir.x).toFixed(1)}" y2="${(cy + R * stepDir.y).toFixed(1)}" stroke="${bothOk ? '#0F6E56' : '#A61B29'}" stroke-width="3"/>
+        <circle cx="${(cx + R * stepDir.x).toFixed(1)}" cy="${(cy + R * stepDir.y).toFixed(1)}" r="4.5" fill="${bothOk ? '#0F6E56' : '#A61B29'}"/>
+        <text x="${cx}" y="${cy + R + 22}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#4A5565">Step S = -(g_tr + lambda*g_pre)</text>
+      `;
+    }
+
+    cosSlider.addEventListener('input', updateCone);
+    ratioSlider.addEventListener('input', updateCone);
+    updateCone();
+
+    // 4. Accessible Tabs with hidden="until-found" + beforematch sync + keyboard navigation
+    const tabs = Array.from(document.querySelectorAll('.tablist [role="tab"]'));
+    const panels = tabs.map((t) => document.getElementById(`panel-${t.id.replace('tab-', '')}`));
+
+    function selectTab(nextTab, moveFocus = false) {
+      tabs.forEach((t, idx) => {
+        const active = t === nextTab;
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+        const p = panels[idx];
+        if (active) {
+          p.removeAttribute('hidden');
+          p.tabIndex = 0;
+        } else {
+          p.setAttribute('hidden', 'until-found');
+          p.removeAttribute('tabindex');
+        }
+      });
+      if (moveFocus) nextTab.focus();
+      nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = idx === 0 ? 0 : -1;
+      tab.addEventListener('click', () => selectTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        let targetIdx = null;
+        if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') targetIdx = 0;
+        else if (e.key === 'End') targetIdx = tabs.length - 1;
+        if (targetIdx !== null) {
+          e.preventDefault();
+          selectTab(tabs[targetIdx], true);
+        }
+      });
+      panels[idx].addEventListener('beforematch', () => selectTab(tab, false));
+    });
+
+    // 5. Left-rail active section highlight
+    const railLinks = Array.from(document.querySelectorAll('.rail-list a'));
+    const sections = railLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const secObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const id = `#${entry.target.id}`;
+          railLinks.forEach((a) => {
+            if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        }
+      }
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    sections.forEach((s) => secObserver.observe(s));
+
+    // 6. Decision Directive Builder & Copy Button
+    const directivePre = document.getElementById('directive-text');
+    const copyBtn = document.getElementById('copy-btn');
+
+    function refreshDirectives() {
+      const scope = document.querySelector('input[name="d_scope"]:checked')?.value || '';
+      const tau = document.querySelector('input[name="d_tau"]:checked')?.value || '';
+      const infra = document.querySelector('input[name="d_infra"]:checked')?.value || '';
+      directivePre.textContent =
+`Approved next-loop plan directives:
+1. Cohort & staging: ${scope}
+2. Tolerance policy: ${tau}
+3. Execution & infra: ${infra}
+4. Pre-flight order: Complete independent review of recorded_losses.py -> fix remote-tests.sh reserved-40b sync -> implement & test carried_ledger.py + combined L_trace + lambda_pre*L_pre pullback -> run gen-0 gradient-cone calibration -> the independent reviewer whole-build review -> declare & launch.`;
+    }
+
+    document.querySelectorAll('.decision-deck input[type="radio"]').forEach((input) => {
+      input.addEventListener('change', refreshDirectives);
+    });
+    refreshDirectives();
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(directivePre.textContent);
+        copyBtn.textContent = 'Copied plan directives';
+        setTimeout(() => { copyBtn.textContent = 'Copy selected plan directives'; }, 2200);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(directivePre);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+        copyBtn.textContent = 'Selected text — press Ctrl+C';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -109,6 +109,18 @@ Promoting 538 dense weight tensors to `FP32` requires **7.51 GB** (**15.02 GB** 
 
 ---
 
+### 3.3 Phase II–IV Computation-Only Solvers & Simulators (`Nov 23 – Dec 14`)
+
+| Module | Role |
+| --- | --- |
+| `gemma4_trace_graph.py` | Clean PyTorch analytical & autograd 35-block Gemma 4 E2B residual/attention/FFN/PLE operator graph (including uniform spherical `attn_q_norm` / `attn_k_norm` and `L13/L14` shared-KV banks). |
+| `io_influence_path.py`, `io_influence_ops.py`, `io_influence_experiment.py` | Canonical `io-influence-path/6` zero-token, zero-DTW, `0a`-orthogonalized causal `Emergent` step localizer, context-matched `C`-donor multi-rank Kronecker-PCG `MergeIO` BF16 solver, and open-ended `wrong_trace_approximated_correct_trace` stop controller. |
+| `layerwise_harmony_path.py`, `layerwise_harmony_experiment.py`, `layerwise_harmony_stars_*.py` | Causal `0a -> 34f` floored Block-Jacobi & Clean-Fisher Natural Gauss-Newton solver (`Harmony v1–v6`, `69-core` & relational stars) matching Lean Sections `(i)–(j5)`. |
+| `trace_simulator.py` | Coupled multi-block BF16 simulator validating numerical solvers at real `1,536 x 12,288` scale prior to native GPU execution. |
+| `carried_ledger.py`, `prechoice_trace_*.py`, `subspace_signal.py`, `subspace_trace_*.py`, `proportional_ratio*.py` | Carried-loss matcher-dropout ledger, `subspace-signal/2` unbanded `L_sig + L_O` computational stopping learner, and Sobolev depth-proportionality calibration. |
+
+---
+
 ## 4. Scientific Guardrails (`pipeline/research_guard/`)
 
 Every commit (`.git/hooks/pre-commit` / `tools/git-hooks/pre-commit`) and every native training invocation (`run_declaration.check_native_run`) executes automated invariants to prevent silent methodological drift, uncalibrated hyperparameters, or test-set leakage:
@@ -130,3 +142,9 @@ Every commit (`.git/hooks/pre-commit` / `tools/git-hooks/pre-commit`) and every 
 
 - **`recorded_losses.py` (`recorded-losses/1`):**
   Cryptographically bounds the exact list of 63 untracked intermediate files lost during a November 19 storage incident. A missing path is excused *exclusively* when verifying the exact historical `declaration.json` or archive JSON digest recorded in `recorded_losses`; if a listed file is recovered on disk, verification fails until the loss entry is removed; and `named_in` / `touching` unconditionally refuse to launch any native run whose inputs, targets, or referenced run directories intersect a lost path.
+
+- **`purity_guard.py` (`--strict`):**
+  AST-level token-purity and anti-drift verifier (zero exemptions) scanning active computation-only solvers and every transitive `pipeline.*` dependency to forbid GGUF vocabulary decoding, text/verdict parsing, token cross-entropy, DTW re-imports, dynamic code execution, and arbitrary pass limits (`max_passes`), while verifying SHA-256 immutability of `Clean-60-v2`.
+
+- **`lean_spec.py`, `capability_relationships_spec.py` & `all_lean_specs.py`:**
+  Lexical, Lean 4 compiler, `#print axioms` kernel-axiom (`⊆ {propext, Classical.choice, Quot.sound}`), and `lean --run` exact-`Rat` witness verifiers across all **11** core `spec/lean/*.lean` specifications (`210` core theorems) and all **26** companion study/record `.lean` files (**`428` kernel-audited theorems & lemmas** total).

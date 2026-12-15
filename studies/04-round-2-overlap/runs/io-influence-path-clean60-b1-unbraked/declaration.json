@@ -1,0 +1,211 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "io-influence-path-pass",
+ "run_by": "weight-research peer: Run B1 1-variable staying-brake ablation on spotless Clean-60-v2 (localized_stay_terms=False, localized_unshrunk_donor=False, step_scale=1.0, max_passes=1, CloudRift RTX 5090 + the independent reviewer-certified Rank 1-4 bit-exact speedups).",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "Our onset-vs-tail audit (onset-vs-tail-report.json) measured a 200.5x staying-to-active curvature ratio ((3*stay + c_mean)/act) on Clean-60-v2 Stock Half 0. Zeroing all staying and correct-mean training penalties (localized_stay_terms=False) while keeping exact 0a == 0.0, sigma*gamma targets, G > 2C gating, and passive drift RMS reporting isolates exactly how much of Run A closure ceiling and dW/W contraction is imposed by the staying brakes alone.",
+ "what_went_wrong_before": "On Clean-60-v2, stayed v7 collapsed dW/W 37x; without an unbraked ablation keeping the identical shrunk target, we cannot separate staying-weight clamping from target shrinkage or cohort SNR.",
+ "why_this_direction": "Changes exactly ONE variable vs Run A (localized_stay_terms: True -> False) on identical Clean-60-v2 and fresh same-card Stock baseline, separating staying-brake resistance from target shrinkage (Run B2) and live cancellation (Run C).",
+ "repeating_pattern_check": "(1) Single-variable ablation vs Run A: only localized_stay_terms changes. (2) Honest passive preservation reporting: correct, intact-wrong, and prompt drift RMS remain measured and reported without gating the active fit. (3) Control C1 (0a == 0.0) and pure-computation purity_guard CLEAN remain enforced.",
+ "rule": {
+  "objective_mode": "localized",
+  "localized_stay_terms": false,
+  "localized_unshrunk_donor": false,
+  "localized_live_differential": false,
+  "reuse_stock_half0_baseline": false,
+  "computation_only_evaluation": true,
+  "identical_tokens_evaluation": true,
+  "skip_fresh_generation_eval": true,
+  "exclude_first_merge_turn": true,
+  "cohort_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "cohort_tokens_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "cohort": "Clean-60-v2 (studies/04-round-2-overlap/inputs/clean-60-v2/): 30 eye-audited 100%-spotless native Stock Gemma 4 E2B C_clean answers paired 1:1 with 30 style-matched W_clean_v2 failures, split symmetrically into Fitting Half 0 (15C + 15W) and Strictly Unseen Held-Out Half 1 (15C + 15W). Sealed cohorts are never opened.",
+  "observable": "At each of the 70 weight matrices k in path order (0a, 0f, ..., 34a, 34f): directional turn T_r(W_k) = d_r(W_k) - unit(h_r) and radial log-gain L_r(W_k) = log(||m_r(W_k)|| / ||h_r||) on identical conditional tokens via io_influence_ops.passed. Zero token alignment, zero DTW, zero hardcoded interior layers.",
+  "solver": "Exact nonlinear preconditioned conjugate gradients (io_influence_path.refine_io) with trace-matched combined (A^perp, A^para) Kronecker preconditioner and Eq. 8 Gauss-Newton step size to float32 exhaustion; per-matrix ridge bounded by 2^-23 selected by strictly fold-isolated 2-fold held-out BF16 CV; installed in path order 0a -> 34f only when held-out BF16 ratio < 1.0, plain FP32 ratio < 1.0, and full Half-0 BF16 loss decreases.",
+  "evaluation": "100% identical-token same-mode evaluation across all 60 Clean-60-v2 answers (Half 0 fit readback + strictly unseen Half 1) enforcing Control C1 (0a == 0.0) and reporting global, word-conditioned permutation (9,999), localized out-of-sample Half-1 closure (zero Half-1 labels read in localizer), and 3-line computational path telemetry (Wrong Stock -> Live Edited -> Correct Stock + Live Correct Drift)."
+ },
+ "parameters": {
+  "step_scale": {
+   "value": 1.0,
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-localized/result.json",
+   "derivation": "Exact canonical single-pass full-target step scale eta = 1.0 of io-influence-path/6 (unmodified single-pass baseline without multi-pass damping).",
+   "scales_with": "Number of sequential path passes (1.0 for single pass)."
+  },
+  "max_passes": {
+   "value": 1,
+   "measured_from": "studies/04-round-2-overlap/runs/io-influence-path-localized/result.json",
+   "derivation": "Single sequential path pass 0a -> 34f (io-influence-path/6 canonical single-pass dispatch) to isolate one-variable effects without multi-pass confounding.",
+   "scales_with": "Fixed single-pass ablation unit."
+  },
+  "zero_a_ridge_regularization": {
+   "value": "tr(Sigma_0) / D",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+   "derivation": "Mean eigenvalue (1/D) * tr((1/N) X_0^T X_0) of centered unlabeled merge-0 (0a) step-turn covariance inside each fitting cohort (Fold 0, Fold 1, Full Half 0).",
+   "scales_with": "Merge-0 step-turn variance and residual stream width D."
+  },
+  "causal_transition_window": {
+   "value": 2,
+   "measured_from": "reports/Iterative_Learning_from_Computational_Traces.docx",
+   "derivation": "Minimum discrete causal transition pair |(t-1, t)| = 2 consecutive answer steps masked across trace boundaries.",
+   "scales_with": "Discrete autoregressive transition pair (2 steps)."
+  },
+  "emergent_step_shrinkage": {
+   "value": "gamma(r) = max(0, 1 - C_emerge / max(z_emerge(r), 0)^2)",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+   "derivation": "Parameter-free Wiener shrinkage on leave-self-out z_emerge = z_stack - max(0, z_0a) with family-wise C-peak second moment C_emerge = 0.067450 (tau_emerge = 0.259711 on Clean-60-v2 Stock Half 0, activating 266/7,602 Half-0 W steps across 15/15 W traces; recomputed strictly inside Fold 0 and Fold 1).",
+   "scales_with": "Cohort correct-trace count n_c, trace lengths, and beyond-0a merge SNR^2 weights w_k."
+  },
+  "localized_active_variance_normalization": {
+   "value": "1 / S_{T,loc} and 1 / S_{L,loc} per matrix (0 at 0a)",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact unbiased single-trace localized residual variance S_{T,loc} = s_{T,W,loc}^2 + C_{T,C,loc} (and radial twin S_{L,loc}) inside each fold and Full Half 0 (0 at 0a).",
+   "scales_with": "Per-matrix width, localized wrong dispersion s_{W,loc}^2, donor dispersion, and n_c."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon stored in GGUF metadata and verified against native llama.cpp recordings.",
+   "scales_with": "Fixed model architecture constant from GGUF metadata."
+  },
+  "ridge_exp_limit": {
+   "value": 23,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "derivation": "int(floor(-log2(float32.eps))) = 23 (io_influence_path.py:48): IEEE 754 float32 precision floor relative to top Kronecker Hessian eigenvalue.",
+   "scales_with": "Working solver floating-point precision (IEEE 754 float32)."
+  },
+  "permutations": {
+   "value": 9999,
+   "measured_from": "records/retrospectives/2026-11-27-review-identical-tokens-review.md",
+   "derivation": "p-value resolution 1/(9999 + 1) = 1e-4 for joint within-half word-conditioned permutation null over matrices 1..69.",
+   "scales_with": "Monte Carlo precision only; independent of model and cohort."
+  },
+  "divergence_factor": {
+   "value": 2.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Expected squared difference between two independent finite halves of one group equals 2 * C_k (Paper 3 Eq. 3); active channel activates where G_{loc,k} > 2 * C_{loc,k} with Wiener factor sigma_{loc,k} = 1 - C_{loc,k} / G_{loc,k} (65/69 non-0a matrices gated in on Clean-60-v2 Stock Half 0; 29a, 32f, 33f, 34a gated out; 0 at 0a).",
+   "scales_with": "Per-matrix two-way localized sampling variance C_{loc,k} = C_{C,loc,k} + C_{W,loc,k}."
+  }
+ },
+ "prediction": {
+  "controls": "(C1) At 0a (position == 0), written is false, changed_values == 0, and max_abs_turn_diff == 0.0 and max_abs_gain_diff == 0.0 across all 60 Clean-60-v2 answers and prompts. If C1 fails, execution aborts.",
+  "expected_observation": "100% computation-only on identical tokens (matrices 1..69): (P1) Control C1 holds exactly (0a == 0.0). (P2) Removing the 200.5x staying brake increases fitted Half-0 and unseen Half-1 active localized closure and median dW/W substantially above Run A (approaching the ~50-65% sigma*gamma shrunk target fraction). (P3) Passive unseen right_step_rms and prompt_rms rise markedly above Run A, quantifying the exact cost of removing staying anchors.",
+  "failures_only": "Report every matrix rejected by BF16 CV, any matrix with pre_corr_drift_rms > 0.02, any matrix with unseen Half-1 active_wrong_sq_err_closed_pct < 0, gain movement where gain_gap_over_chance > 2, and every failed prediction P1-P3 with exact unrounded numbers."
+ },
+ "would_weaken_it": "If removing all staying brakes fails to increase active closure above Run A (showing that BF16 CV / target shrinkage rather than staying curvature is the binding bottleneck), or if unseen Half-1 closure collapses below 0% from overfitting.",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "49c3fb9ff496d920c031d564d96b7b81d6fcd19fa1bd5da8bf6845b90cf94ff7"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "e3f747aac46556a6b45f7c3a98a6a0684cbb5d721e607e8afaa4292cfe2e8b71"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_ops.py",
+   "sha256": "3661dada48a372d437c1524778ed44fdf59392b50a04327eef527fc4e2092a08"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_io_influence_path.py",
+   "sha256": "31bde7f3a01f8bdacacc5767a021510e0d5945c5c7e464c4cc377bbcef65d497"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "268526b4ec00d4d043faa3f4d3f30a0b8669f6c0242db924e77bd5d265201a0d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/purity_guard.py",
+   "sha256": "872543fd472ad1164b6195b22f74ca894ad721709f06e1db1b9a63f9ccafb8d7"
+  }
+ ],
+ "measurement": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "e3f747aac46556a6b45f7c3a98a6a0684cbb5d721e607e8afaa4292cfe2e8b71"
+  },
+  {
+   "record": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+   "sha256": "5394a83bc617c823b0a06fe45d04501a57e69757e0ca0b8f1508f28d113aa8fa"
+  },
+  {
+   "record": "records/development/2026-11-29-onset-vs-tail-audit/onset-vs-tail-report.json",
+   "sha256": "def3d83358d1acc8fb8db5302952614e89f4cdab59d3d963c55bca302854a892"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "organization": "research-operations/1",
+  "entrypoint": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "local_events": "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/observability/events.jsonl",
+  "mlflow_experiment": "computational-training",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "e3f747aac46556a6b45f7c3a98a6a0684cbb5d721e607e8afaa4292cfe2e8b71"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_round_2",
+  "record": "records/retrospectives/2026-11-29-review-perf-rank1-4-review.md",
+  "sha256": "01a75e7485670a7d09e736b6f958872bec47583706a2768c6d0167b342707077",
+  "prior_method_review": "records/retrospectives/2026-11-29-review-run-c-and-3line-review.md"
+ },
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/baseline",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/passes",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/build.jsonl",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/live-progress.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/model",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/identical-tokens",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/identical-tokens-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/observability",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-b1-unbraked/result.json"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "sha256": "e3f747aac46556a6b45f7c3a98a6a0684cbb5d721e607e8afaa4292cfe2e8b71"
+ }
+}

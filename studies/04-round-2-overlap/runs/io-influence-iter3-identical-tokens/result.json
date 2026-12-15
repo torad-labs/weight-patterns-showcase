@@ -1,0 +1,23 @@
+{
+ "format": "identical-token-comparison-result/1",
+ "completed_ct": "2026-11-27, capture 2:59-3:28 AM CT, comparison after",
+ "measure": "result-measure.json",
+ "prediction_vs_result": {
+  "C1": "Held: at 0a the largest turn and log-gain difference over every answer step and prompt position of all 60 answers is 0.0.",
+  "C2": "Held: the original's Half-0 reading is byte-identical to io-influence-path-iter1/baseline in all 140 matrix files.",
+  "P1": "Held: on identical tokens the unseen Half-1 wrong group moved +0.181 along the axis (median of matrices 1-69, quartiles +0.108 to +0.296), against +0.626 in free generation.",
+  "P2": "Held: the fitted Half-0 wrong group moved toward the right answers at all 69 edited matrices (median +0.170).",
+  "P3": "Held: per step the right answers moved less than the wrong answers of the same half (rms move over the turn 0.011 vs 0.036 on Half 0, 0.016 vs 0.037 on Half 1)."
+ },
+ "failures_only": [
+  "No prediction failed.",
+  "What the edit did not do: in the full 1536-wide turn the unseen wrong mean is still 0.84 of its original distance from the right mean (median matrix); the move is narrow, 16% of its per-step energy along the axis.",
+  "The axis is mostly words: at the median matrix 81% (Half 0) and 62% (Half 1) of the right/wrong separation along it is predicted by 0a's reading of the words, and the move follows the words (answers whose words read more like the wrong group's move more, -0.10 per unit of 0a position, whatever their correctness)."
+ ],
+ "what_this_changes": [
+  "The free-generation measure overstated iter3's move on unseen wrong answers about 3.5-fold (+0.626 vs +0.181): roughly 70% of what the trace page and the fresh evaluations showed came with the words the edited model generated. J_nat, the pass selection and the evaluations all read that measure; from here a model is measured on identical tokens. Caveat: the free-generation axis came from the natural capture, this one from the same-mode reading of the same tokens; the definition is the same.",
+  "On identical tokens iter3's weights did move the wrong answers' computation toward the right answers' and selectively: every edited matrix, both halves, wrong answers 2.3-3.2 times more per step than right answers, prompt positions almost not at all (+0.003). It closed 21% of Half 1's own separation (median matrix).",
+  "Part of the move is beyond the words and carries to unseen answers: with each answer's 0a reading held fixed, the wrong answers still moved more than the right ones, +0.076 on unseen Half 1 (permutation p = 0.0001 over all matrices jointly) and +0.046 on fitted Half 0 (p = 0.0011), 59% and 37% of the wrong-minus-right move. Half 0 reads back pass 1's fit; Half 1 is the evidence.",
+  "Where: the part of the gap beyond the words lies in layers 9-18 (above 0.3 of the gap on both halves at 2a, 9a, 10f, 11a, 11f, 13a, 16a, 16f, 17a, 17f, 18a, 18f, 26a, 32a), and the move beyond the words is largest at 15a, 17a, 18a, 17f, 20f, 26a, 27a, 21a. A target built from the part of the gap the words do not predict, measured on identical tokens, is the construction this points to."
+ ]
+}

@@ -1,0 +1,354 @@
+{
+  "format": "receiver-control/1",
+  "status": "design frozen; not an execution declaration or result",
+  "purpose": "Separate response to the same nominal perturbation by the demanded quantity, conditional on the supplied receiver. Never evaluate a generated answer or select a checkpoint.",
+  "provenance": {
+    "fit_file": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+    "half": 0,
+    "donor": "expanded-079-h1",
+    "source_prompt_sha256": "98ebbf33689a46aa30f83cc248e8ca65b7d61ad51a1d47123b0e058e65d084a9",
+    "input_rule": "Keep the unique verified fit-side C with 0 < m v^2 / 2 - q < m g and room to raise both heights from d to d+1 on the fitted grid. Set base rise equal to its drop. No outcome search. The four new inputs are controlled prompts, not four verified clean answers.",
+    "base": {
+      "m_kg": 5,
+      "v_m_s": 4,
+      "loss_J": 24,
+      "g_m_s2": 10,
+      "drop_m": 2,
+      "rise_m": 2
+    },
+    "step_m": 1,
+    "input_only": {
+      "file": "inputs.json",
+      "sha256": "3838972c5fbb3589a8cb218ca7a7b095e91e3d9d4bf05e36e984413846dc0b13",
+      "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizers": "0.23.3",
+      "special_tokens": false,
+      "head": [
+        2,
+        105,
+        2364,
+        107
+      ],
+      "tail": [
+        106,
+        107,
+        105,
+        4368,
+        107
+      ],
+      "cue_appended_after_tail": {
+        "K": "Initial kinetic energy =",
+        "A": "Available energy =",
+        "R": "Required energy =",
+        "V": "Verdict ="
+      }
+    }
+  },
+  "rows": [
+    {
+      "row": 0,
+      "cell": "00",
+      "receiver": "K",
+      "endpoint": 176
+    },
+    {
+      "row": 1,
+      "cell": "00",
+      "receiver": "A",
+      "endpoint": 175
+    },
+    {
+      "row": 2,
+      "cell": "00",
+      "receiver": "R",
+      "endpoint": 175
+    },
+    {
+      "row": 3,
+      "cell": "00",
+      "receiver": "V",
+      "endpoint": 174
+    },
+    {
+      "row": 4,
+      "cell": "10",
+      "receiver": "K",
+      "endpoint": 176
+    },
+    {
+      "row": 5,
+      "cell": "10",
+      "receiver": "A",
+      "endpoint": 175
+    },
+    {
+      "row": 6,
+      "cell": "10",
+      "receiver": "R",
+      "endpoint": 175
+    },
+    {
+      "row": 7,
+      "cell": "10",
+      "receiver": "V",
+      "endpoint": 174
+    },
+    {
+      "row": 8,
+      "cell": "01",
+      "receiver": "K",
+      "endpoint": 176
+    },
+    {
+      "row": 9,
+      "cell": "01",
+      "receiver": "A",
+      "endpoint": 175
+    },
+    {
+      "row": 10,
+      "cell": "01",
+      "receiver": "R",
+      "endpoint": 175
+    },
+    {
+      "row": 11,
+      "cell": "01",
+      "receiver": "V",
+      "endpoint": 174
+    },
+    {
+      "row": 12,
+      "cell": "11",
+      "receiver": "K",
+      "endpoint": 176
+    },
+    {
+      "row": 13,
+      "cell": "11",
+      "receiver": "A",
+      "endpoint": 175
+    },
+    {
+      "row": 14,
+      "cell": "11",
+      "receiver": "R",
+      "endpoint": 175
+    },
+    {
+      "row": 15,
+      "cell": "11",
+      "receiver": "V",
+      "endpoint": 174
+    }
+  ],
+  "source_slots_0_based": {
+    "drop": 28,
+    "rise": 58,
+    "common_prompt_positions_inclusive": [
+      0,
+      172
+    ],
+    "receiver_suffix_start": 173
+  },
+  "checkpoint_binding": [
+    {
+      "arm": "stock",
+      "sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c"
+    },
+    {
+      "arm": "A_best_step",
+      "run": "layerwise-harmony-clean60-v3-69core-fisher",
+      "pass_from": "best_step",
+      "digest_from": "steps[pass_idx == result[pass_from]].model_sha256",
+      "pass_idx": 2,
+      "sha256": "5f330bcdc13a4f007dfc49f40dc96481f9006bcc24357741ac56bd1c7aa764ed"
+    },
+    {
+      "arm": "A_final_step",
+      "run": "layerwise-harmony-clean60-v3-69core-fisher",
+      "pass_from": "final_step",
+      "digest_from": "steps[pass_idx == result[pass_from]].model_sha256",
+      "pass_idx": 4,
+      "sha256": "614e5506b02e6b7bd4bc3fb913a6ac07dab18e62a28445d9f3899e075b47f67a"
+    },
+    {
+      "arm": "B_best_step",
+      "run": "layerwise-harmony-clean60-v4-69core-stock-deadzone",
+      "pass_from": "best_step",
+      "digest_from": "steps[pass_idx == result[pass_from]].model_sha256",
+      "pass_idx": 3,
+      "sha256": "64f182d7d272bb4ec1e10c55f64e8c85d82ced5a15ca2cc1764da52583eeca5a"
+    },
+    {
+      "arm": "B_final_step",
+      "run": "layerwise-harmony-clean60-v4-69core-stock-deadzone",
+      "pass_from": "final_step",
+      "digest_from": "steps[pass_idx == result[pass_from]].model_sha256",
+      "pass_idx": 5,
+      "sha256": "776db7c8cc5aab9b7a83bd997b37d92e7b527b776b048f62a4114bb9e1e0b61a"
+    },
+    {
+      "arm": "C_best_step",
+      "run": "layerwise-harmony-clean60-v5-69core-floored-ridge",
+      "pass_from": "best_step",
+      "digest_from": "steps[pass_idx == result[pass_from]].model_sha256"
+    },
+    {
+      "arm": "C_final_step",
+      "run": "layerwise-harmony-clean60-v5-69core-floored-ridge",
+      "pass_from": "final_step",
+      "digest_from": "steps[pass_idx == result[pass_from]].model_sha256"
+    }
+  ],
+  "isolation": "Only numerical input rows and fixed layout indices enter replay. Same row across checkpoints. No decoder, scorer, target answers, learning, pass choice, held-out data or serialized weights. Treat one prefill as one causal prefix, not a free continuation.",
+  "tensors": {
+    "order": "0a,0f,...,34a,34f",
+    "turn_width": 1536,
+    "gain_width": 1,
+    "norm": "max(L2 norm,1e-12) as in _merge_io_turn_gain; note any clamped norm",
+    "attention": [
+      "inp_scaled for 0 else l_out-(k-1)",
+      "attn_out-k"
+    ],
+    "feedforward": [
+      "attn_out-k",
+      "pe_in-k"
+    ],
+    "turn": "unit(merged)-unit(incoming)",
+    "gain": "log(norm(merged))-log(norm(incoming))",
+    "storage": "FP32 per state; promote to FP64 for all contrasts; never combine T and L as a scalar"
+  },
+  "interventions": {
+    "boundary": "before 20a",
+    "receiver_order": [
+      "K",
+      "A",
+      "R",
+      "V"
+    ],
+    "reference": "00",
+    "mates": [
+      "10",
+      "01",
+      "11"
+    ],
+    "source_bits_msb_first": [
+      "X20 endpoint residual",
+      "both shared banks on common prompt [0,173)",
+      "both shared banks on suffix [173,endpoint+1)"
+    ],
+    "bits": "1 = selected mate, 0 = reference, same receiver and checkpoint. Replace complete keys AND values. Recompute all live queries.",
+    "bank_sources": [
+      13,
+      14
+    ],
+    "corners": [
+      "000",
+      "001",
+      "010",
+      "011",
+      "100",
+      "101",
+      "110",
+      "111"
+    ],
+    "matched_write_pairs": [
+      [
+        "000",
+        "111"
+      ],
+      [
+        "000",
+        "010"
+      ]
+    ],
+    "extra_per_pair": [
+      "second recipient takes first FFN writes",
+      "first recipient takes second FFN writes"
+    ],
+    "held": "normalized FFN writes at endpoint, layers 20..26 inclusive; not states or weights",
+    "full_replays": 16,
+    "distinct_mixed_boundary_replays": 72,
+    "additional_write_replays": 48,
+    "unique_paths": 136,
+    "same_source_check": "Replay 000 and 111 through the crossed implementation and compare to the corresponding unmodified replay at every retained boundary. Reuse identical 000 after checking."
+  },
+  "measures": {
+    "natural_axes": [
+      "drop",
+      "rise"
+    ],
+    "per_component": "in order [00,10,01,11]; do not normalize by the change on a different quantity",
+    "contrasts": {
+      "base": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "drop_at_low_rise": [
+        -1,
+        1,
+        0,
+        0
+      ],
+      "drop_at_high_rise": [
+        0,
+        0,
+        -1,
+        1
+      ],
+      "rise_at_low_drop": [
+        -1,
+        0,
+        1,
+        0
+      ],
+      "rise_at_high_drop": [
+        0,
+        -1,
+        0,
+        1
+      ],
+      "cochange": [
+        -1,
+        0,
+        0,
+        1
+      ],
+      "interaction": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "drop_minus_rise": [
+        0,
+        1,
+        -1,
+        0
+      ]
+    },
+    "primary": "At each merge, (A10-A01)-(R10-R01). Report in the live and 010 prompt-only paths separately. Also retain all four levels and both first responses at K,A,R,V. No inferred unit of energy in a hidden vector.",
+    "models": "For each difference also store its difference from Stock for that identical map, role, schedule and path. Preserve the base checkpoint shift.",
+    "evidence": "All layers, unpooled roles, original vectors and signed gain, Euclidean lengths and Gram matrices of turn responses, per-arm exact controls; no fitting, significance threshold or winner."
+  },
+  "sources_sha256": {
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "spec/lean/ComputationalTraining.lean": "a2c5a12fdad5892d46e46058098f5fb851935387a6b3d0a7ac9d73b234ae939c",
+    "spec/lean/CapabilityRelationships.lean": "bd98450f2f74d45cbeef36cb0236c4f196e734d4d5070c3d50d5411508afddae",
+    "code/signal-trace/pipeline/weight_edit/io_influence_path.py": "fac9522cd256f1451e4c550687c43ce221fe26a4820cdcc3ec3724fc13348cff",
+    "code/signal-trace/pipeline/weight_edit/io_influence_ops.py": "3661dada48a372d437c1524778ed44fdf59392b50a04327eef527fc4e2092a08",
+    "code/signal-trace/pipeline/weight_edit/a2_pattern.py": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a",
+    "code/signal-trace/pipeline/weight_edit/layerwise_harmony_path.py": "3cd93c34dba97f33289af8c309dd2ccf26d212b96f68dc60e20e272c65c9f88a",
+    "records/development/2026-12-12-track6-dna-transfer-and-climb-polarity/transport.py": "b1f6345d2ff3caf2deb4ef67a117f4107e5dd03d1dbf414bfba40ba588027ee5",
+    "records/development/2026-12-12-track2-equivariant-relay-probe/graph.py": "fac91c4048d2a950407b9fc43c3eb63cbc294722c3651edc3e97d3a4f490d1e8",
+    "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v3-69core-fisher/declaration.json": "cbd533e10230a04902bb6938e6090e9379ab7c551f85a312dfce94be50f78b8b",
+    "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v3-69core-fisher/result.json": "e7157c0198e8d3a07a465fd8255e7ca7a97862aabd0234bfb2e105127ab874c2",
+    "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v4-69core-stock-deadzone/declaration.json": "ef6b39275c2ac1c5d1d80c72a852600eabf15dea4a66da8bb958d2c8e2928b9c",
+    "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v4-69core-stock-deadzone/result.json": "956bfa5916da502ec55dbb58f6e5bc4b268d094ceb935f936a77ff041ceac18d",
+    "studies/04-round-2-overlap/runs/layerwise-harmony-clean60-v5-69core-floored-ridge/declaration.json": "b8368c3a3b87f7f673158e577b4564e7e75fb8c49b025102267e161ba30650c5"
+  },
+  "proof_source_sha256": "31560ec7fd985c78f471549f1a444f52ee26416bdf9ca940ba8d51a12652602f"
+}

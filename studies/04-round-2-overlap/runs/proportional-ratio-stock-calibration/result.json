@@ -1,0 +1,14 @@
+{
+  "prediction_vs_result": "Stock generation 0 corroborated pre-choice event 312 (signed error +0.285863); L_amp=1.388106 (538/538 tensors), L_shape=0.028608 (538/538 tensors), exact STE-vs-native parity; cos(g_amp, g_shape)=+0.361032 (lambda_shape=15.597078), cos(g_shape, g_pre)=+0.114933, cos(g_prop, g_pre)=+0.063399 (lambda_pre=2.790115), cos(g_prop, g_sig)=+0.467484, admissible=True.",
+  "failures_only": "All 4-way gradient measurements and STE-vs-native parity checks succeeded, and gradient-calibration.json was written; final policy.json verification raised ValueError because gradient-calibration.json carried format=\"proportional-ratio-gradient-calibration/1\" instead of \"prechoice-gradient-calibration/1\" expected by prechoice_trace_objective.check_calibration. Fixed in proportional_ratio_calibrate.py for clean v2 sealing.",
+  "what_this_changes": "Demonstrates at pristine Stock that depth-proportionality L_shape aligns strongly with L_amp (cos=+0.361) and aligns 10.4x more strongly with the FFN20 pre-choice descent gradient than subspace-signal/2 L_sig did (cos=+0.1149 vs +0.0110), lifting combined cos(g_prop, g_pre) to +0.0634 (5.76x higher than subspace-signal/2).",
+  "calibration": {
+    "record": "studies/04-round-2-overlap/runs/proportional-ratio-stock-calibration/gradient-calibration.json",
+    "sha256": "47f7cbf0db4f5633cf5b6d9dd7a6cf24fff60d4c198f1025e749a9242d6ce0b8"
+  },
+  "policy": null,
+  "source_measurement": {
+    "record": "studies/04-round-2-overlap/runs/proportional-ratio-stock-calibration/loop/0/measurement.json",
+    "sha256": "406df6a2ef5b03363a7c7c149a52fd3e99cc379bd0b92a694ef724c0773c3070"
+  }
+}

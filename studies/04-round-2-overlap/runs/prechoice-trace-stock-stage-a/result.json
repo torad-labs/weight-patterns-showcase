@@ -1,0 +1,23 @@
+{
+  "prediction_vs_result": "Completed all 11 updates cleanly at 20:12:31 CT (exit_code 0, state_status complete). Token 72 switched at Step 1 to a longer 534-token wording (raising L_trace from 0.00029234 to 0.00162187), and three momentary wording lengthenings (Steps 3, 6-7, 10) dropped FFN20 corroboration; CarriedLedger charged the last measured L_pre each time and L_trace pulled the model back into corroboration within 1-2 steps on all three occasions. At Step 11, L_trace reached its lowest post-step-1 value (0.00134315), L_pre fell 5.2% below stock (5.6207e-5 to 5.3304e-5; signed_error +0.28586 to +0.27837) with corroborated=1 and carried_charge=0, and all other physics calculations (64 J, 40 J, 13 J, 20 J) stayed intact while the descent sign remained minus.",
+  "failures_only": "None operationally; scientifically, 11 updates did not yet pull L_trace back below stock (0.00029234) or flip the descent sign (signed_error still +0.27837), so training continues open-ended from Step 11.",
+  "what_this_changes": "Confirms that calibrated dual-descent updates (lambda_pre=6.878131e-4) plus CarriedLedger keep physics coherent, recover 3/3 times from temporary correspondence loss, and keep disk flat (~3-11 MB per archived step via R2); supplies the exact Step 11 checkpoint and loop/11/carried-ledger.json for open-ended continuation prechoice-trace-stock-stage-a-cont1.",
+  "completed_updates": 11,
+  "evaluation_boundary": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a/evaluation-boundary.json",
+    "sha256": "c0ec54a39865b4a6c03438810a6fc483f3d385e453bf357407316b99662f2c68"
+  },
+  "final_state": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a/final-state.json",
+    "sha256": "eef29c0d682f2e1b267076915473ae7d6bc4be86fff2350e2c0295df4712e0c1"
+  },
+  "final_measurement": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a/loop/11/measurement.json",
+    "sha256": "92d4124b25c5a71e41420723736e481bc7f99ee01709a8ebe581404e1fde0289"
+  },
+  "final_carried_ledger": {
+    "record": "studies/04-round-2-overlap/runs/prechoice-trace-stock-stage-a/loop/11/carried-ledger.json",
+    "sha256": "3040d37ae1c8843b41f73fa35272ac5469638ca8818f2a14e33ce610c1829c7d"
+  },
+  "mlflow_run_id": "9fa691182ca14443acd81c1845101387"
+}

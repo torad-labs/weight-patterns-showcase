@@ -1,0 +1,14 @@
+{
+  "prediction_vs_result": "Bit-exact repeat of v1 Stock Gen-0 4-way gradients: L_amp=1.388106, L_shape=0.028608, cos(g_amp, g_shape)=+0.361032, lambda_shape=15.597078, cos(g_prop, g_pre)=+0.063399, lambda_balanced=2.790115.",
+  "failures_only": "prechoice_trace_objective.check_calibration requires explicit lambda_pre key alongside lambda_balanced; added lambda_pre=pre_cone[\"lambda_balanced\"] in proportional_ratio_calibrate.py pending independent review and clean v3 seal.",
+  "what_this_changes": "Confirms bit-exact repeatability of Gen-0 4-way gradients; fixes final policy schema key before v3 seal.",
+  "calibration": {
+    "record": "studies/04-round-2-overlap/runs/proportional-ratio-stock-calibration-v2/gradient-calibration.json",
+    "sha256": "f439d6dc9f471f427a8d5b71edfc95f45a55d21a1b0ef355a73e3da6e68928a6"
+  },
+  "policy": null,
+  "source_measurement": {
+    "record": "studies/04-round-2-overlap/runs/proportional-ratio-stock-calibration-v2/loop/0/measurement.json",
+    "sha256": "0180dcd2e54c3f74b4464d48d7b19aa6c5f7bb6cfda18ffab523bd6c38e7e223"
+  }
+}

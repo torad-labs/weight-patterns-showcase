@@ -5,13 +5,38 @@ select a reference, estimate that boundary, choose correspondence, or admit a ru
 No token, answer label, raw-state target or input-Jacobian comparison enters here.
 """
 from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from itertools import chain
+from threading import RLock
 
 import torch
 
 from pipeline.overlap.complete_overlap import validate_pairs
 
+from .cpu_workers import WORKERS
 from .reference_rule import Outside, outside
+
+
+_row_thread_lock = RLock()
+
+
+@contextmanager
+def row_threads(*rows):
+    """Parallelize independent contiguous CPU rows, never an enclosing scalar sum."""
+    if (WORKERS <= 1 or any(t.device.type != 'cpu' or t.ndim != 2 or len(t) < 2
+                           or t.numel() < 32_768 or not t.is_contiguous() for t in rows)):
+        yield
+        return
+    with _row_thread_lock:
+        previous = torch.get_num_threads()
+        if previous >= WORKERS:
+            yield
+            return
+        torch.set_num_threads(WORKERS)
+        try:
+            yield
+        finally:
+            torch.set_num_threads(previous)
 
 
 def turn_stream(forward, *, expected_merges: int) -> Iterator[torch.Tensor]:
@@ -26,18 +51,22 @@ def turn_stream(forward, *, expected_merges: int) -> Iterator[torch.Tensor]:
     for before, after in zip(incoming, merged):
         if before.shape != shape or after.shape != shape or before.device != after.device:
             raise ValueError('all native merges must have the same complete event inventory')
-        # Original calibration and fresh native measurements use one canonical
-        # CPU float64 reduction. Transfers retain both reverse and forward AD;
-        # device-specific normalization must not create excess at zero chance.
-        before = before.to(device='cpu', dtype=torch.float64)
-        after = after.to(device='cpu', dtype=torch.float64)
+        yield _turn(before, after)
+
+
+def _turn(before, after):
+    # Keep native normalization on CPU F64. A row is reduced by the same
+    # kernel regardless of which core runs it.
+    before = before.to(device='cpu', dtype=torch.float64)
+    after = after.to(device='cpu', dtype=torch.float64)
+    with row_threads(before, after):
         if not bool(torch.isfinite(before).all() & torch.isfinite(after).all()):
             raise ValueError('a nonfinite native edge has no defined turn')
         before_norm = torch.linalg.vector_norm(before, dim=-1, keepdim=True)
         after_norm = torch.linalg.vector_norm(after, dim=-1, keepdim=True)
         if bool((before_norm == 0).any() | (after_norm == 0).any()):
             raise ValueError('a zero native edge has no defined direction')
-        yield after / after_norm - before / before_norm
+        return after / after_norm - before / before_norm
 
 
 def turns(forward, *, expected_merges: int) -> tuple[torch.Tensor, ...]:

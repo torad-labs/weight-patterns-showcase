@@ -1,0 +1,86 @@
+{
+  "scope": "Execution diagnosis, not training. The six discovery questions and four different behavioral questions are from historical development Half 0. The behavioral cases were frozen before examining discovery activations; none tests generalization beyond the historical fitting pool. No Half 1 or sealed cases were used.",
+  "prediction_vs_result": {
+    "common_history": {
+      "prediction": "An earlier change can alter how a later block queries an unchanged bank, even when the query weights have not changed. The effect must distinguish repaired arithmetic from failures and preserved successes to explain a repair.",
+      "result": "Changing only block 15’s attention write moved block 16’s query toward its iter3 value on all six last-prompt comparisons with the upstream bank fixed. A real repair and a preserved correct case showed almost identical changes in the block-16 write when crossing either the query or the bank. This identifies an upstream influence, not a repair signature.",
+      "discovery_cases": 6,
+      "case_revision_position_records": 36,
+      "readers": [
+        15,
+        16,
+        19
+      ],
+      "evidence": [
+        "cohort.json",
+        "historical-audit.md",
+        "weight-identity.json",
+        "geometry.json",
+        "common-history.md"
+      ]
+    },
+    "sustained_query_exchange": {
+      "prediction": "If replacing the two queries carries the repair, transplanting them or restoring the original queries should change downhill execution on questions outside discovery.",
+      "comparisons": 8,
+      "questions": 4,
+      "directions_per_question": 2,
+      "downhill_outcomes_changed": 0,
+      "result": "The two-query exchange could change wording, but did not change whether the downhill operation was executed correctly in either direction on any tested question. This is not a null result for all readers or all histories.",
+      "evidence": [
+        "behavior-protocol.json",
+        "behavior/masked-readings.json",
+        "grades.json"
+      ]
+    },
+    "sustained_bank_and_residual_exchange": {
+      "free_generations": 32,
+      "distinct_masked_transcripts": 15,
+      "result": "On one question the arithmetic depended on the combination of bank source, incoming residual and late weights. Both intact checkpoints were correct. On another question a crossed suffix corrected the downhill operation but not the full calculation. No directional repair/failed contrast between the two intact models was reproduced in these CPU cases.",
+      "cases": {
+        "expanded-095-h1": {
+          "native_cpu": "Both checkpoints produced the same 435 tokens: 160 + 100 = 260 J, 236 J after friction, 50 J required, YES.",
+          "iter3_late_weights": "Stock banks with the iter3 residual gave 160 − 100 = 60 J, 36 J available, NO. Stock banks with the Stock residual restored 260 J, 236 J available, YES.",
+          "stock_late_weights": "Iter3 banks with the Stock residual retained the correct addition; iter3 banks with the iter3 residual produced the wrong subtraction.",
+          "prefix_limit": "The two iter3-suffix hybrids shared 69 generated tokens before a wording difference. Bank source and suffix weights, not the literal values of later slots after the fork, were held constant."
+        },
+        "expanded-042-h3": "Both native CPU answers subtracted and reached the generation limit. Stock late weights on iter3 banks and residual added 96 + 30 = 126 J and carried 106 J but required 120 J rather than 90 J. No arm completed the numerical chain correctly.",
+        "expanded-045-h1": "All eight arms emitted the same wrong 412 tokens.",
+        "expanded-029-h1": "All eight arms executed the numerical chain correctly: 24 + 60 = 84 J, 68 J after friction versus 30 J required."
+      },
+      "evidence": [
+        "behavior/raw",
+        "behavior/arm-key.json",
+        "behavior/self-controls.json",
+        "behavior/history-checks.json",
+        "grades.json"
+      ]
+    }
+  },
+  "retrospective_d1": {
+    "provenance": "Post-hoc join of retained original-runtime measurements, byte audit and behavioral grades. This is not a prospective prediction, a new model run or a reread of the bulk activation vectors.",
+    "changed_tensor": "blk.16.attn_output.weight",
+    "changed_bytes_outside_tensor": 0,
+    "measured_cases": 16,
+    "shared_history_predictions": 3228,
+    "identical_mixed_value_inputs": 3228,
+    "changed_projected_outputs": 3228,
+    "cases": {
+      "block-changed": "Stock and D1 both had 60 J available and said NO. Stock required 120 J; D1 correctly required 90 J. The projected input remained identical through the prediction of the first unequal token (270 comparisons).",
+      "sled-changed": "Stock subtracted 40 J from 50 J downhill, leaving 0 J after friction. D1 added to 90 J, leaving 80 J against 40 J required. The projected input remained identical through the prediction of the first unequal token (34 comparisons)."
+    },
+    "same_site_failure": "Edit B changed only the same matrix in the same Stock model by nearly the same relative norm (0.04454%, versus D1’s 0.04522%). It reproduced all 480 and 470 Stock tokens on the two failed calculations, respectively. This controls the site and approximately the size, not a specific matrix direction.",
+    "preservation_and_transfer": "All seven originally correct numerical chains on the old 28-case panel remained token-identical. On four extra physics questions, the same one passed before and after; none of the three failures was repaired.",
+    "evidence": [
+      "archived_d1.py",
+      "d1-reanalysis.json",
+      "same-site-failure.json"
+    ]
+  },
+  "failures_only": {
+    "native_replication": "Historical iter3 improved expanded-042-h3 but CPU iter3 failed; historical Stock failed expanded-095-h1 but CPU Stock succeeded. The cause of the difference was not isolated. The swaps cannot establish what mediated these historical repairs.",
+    "grading": "One discovery case, expanded-034-h3, carried the correct 84 J into friction while explicitly calling the bottom energy 54 J. It is a partial repair. An expanded-042-h3 hybrid said YES using 76 versus 74 J, both wrong.",
+    "scope": "The shared-history D1 claim ends at the prediction of the fork; it does not imply that later tokens or memories remained equal, or that the correct rule was explicitly stored. The CPU crosses do not isolate a particular downstream reader or a population effect."
+  },
+  "what_this_changes": "A verified repair can act after retrieval: the same mixed vector fed a different block-16 output projection and two numerical operations were repaired. A changed query or write need not distinguish a repair. The later CPU study demonstrates conditional effects on execution, not a general repair mechanism or a training target.",
+  "report": "README.md"
+}

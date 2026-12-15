@@ -5,7 +5,7 @@ Verifies:
   1. Single-pass lexical scan: zero `import`, zero escape keywords (`sorry`, `admit`,
      `axiom`, `native_decide`, etc.), every theorem in `THEOREMS` declared.
   2. Compilation with `lean` (exit 0, no diagnostics).
-  3. Kernel `#print axioms` audit on every theorem in `THEOREMS` permitting ONLY
+  3. Kernel `#print axioms` audit on every theorem in `THEOREMS` (`k1`..`k8`) permitting ONLY
      `{propext, Classical.choice, Quot.sound}`.
   4. Executable exact-rational Faraday simulation via `lean --run` producing valid JSON
      where `equivariant_star` strictly beats both `footprint_l2` and `convex_hull` on
@@ -34,6 +34,8 @@ THEOREMS = (
     "k5_forest_and_stars_coherence",
     "k6a_star_objective_expansion",
     "k6b_star_gn_strict_descent",
+    "k7_global_negation_preserves_rotation_invariants",
+    "k8_capability_invariance_preserves_wording_and_allows_rotation",
 )
 
 FORBIDDEN = (
@@ -81,11 +83,13 @@ def _strip_comments(text: str) -> tuple[str, bool]:
     return "".join(out), depth > 0
 
 
-def check() -> list[str]:
+def check(repo: Path | None = None) -> list[str]:
+    root = REPO if repo is None else Path(repo)
+    spec_path = root / "spec/lean/CapabilityRelationships.lean"
     errors: list[str] = []
-    if not SPEC.exists():
-        return [f"Missing {SPEC}"]
-    raw = SPEC.read_text(encoding="utf-8")
+    if not spec_path.exists():
+        return [f"Missing {spec_path}"]
+    raw = spec_path.read_text(encoding="utf-8")
     stripped, unclosed = _strip_comments(raw)
     if unclosed:
         errors.append("Unclosed /- comment block in CapabilityRelationships.lean")
@@ -93,18 +97,17 @@ def check() -> list[str]:
         errors.append("Unexpected `import` statement (must be self-contained core Lean 4)")
     for kw in FORBIDDEN:
         if re.search(rf"\b{re.escape(kw)}\b", stripped):
-            errors.append(f"Forbidden Lean keyword `{kw}` found in {SPEC.name}")
+            errors.append(f"Forbidden Lean keyword `{kw}` found in {spec_path.name}")
     for thm in THEOREMS:
         if not re.search(rf"(?m)^\s*theorem\s+{re.escape(thm)}\b", stripped):
-            errors.append(f"Missing theorem declaration `{thm}` in {SPEC.name}")
+            errors.append(f"Missing theorem declaration `{thm}` in {spec_path.name}")
     if errors:
         return errors
 
     lean_bin = shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     if not Path(lean_bin).exists():
-        return ["`lean` binary not found in PATH or ~/.elan/bin/lean"]
+        return ["`lean` binary not found in PATH or $HOME/.elan/bin/lean"]
 
-    # Kernel compile + #print axioms audit
     audit_src = raw + "\n" + "\n".join(
         f"#print axioms CapabilityRelationships.{t}" for t in THEOREMS
     ) + "\n"
@@ -112,11 +115,11 @@ def check() -> list[str]:
         tf.write(audit_src)
         tmp_path = tf.name
     try:
-        r = subprocess.run([lean_bin, tmp_path], capture_output=True, text=True, check=False)
+        r = subprocess.run([lean_bin, tmp_path], capture_output=True, text=True, check=False, cwd=str(root))
     finally:
         os.unlink(tmp_path)
     if r.returncode != 0:
-        return [f"lean compile failed (exit {r.returncode}): {r.stderr or r.stdout}"]
+        return [f"lean check failed (exit {r.returncode}): {r.stderr or r.stdout}"]
 
     out_text = r.stdout
     for thm in THEOREMS:
@@ -135,8 +138,7 @@ def check() -> list[str]:
         if bad:
             errors.append(f"Disallowed axioms on {thm}: {sorted(bad)}")
 
-    # Execute exact-Rat Lean simulation
-    sim = subprocess.run([lean_bin, "--run", str(SPEC)], capture_output=True, text=True, check=False)
+    sim = subprocess.run([lean_bin, "--run", str(spec_path)], capture_output=True, text=True, check=False, cwd=str(root))
     if sim.returncode != 0:
         errors.append(f"lean --run failed (exit {sim.returncode}): {sim.stderr}")
     else:
@@ -157,7 +159,7 @@ def main() -> int:
         for e in errs:
             print(f"ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"CapabilityRelationships.lean: {len(THEOREMS)}/8 theorems kernel-verified (0 sorry) + exact-Rat simulation OK")
+    print(f"CapabilityRelationships.lean: {len(THEOREMS)}/10 theorems kernel-verified (0 sorry) + exact-Rat simulation OK")
     return 0
 
 

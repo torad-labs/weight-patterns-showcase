@@ -63,7 +63,8 @@ def sources(declaration):
 
 
 def prepare(run, predecessor, review, intent, stopping=None, diagnostic=None, prefix_objective=None,
-            evaluate_after=None, resume_evaluation_interval=False, *, development_origin=None):
+            evaluate_after=None, resume_evaluation_interval=False, *, development_origin=None,
+            refresh_implementation=False):
     if run.exists():
         raise FileExistsError(f'new run already exists: {run}')
     if not all(isinstance(intent.get(k), str) and intent[k].strip() for k in INTENT):
@@ -108,7 +109,8 @@ def prepare(run, predecessor, review, intent, stopping=None, diagnostic=None, pr
                 'functional_loop', 'native_inputs', 'native_reading', 'eta'):
         if former[key] != lineage[key]:
             raise ValueError(f'predecessor differs from the documented baseline in {key}')
-    sources(lineage)
+    if not refresh_implementation:
+        sources(lineage)
     app = controller(MEASURED)
     previous = provenance['checkpoint'] if provenance else binding(predecessor / 'final-state.json')
     state = app.held.checked(ROOT, previous)
@@ -149,6 +151,8 @@ def prepare(run, predecessor, review, intent, stopping=None, diagnostic=None, pr
     dec.pop('group_development_origin', None)
     dec.pop('joint_stock_lineage', None)
     dec.pop('group_contrast', None)
+    dec.pop('prechoice_trace_objective', None)
+    dec.pop('prechoice_evaluation_boundary', None)
     dec['parameters'].pop('evaluation_interval', None)
     dec['parameters'].pop('evaluation_interval_remaining', None)
     for stale in ('unmeasured_recovery', 'provenance_last_measurement', 'scheduled_handoff', 'retry_of',
@@ -171,9 +175,22 @@ def prepare(run, predecessor, review, intent, stopping=None, diagnostic=None, pr
     retained = app.continuation.remainder_inventory(ROOT, state, app.held.checked)
     dec['parameters']['storage']['value'] = app.storage_budget(specs, retained, dec['native_context'], dec['storage'])
     dec['observability']['entrypoint'] = dec['program']['record']
-    dec['observability']['sources'] = [dec['program'] if r['record'] == former['program']['record'] else r
-                                        for r in dec['observability']['sources']]
-    source_map = {r['record']: r for r in lineage['implementation']}
+    if refresh_implementation:
+        dec['observability']['sources'] = [
+            dec['program'] if r['record'] == former['program']['record'] else binding(ROOT / r['record'])
+            for r in dec['observability']['sources']
+        ]
+        # A prospective refresh must also bind new runtime dependencies; old
+        # lineage manifests cannot name a module added by the current controller.
+        runtime = set(app.source_files())
+        test_root = ROOT / 'code/signal-trace/tests'
+        paths = {ROOT / r['record'] for r in lineage['implementation']}
+        paths.update(p for p in runtime if not p.is_relative_to(test_root))
+        source_map = {row['record']: row for row in map(binding, sorted(paths))}
+    else:
+        dec['observability']['sources'] = [dec['program'] if r['record'] == former['program']['record'] else r
+                                            for r in dec['observability']['sources']]
+        source_map = {r['record']: r for r in lineage['implementation']}
     launcher = binding(Path(__file__))
     source_map[launcher['record']] = launcher
     from pipeline.weight_edit import retired_admission
@@ -367,7 +384,8 @@ def inspect_run(run, dec):
     provenance = dec.get('group_development_origin')
     if provenance:
         from pipeline.weight_edit import group_development_origin
-        if (not dec.get('group_contrast') or provenance != group_development_origin.checked_origin(provenance['origin'], dec)
+        if (not (dec.get('group_contrast') or dec.get('prechoice_trace_objective'))
+                or provenance != group_development_origin.checked_origin(provenance['origin'], dec)
                 or dec['resume_checkpoint'] != provenance['checkpoint'] or dec['start_fresh'] != provenance['measurement']):
             raise ValueError('changed materialized development source bindings')
     if path == MEASURED and not provenance and (dec.get('group_contrast') or dec.get('joint_stock_lineage')):

@@ -1,0 +1,7 @@
+# Is the feed-forward exception importing the cue?
+
+Exploratory, after observing all single-write replacements. The replacement of South FFN25 by the corresponding North FFN25 gave five South-correct first-choice pairs out of 16, but none of the four jointly valid Q24 pairs. On all five successes, the natural South margin was already less westward on left than on right. Several counterfactual margins were near equality. These are not repairs. Check whether the donor had to contain the correctly requested operation.
+
+Use the same crossed donor test for **every FFN 24..34**, without changing a weight or synthesizing an interpolated vector. Compare the opposite heading's homologous write (already measured) with that heading's opposite-request write, and with that heading's left or right write supplied identically to both requests in each matched table. Include two fixed same-heading donor controls. All later functions stay live. Count actual overlap, not just net number of successful pairs.
+
+To distinguish action dependence from cue and rule-map preferences, within each of the four presentation orders (i,o) also average the signed right-minus-left responses over both bindings u and both mappings v. In the complete factorial, action = u xor v xor j. This is twice the signed triple interaction in the east-minus-west read; terms independent of any one of these three bits cancel. Retain individual signs, even where they disagree with the average. This grouping was noticed after inspecting the primary results.

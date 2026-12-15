@@ -12,6 +12,7 @@ The reader must bind and qualify that reconstruction separately.
 """
 from itertools import chain
 import math
+from contextlib import nullcontext
 from typing import Any, Mapping, Sequence
 
 import torch
@@ -33,12 +34,12 @@ class Graph:
         self.native_out = tuple(value.detach().to(model.device).clone() for value in native['merged'])
         self.computed: list[torch.Tensor] = []
         self.exits: list[torch.Tensor] = []
-        with torch.no_grad():
+        with torch.no_grad(), self._staged_layers() as layers:
             positions = torch.arange(len(self.history), device=model.device)
             self.start = (model.rows('token_embd.weight', self.history) * math.sqrt(model.width)).detach()
             per = model.per_layer_input(self.native_in[0], self.history)
             cache = {}
-            for layer in range(model.layers):
+            for layer in layers:
                 i = 3 * layer
                 x = self.native_in[i]
                 if layer < model.keys_from:
@@ -50,6 +51,10 @@ class Graph:
                     (self.native_in[i + 2] + model.third(layer, self.native_in[i + 2], per[:, layer])).detach(),
                 ))
                 self.exits.append((self.native_out[i + 2] * model.w[f'blk.{layer}.layer_output_scale.weight']).detach())
+
+    def _staged_layers(self):
+        stage = getattr(getattr(self.model, 'parameter_model', None), 'staged_layers', None)
+        return stage() if stage is not None else nullcontext(range(self.model.layers))
 
     @property
     def w(self) -> dict[str, torch.Tensor]:
@@ -81,17 +86,18 @@ class Graph:
         per = self.model.per_layer_input(x, self.history)
         incoming, merged, cache = [], [], {}
         run = (lambda function, *args: checkpoint(function, *args, use_reentrant=False)) if again and torch.is_grad_enabled() else (lambda function, *args: function(*args))
-        for layer in range(self.model.layers):
-            if layer:
-                x = self.native_in[3 * layer] + (x - self.exits[layer - 1])
-            if layer < self.model.keys_from:
-                cache[layer] = run(lambda given, layer=layer: self.model.keys(layer, given, positions), x)
-            keys, values = cache[self.model.keys_of(layer)]
-            a, before_b, b, before_c, c, out = run(
-                lambda given, auxiliary, k, v, layer=layer: self._layer(layer, given, auxiliary, positions, k, v),
-                x, per[:, layer], keys, values)
-            incoming.extend((x, before_b, before_c))
-            merged.extend((a, b, c))
-            x = out
+        with self._staged_layers() as layers:
+            for layer in layers:
+                if layer:
+                    x = self.native_in[3 * layer] + (x - self.exits[layer - 1])
+                if layer < self.model.keys_from:
+                    cache[layer] = run(lambda given, layer=layer: self.model.keys(layer, given, positions), x)
+                keys, values = cache[self.model.keys_of(layer)]
+                a, before_b, b, before_c, c, out = run(
+                    lambda given, auxiliary, k, v, layer=layer: self._layer(layer, given, auxiliary, positions, k, v),
+                    x, per[:, layer], keys, values)
+                incoming.extend((x, before_b, before_c))
+                merged.extend((a, b, c))
+                x = out
         return dict(incoming=incoming, merged=merged, exit=x, keys=cache, per_layer_input=per,
                     anchors=dict(native=self.native_out, computed=self.computed))

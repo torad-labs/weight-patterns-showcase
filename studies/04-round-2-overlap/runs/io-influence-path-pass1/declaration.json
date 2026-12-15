@@ -1,0 +1,158 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "io-influence-path-pass",
+ "run_by": "weight-research (Antigravity), following Marcos's November 25 direction to remove token alignment/wording targets and solve per-matrix Input->Output influence via the 3rd paper's Eqs. 4-8.",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "A reasoning capability leaves a recurring difference in the Input->Output influence each weight matrix exerts on the residual stream — directional turn T_k = unit(h_out) - unit(h_in) and radial scale gain L_k = log(||h_out||/||h_in||) — independent of token position or English wording. Inverting that zero-token, zero-DTW influence gap per matrix in path order (0a -> 34f) via the 3rd paper's exact operators (A^perp, A^para), with correct answers and prompts held at their fixed original same-mode baseline and each matrix's ridge chosen by 2-fold held-out BF16 cross-validation, repairs failing computations on strictly unseen problems while preserving correct computations.",
+ "what_went_wrong_before": "Three concrete failures motivate this construction: (1) Single-reference DTW-aligned turn losses (`subspace-signal/2`, `proportional-ratio/1`) paired generated tokens against one English wording (`expanded-004-h1`) and updated all 538 tensors with one global scalar step length; in `proportional-ratio-stock-stage-a`, a cosmetic wording flip (`Point A` -> `before rough section` with `91 J / 20 J / YES` unchanged) more than doubled `L_amp` (`0.390 -> 0.814`) and trapped the loop in a 3-step limit cycle (Steps 5/8 -> 6/9 -> 7/10). (2) In `a2-path` (3rd paper Section 5-6), targeting cumulative post-merge state values d_k = m/||m|| asked every matrix for 100% of a state gap that was 75.8% inherited from the previous layer (32.6x redundant sum across 70 matrices) and omitted all 30 correct answers from the fit, causing 5.3%-12.2% norm changes across 0a..8f, snowballing drift to 0.1054, halting before layers 9-23 (where 11/12 true gap-creating matrices sit), and breaking 12/30 correct answers. (3) Earlier raw scalar `||T_k||` separation was length-confounded (`5.88x` raw vs `0.53x` length-residualized), whereas zero-DTW response-mean turn `mean_t(T_k)` (`70/70` matrices > 2x chance, `0.856` first-250 split-half cosine) and input-output log-gain (`26.9x-27.5x` length-controlled at `34a/30a/18f/14a/10f/9f`) survive strict length removal.",
+ "why_this_direction": "Our read-only 70-matrix BF16 offline dry run (`records/development/2026-11-24-trace-overlap-visuals/dry_run_70mat.json`) tested the exact zero-token, zero-DTW per-matrix I/O influence solve (orthogonal A^perp + radial A^para, correct answers + prompts held still, 2-fold held-out BF16 ridge) individually across all 70 matrices: 70/70 beat zero on unseen held-out answers in native BF16, dropping median unseen After/Before RMS to 0.225x (-77.5%), keeping 33/35 Attn->FFN triangles unflipped, holding median unseen correct drift to 0.00369 (vs 0.020-0.060 in `a2-path`), and achieving +0.596 median split-half weight cosine across disjoint 15-answer folds. On the strict Half 0 fitting split alone (15 wrong + 15 correct, leaving Half 1 completely unseen), 70/70 matrices still exceed 2.29x chance (median 3.33x) in zero-DTW turn and 41/70 exceed 2x chance in log-gain. The next required step of the method is therefore a declared path-order BF16 pass (`0a -> 34f`) on Half 0 feeding actual edited activations into each downstream matrix, followed by fresh native free generation on both Half 0 and strictly unseen Half 1.",
+ "repeating_pattern_check": "Three repeating failure patterns are directly guarded against: (1) Token/wording coupling: eliminated completely by aggregating per-answer mean turn and log-gain with zero token alignment, zero DTW, and excluding `0a`'s token-embedding turn (`state-overlap/declaration.json`). (2) Compounding across layers / unheld correct answers: guarded by solving incremental per-matrix I/O transforms (T_k, L_k) rather than cumulative states d_k, anchoring targets to the fixed original same-mode (`passed`) Stock baseline, holding all 15 fitting correct answers and all 30 prompt positions at zero drift inside every matrix solve, gating every BF16 write on strict held-out CV (`ratio < 1.0`) AND full fitting BF16 improvement (`after < before`), and logging pre-edit causal carry and correct drift at every matrix 0a -> 34f. (3) Evaluating on fitted or held-fixed text only: prevented by holding out Half 1 (15 wrong + 15 correct) from all targets, variances, gradients, and ridges, and running fresh native greedy free generation (`natural`) on all 60 answers after sealing Pass 1.",
+ "rule": {
+  "cohort": "The 60 answers of `trace-overlap-complete-registered/members.json` (30 wrong that subtract the descent, 30 correct), deterministically split by alternating index within each group into Fitting Half 0 (15 wrong + 15 correct) and Strictly Unseen Held-Out Half 1 (15 wrong + 15 correct). `reserved-40b` and no-fit cohorts are never opened.",
+  "observable": "At each of the 70 weight matrices k in path order (0a, 0f, ..., 34a, 34f): directional turn T_r(W_k) = d_r(W_k) - unit(h_r) and radial log-gain L_r(W_k) = log(||m_r(W_k)|| / ||h_r||), with m_r = h_r + g_k * (W_k x_r) / rms(W_k x_r). Zero token alignment and zero DTW.",
+  "exclude_first_merge_turn": true,
+  "targets": "Computed strictly from Half 0's same-mode (`passed`) Stock baseline: wrong answer a targets original mean (T^0_{a,k}, L^0_{a,k}) + step_scale * (sigma^perp_k * Delta^perp_k, sigma^para_k * Delta^para_k), where sigma = max(0, 1 - C/G) * I(G > 2C) and sigma^perp_{0a} = 0. All 15 Half 0 correct answers (every answer step) and all 30 Half 0 prompt positions target their exact original same-mode Stock (T^0_{r,k}, L^0_{r,k}).",
+  "solver": "Exact nonlinear preconditioned conjugate gradients using the exact trace-matched combined (A^perp, A^para) Kronecker preconditioner and Eq. 8 Gauss-Newton step size, run to float32 exhaustion with preconditioner rebuilds on conjugate restarts (Paper 3 Section 5.4, zero arbitrary iteration/halving caps) and deterministic float64 wrong-group pooling; dimensionless chance-normalized weights (1/C_T, 1/C_L); per-matrix ridge bounded by IEEE float32 epsilon (2^-23) and selected by internal 2-fold held-out CV (8W+8C vs 7W+7C) in bit-exact ggml_fp32_to_bf16 rounding (walking past any zero-movement BF16 plateau); final fit on Half 0 written to the working GGUF only if both held-out CV ratio < 1.0 and realized full-Half-0 BF16 loss < before loss.",
+  "evaluation": "Fresh native greedy free generation (`observe-stream`, `natural`, `capture`, `residual`, GPU 0, max_tokens=768) on all 60 answers (30 fitted Half 0 + 30 strictly unseen Half 1). Primary evaluation is fresh-generation token-free I/O influence across all 70 matrices; descriptive physics outcome audit is recorded separately and never used in training or stopping."
+ },
+ "parameters": {
+  "step_scale": {
+   "value": 1.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Exact shared-gap fraction sigma_k = max(0, 1 - C_k / G_k) * I(G_k > 2 C_k) at unity multiplier (1.0), with per-matrix effective step length controlled strictly by 2-fold held-out BF16 ridge selection (no guessed damping constant).",
+   "scales_with": "Group separation G_k and within-group sampling variance C_k per matrix and cohort size; recomputed automatically for any layer, model, or dataset."
+  },
+  "divergence_factor": {
+   "value": 2.0,
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Expected squared difference between two independent finite halves of one group equals 2 * C_k; groups are treated as diverged where G_k > 2 * C_k.",
+   "scales_with": "Exact two-sample sampling variance C_k = s_c^2/n_c + s_w^2/n_w."
+  },
+  "chance_normalization": {
+   "value": "1 / C_T and 1 / C_L per matrix",
+   "measured_from": "reports/how-the-path-edit-works.pdf",
+   "derivation": "Per-matrix sampling variances C_T and C_L computed from Half 0 original same-mode baseline (T^0, L^0) using Eq. 2 of reports/how-the-path-edit-works.pdf; dividing squared turn residuals by C_T and squared log-gain residuals by C_L puts orthogonal turn, radial log-gain, and staying rows into identical dimensionless units of sampling chance (1.0 = 1x chance), eliminating any arbitrary relative weight.",
+   "scales_with": "Per-matrix width, activation scale, and sample size n_c, n_w."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon stored in the GGUF model metadata and verified against native llama.cpp recordings.",
+   "scales_with": "Fixed model architecture constant from GGUF metadata."
+  },
+  "ridge_exp_limit": {
+   "value": 23,
+   "measured_from": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "derivation": "int(floor(-log2(float32.eps))) = 23 (ladder.py:422): beyond 2^-23 of the top Kronecker Hessian eigenvalue, float32 cannot distinguish the ridge from zero beside the strongest direction.",
+   "scales_with": "Working solver floating-point precision (IEEE 754 float32)."
+  }
+ },
+ "prediction": {
+  "expected_observation": "Across all 70 matrices in path order (0a -> 34f), the build completes without exploding at layer 9 (`a2-path`'s wall), writes clean BF16 edits reaching into layers 9-34, and keeps cumulative fitting correct-answer turn drift below 0.02 while reducing wrong-answer I/O turn and log-gain error on fresh native free generation for both Half 0 and strictly unseen Half 1 (median unseen After/Before RMS < 0.85x, unseen wrong moving positively toward correct, and unseen correct-answer preservation substantially exceeding `a2-path`'s 18/30).",
+  "failures_only": "Report every matrix where held-out CV rejected an edit, any layer where pre-edit correct drift rises sharply, every unseen Half 1 wrong answer that stays wrong or regresses, and every unseen Half 1 correct answer that drifts or breaks."
+ },
+ "would_weaken_it": "If cumulative pre-edit drift on Half 0 correct answers still explodes across layers despite staying constraints (repeating `a2-path`'s Layer 9 failure), or if fresh native free generation on strictly unseen Half 1 fails to move wrong answers' I/O turn/log-gain toward the correct group (median After/Before RMS >= 1.0x or median along <= 0), or if unseen Half 1 correct answers suffer heavy breakage comparable to `a2-path` (12/30 broken).",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "ecebc12132f2bbc8f054a0a6f6f89e73e354aa6130c5f6ab1ab53431dc92ce5b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "125ed5f264c4788c954607f69fd008513a95d5c9a9e4191a720357edd52dd15d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/test_io_influence_path.py",
+   "sha256": "7917f077da6cec5df31e349094a062c8884e8077db1bddc3f36e7d4ef9ccdd68"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/ladder.py",
+   "sha256": "99a28aebceca2191fb25f93dd403dbbb0368a85f101c056321fc8a9cd187079e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/overlap/sent_overlap.py",
+   "sha256": "b4b315e5bcdcf53b3f1b4f07c58c943ebf8fcaa425068ed3630f265ded2b0995"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "c0ec25ce2c21b6f2f6f48b208002fef5de54cb14184423bfee51bde9a012a75b"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+  }
+ ],
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "organization": "research-operations/1",
+  "entrypoint": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "local_events": "studies/04-round-2-overlap/runs/io-influence-path-pass1/observability/events.jsonl",
+  "mlflow_experiment": "computational-training",
+  "tracking_service": "weight-patterns-tracking.service",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "a332e2596a7e31df8f595e20b26981b3df7c4c9ea4fa70cb761a5bbf26207f64"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "125ed5f264c4788c954607f69fd008513a95d5c9a9e4191a720357edd52dd15d"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_round2_independent_independent-reviewer_4_paper_review",
+  "record": "records/retrospectives/2026-11-25-review-io-influence-path-review.md",
+  "sha256": "25960ba2928dbfa929724c1c752c7fb80d05968f4aa0f47d6ed001392b90912a"
+ },
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/members.json",
+  "studies/04-round-2-overlap/runs/input-overlap/inputs/index.json",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/members.json",
+  "studies/04-round-2-overlap/runs/wide-overlap/exported",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/baseline",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/build.jsonl",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/edit.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/live-progress.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/model",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/own-traces",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/fresh-evaluation.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/observability",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/result.json",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/passes",
+  "studies/04-round-2-overlap/runs/io-influence-path-pass1/own"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+  "sha256": "125ed5f264c4788c954607f69fd008513a95d5c9a9e4191a720357edd52dd15d"
+ }
+}

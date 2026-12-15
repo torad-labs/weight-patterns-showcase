@@ -1,0 +1,14 @@
+# Independent review of the iter3 evaluation recovery (November 26, 2026)
+
+**What was reviewed.** `code/signal-trace/pipeline/weight_edit/io_influence_eval_recovery.py`, which finishes the fresh 60-answer evaluation of `studies/04-round-2-overlap/runs/io-influence-path-iter3` on its sealed Pass-4 checkpoint (`e9a158f58780...`). The run's process was stopped at 1:07:12 PM CT when systemd stopped the Claude session scope that held it (journal: `Stopping session-runner-spawn-weight-patterns-trace-inverse-re-eb2075b1_...scope`), after 50 of 60 answers were exported. The declared runner (`io_influence_experiment.py`, SHA-256 `a90f4864...`, unchanged) refuses to start over existing outputs. The reviewer was an independent independent-reviewer subagent (Opus); it read the files, not a summary. The recovery changes no method: same checkpoint, same recorder call, same export functions, and the runner's own measurement and result code copied verbatim.
+
+**Round 1: VERDICT NO** (first draft).
+- Confirmed: per-answer capture and export calls match `evaluate_fresh_generation` (same cases fields, `observe` arguments, export order). Capturing one answer per recorder call should not change its output: `observe_stream.cpp:265-266` resets per-case state, `:350` clears the KV cache, decoding is a plain argmax (`:368-370`). Both copied blocks are byte-identical to runner lines 1606-1687 and 1753-1859; every name resolves to the runner's value (`eval_step = 421`, `baseline_sha` from `edit.json`). Only new recovery files are removed. The 5 receipts show the same recorder binary and GPU.
+- **Blocker:** the comparison of the two answers the stopped batch recorded whole was recorded but not acted on; a mismatch would still seal `result.json`.
+- Non-blockers taken: a run stopped after its last capture could not resume; the disk bound left out `stream.jsonl`; no SIGTERM handler; the docstring missed that `live-progress.json` is updated (as the runner does). Launch outside any Claude session's scope.
+
+**Round 2: VERDICT NO** (SHA-256 `d6c4b8d6...`). A mismatch now raised, but after the answer was exported, so a rerun would count it as done and measure anyway. Fix: compare before `export_case`.
+
+**Round 3: VERDICT YES** (SHA-256 `3c80a49398d8828ab3ff1d5300d39a07b10b5ba45918dce8251fea8bb7cf4302`). A mismatch, or a kill between capture and export, leaves a receipt with no export, and the inventory refuses a rerun until someone looks; a kill during export leaves an incomplete export, also refused. The disk bound is now an upper bound (1,624,357 B per row, 1.529 GB per 768-token capture against ~1.510 GB needed). Only leftover: a kill after export but before the stream files are removed leaves ~1.5 GB behind, with no effect on the measurement.
+
+**Launch.** `systemd-run --user --unit=weight-patterns-iter3-eval-recovery --collect` at 54.11 GiB free (worst case 47.99 GiB after, against the 40 GiB margin), GPU 0 idle.

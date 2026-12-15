@@ -7,10 +7,10 @@
 
   Grounded in:
     - Marcos's Forest & Stars analogy + Faraday / Border Collie principle
-      (`journal/2026-12-02-capability-relationships-and-faraday-observatory.md`)
+      (`journal/2026-12-01-faraday-and-the-border-collie.md`)
     - Marcos's Nov 15 warning on state matching vs. transformation
       (`journal/2026-11-15-computation-not-state-values.md`)
-    - `spec/lean/CAPABILITY-RELATIONSHIPS.md`
+    - `records/development/2026-12-02-capability-relationships-handoff/Trace_Relationship_Research_Handoff.pdf`
     - Real archived empirical checkpoints:
         * FFN20 radial L2 (0/13 wrong) vs directional axis (13/13 wrong)
           (`studies/04-round-2-overlap/runs/descent-multiple-references-retrospective/result.json`)
@@ -270,22 +270,26 @@ theorem k4a_diff_of_diffs_cancels_baseline {n : Nat}
   unfold diffOfDiffs responseSig vsub vadd
   grind
 
-/-- (k4b) For any locally affine capability map `z(x) = b + A_d d + A_Q q + A_nuis u` where
+/-- (k4b) For any locally affine capability map `z(d, q, u) = b + A_d d + A_Q q + A_nuis u` where
     nuisance sensitivity `A_nuis = 0`, the response signature obeys exact physical superposition
-    `R(δ_d + δ_Q) = R(δ_d) + R(δ_Q)` and exact nuisance invariance `R(δ_nuis) = 0`. -/
+    `R(δ_d + δ_Q) = R(δ_d) + R(δ_Q)` and exact nuisance invariance `R(δ_u) = 0` for any nonzero
+    nuisance perturbation `du`. -/
 theorem k4b_superposition_and_nuisance_invariance {n : Nat}
-    (base aD aQ : Vec n) (d0 q0 dd dq : Rat) :
-    let eval (d q : Rat) : Vec n := vadd base (vadd (vsmul d aD) (vsmul q aQ))
-    (∀ k, responseSig (eval d0 q0) (eval (d0 + dd) (q0 + dq)) k
-        = vadd (responseSig (eval d0 q0) (eval (d0 + dd) q0))
-               (responseSig (eval d0 q0) (eval d0 (q0 + dq))) k) ∧
-    (∀ k, responseSig (eval d0 q0) (eval d0 q0) k = 0) := by
+    (base aD aQ aNuis : Vec n) (hNuis : ∀ k, aNuis k = 0)
+    (d0 q0 u0 dd dq du : Rat) :
+    let eval (d q u : Rat) : Vec n :=
+      vadd base (vadd (vsmul d aD) (vadd (vsmul q aQ) (vsmul u aNuis)))
+    (∀ k, responseSig (eval d0 q0 u0) (eval (d0 + dd) (q0 + dq) u0) k
+        = vadd (responseSig (eval d0 q0 u0) (eval (d0 + dd) q0 u0))
+               (responseSig (eval d0 q0 u0) (eval d0 (q0 + dq) u0)) k) ∧
+    (∀ k, responseSig (eval d0 q0 u0) (eval d0 q0 (u0 + du)) k = 0) := by
   constructor
   · intro k
     unfold responseSig vadd vsmul vsub
     grind
   · intro k
-    unfold responseSig vsub
+    unfold responseSig vadd vsmul vsub
+    have hk := hNuis k
     grind
 
 /-! ## (k5) Forest & Stars Coherence Theorem -/
@@ -374,6 +378,87 @@ theorem k6b_star_gn_strict_descent {p nc nn na : Nat}
   refine ⟨hdec, ?_⟩
   rw [hdec]
   grind
+
+/-! ## (k7) Safeguard 1: Global Sign-Flip Preserves Rotation Invariants While Flipping Chirality -/
+
+/-- Exact negation of a rational vector. -/
+def vneg {n : Nat} (u : Vec n) : Vec n := fun i => -u i
+
+/-- (k7) Negating every response vector (`R ↦ -R`) leaves all pairwise inner products,
+    squared norms, and additive superposition identities strictly unchanged, while inverting
+    any independently grounded signed chirality projection `⟨R, v_sign⟩`.
+    Hence rotation-invariant geometry must be paired with a signed readout reference. -/
+theorem k7_global_negation_preserves_rotation_invariants {n : Nat}
+    (rD rQ rBoth vSign : Vec n)
+    (hSup : ∀ k, rBoth k = vadd rD rQ k)
+    (hPos : 0 < dot rD vSign) :
+    dot (vneg rD) (vneg rQ) = dot rD rQ ∧
+    normSq (vneg rD) = normSq rD ∧
+    normSq (vneg rQ) = normSq rQ ∧
+    (∀ k, vneg rBoth k = vadd (vneg rD) (vneg rQ) k) ∧
+    dot (vneg rD) vSign = -(dot rD vSign) ∧
+    dot (vneg rD) vSign < 0 := by
+  have hDot : dot (vneg rD) (vneg rQ) = dot rD rQ := by
+    unfold dot vneg
+    exact vsum_congr _ _ (fun k => by grind)
+  have hND : normSq (vneg rD) = normSq rD := by
+    unfold normSq dot vneg
+    exact vsum_congr _ _ (fun k => by grind)
+  have hNQ : normSq (vneg rQ) = normSq rQ := by
+    unfold normSq dot vneg
+    exact vsum_congr _ _ (fun k => by grind)
+  have hNegSup : ∀ k, vneg rBoth k = vadd (vneg rD) (vneg rQ) k := by
+    intro k
+    unfold vneg vadd
+    have hk := hSup k
+    unfold vadd at hk
+    grind
+  have hFlip : dot (vneg rD) vSign = -(dot rD vSign) := by
+    have h1 : dot (vneg rD) vSign = dot (vsmul (-1) rD) vSign := by
+      unfold dot vneg vsmul
+      exact vsum_congr _ _ (fun k => by grind)
+    rw [h1, dot_smul_left]
+    grind
+  refine ⟨hDot, hND, hNQ, hNegSup, hFlip, ?_⟩
+  grind
+
+/-! ## (k8) Safeguard 2: Capability-Specific Invariance Preserves Wording & Allows Paraphrase Rotation -/
+
+/-- Exact 90-degree orthogonal rotation in `ℝ²` (`(x, y) ↦ (-y, x)`), modeling a paraphrase
+    context (`"block" → "cart"`) that rotates response vectors without breaking capability geometry. -/
+def rot90 (v : Vec 2) : Vec 2
+  | ⟨0, _⟩ => -v ⟨1, by omega⟩
+  | ⟨1, _⟩ =>  v ⟨0, by omega⟩
+
+/-- (k8) Two complementary properties of capability-specific nuisance invariance:
+    (a) Exact second-order commutativity `R(z_cart; δ) = R(z_block; δ)` can hold while the
+        base residual stream still cleanly encodes wording (`‖z_cart - z_block‖² > 0`).
+    (b) Even when a paraphrase rotates response vectors (`R_cart = rot90 R_block ≠ R_block`),
+        the internal cross-operand inner product and norms remain identically invariant —
+        proving why vector equality across paraphrases is an observable candidate, not a requirement. -/
+theorem k8_capability_invariance_preserves_wording_and_allows_rotation
+    (zBlock wShift rD rQ : Vec 2)
+    (iW : Fin 2) (hw : wShift iW ≠ 0) :
+    let zCart := vadd zBlock wShift
+    -- (a) Base stream preserves wording while second-order operator response matches identically
+    (0 < normSq (vsub zCart zBlock) ∧
+     ∀ k, responseSig zCart (vadd zCart rD) k = responseSig zBlock (vadd zBlock rD) k) ∧
+    -- (b) Orthogonal paraphrase rotation preserves internal cross-operand angle & norms identically
+    (dot (rot90 rD) (rot90 rQ) = dot rD rQ ∧
+     normSq (rot90 rD) = normSq rD ∧
+     normSq (rot90 rQ) = normSq rQ) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
+  · have hEq : normSq (vsub (vadd zBlock wShift) zBlock) = normSq wShift := by
+      unfold normSq dot vsub vadd
+      exact vsum_congr _ _ (fun k => by grind)
+    rw [hEq]
+    exact normSq_pos_of_nonzero wShift iW hw
+  · intro k
+    unfold responseSig vsub vadd
+    grind
+  · simp [dot, vsum, rot90]; grind
+  · simp [normSq, dot, vsum, rot90]; grind
+  · simp [normSq, dot, vsum, rot90]; grind
 
 /-! ## (sim) Executable Exact-Rational 3D Faraday Simulation (Calibrated to Real Archived Checkpoints) -/
 

@@ -1,0 +1,35 @@
+{
+  "prediction_vs_result": "Completed all 11 declared updates cleanly from pristine stock (exit_code=0, state_status=complete, 22.7 min total, ~124 s/step with live wp-box-track MLflow publication and R2 trace archival working on every step). L_sig dropped -24.0% at Step 1 (0.002103 -> 0.001598), flipped discovery-05-channel-h1 to exact 91 J / 20 J / YES by Step 3 (L_sig=0.000987, -53.0%; 6.7x faster than spherical Stage A's first 91 J at Step 20), hit -81.3% (L_sig=0.000392, combined=0.000580, exact 91 J / 20 J / YES) at Step 4, drove FFN20 pre-choice signed_error all the way past zero (+0.28586 -> -0.11321 at Step 5 and -0.10918 at Step 6, vs +0.2784 at spherical Stage A Step 11 and +0.1213 after 287 spherical updates), and maintained 91 J descent addition (64 + 40 = 104, 104 - 13 = 91) and YES verdict on 9/9 consecutive steps (Steps 3..11) with zero relapse to subtraction. Ended Step 11 at L_sig=0.000779 (-62.9% vs stock), combined_carried=0.001035 (-56.6% vs stock), ke_setup L_O_rms=0.00013 (ke_setup_stock_dist=0.00031), changed_values decaying smoothly to 17,872.",
+  "failures_only": "Steps 1-2, 4, and 8-11 were uncorroborated by the FFN20 symbolic landmark matcher (charged by CarriedLedger; corroborated on Steps 0, 3, 5, 6, 7). Steps 5-6 briefly miscomputed climb PE as 60 J (recovering to 20 J at Steps 7 and 9), Step 8 briefly expanded to a 984-token response (L_O_rms=0.00934) before snapping back at Step 9, and Steps 10-11 computed all four operations accurately (64, 40, 104, 91, 20, YES) while printing the magnitude |20 - 91| = 71 J on the Required energy summary line. Read-only L_O_rms rose from 0.00150 at Stock to 0.00573 at Step 11 (still coherent physics, ke_setup tightly bounded at 0.00013).",
+  "what_this_changes": "Directly validates unbanded subspace-signal/2 head-to-head against spherical L_trace from identical pristine stock: 6.7x faster first descent repair (Step 3 vs Step 20), -81.3% peak L_sig reduction by Step 4, signed_error crossing zero by Step 5 (vs +0.2784 at spherical Step 11), and 9/9 consecutive steps (Steps 3-11) holding 91 J descent addition with zero relapse. Supplies sealed Step-11 BF16 checkpoint for immediate 30-dev + 12-novel + 6-general transfer/preservation evaluation against 287-update cont5.",
+  "completed_updates": 11,
+  "best_l_sig": {
+    "value": 0.000392344,
+    "step": 4
+  },
+  "launcher_exit": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-v2/launcher-exit.json",
+    "sha256": "435ab234889cfc8d5ad8b37b8d8e9d810ef45642894b825a4a57f5627b13f7a6"
+  },
+  "final_state": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-v2/final-state.json",
+    "sha256": "188e6628f1446e10f4867706f97710adb58971b2a24ff046176ef6db814922cb"
+  },
+  "evaluation_boundary": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-v2/evaluation-boundary.json",
+    "sha256": "b75cd242d9d9f81a33dc000ff68aa53c3ff2bb17c51f3a0378e63c602e95c8f9"
+  },
+  "final_checkpoint": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-v2/final-checkpoint/state.json",
+    "sha256": "55f189144290a925614ef325405d9b636af79535b399a0869c79d57b3e8503c3"
+  },
+  "final_measurement": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-v2/loop/11/measurement.json",
+    "sha256": "2ca3c6bb2d215c88a91dbc65b031678827350c589bb636c7ca0f07d7f4dd7a78"
+  },
+  "final_carried_ledger": {
+    "record": "studies/04-round-2-overlap/runs/subspace-trace-stock-stage-a-v2/loop/11/carried-ledger.json",
+    "sha256": "d7f54c773b337764f2151e513f814f56ee4ad1878340e84e3ddccad00c15f8a2"
+  },
+  "mlflow_run_id": "4ea36308807e494895ac681ee83e2a06"
+}
