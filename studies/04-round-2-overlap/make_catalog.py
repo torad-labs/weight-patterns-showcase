@@ -237,8 +237,8 @@ FAMILIES: list[tuple[str, str]] = [
 ]
 
 
-FAMILIES.append(("8. Identical histories, Harmony and capability geometry",
-                 "Pre-choice, subspace, I/O influence, Harmony and companion mechanism probes."))
+FAMILIES.append(("8. Identical histories, Harmony, capability geometry and rotational receiver hubs",
+                 "Pre-choice, subspace, I/O influence, Harmony, companion mechanism probes, and mixed-width SO(d_h) rotational receiver hub towers (Phase VI–VI-D)."))
 ROOT = HERE.parents[1]
 RUN_FAMILIES = json.loads((HERE / "run-families.json").read_text())
 
@@ -289,6 +289,62 @@ def packet_table():
         lines.append(f'|[{name}](../../{path})|{packet["kind"]}|{packet["parent_checkpoint"]}|'
                      f'{packet["declaration_timing"]}|{packet["stop_kind"]}|`{sha}`|')
     return lines + [""]
+
+
+def phase6_table():
+    import hashlib
+    rows = [
+        (
+            "Phase VI",
+            "postbank-lowrank-rotational-receiver-hub",
+            "spec/lean/LowRankReceiverRotations.lean",
+            "records/development/2026-12-15-lowrank-rotational-receiver-hub/phase6_rotational_hub_graded_summary.json",
+            "`local5080_gpu0` (`78/138`)",
+            "`RMSNorm` drift `0.031%–0.058%` (`213.6×` < `A2` `12.48%`); `R1` `Clean 10/30 [7/3/0]`, `P2 9/16`; `R3` `Sym 11/24 [op 17/24]`; `R4` exposed `0.835–0.939` active-plane overwrite (`Clean 6/30`).",
+        ),
+        (
+            "Phase VI-B",
+            "postbank-orthocomp-rotational-receiver-hub",
+            "spec/lean/OrthogonalComplementReceiverRotations.lean",
+            "records/development/2026-12-15-orthocomp-rotational-receiver-hub/phase6b_orthocomp_hub_graded_summary.json",
+            "`cr5090_us_gpu0` (`79/138`)",
+            "`so(U_1^perp)` drove principal cosines to `0.000000`, commutator `1.26e-14`, `U_1` overwrite `-51.5×` (`0.239%`); **`R5a` reached `91/138` (`+12`: `Clean 10/30`, `P2 11/16 [9/2/0]`, `Sym 12/24`, `Cond 30/30`, `Ord 18/18`)**.",
+        ),
+        (
+            "Phase VI-C",
+            "postbank-multirank-tower-rotational-receiver-hub",
+            "spec/lean/MultiRankSubspaceAndThreeDomainTower.lean",
+            "records/development/2026-12-15-multirank-tower-rotational-receiver-hub/phase6c_multirank_tower_graded_summary.json",
+            "`cr5090_us_gpu0` (`83/154`)",
+            "`k_op=4` whitened subspace unmasked `15/15` wrong (`+95.17%` 1D / `+40.60%` 4D unseen op closure) & isolated `136.45×` `c_unit_loo_var` over-rotation (`R1c` `49/154`); `R7c` 3-domain `0.0` cosines (`55/154` vs `46/154` `R7u`); DNA `R3d` zero-shot Physics `11/30` & Arith `8/10` (`89/154`).",
+        ),
+        (
+            "Phase VI-D",
+            "postbank-samehistory-tower-rotational-receiver-hub",
+            "spec/lean/SameHistoryDampedMultiRankAndRelationalTower.lean",
+            "records/development/2026-12-15-samehistory-tower-rotational-receiver-hub/phase6d_samehistory_tower_graded_summary.json",
+            "`pro5000_gpu1` (`81/138` · `85/154`)",
+            "Same-history `star_ref_var` cured `R1c → R1d` (`49 → 87/154`, `+38`, `Clean 10/30 [8/2/0]`, `0.0483` drift); **`R5d` set new Phase-VI high `92/138` / `96/154` (`+11`: `Clean 12/30`, `dpr 5→1`, `Sym 14/24`)**; `R7d` `92/154` (`+37` over `R7c`, `4.44e-16` Pythagorean); `R3dk` (`0` Phys answers + KAR stars) lifted `Clean 10/30` & `DNA 9/26` (`DNA-H1 6/16`, `bug 3→1`).",
+        ),
+    ]
+    lines = [
+        "## December 15–16 Registered Phase VI–VI-D Rotational Receiver Hub Runs & Companion Packets",
+        "",
+        "[Phase VI–VI-D synthesis](../../records/retrospectives/2026-12-16-phase6-rotational-hub-and-relational-synthesis.md) · "
+        "Mixed-width `Hub-3` (`blk.23/24/25.attn_q.weight`, `{256, 512, 256}`, `12,582,912` BF16 entries = `0.24%` of Gemma 4 E2B), "
+        "`0` vocabulary vectors, `0` changed bits on `13k/13v/14k/14v/0a` across `152–197` prefixes, `0a == 0.0` across all `30` unseen Half-1 sequences.",
+        "",
+        "| Stage & Registered Run | Lean 4 Contract (`0 sorry`) | Same-Card Stock Shard | Key Paired Outcome (`[kept/gained/lost]`) | Companion Graded Packet SHA-256 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for stage, run_name, lean_rel, pkt_rel, stock_str, summary in rows:
+        pkt_sha = hashlib.sha256((ROOT / pkt_rel).read_bytes()).hexdigest()
+        run_cell = f"**{stage}**<br>[`{run_name}`](runs/{run_name}/result.json) ([decl](runs/{run_name}/declaration.json))"
+        lean_cell = f"[{Path(lean_rel).name}](../../{lean_rel})"
+        pkt_cell = f"[`{Path(pkt_rel).name}`](../../{pkt_rel})<br>`{pkt_sha[:16]}…`"
+        lines.append(f"| {run_cell} | {lean_cell} | {stock_str} | {summary} | {pkt_cell} |")
+    lines.extend(["", "---", ""])
+    return lines
 
 
 def format_step(val: Any) -> str:
@@ -427,6 +483,7 @@ def build_catalog() -> str:
     lines.append("---")
     lines.append("")
     lines.extend(packet_table())
+    lines.extend(phase6_table())
     lines.append("## 1. Landmark Runs (Start Here)")
     lines.append("")
     lines.append(

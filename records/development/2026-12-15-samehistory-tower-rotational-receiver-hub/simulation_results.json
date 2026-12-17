@@ -1,0 +1,481 @@
+{
+  "simulator": "Phase VI-D Mixed-Width Gemma 4 Hub-3 {256, 512, 256} 12.58M-Parameter BF16 Simulator",
+  "lean_spec": "spec/lean/SameHistoryDampedMultiRankAndRelationalTower.lean (d1..d7)",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "elapsed_seconds": 452.46,
+  "cross_over_same_variance_ratio": 136.45,
+  "three_seed_means": {
+    "D1_multirank_crossword_overrot_sod": {
+      "unseen_d1_op4_closure_pct": 34.15,
+      "unseen_d2_closure_pct": -0.95667,
+      "unseen_d3_closure_pct": 0.88333,
+      "unseen_clean_rms_drift": 0.14357,
+      "unseen_kar_role_leak_rms": 0.18506,
+      "max_rmsnorm_denom_drift_pct": 0.0307
+    },
+    "D1_rank1_samehist_stalled_sod": {
+      "unseen_d1_op4_closure_pct": 0.17333,
+      "unseen_d2_closure_pct": 0.02667,
+      "unseen_d3_closure_pct": 0.0,
+      "unseen_clean_rms_drift": 0.00163,
+      "unseen_kar_role_leak_rms": 0.17911,
+      "max_rmsnorm_denom_drift_pct": 0.00177
+    },
+    "D1_multirank_samehist_damped_sod": {
+      "unseen_d1_op4_closure_pct": 4.51333,
+      "unseen_d2_closure_pct": -0.55667,
+      "unseen_d3_closure_pct": 0.02333,
+      "unseen_clean_rms_drift": 0.01434,
+      "unseen_kar_role_leak_rms": 0.17854,
+      "max_rmsnorm_denom_drift_pct": 0.00673
+    },
+    "D1_multirank_samehist_additive": {
+      "unseen_d1_op4_closure_pct": 9.96,
+      "unseen_d2_closure_pct": 0.02333,
+      "unseen_d3_closure_pct": 0.29,
+      "unseen_clean_rms_drift": 0.03243,
+      "unseen_kar_role_leak_rms": 0.18346,
+      "max_rmsnorm_denom_drift_pct": 0.07347
+    },
+    "D12_samehist_orthocomp_sod": {
+      "unseen_d1_op4_closure_pct": 4.28333,
+      "unseen_d2_closure_pct": 54.72,
+      "unseen_d3_closure_pct": 0.05333,
+      "unseen_clean_rms_drift": 0.02038,
+      "unseen_kar_role_leak_rms": 0.18094,
+      "max_rmsnorm_denom_drift_pct": 0.03113
+    },
+    "D123_crossword_tower_sod": {
+      "unseen_d1_op4_closure_pct": 34.68667,
+      "unseen_d2_closure_pct": 56.07,
+      "unseen_d3_closure_pct": 82.67,
+      "unseen_clean_rms_drift": 0.14518,
+      "unseen_kar_role_leak_rms": 0.18578,
+      "max_rmsnorm_denom_drift_pct": 0.05327
+    },
+    "D123_samehist_unprojected_sod": {
+      "unseen_d1_op4_closure_pct": 4.84667,
+      "unseen_d2_closure_pct": 55.03333,
+      "unseen_d3_closure_pct": 82.37333,
+      "unseen_clean_rms_drift": 0.02572,
+      "unseen_kar_role_leak_rms": 0.18278,
+      "max_rmsnorm_denom_drift_pct": 0.0616
+    },
+    "D123_samehist_orthocomp_tower_sod": {
+      "unseen_d1_op4_closure_pct": 4.34667,
+      "unseen_d2_closure_pct": 55.39333,
+      "unseen_d3_closure_pct": 82.88333,
+      "unseen_clean_rms_drift": 0.02485,
+      "unseen_kar_role_leak_rms": 0.18114,
+      "max_rmsnorm_denom_drift_pct": 0.05667
+    },
+    "D3_shared_rel_only_sod": {
+      "unseen_d1_op4_closure_pct": -2.64333,
+      "unseen_d2_closure_pct": 18.06667,
+      "unseen_d3_closure_pct": 97.17,
+      "unseen_clean_rms_drift": 0.0105,
+      "unseen_kar_role_leak_rms": 0.18103,
+      "max_rmsnorm_denom_drift_pct": 0.0338
+    },
+    "D3_shared_rel_plus_kar_sod": {
+      "unseen_d1_op4_closure_pct": -0.51667,
+      "unseen_d2_closure_pct": 15.67333,
+      "unseen_d3_closure_pct": 96.77333,
+      "unseen_clean_rms_drift": 0.05467,
+      "unseen_kar_role_leak_rms": 0.09555,
+      "max_rmsnorm_denom_drift_pct": 0.03963
+    }
+  },
+  "mean_tower_audits": {
+    "unprojected_3domain": {
+      "max_cos_13": 0.17700733333333332,
+      "max_cos_23": 0.3719836666666667,
+      "max_commutator_fro": 0.003537601609449792,
+      "max_3way_order_fro": 0.003846184295403192,
+      "max_linearization_cross_fro": 0.002728149120770263,
+      "max_pythagorean_fro_sq_err": 0.0005970076163295419,
+      "mean_post_bf16_u1_overwrite_pct": 1.5250333333333332,
+      "mean_post_bf16_u2_overwrite_pct": 1.7970333333333333
+    },
+    "samehist_orthocomp_3domain_tower": {
+      "max_cos_13": 0.0,
+      "max_cos_23": 0.0,
+      "max_commutator_fro": 1.1707070259614629e-14,
+      "max_3way_order_fro": 1.2953099183458838e-14,
+      "max_linearization_cross_fro": 9.504779231349593e-15,
+      "max_pythagorean_fro_sq_err": 4.85722573273506e-17,
+      "mean_post_bf16_u1_overwrite_pct": 0.11356666666666666,
+      "mean_post_bf16_u2_overwrite_pct": 0.2536
+    },
+    "crossword_orthocomp_3domain_tower": {
+      "max_cos_13": 0.0,
+      "max_cos_23": 0.0,
+      "max_commutator_fro": 1.2203580451853789e-14,
+      "max_3way_order_fro": 1.6409337141956065e-14,
+      "max_linearization_cross_fro": 1.1709505871330656e-14,
+      "max_pythagorean_fro_sq_err": 0.0,
+      "mean_post_bf16_u1_overwrite_pct": 0.27246666666666663,
+      "mean_post_bf16_u2_overwrite_pct": 0.2243666666666667
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "cross_over_same_variance_ratio": 136.45,
+      "arms": {
+        "D1_multirank_crossword_overrot_sod": {
+          "unseen_d1_op4_closure_pct": 60.04,
+          "unseen_d2_closure_pct": -1.01,
+          "unseen_d3_closure_pct": 1.51,
+          "unseen_clean_rms_drift": 0.12833,
+          "unseen_kar_role_leak_rms": 0.21785,
+          "max_rmsnorm_denom_drift_pct": 0.0307
+        },
+        "D1_rank1_samehist_stalled_sod": {
+          "unseen_d1_op4_closure_pct": 0.2,
+          "unseen_d2_closure_pct": 0.01,
+          "unseen_d3_closure_pct": -0.0,
+          "unseen_clean_rms_drift": 0.00284,
+          "unseen_kar_role_leak_rms": 0.15776,
+          "max_rmsnorm_denom_drift_pct": 0.0025
+        },
+        "D1_multirank_samehist_damped_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "unseen_clean_rms_drift": 0.0,
+          "unseen_kar_role_leak_rms": 0.15742,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_multirank_samehist_additive": {
+          "unseen_d1_op4_closure_pct": 23.04,
+          "unseen_d2_closure_pct": -0.11,
+          "unseen_d3_closure_pct": 0.84,
+          "unseen_clean_rms_drift": 0.03392,
+          "unseen_kar_role_leak_rms": 0.17141,
+          "max_rmsnorm_denom_drift_pct": 0.1173
+        },
+        "D12_samehist_orthocomp_sod": {
+          "unseen_d1_op4_closure_pct": 0.42,
+          "unseen_d2_closure_pct": 5.94,
+          "unseen_d3_closure_pct": 0.22,
+          "unseen_clean_rms_drift": 0.00236,
+          "unseen_kar_role_leak_rms": 0.15955,
+          "max_rmsnorm_denom_drift_pct": 0.0267
+        },
+        "D123_crossword_tower_sod": {
+          "unseen_d1_op4_closure_pct": 60.56,
+          "unseen_d2_closure_pct": 11.71,
+          "unseen_d3_closure_pct": 98.24,
+          "unseen_clean_rms_drift": 0.12858,
+          "unseen_kar_role_leak_rms": 0.21862,
+          "max_rmsnorm_denom_drift_pct": 0.0507
+        },
+        "D123_samehist_unprojected_sod": {
+          "unseen_d1_op4_closure_pct": 0.84,
+          "unseen_d2_closure_pct": 7.07,
+          "unseen_d3_closure_pct": 95.71,
+          "unseen_clean_rms_drift": 0.01169,
+          "unseen_kar_role_leak_rms": 0.15974,
+          "max_rmsnorm_denom_drift_pct": 0.0631
+        },
+        "D123_samehist_orthocomp_tower_sod": {
+          "unseen_d1_op4_closure_pct": 0.32,
+          "unseen_d2_closure_pct": 8.47,
+          "unseen_d3_closure_pct": 95.6,
+          "unseen_clean_rms_drift": 0.0102,
+          "unseen_kar_role_leak_rms": 0.15976,
+          "max_rmsnorm_denom_drift_pct": 0.0683
+        },
+        "D3_shared_rel_only_sod": {
+          "unseen_d1_op4_closure_pct": -9.18,
+          "unseen_d2_closure_pct": 8.03,
+          "unseen_d3_closure_pct": 98.36,
+          "unseen_clean_rms_drift": 0.01189,
+          "unseen_kar_role_leak_rms": 0.15524,
+          "max_rmsnorm_denom_drift_pct": 0.0295
+        },
+        "D3_shared_rel_plus_kar_sod": {
+          "unseen_d1_op4_closure_pct": -6.59,
+          "unseen_d2_closure_pct": 4.22,
+          "unseen_d3_closure_pct": 98.28,
+          "unseen_clean_rms_drift": 0.0343,
+          "unseen_kar_role_leak_rms": 0.08303,
+          "max_rmsnorm_denom_drift_pct": 0.0352
+        }
+      },
+      "tower_audits": {
+        "unprojected_3domain": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.396239,
+          "max_commutator_fro": 0.0031224934219890132,
+          "max_3way_order_fro": 0.0031224934219890132,
+          "max_linearization_cross_fro": 0.0022182891969203936,
+          "max_pythagorean_fro_sq_err": 0.0006684009751941888,
+          "mean_post_bf16_u1_overwrite_pct": 0.0,
+          "mean_post_bf16_u2_overwrite_pct": 2.1773
+        },
+        "samehist_orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.1609873800895469e-14,
+          "max_3way_order_fro": 1.1609873800895469e-14,
+          "max_linearization_cross_fro": 8.308669030226778e-15,
+          "max_pythagorean_fro_sq_err": 2.7755575615628914e-17,
+          "mean_post_bf16_u1_overwrite_pct": 0.0,
+          "mean_post_bf16_u2_overwrite_pct": 0.3223
+        },
+        "crossword_orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.2552675856518719e-14,
+          "max_3way_order_fro": 1.6302760196676055e-14,
+          "max_linearization_cross_fro": 1.1697599031516498e-14,
+          "max_pythagorean_fro_sq_err": 0.0,
+          "mean_post_bf16_u1_overwrite_pct": 0.2718,
+          "mean_post_bf16_u2_overwrite_pct": 0.2479
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "cross_over_same_variance_ratio": 136.45,
+      "arms": {
+        "D1_multirank_crossword_overrot_sod": {
+          "unseen_d1_op4_closure_pct": 28.12,
+          "unseen_d2_closure_pct": -1.93,
+          "unseen_d3_closure_pct": 0.11,
+          "unseen_clean_rms_drift": 0.10466,
+          "unseen_kar_role_leak_rms": 0.18864,
+          "max_rmsnorm_denom_drift_pct": 0.0284
+        },
+        "D1_rank1_samehist_stalled_sod": {
+          "unseen_d1_op4_closure_pct": 0.32,
+          "unseen_d2_closure_pct": 0.07,
+          "unseen_d3_closure_pct": -0.0,
+          "unseen_clean_rms_drift": 0.00206,
+          "unseen_kar_role_leak_rms": 0.1929,
+          "max_rmsnorm_denom_drift_pct": 0.0028
+        },
+        "D1_multirank_samehist_damped_sod": {
+          "unseen_d1_op4_closure_pct": 13.54,
+          "unseen_d2_closure_pct": -1.67,
+          "unseen_d3_closure_pct": 0.07,
+          "unseen_clean_rms_drift": 0.04301,
+          "unseen_kar_role_leak_rms": 0.19155,
+          "max_rmsnorm_denom_drift_pct": 0.0202
+        },
+        "D1_multirank_samehist_additive": {
+          "unseen_d1_op4_closure_pct": 5.69,
+          "unseen_d2_closure_pct": 0.04,
+          "unseen_d3_closure_pct": -0.09,
+          "unseen_clean_rms_drift": 0.02557,
+          "unseen_kar_role_leak_rms": 0.19909,
+          "max_rmsnorm_denom_drift_pct": 0.0441
+        },
+        "D12_samehist_orthocomp_sod": {
+          "unseen_d1_op4_closure_pct": 14.33,
+          "unseen_d2_closure_pct": 60.17,
+          "unseen_d3_closure_pct": -0.12,
+          "unseen_clean_rms_drift": 0.04595,
+          "unseen_kar_role_leak_rms": 0.19175,
+          "max_rmsnorm_denom_drift_pct": 0.026
+        },
+        "D123_crossword_tower_sod": {
+          "unseen_d1_op4_closure_pct": 28.63,
+          "unseen_d2_closure_pct": 60.01,
+          "unseen_d3_closure_pct": 70.87,
+          "unseen_clean_rms_drift": 0.10845,
+          "unseen_kar_role_leak_rms": 0.18946,
+          "max_rmsnorm_denom_drift_pct": 0.0602
+        },
+        "D123_samehist_unprojected_sod": {
+          "unseen_d1_op4_closure_pct": 16.11,
+          "unseen_d2_closure_pct": 59.93,
+          "unseen_d3_closure_pct": 69.45,
+          "unseen_clean_rms_drift": 0.05175,
+          "unseen_kar_role_leak_rms": 0.19754,
+          "max_rmsnorm_denom_drift_pct": 0.0733
+        },
+        "D123_samehist_orthocomp_tower_sod": {
+          "unseen_d1_op4_closure_pct": 15.17,
+          "unseen_d2_closure_pct": 59.6,
+          "unseen_d3_closure_pct": 70.86,
+          "unseen_clean_rms_drift": 0.05079,
+          "unseen_kar_role_leak_rms": 0.19267,
+          "max_rmsnorm_denom_drift_pct": 0.0593
+        },
+        "D3_shared_rel_only_sod": {
+          "unseen_d1_op4_closure_pct": -0.03,
+          "unseen_d2_closure_pct": 41.75,
+          "unseen_d3_closure_pct": 95.49,
+          "unseen_clean_rms_drift": 0.01551,
+          "unseen_kar_role_leak_rms": 0.20102,
+          "max_rmsnorm_denom_drift_pct": 0.0461
+        },
+        "D3_shared_rel_plus_kar_sod": {
+          "unseen_d1_op4_closure_pct": 3.99,
+          "unseen_d2_closure_pct": 42.5,
+          "unseen_d3_closure_pct": 94.44,
+          "unseen_clean_rms_drift": 0.05935,
+          "unseen_kar_role_leak_rms": 0.10486,
+          "max_rmsnorm_denom_drift_pct": 0.0491
+        }
+      },
+      "tower_audits": {
+        "unprojected_3domain": {
+          "max_cos_13": 0.531022,
+          "max_cos_23": 0.367852,
+          "max_commutator_fro": 0.005339313534861995,
+          "max_3way_order_fro": 0.006265061592722195,
+          "max_linearization_cross_fro": 0.004444471352874647,
+          "max_pythagorean_fro_sq_err": 0.00101673621989673,
+          "mean_post_bf16_u1_overwrite_pct": 4.5751,
+          "mean_post_bf16_u2_overwrite_pct": 2.3184
+        },
+        "samehist_orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.205918682047867e-14,
+          "max_3way_order_fro": 1.57972735920113e-14,
+          "max_linearization_cross_fro": 1.2035790397105228e-14,
+          "max_pythagorean_fro_sq_err": 1.1102230246251565e-16,
+          "mean_post_bf16_u1_overwrite_pct": 0.3407,
+          "mean_post_bf16_u2_overwrite_pct": 0.1927
+        },
+        "crossword_orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.1750853751563863e-14,
+          "max_3way_order_fro": 1.6350830450520268e-14,
+          "max_linearization_cross_fro": 1.1754831457919788e-14,
+          "max_pythagorean_fro_sq_err": 0.0,
+          "mean_post_bf16_u1_overwrite_pct": 0.2961,
+          "mean_post_bf16_u2_overwrite_pct": 0.1852
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "cross_over_same_variance_ratio": 136.45,
+      "arms": {
+        "D1_multirank_crossword_overrot_sod": {
+          "unseen_d1_op4_closure_pct": 14.29,
+          "unseen_d2_closure_pct": 0.07,
+          "unseen_d3_closure_pct": 1.03,
+          "unseen_clean_rms_drift": 0.19773,
+          "unseen_kar_role_leak_rms": 0.1487,
+          "max_rmsnorm_denom_drift_pct": 0.033
+        },
+        "D1_rank1_samehist_stalled_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "unseen_clean_rms_drift": 0.0,
+          "unseen_kar_role_leak_rms": 0.18666,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_multirank_samehist_damped_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "unseen_clean_rms_drift": 0.0,
+          "unseen_kar_role_leak_rms": 0.18666,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_multirank_samehist_additive": {
+          "unseen_d1_op4_closure_pct": 1.15,
+          "unseen_d2_closure_pct": 0.14,
+          "unseen_d3_closure_pct": 0.12,
+          "unseen_clean_rms_drift": 0.03781,
+          "unseen_kar_role_leak_rms": 0.17987,
+          "max_rmsnorm_denom_drift_pct": 0.059
+        },
+        "D12_samehist_orthocomp_sod": {
+          "unseen_d1_op4_closure_pct": -1.9,
+          "unseen_d2_closure_pct": 98.05,
+          "unseen_d3_closure_pct": 0.06,
+          "unseen_clean_rms_drift": 0.01283,
+          "unseen_kar_role_leak_rms": 0.19151,
+          "max_rmsnorm_denom_drift_pct": 0.0407
+        },
+        "D123_crossword_tower_sod": {
+          "unseen_d1_op4_closure_pct": 14.87,
+          "unseen_d2_closure_pct": 96.49,
+          "unseen_d3_closure_pct": 78.9,
+          "unseen_clean_rms_drift": 0.19851,
+          "unseen_kar_role_leak_rms": 0.14926,
+          "max_rmsnorm_denom_drift_pct": 0.0489
+        },
+        "D123_samehist_unprojected_sod": {
+          "unseen_d1_op4_closure_pct": -2.41,
+          "unseen_d2_closure_pct": 98.1,
+          "unseen_d3_closure_pct": 81.96,
+          "unseen_clean_rms_drift": 0.01373,
+          "unseen_kar_role_leak_rms": 0.19107,
+          "max_rmsnorm_denom_drift_pct": 0.0484
+        },
+        "D123_samehist_orthocomp_tower_sod": {
+          "unseen_d1_op4_closure_pct": -2.45,
+          "unseen_d2_closure_pct": 98.11,
+          "unseen_d3_closure_pct": 82.19,
+          "unseen_clean_rms_drift": 0.01357,
+          "unseen_kar_role_leak_rms": 0.19099,
+          "max_rmsnorm_denom_drift_pct": 0.0424
+        },
+        "D3_shared_rel_only_sod": {
+          "unseen_d1_op4_closure_pct": 1.28,
+          "unseen_d2_closure_pct": 4.42,
+          "unseen_d3_closure_pct": 97.66,
+          "unseen_clean_rms_drift": 0.00411,
+          "unseen_kar_role_leak_rms": 0.18684,
+          "max_rmsnorm_denom_drift_pct": 0.0258
+        },
+        "D3_shared_rel_plus_kar_sod": {
+          "unseen_d1_op4_closure_pct": 1.05,
+          "unseen_d2_closure_pct": 0.3,
+          "unseen_d3_closure_pct": 97.6,
+          "unseen_clean_rms_drift": 0.07036,
+          "unseen_kar_role_leak_rms": 0.09875,
+          "max_rmsnorm_denom_drift_pct": 0.0346
+        }
+      },
+      "tower_audits": {
+        "unprojected_3domain": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.35186,
+          "max_commutator_fro": 0.002150997871498366,
+          "max_3way_order_fro": 0.002150997871498366,
+          "max_linearization_cross_fro": 0.0015216868125157487,
+          "max_pythagorean_fro_sq_err": 0.00010588565389770682,
+          "mean_post_bf16_u1_overwrite_pct": 0.0,
+          "mean_post_bf16_u2_overwrite_pct": 0.8954
+        },
+        "samehist_orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.1452150157469746e-14,
+          "max_3way_order_fro": 1.1452150157469746e-14,
+          "max_linearization_cross_fro": 8.16987826671677e-15,
+          "max_pythagorean_fro_sq_err": 6.938893903907228e-18,
+          "mean_post_bf16_u1_overwrite_pct": 0.0,
+          "mean_post_bf16_u2_overwrite_pct": 0.2458
+        },
+        "crossword_orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.2307211747478779e-14,
+          "max_3way_order_fro": 1.6574420778671875e-14,
+          "max_linearization_cross_fro": 1.1676087124555681e-14,
+          "max_pythagorean_fro_sq_err": 0.0,
+          "mean_post_bf16_u1_overwrite_pct": 0.2495,
+          "mean_post_bf16_u2_overwrite_pct": 0.24
+        }
+      }
+    }
+  ]
+}

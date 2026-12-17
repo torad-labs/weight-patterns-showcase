@@ -54,7 +54,7 @@ CORE_TEST_MODULES := \
 	tests.test_round2_verifier.Round2Verifier.test_sweep_record_does_not_require_a_separate_step_5_run \
 	tests.test_round2_verifier.Round2Verifier.test_native_record_can_be_updated_after_outputs_exist
 
-WEIGHT_EDIT_TEST_MODULES := $(addprefix pipeline.weight_edit.,test_io_influence_path test_io_influence_perf_parity test_harmony_path test_layerwise_harmony test_layerwise_harmony_stars test_trace_simulator test_proportional_ratio test_subspace_signal test_postbank_receiver_hub)
+WEIGHT_EDIT_TEST_MODULES := $(addprefix pipeline.weight_edit.,test_io_influence_path test_io_influence_perf_parity test_harmony_path test_layerwise_harmony test_layerwise_harmony_stars test_trace_simulator test_proportional_ratio test_subspace_signal test_postbank_receiver_hub test_postbank_orthocomp_hub test_postbank_multirank_tower_hub test_postbank_samehistory_tower_hub)
 MODULES ?= $(CORE_TEST_MODULES) $(WEIGHT_EDIT_TEST_MODULES)
 
 GUARD_TEST_MODULES := \

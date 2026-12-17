@@ -149,10 +149,11 @@ CLEAN60_V2_IMMUTABLE_SHAS = {
 }
 
 ACTIVE_MODULES = ('io_influence_*.py', 'harmony_*.py', 'layerwise_harmony_*.py',
-                  'gemma4_trace_graph.py', 'postbank_receiver_hub.py')
+                  'gemma4_trace_graph.py', 'postbank_*.py')
 
 REQUIRED_CORE_MODULES = (
     'code/signal-trace/pipeline/weight_edit/postbank_receiver_hub.py',
+    'code/signal-trace/pipeline/weight_edit/postbank_rotational_experiment.py',
     'code/signal-trace/pipeline/weight_edit/io_influence_path.py',
     'code/signal-trace/pipeline/weight_edit/io_influence_experiment.py',
     'code/signal-trace/pipeline/weight_edit/io_influence_ops.py',

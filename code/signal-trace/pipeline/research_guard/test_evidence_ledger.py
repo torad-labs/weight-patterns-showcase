@@ -56,8 +56,8 @@ class Replay(unittest.TestCase):
         data = ledger.build()
         self.assertEqual(len(data["arms"]), 49)
         runs = data["registry"]["runs"]
-        self.assertEqual(len(runs),274)
-        self.assertEqual(sum(r["result_sha256"] is not None for r in runs.values()),194)
+        self.assertEqual(len(runs),278)
+        self.assertEqual(sum(r["result_sha256"] is not None for r in runs.values()),198)
         self.assertEqual(len(data["registry"]["packets"]),17)
         for row in data["arms"].values():
             for m in row["metrics"].values():

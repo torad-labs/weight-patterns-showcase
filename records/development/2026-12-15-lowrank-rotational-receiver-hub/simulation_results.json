@@ -1,0 +1,56 @@
+{
+  "simulator": "records/development/2026-12-15-lowrank-rotational-receiver-hub/simulate_lowrank_receiver_rotation.py",
+  "lean_spec": "spec/lean/LowRankReceiverRotations.lean",
+  "architecture": {
+    "hub_layers": [23, 24, 25],
+    "head_widths": [256, 512, 256],
+    "heads_per_layer": 8,
+    "kv_banks": [13, 14],
+    "total_hub_bf16_parameters": 12582912,
+    "background_samples": 1800,
+    "disjoint_components_per_domain": 2,
+    "seeds": [0, 1, 2]
+  },
+  "mean_metrics_3seeds": {
+    "additive_woodbury": {
+      "d1_closure_pct": 97.08,
+      "d1_retained_after_d2_pct": 97.01,
+      "d2_closure_after_d12_pct": 97.87,
+      "bg_drift": 0.0089,
+      "max_rmsnorm_denom_drift_pct": 509.71,
+      "in_gram_err_pct": 53.7033
+    },
+    "fullrank_svd_procrustes": {
+      "d1_closure_pct": 86.69,
+      "d1_retained_after_d2_pct": 62.98,
+      "d2_closure_after_d12_pct": 87.56,
+      "bg_drift": 1.8799,
+      "max_rmsnorm_denom_drift_pct": 0.05,
+      "in_gram_err_pct": 0.2555
+    },
+    "rope_planar_so2": {
+      "d1_closure_pct": 98.24,
+      "d1_retained_after_d2_pct": 97.15,
+      "d2_closure_after_d12_pct": 98.21,
+      "bg_drift": 0.6529,
+      "max_rmsnorm_denom_drift_pct": 0.05,
+      "in_gram_err_pct": 0.3191
+    },
+    "riemannian_cayley_sod": {
+      "d1_closure_pct": 98.02,
+      "d1_retained_after_d2_pct": 96.93,
+      "d2_closure_after_d12_pct": 98.23,
+      "bg_drift": 0.0051,
+      "max_rmsnorm_denom_drift_pct": 0.04,
+      "in_gram_err_pct": 0.2768
+    },
+    "lowrank_cayley_sod": {
+      "d1_closure_pct": 98.72,
+      "d1_retained_after_d2_pct": 97.22,
+      "d2_closure_after_d12_pct": 98.31,
+      "bg_drift": 0.0054,
+      "max_rmsnorm_denom_drift_pct": 0.08,
+      "in_gram_err_pct": 0.2855
+    }
+  }
+}

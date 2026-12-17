@@ -1,0 +1,354 @@
+{
+  "simulator": "Phase VI-C Mixed-Width Gemma 4 Hub-3 {256, 512, 256} 12.58M-Parameter BF16 Simulator",
+  "lean_spec": "spec/lean/MultiRankSubspaceAndThreeDomainTower.lean (c1..c7)",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "elapsed_seconds": 89.68,
+  "mean_stock_full_masked_of_16": 16.0,
+  "mean_stock_multirank_op_masked_of_16": 0.0,
+  "mean_fold_1d_op_axis_cosine": 0.2845,
+  "mean_fold_multirank_op_mean_principal_cos": 0.4249,
+  "three_seed_means": {
+    "D1_fullspace_tube_sod": {
+      "unseen_d1_op4_closure_pct": 0.0,
+      "unseen_d2_closure_pct": 0.0,
+      "unseen_d3_closure_pct": 0.0,
+      "max_rmsnorm_denom_drift_pct": 0.0
+    },
+    "D1_rank1_choked_sod": {
+      "unseen_d1_op4_closure_pct": 1.5133,
+      "unseen_d2_closure_pct": -0.0567,
+      "unseen_d3_closure_pct": 0.0667,
+      "max_rmsnorm_denom_drift_pct": 0.0054
+    },
+    "D1_multirank_opsubspace_sod": {
+      "unseen_d1_op4_closure_pct": 32.9933,
+      "unseen_d2_closure_pct": -1.97,
+      "unseen_d3_closure_pct": 0.4767,
+      "max_rmsnorm_denom_drift_pct": 0.0284
+    },
+    "D1_multirank_additive": {
+      "unseen_d1_op4_closure_pct": 26.1533,
+      "unseen_d2_closure_pct": -0.2267,
+      "unseen_d3_closure_pct": -0.2267,
+      "max_rmsnorm_denom_drift_pct": 0.1274
+    },
+    "D12_orthocomp_sod": {
+      "unseen_d1_op4_closure_pct": 33.9533,
+      "unseen_d2_closure_pct": 62.04,
+      "unseen_d3_closure_pct": 0.8033,
+      "max_rmsnorm_denom_drift_pct": 0.0332
+    },
+    "D123_unprojected_sod": {
+      "unseen_d1_op4_closure_pct": 34.1967,
+      "unseen_d2_closure_pct": 62.37,
+      "unseen_d3_closure_pct": 28.52,
+      "max_rmsnorm_denom_drift_pct": 0.0377
+    },
+    "D123_additive_composed": {
+      "unseen_d1_op4_closure_pct": 25.85,
+      "unseen_d2_closure_pct": 67.26,
+      "unseen_d3_closure_pct": 41.36,
+      "max_rmsnorm_denom_drift_pct": 0.3026
+    },
+    "D123_joint_sod": {
+      "unseen_d1_op4_closure_pct": 18.6,
+      "unseen_d2_closure_pct": 46.0667,
+      "unseen_d3_closure_pct": 35.8067,
+      "max_rmsnorm_denom_drift_pct": 0.0344
+    },
+    "D123_orthocomp_tower_sod": {
+      "unseen_d1_op4_closure_pct": 34.0967,
+      "unseen_d2_closure_pct": 62.5967,
+      "unseen_d3_closure_pct": 26.6067,
+      "max_rmsnorm_denom_drift_pct": 0.0421
+    }
+  },
+  "mean_tower_audits": {
+    "unprojected_3domain": {
+      "max_cos_13": 0.5390393333333333,
+      "max_cos_23": 0.37985033333333335,
+      "max_commutator_fro": 0.001360281508041854,
+      "max_3way_order_fro": 0.0014433079896043644,
+      "mean_post_bf16_u1_overwrite_pct": 0.9331999999999999,
+      "mean_post_bf16_u2_overwrite_pct": 0.4968000000000001
+    },
+    "orthocomp_3domain_tower": {
+      "max_cos_13": 0.0,
+      "max_cos_23": 0.0,
+      "max_commutator_fro": 1.224552906525159e-14,
+      "max_3way_order_fro": 1.6712905733163195e-14,
+      "mean_post_bf16_u1_overwrite_pct": 0.26426666666666665,
+      "mean_post_bf16_u2_overwrite_pct": 0.17856666666666668
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "stock_full_masked_of_16": 16,
+      "stock_multirank_op_masked_of_16": 0,
+      "fold_1d_op_axis_cosine": 0.3968,
+      "fold_multirank_op_mean_principal_cos": 0.446389,
+      "fold_multirank_op_max_principal_cos": 0.755854,
+      "steps_executed": {
+        "R1_full": 1,
+        "R1b_rank1_choked": 2,
+        "R1c_multirank_op": 4,
+        "A1c_additive": 3
+      },
+      "arms": {
+        "D1_fullspace_tube_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_rank1_choked_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_multirank_opsubspace_sod": {
+          "unseen_d1_op4_closure_pct": 42.32,
+          "unseen_d2_closure_pct": -1.64,
+          "unseen_d3_closure_pct": 0.42,
+          "max_rmsnorm_denom_drift_pct": 0.0266
+        },
+        "D1_multirank_additive": {
+          "unseen_d1_op4_closure_pct": 38.89,
+          "unseen_d2_closure_pct": -0.93,
+          "unseen_d3_closure_pct": -2.08,
+          "max_rmsnorm_denom_drift_pct": 0.1152
+        },
+        "D12_orthocomp_sod": {
+          "unseen_d1_op4_closure_pct": 42.74,
+          "unseen_d2_closure_pct": 7.17,
+          "unseen_d3_closure_pct": -0.07,
+          "max_rmsnorm_denom_drift_pct": 0.0264
+        },
+        "D123_unprojected_sod": {
+          "unseen_d1_op4_closure_pct": 43.62,
+          "unseen_d2_closure_pct": 7.54,
+          "unseen_d3_closure_pct": 98.87,
+          "max_rmsnorm_denom_drift_pct": 0.0387
+        },
+        "D123_additive_composed": {
+          "unseen_d1_op4_closure_pct": 38.08,
+          "unseen_d2_closure_pct": 24.38,
+          "unseen_d3_closure_pct": 98.62,
+          "max_rmsnorm_denom_drift_pct": 0.2941
+        },
+        "D123_joint_sod": {
+          "unseen_d1_op4_closure_pct": 22.67,
+          "unseen_d2_closure_pct": 8.5,
+          "unseen_d3_closure_pct": 77.86,
+          "max_rmsnorm_denom_drift_pct": 0.0346
+        },
+        "D123_orthocomp_tower_sod": {
+          "unseen_d1_op4_closure_pct": 43.2,
+          "unseen_d2_closure_pct": 7.66,
+          "unseen_d3_closure_pct": 98.87,
+          "max_rmsnorm_denom_drift_pct": 0.0473
+        }
+      },
+      "tower_audits": {
+        "unprojected_3domain": {
+          "max_cos_13": 0.540124,
+          "max_cos_23": 0.399606,
+          "max_commutator_fro": 0.001580298774702621,
+          "max_3way_order_fro": 0.001736442905019342,
+          "mean_post_bf16_u1_overwrite_pct": 1.3107,
+          "mean_post_bf16_u2_overwrite_pct": 0.7324
+        },
+        "orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.247866479235222e-14,
+          "max_3way_order_fro": 1.7336196228493184e-14,
+          "mean_post_bf16_u1_overwrite_pct": 0.2481,
+          "mean_post_bf16_u2_overwrite_pct": 0.2107
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "stock_full_masked_of_16": 16,
+      "stock_multirank_op_masked_of_16": 0,
+      "fold_1d_op_axis_cosine": 0.4012,
+      "fold_multirank_op_mean_principal_cos": 0.354139,
+      "fold_multirank_op_max_principal_cos": 0.778527,
+      "steps_executed": {
+        "R1_full": 1,
+        "R1b_rank1_choked": 3,
+        "R1c_multirank_op": 4,
+        "A1c_additive": 4
+      },
+      "arms": {
+        "D1_fullspace_tube_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_rank1_choked_sod": {
+          "unseen_d1_op4_closure_pct": 4.54,
+          "unseen_d2_closure_pct": -0.17,
+          "unseen_d3_closure_pct": 0.2,
+          "max_rmsnorm_denom_drift_pct": 0.0161
+        },
+        "D1_multirank_opsubspace_sod": {
+          "unseen_d1_op4_closure_pct": 19.37,
+          "unseen_d2_closure_pct": -1.39,
+          "unseen_d3_closure_pct": 0.19,
+          "max_rmsnorm_denom_drift_pct": 0.0264
+        },
+        "D1_multirank_additive": {
+          "unseen_d1_op4_closure_pct": 25.1,
+          "unseen_d2_closure_pct": 0.73,
+          "unseen_d3_closure_pct": 0.54,
+          "max_rmsnorm_denom_drift_pct": 0.1002
+        },
+        "D12_orthocomp_sod": {
+          "unseen_d1_op4_closure_pct": 20.07,
+          "unseen_d2_closure_pct": 82.69,
+          "unseen_d3_closure_pct": 0.65,
+          "max_rmsnorm_denom_drift_pct": 0.0357
+        },
+        "D123_unprojected_sod": {
+          "unseen_d1_op4_closure_pct": 20.26,
+          "unseen_d2_closure_pct": 83.27,
+          "unseen_d3_closure_pct": -38.31,
+          "max_rmsnorm_denom_drift_pct": 0.0348
+        },
+        "D123_additive_composed": {
+          "unseen_d1_op4_closure_pct": 25.38,
+          "unseen_d2_closure_pct": 81.93,
+          "unseen_d3_closure_pct": 4.33,
+          "max_rmsnorm_denom_drift_pct": 0.3442
+        },
+        "D123_joint_sod": {
+          "unseen_d1_op4_closure_pct": 15.28,
+          "unseen_d2_closure_pct": 55.17,
+          "unseen_d3_closure_pct": 12.13,
+          "max_rmsnorm_denom_drift_pct": 0.0369
+        },
+        "D123_orthocomp_tower_sod": {
+          "unseen_d1_op4_closure_pct": 20.09,
+          "unseen_d2_closure_pct": 83.85,
+          "unseen_d3_closure_pct": -43.98,
+          "max_rmsnorm_denom_drift_pct": 0.0428
+        }
+      },
+      "tower_audits": {
+        "unprojected_3domain": {
+          "max_cos_13": 0.575227,
+          "max_cos_23": 0.305984,
+          "max_commutator_fro": 0.00179758614205089,
+          "max_3way_order_fro": 0.0018473446195010174,
+          "mean_post_bf16_u1_overwrite_pct": 1.1112,
+          "mean_post_bf16_u2_overwrite_pct": 0.5191
+        },
+        "orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.2219372942010363e-14,
+          "max_3way_order_fro": 1.6439486791423468e-14,
+          "mean_post_bf16_u1_overwrite_pct": 0.2584,
+          "mean_post_bf16_u2_overwrite_pct": 0.1663
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "stock_full_masked_of_16": 16,
+      "stock_multirank_op_masked_of_16": 0,
+      "fold_1d_op_axis_cosine": 0.0555,
+      "fold_multirank_op_mean_principal_cos": 0.474113,
+      "fold_multirank_op_max_principal_cos": 0.726937,
+      "steps_executed": {
+        "R1_full": 1,
+        "R1b_rank1_choked": 2,
+        "R1c_multirank_op": 3,
+        "A1c_additive": 3
+      },
+      "arms": {
+        "D1_fullspace_tube_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_rank1_choked_sod": {
+          "unseen_d1_op4_closure_pct": 0.0,
+          "unseen_d2_closure_pct": 0.0,
+          "unseen_d3_closure_pct": 0.0,
+          "max_rmsnorm_denom_drift_pct": 0.0
+        },
+        "D1_multirank_opsubspace_sod": {
+          "unseen_d1_op4_closure_pct": 37.29,
+          "unseen_d2_closure_pct": -2.88,
+          "unseen_d3_closure_pct": 0.82,
+          "max_rmsnorm_denom_drift_pct": 0.0321
+        },
+        "D1_multirank_additive": {
+          "unseen_d1_op4_closure_pct": 14.47,
+          "unseen_d2_closure_pct": -0.48,
+          "unseen_d3_closure_pct": 0.86,
+          "max_rmsnorm_denom_drift_pct": 0.1667
+        },
+        "D12_orthocomp_sod": {
+          "unseen_d1_op4_closure_pct": 39.05,
+          "unseen_d2_closure_pct": 96.26,
+          "unseen_d3_closure_pct": 1.83,
+          "max_rmsnorm_denom_drift_pct": 0.0374
+        },
+        "D123_unprojected_sod": {
+          "unseen_d1_op4_closure_pct": 38.71,
+          "unseen_d2_closure_pct": 96.3,
+          "unseen_d3_closure_pct": 25.0,
+          "max_rmsnorm_denom_drift_pct": 0.0396
+        },
+        "D123_additive_composed": {
+          "unseen_d1_op4_closure_pct": 14.09,
+          "unseen_d2_closure_pct": 95.47,
+          "unseen_d3_closure_pct": 21.13,
+          "max_rmsnorm_denom_drift_pct": 0.2696
+        },
+        "D123_joint_sod": {
+          "unseen_d1_op4_closure_pct": 17.85,
+          "unseen_d2_closure_pct": 74.53,
+          "unseen_d3_closure_pct": 17.43,
+          "max_rmsnorm_denom_drift_pct": 0.0316
+        },
+        "D123_orthocomp_tower_sod": {
+          "unseen_d1_op4_closure_pct": 39.0,
+          "unseen_d2_closure_pct": 96.28,
+          "unseen_d3_closure_pct": 24.93,
+          "max_rmsnorm_denom_drift_pct": 0.0363
+        }
+      },
+      "tower_audits": {
+        "unprojected_3domain": {
+          "max_cos_13": 0.501767,
+          "max_cos_23": 0.433961,
+          "max_commutator_fro": 0.0007029596073720513,
+          "max_3way_order_fro": 0.0007461364442927345,
+          "mean_post_bf16_u1_overwrite_pct": 0.3777,
+          "mean_post_bf16_u2_overwrite_pct": 0.2389
+        },
+        "orthocomp_3domain_tower": {
+          "max_cos_13": 0.0,
+          "max_cos_23": 0.0,
+          "max_commutator_fro": 1.2038549461392186e-14,
+          "max_3way_order_fro": 1.6363034179572925e-14,
+          "mean_post_bf16_u1_overwrite_pct": 0.2863,
+          "mean_post_bf16_u2_overwrite_pct": 0.1587
+        }
+      }
+    }
+  ]
+}

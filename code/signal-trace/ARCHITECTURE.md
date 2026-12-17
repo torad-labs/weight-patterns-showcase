@@ -109,13 +109,14 @@ Promoting 538 dense weight tensors to `FP32` requires **7.51 GB** (**15.02 GB** 
 
 ---
 
-### 3.3 Phase II–IV Computation-Only Solvers & Simulators (`Nov 23 – Dec 14`)
+### 3.3 Phase II–VI-D Computation-Only Solvers & Simulators (`Nov 23 – Dec 16`)
 
 | Module | Role |
 | --- | --- |
 | `gemma4_trace_graph.py` | Clean PyTorch analytical & autograd 35-block Gemma 4 E2B residual/attention/FFN/PLE operator graph (including uniform spherical `attn_q_norm` / `attn_k_norm` and `L13/L14` shared-KV banks). |
 | `io_influence_path.py`, `io_influence_ops.py`, `io_influence_experiment.py` | Canonical `io-influence-path/6` zero-token, zero-DTW, `0a`-orthogonalized causal `Emergent` step localizer, context-matched `C`-donor multi-rank Kronecker-PCG `MergeIO` BF16 solver, and open-ended `wrong_trace_approximated_correct_trace` stop controller. |
 | `layerwise_harmony_path.py`, `layerwise_harmony_experiment.py`, `layerwise_harmony_stars_*.py` | Causal `0a -> 34f` floored Block-Jacobi & Clean-Fisher Natural Gauss-Newton solver (`Harmony v1–v6`, `69-core` & relational stars) matching Lean Sections `(i)–(j5)`. |
+| `postbank_receiver_hub.py`, `postbank_rotational_experiment.py`, `postbank_orthocomp_*.py`, `postbank_multirank_tower_*.py`, `postbank_samehistory_tower_*.py` | Mixed-width `{256, 512, 256}` `Hub-3` (`Q23..25`) proper left `SO(d_h)` Cayley rotational receiver hub, orthogonal-complement $\mathfrak{so}(U^\perp)$ towers, $k_{\text{op}}=4$ Clean-Whitened Operational Subspace, and same-history `star_ref_var` + KAR relational alignment solvers (`Phase VI – VI-D`). |
 | `trace_simulator.py` | Coupled multi-block BF16 simulator validating numerical solvers at real `1,536 x 12,288` scale prior to native GPU execution. |
 | `carried_ledger.py`, `prechoice_trace_*.py`, `subspace_signal.py`, `subspace_trace_*.py`, `proportional_ratio*.py` | Carried-loss matcher-dropout ledger, `subspace-signal/2` unbanded `L_sig + L_O` computational stopping learner, and Sobolev depth-proportionality calibration. |
 
@@ -126,7 +127,7 @@ Promoting 538 dense weight tensors to `FP32` requires **7.51 GB** (**15.02 GB** 
 This public edition ships no Git hook. See the [edition matrix](../../EDITION-MATRIX.md) and [methods and limitations](../../METHODS-AND-LIMITATIONS.md). The [Makefile](../../Makefile) distinguishes offline replay and CPU checks (make verify), kernel and witness checks added by make verify-all, and app plus provenance checks added by make verify-release. These do not restore or authorize private runs.
 
 - **Private run contract (verify_round2.py and forbidden_bytes.py):**
-  The bench checks declarations against the method before native work. Here the 274 declarations are a historical record; some private dependencies are unavailable.
+  The bench checks declarations against the method before native work. Here the 278 declarations are a historical record; some private dependencies are unavailable.
   1. *Prospective reasoning:* Every `declaration.json` must record `why_this_direction`, `repeating_pattern_check`, `hypothesis`, and `prediction` prior to execution.
   2. *Zero magic numbers:* Every entry in `parameters` must be a structured record citing `measured_from` (an existing repository path), `derivation`, and `scales_with`. Bare numeric literals fail verification.
   3. *Input & output containment:* Declared inputs must resolve inside read-only original-model data, the SHA-256-pinned base GGUF, or valid Round-2 runs; outputs must stay strictly inside the run's own directory; every run must be registered in `ROUND-2.md`.
@@ -147,4 +148,4 @@ This public edition ships no Git hook. See the [edition matrix](../../EDITION-MA
   AST-level token-purity and anti-drift verifier (zero exemptions) scanning active computation-only solvers and every transitive `pipeline.*` dependency to forbid GGUF vocabulary decoding, text/verdict parsing, token cross-entropy, DTW re-imports, dynamic code execution, and arbitrary pass limits (`max_passes`), while verifying SHA-256 immutability of `Clean-60-v2`.
 
 - **`lean_spec.py`, `capability_relationships_spec.py` & `all_lean_specs.py`:**
-  Lean compiler, kernel axiom audit and exact rational executable checks: 12 core files (241 declarations), 38 files overall (440 declarations), 11 pinned witnesses.
+  Lean compiler, kernel axiom audit and exact rational executable checks: 16 core files (334 declarations), 42 files overall (533 declarations), 15 pinned witnesses.

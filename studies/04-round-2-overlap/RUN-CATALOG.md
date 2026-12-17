@@ -2,7 +2,7 @@
 
 Structured guide to all Round 2 multi-trace overlap, native BF16 weight-editing, direct computational-backpropagation, and mechanistic attribution runs on **Gemma 4 E2B BF16**.
 
-- **Indexed runs:** **276 total** (**274** tracked `runs/<name>/` directories with `declaration.json` — **194** carrying formal `result.json` verdicts and **80** checkpointed continuations, diagnostics, or superseded starts — plus **2** November 17 transplant/context diagnostics recorded directly in [ROUND-2.md](ROUND-2.md) and `records/development/2026-11-17-*/`).
+- **Indexed runs:** **280 total** (**278** tracked `runs/<name>/` directories with `declaration.json` — **198** carrying formal `result.json` verdicts and **80** checkpointed continuations, diagnostics, or superseded starts — plus **2** November 17 transplant/context diagnostics recorded directly in [ROUND-2.md](ROUND-2.md) and `records/development/2026-11-17-*/`).
 - **Method steps (`round-2-method.json`):** `1` Correct-cohort overlap · `2` Wrong-cohort overlap · `3` Recurring discrepancy & reference compilation · `4` Direct counterfactual / target qualification · `5` Native BF16 trace-driven weight training · `6` Continuation from reached checkpoint.
 - **Companion documents:** [ROUND-2.md](ROUND-2.md) (chronological lab log) · [round-2-method.json](round-2-method.json) (machine-checked invariants) · [../../reports/descent-trace-repair/README.md](../../reports/descent-trace-repair/README.md) (case-study paper).
 
@@ -47,6 +47,19 @@ Packets are not additional registered runs. Prospective denotes a dated diagnost
 |[2026-12-14-v-subspace-unblocking-and-coupling](../../records/development/2026-12-14-v-subspace-unblocking-and-coupling/v_subspace_graded_summary.json)|intervention|Stock|retrospective_exploratory|exploratory|`2ae16f3cbcab2547656007b7d879ebf6938ef85eb08fdfa7137d6ff0eefd0272`|
 |[2026-12-14-v2-query-selectivity](../../records/development/2026-12-14-v2-query-selectivity/summary.json)|reanalysis|V2|retrospective_exploratory|readout|`2ca96a8c255b628375805ec9441a0594785812f8353e5d7b6bf5c7868ddcde66`|
 
+## December 15–16 Registered Phase VI–VI-D Rotational Receiver Hub Runs & Companion Packets
+
+[Phase VI–VI-D synthesis](../../records/retrospectives/2026-12-16-phase6-rotational-hub-and-relational-synthesis.md) · Mixed-width `Hub-3` (`blk.23/24/25.attn_q.weight`, `{256, 512, 256}`, `12,582,912` BF16 entries = `0.24%` of Gemma 4 E2B), `0` vocabulary vectors, `0` changed bits on `13k/13v/14k/14v/0a` across `152–197` prefixes, `0a == 0.0` across all `30` unseen Half-1 sequences.
+
+| Stage & Registered Run | Lean 4 Contract (`0 sorry`) | Same-Card Stock Shard | Key Paired Outcome (`[kept/gained/lost]`) | Companion Graded Packet SHA-256 |
+| --- | --- | --- | --- | --- |
+| **Phase VI**<br>[`postbank-lowrank-rotational-receiver-hub`](runs/postbank-lowrank-rotational-receiver-hub/result.json) ([decl](runs/postbank-lowrank-rotational-receiver-hub/declaration.json)) | [LowRankReceiverRotations.lean](../../spec/lean/LowRankReceiverRotations.lean) | `local5080_gpu0` (`78/138`) | `RMSNorm` drift `0.031%–0.058%` (`213.6×` < `A2` `12.48%`); `R1` `Clean 10/30 [7/3/0]`, `P2 9/16`; `R3` `Sym 11/24 [op 17/24]`; `R4` exposed `0.835–0.939` active-plane overwrite (`Clean 6/30`). | [`phase6_rotational_hub_graded_summary.json`](../../records/development/2026-12-15-lowrank-rotational-receiver-hub/phase6_rotational_hub_graded_summary.json)<br>`0a9dc70d2d9f4a15…` |
+| **Phase VI-B**<br>[`postbank-orthocomp-rotational-receiver-hub`](runs/postbank-orthocomp-rotational-receiver-hub/result.json) ([decl](runs/postbank-orthocomp-rotational-receiver-hub/declaration.json)) | [OrthogonalComplementReceiverRotations.lean](../../spec/lean/OrthogonalComplementReceiverRotations.lean) | `cr5090_us_gpu0` (`79/138`) | `so(U_1^perp)` drove principal cosines to `0.000000`, commutator `1.26e-14`, `U_1` overwrite `-51.5×` (`0.239%`); **`R5a` reached `91/138` (`+12`: `Clean 10/30`, `P2 11/16 [9/2/0]`, `Sym 12/24`, `Cond 30/30`, `Ord 18/18`)**. | [`phase6b_orthocomp_hub_graded_summary.json`](../../records/development/2026-12-15-orthocomp-rotational-receiver-hub/phase6b_orthocomp_hub_graded_summary.json)<br>`2392198ac3a4e72a…` |
+| **Phase VI-C**<br>[`postbank-multirank-tower-rotational-receiver-hub`](runs/postbank-multirank-tower-rotational-receiver-hub/result.json) ([decl](runs/postbank-multirank-tower-rotational-receiver-hub/declaration.json)) | [MultiRankSubspaceAndThreeDomainTower.lean](../../spec/lean/MultiRankSubspaceAndThreeDomainTower.lean) | `cr5090_us_gpu0` (`83/154`) | `k_op=4` whitened subspace unmasked `15/15` wrong (`+95.17%` 1D / `+40.60%` 4D unseen op closure) & isolated `136.45×` `c_unit_loo_var` over-rotation (`R1c` `49/154`); `R7c` 3-domain `0.0` cosines (`55/154` vs `46/154` `R7u`); DNA `R3d` zero-shot Physics `11/30` & Arith `8/10` (`89/154`). | [`phase6c_multirank_tower_graded_summary.json`](../../records/development/2026-12-15-multirank-tower-rotational-receiver-hub/phase6c_multirank_tower_graded_summary.json)<br>`32b10f157386a1d8…` |
+| **Phase VI-D**<br>[`postbank-samehistory-tower-rotational-receiver-hub`](runs/postbank-samehistory-tower-rotational-receiver-hub/result.json) ([decl](runs/postbank-samehistory-tower-rotational-receiver-hub/declaration.json)) | [SameHistoryDampedMultiRankAndRelationalTower.lean](../../spec/lean/SameHistoryDampedMultiRankAndRelationalTower.lean) | `pro5000_gpu1` (`81/138` · `85/154`) | Same-history `star_ref_var` cured `R1c → R1d` (`49 → 87/154`, `+38`, `Clean 10/30 [8/2/0]`, `0.0483` drift); **`R5d` set new Phase-VI high `92/138` / `96/154` (`+11`: `Clean 12/30`, `dpr 5→1`, `Sym 14/24`)**; `R7d` `92/154` (`+37` over `R7c`, `4.44e-16` Pythagorean); `R3dk` (`0` Phys answers + KAR stars) lifted `Clean 10/30` & `DNA 9/26` (`DNA-H1 6/16`, `bug 3→1`). | [`phase6d_samehistory_tower_graded_summary.json`](../../records/development/2026-12-15-samehistory-tower-rotational-receiver-hub/phase6d_samehistory_tower_graded_summary.json)<br>`ede01dcf8c4fca75…` |
+
+---
+
 ## 1. Landmark Runs (Start Here)
 
 These 16 historical examples include repair milestones, negative results, and mechanistic controls:
@@ -72,7 +85,7 @@ These 16 historical examples include repair milestones, negative results, and me
 
 ---
 
-## 2. Complete 276-Run Thematic Index (8 Scientific Families)
+## 2. Complete 280-Run Thematic Index (8 Scientific Families)
 
 ### Family Summary
 
@@ -85,8 +98,8 @@ These 16 historical examples include repair milestones, negative results, and me
 | [5. Direct Computational Backprop (`vector-chance` Lineage & Precision/Curvature Diagnostics)](#5-direct-computational-backprop-vector-chance-lineage-precisioncurvature-diagnostics) | 78 | 0 | 78 |
 | [6. Mechanistic Interventions, Family Transplants, Same-Input Counterfactuals & KV-Cache Anchoring](#6-mechanistic-interventions-family-transplants-same-input-counterfactuals-kv-cache-anchoring) | 21 | 2 | 23 |
 | [7. Operation Localization, Prefix Direction & Joint Climb+Descent Loops](#7-operation-localization-prefix-direction-joint-climbdescent-loops) | 47 | 0 | 47 |
-| [8. Identical histories, Harmony and capability geometry](#8-identical-histories-harmony-and-capability-geometry) | 48 | 0 | 48 |
-| **Total** | **274** | **2** | **276** |
+| [8. Identical histories, Harmony, capability geometry and rotational receiver hubs](#8-identical-histories-harmony-capability-geometry-and-rotational-receiver-hubs) | 52 | 0 | 52 |
+| **Total** | **278** | **2** | **280** |
 
 ### 1. Cohort Overlaps, Acquisition Qualification & Trajectory Registration
 
@@ -365,9 +378,9 @@ Pre-choice landmark/operand-identity detectors (`FFN20`), prefix-direction train
 | `unbanded-group-training-27` ([decl](runs/unbanded-group-training-27/declaration.json)) | `5` | Declared / diagnostic | The group-defined residual provides enough direction for a joint edit of the fitted failing and valid traces to improve downhill computation while pr… |
 | `whole-prefix-frozen-stages` ([decl](runs/whole-prefix-frozen-stages/declaration.json) · [result](runs/whole-prefix-frozen-stages/result.json) · [README](runs/whole-prefix-frozen-stages/README.md)) | `3` | Result recorded | Compare the time at which frozen reference stages can be reached online with actual choices in the different histories. |
 
-### 8. Identical histories, Harmony and capability geometry
+### 8. Identical histories, Harmony, capability geometry and rotational receiver hubs
 
-Pre-choice, subspace, I/O influence, Harmony and companion mechanism probes.
+Pre-choice, subspace, I/O influence, Harmony, companion mechanism probes, and mixed-width SO(d_h) rotational receiver hub towers (Phase VI–VI-D).
 
 | Run & Links | Step | Status | Concise Summary (Hypothesis / Result) |
 | --- | --- | --- | --- |
@@ -397,6 +410,10 @@ Pre-choice, subspace, I/O influence, Harmony and companion mechanism probes.
 | `layerwise-harmony-clean60-v5-69core-floored-ridge` ([decl](runs/layerwise-harmony-clean60-v5-69core-floored-ridge/declaration.json) · [result](runs/layerwise-harmony-clean60-v5-69core-floored-ridge/result.json)) | `5` | Result recorded | best_step=5; initial_distance_to_correct=3.750002; best_distance_to_correct=3.512281; best_distance_closed_pct=6.34; best_right_rms=0.09102; best_bg_… |
 | `layerwise-harmony-clean60-v6-69core-stock-zero-dz` ([decl](runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/declaration.json) · [result](runs/layerwise-harmony-clean60-v6-69core-stock-zero-dz/result.json)) | `5` | Result recorded | best_step=7; initial_distance_to_correct=3.750002; best_distance_to_correct=3.551151; best_distance_closed_pct=5.3; best_right_rms=0.05729; best_bg_r… |
 | `next-address-relay` ([decl](runs/next-address-relay/declaration.json) · [result](runs/next-address-relay/result.json) · [README](runs/next-address-relay/README.md)) | `3` | Result recorded | original: Weak first timing choice: 17/32 separate, 18/32 joined at the name in discovery. In separate contexts at the final input: 30/32 on arithmet… |
+| `postbank-lowrank-rotational-receiver-hub` ([decl](runs/postbank-lowrank-rotational-receiver-hub/declaration.json) · [result](runs/postbank-lowrank-rotational-receiver-hub/result.json)) | `5` | Result recorded | controls_ok=True; r1_unseen_localized_closure_pct=-1.2193; r2_unseen_localized_closure_pct=3.2082; a1_unseen_localized_closure_pct=2.4441; n1_unseen_… |
+| `postbank-multirank-tower-rotational-receiver-hub` ([decl](runs/postbank-multirank-tower-rotational-receiver-hub/declaration.json) · [result](runs/postbank-multirank-tower-rotational-receiver-hub/result.json)) | `5` | Result recorded | controls_ok=True; stock_full_inside_resolution_count=9; stock_multirank_op_inside_resolution_count=0; fold_1d_op_cosine=0.123433; fold_multirank_op_m… |
+| `postbank-orthocomp-rotational-receiver-hub` ([decl](runs/postbank-orthocomp-rotational-receiver-hub/declaration.json) · [result](runs/postbank-orthocomp-rotational-receiver-hub/result.json)) | `5` | Result recorded | controls_ok=True; stock_full_inside_resolution_count=9; stock_op_axis_inside_resolution_count=6; r1_unseen_op_axis_closure_pct=49.2333; r1b_unseen_op… |
+| `postbank-samehistory-tower-rotational-receiver-hub` ([decl](runs/postbank-samehistory-tower-rotational-receiver-hub/declaration.json) · [result](runs/postbank-samehistory-tower-rotational-receiver-hub/result.json)) | `5` | Result recorded | controls_ok=True; r1d_unseen_right_l34_rms_drift=0.048301; a1d_unseen_right_l34_rms_drift=0.03947; r7d_unseen_right_l34_rms_drift=0.096208; r7a_unsee… |
 | `prechoice-trace-stock-calibration` ([decl](runs/prechoice-trace-stock-calibration/declaration.json) · [result](runs/prechoice-trace-stock-calibration/result.json)) | `3` | Result recorded | Stock generation 0 corroborated pre-choice event 312 (signed error +0.285863); \|\|g_trace\|\|_2=1.399871e-02, \|\|g_pre\|\|_2=2.035249e+01, cos=-0.0… |
 | `prechoice-trace-stock-stage-a` ([decl](runs/prechoice-trace-stock-stage-a/declaration.json) · [result](runs/prechoice-trace-stock-stage-a/result.json)) | `5` | Result recorded | Completed all 11 updates cleanly at 20:12:31 CT (exit_code 0, state_status complete). Token 72 switched at Step 1 to a longer 534-token wording (rais… |
 | `prechoice-trace-stock-stage-a-cont1` ([decl](runs/prechoice-trace-stock-stage-a-cont1/declaration.json) · [result](runs/prechoice-trace-stock-stage-a-cont1/result.json)) | `5` | Result recorded | Completed 8 updates cleanly (cumulative Steps 12-19) with bit-exact baseline resume from Stage A Step 11 (resumed_baseline=true) and 8/8 consecutive… |
