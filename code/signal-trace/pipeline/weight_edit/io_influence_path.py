@@ -659,9 +659,25 @@ def evaluate_localized_half0_objective_matrix(
     o_l = np.asarray(orig_gain, dtype=np.float64)
     c_t = np.asarray(cur_turn, dtype=np.float64)
     c_l = np.asarray(cur_gain, dtype=np.float64)
+    if (o_t.ndim != 2 or not o_t.size or c_t.shape != o_t.shape
+            or o_l.shape != (len(o_t),) or c_l.shape != o_l.shape
+            or len(o_t) < steps_total or (answer_of is not None and len(answer_of) != len(o_t))):
+        raise ValueError('Expected matching nonempty Half-0 turn and gain rows')
+    # Validate enrollment before computing even the excluded control: NumPy
+    # broadcasts singleton rows, and an empty Stock turn must not disable gain.
+    quartet = (bg_orig_turn, bg_orig_gain, bg_cur_turn, bg_cur_gain)
+    has_bg = any(x is not None for x in quartet) or bg_answer_of is not None
+    if has_bg:
+        if any(x is None for x in quartet):
+            raise ValueError('Background requires both Stock and edited turn and gain')
+        n_bg = len(bg_answer_of) if bg_answer_of is not None else len(bg_orig_turn)
+        if (not n_bg or np.shape(bg_orig_turn) != (n_bg, o_t.shape[1])
+                or np.shape(bg_cur_turn) != (n_bg, o_t.shape[1])
+                or np.shape(bg_orig_gain) != (n_bg,) or np.shape(bg_cur_gain) != (n_bg,)):
+            raise ValueError('Expected matching nonempty background turn and gain rows')
     turn_maxima = [np.abs(c_t - o_t).max()]
     gain_maxima = [np.abs(c_l - o_l).max()]
-    if bg_orig_turn is not None and bg_cur_turn is not None and len(bg_orig_turn) > 0:
+    if has_bg:
         turn_maxima.append(np.abs(np.subtract(bg_cur_turn, bg_orig_turn, dtype=np.float64)).max())
         gain_maxima.append(np.abs(np.subtract(bg_cur_gain, bg_orig_gain, dtype=np.float64)).max())
     max_abs_t = finite_max('turn difference', *turn_maxima)
@@ -669,6 +685,7 @@ def evaluate_localized_half0_objective_matrix(
 
     if exclude_merge:
         return dict(
+            background_measured=has_bg,
             max_abs_turn_diff=max_abs_t,
             max_abs_gain_diff=max_abs_l,
             j_total=0.0,
@@ -1001,7 +1018,7 @@ def evaluate_localized_half0_objective_matrix(
     j_stay_corr, right_rms = _stay_pair('correct', o_ts[corr_idx], c_ts[corr_idx], o_ls[corr_idx], c_ls[corr_idx])
     j_stay_intact, intact_rms = _stay_pair('intact_wrong', o_ts[intact_idx], c_ts[intact_idx], o_ls[intact_idx], c_ls[intact_idx])
     j_stay_prompt, prompt_rms = _stay_pair('prompt', o_t[steps_total:], c_t[steps_total:], o_l[steps_total:], c_l[steps_total:])
-    if bg_orig_turn is not None and bg_cur_turn is not None and len(bg_orig_turn) > 0:
+    if has_bg:
         j_stay_bg, bg_rms = _stay_pair(
             'background',
             np.asarray(bg_orig_turn, dtype=np.float64),
@@ -1016,12 +1033,10 @@ def evaluate_localized_half0_objective_matrix(
     if objective_mode == 'unified_revision':
         n_phys_rows = len(o_t)
         local_member_phys = np.asarray(answer_of, dtype=np.int64) if answer_of is not None else None
-        has_bg_eval = bg_orig_turn is not None and bg_cur_turn is not None and len(bg_orig_turn) > 0
-        if has_bg_eval:
-            n_bg = len(bg_orig_turn)
+        if has_bg:
             bg_ids = (
                 np.asarray(bg_answer_of, dtype=np.int64)
-                if bg_answer_of is not None and len(bg_answer_of) == n_bg
+                if bg_answer_of is not None
                 else np.zeros(n_bg, dtype=np.int64)
             )
             o_t_all = np.concatenate([o_t, np.asarray(bg_orig_turn, dtype=np.float64)], axis=0)
@@ -1051,6 +1066,7 @@ def evaluate_localized_half0_objective_matrix(
         j_stay = j_stay_corr + j_stay_intact + j_stay_prompt + j_stay_bg
         j_c_mean = j_stay_donor = 0.0
     return dict(
+        background_measured=has_bg,
         max_abs_turn_diff=max_abs_t,
         max_abs_gain_diff=max_abs_l,
         j_total=float(j_active + j_stay),

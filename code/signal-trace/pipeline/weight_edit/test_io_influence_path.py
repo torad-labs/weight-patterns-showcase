@@ -1124,6 +1124,77 @@ class TestIOInfluencePath(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'invalid 0a measurement'):
                             exp.summarize_localized_trace_blocks([control], {})
 
+    def test_background_enrollment_requires_complete_rows_at_every_block(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stock, edited, bg_stock, bg_edited = [Path(tmp) / name for name in ('s', 'e', 'bs', 'be')]
+            order = [(0, 0, 'attention'), (1, 0, 'feedforward')]
+            turn = np.zeros((4, 1536), dtype='<f4')
+            gain = np.zeros(4, dtype='<f4')
+            loc = dict(offsets=[(i, i + 1) for i in range(4)], c_m=[0, 1], w_m=[2, 3],
+                       gamma=np.array([0., 0., 1., 1.]), donor_global_rows=np.tile([0, 1], (4, 1)))
+            for folder in (stock, edited, bg_stock, bg_edited):
+                folder.mkdir()
+                for _, _, kind in order:
+                    block = turn.copy()
+                    if kind == 'feedforward' and folder in (stock, edited):
+                        block[:, 0] = [-1, 1, 6, 6] if folder == stock else [-1, 1, 0, 0]
+                    block.tofile(folder / f'turn-{kind}-0.f32')
+                    gain.tofile(folder / f'gain-{kind}-0.f32')
+
+            def read(original=bg_stock, current=bg_edited, members=np.arange(4), **kwargs):
+                return exp._evaluate_localized_half0_dirs(
+                    stock, edited, order, 4, loc, stock_bg_dir=original, cur_bg_dir=current,
+                    bg_answer_of=members, **kwargs)
+
+            blocks = []
+            summary = read(per_matrix_out=blocks)
+            self.assertTrue(summary['background_preservation_measured'])
+            self.assertTrue(summary['wrong_trace_reached_correct_trace_resolution'])
+            self.assertFalse(read(None, None, None)['background_preservation_measured'])
+            for left, right in ((bg_stock, None), (None, bg_edited), (None, None)):
+                with self.subTest(left=left, right=right), self.assertRaisesRegex(ValueError, 'directories'):
+                    read(left, right, None if left or right else np.arange(4))
+            with self.assertRaisesRegex(ValueError, 'background rows'):
+                read(members=np.arange(5))
+            for folder in (bg_stock, bg_edited):
+                for _, _, kind in order:
+                    for channel in ('turn', 'gain'):
+                        path = folder / f'{channel}-{kind}-0.f32'
+                        data = path.read_bytes()
+                        for truncated in (b'', data[:len(data)//4], data[:-1], data + b'!'):
+                            with self.subTest(folder=folder, kind=kind, channel=channel, size=len(truncated)):
+                                path.write_bytes(truncated)
+                                with self.assertRaisesRegex(ValueError, 'background rows'):
+                                    read()
+                        path.write_bytes(data)
+            # A single empty Stock control file must not hide either edited background channel.
+            (bg_stock / 'turn-attention-0.f32').write_bytes(b'')
+            for channel, data in (('turn', turn), ('gain', gain)):
+                for value in (np.nan, np.inf, -np.inf):
+                    current = data.copy()
+                    current.flat[0] = value
+                    current.tofile(bg_edited / f'{channel}-attention-0.f32')
+                    with self.assertRaisesRegex(ValueError, 'background rows'):
+                        read(members=None)
+                data.tofile(bg_edited / f'{channel}-attention-0.f32')
+            for key in ('block_has_significant_wrong_correct_divergence', 'closer_to_correct_than_wrong_trace',
+                        'inside_correct_trace_resolution', 'initial_distance_between_wrong_and_correct',
+                        'distance_to_correct_answer_trace', 'distance_to_original_wrong_trace',
+                        'remaining_group_gap_over_correct_resolution'):
+                for value in (np.nan, np.inf, -np.inf):
+                    with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, key):
+                        exp.summarize_localized_trace_blocks([blocks[0], dict(blocks[1], **{key: value})], loc)
+
+    def test_background_quartet_cannot_be_partial_or_broadcast_at_control(self):
+        turn = np.zeros((2, 3))
+        gain = np.zeros(2)
+        quartet = dict(bg_orig_turn=turn, bg_cur_turn=turn, bg_orig_gain=gain, bg_cur_gain=gain)
+        for key, data in quartet.items():
+            for invalid in (None, data[:0], data[:1]):
+                with self.subTest(key=key, value=invalid), self.assertRaisesRegex(ValueError, '[Bb]ackground'):
+                    core.evaluate_localized_half0_objective_matrix(
+                        turn, gain, turn, gain, 2, {}, exclude_merge=True, **dict(quartet, **{key: invalid}))
+
     def test_positive_stop_requires_two_finite_control_measurements(self):
         clean = dict(mean_distance_to_correct_answer_trace=.1, mean_distance_to_original_wrong_trace=1.,
                      wrong_trace_is_closer_to_correct_than_wrong=True,
@@ -1134,12 +1205,31 @@ class TestIOInfluencePath(unittest.TestCase):
                      fraction_of_diverging_blocks_inside_correct_resolution=1.,
                      max_diverging_remaining_gap_over_correct_resolution=.1,
                      control_0a_max_abs_turn=0., control_0a_max_abs_gain=0.)
-        def stop(summary):
-            return exp.evaluate_wrong_to_correct_trace_stop_signal(
-                step_trace_summary=summary, initial_distance_to_correct_answer_trace=1.,
-                best_distance_to_correct_answer_trace=.05, consecutive_steps_without_getting_closer=0,
-                matrices_written=1, total_changed_values=1, weights_changed=True)
+        def stop(summary, **changes):
+            args = dict(initial_distance_to_correct_answer_trace=1., best_distance_to_correct_answer_trace=.05,
+                        consecutive_steps_without_getting_closer=0, matrices_written=1,
+                        total_changed_values=1, weights_changed=True)
+            return exp.evaluate_wrong_to_correct_trace_stop_signal(step_trace_summary=summary, **(args | changes))
+
         self.assertEqual(stop(clean)['stop_reason'], exp.CANONICAL_TRACE_STOP_SIGNAL)
+        for key in ('wrong_trace_is_closer_to_correct_than_wrong', 'wrong_trace_reached_correct_trace_resolution'):
+            for value in (np.nan, np.inf, -np.inf, 1, 'true', None):
+                with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, key):
+                    stop(dict(clean, **{key: value}))
+        for key in ('mean_distance_to_correct_answer_trace', 'mean_distance_to_original_wrong_trace',
+                    'mean_initial_distance_between_wrong_and_correct', 'mean_true_distance_closed_fraction',
+                    'max_diverging_remaining_gap_over_correct_resolution',
+                    'fraction_of_blocks_closer_to_correct_than_wrong',
+                    'fraction_of_diverging_blocks_closer_to_correct_than_wrong',
+                    'fraction_of_diverging_blocks_inside_correct_resolution'):
+            for value in (np.nan, np.inf, -np.inf):
+                with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, key):
+                    stop(dict(clean, **{key: value}))
+        for key in ('initial_distance_to_correct_answer_trace', 'best_distance_to_correct_answer_trace',
+                    'best_observed_distance', 'weights_changed'):
+            for value in (np.nan, np.inf, -np.inf):
+                with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, key):
+                    stop(clean, **{key: value})
         for key in ('control_0a_max_abs_turn','control_0a_max_abs_gain'):
             drift = dict(clean, **{key: np.nextafter(0., 1.)})
             self.assertFalse(stop(drift)['control_0a_exact'])

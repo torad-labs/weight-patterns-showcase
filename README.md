@@ -3,6 +3,8 @@
 **Marcos Damasceno · Torad Labs · November – December 2026 · [MIT License](LICENSE) · [`CITATION.cff`](CITATION.cff)**  
 *Mechanistic interpretability, native BF16 weight editing, and computational-trace training on Gemma 4 E2B*
 
+This showcase is built by [Torad Labs](https://torad.ai/). See the [research index](https://torad.ai/research) and the [trace-repair write-up](https://torad.ai/posts/fixing-a-broken-capability/).
+
 ## December 14 research edition
 
 [Current state and launch hold](STATE.md) · [Methods and limitations](METHODS-AND-LIMITATIONS.md) · [Edition matrix](EDITION-MATRIX.md) · [Run and packet registry](studies/04-round-2-overlap/RUN-CATALOG.md) · [Paired evidence](records/retrospectives/2026-12-14-unified-paired-evidence-ledger.md)

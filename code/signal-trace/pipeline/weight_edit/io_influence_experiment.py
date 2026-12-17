@@ -206,6 +206,24 @@ def _atomic_json(path: Path, payload: dict) -> None:
     tmp.replace(path)
 
 
+def _read_background(folder: Path, kind: str, layer: int, rows: int | None) -> tuple[np.ndarray, np.ndarray]:
+    """Read the complete enrolled capture, including prompt rows and control 0a."""
+    def read(channel: str, width: int, expected: int | None) -> np.ndarray:
+        path = folder / f'{channel}-{kind}-{layer}.f32'
+        with path.open('rb') as stream:
+            size = os.fstat(stream.fileno()).st_size
+            count, remainder = divmod(size, width * 4)
+            if not count or remainder or (expected is not None and count != expected):
+                raise ValueError(f'Invalid background rows in {path.name}: {size} bytes, expected {expected} rows')
+            data = np.fromfile(stream, dtype='<f4')
+        if data.size != count * width:
+            raise ValueError(f'Incomplete background read: {path.name}')
+        return data
+
+    turn = read('turn', 1536, rows).reshape(-1, 1536)
+    return turn, read('gain', 1, len(turn))
+
+
 def _read_turn_prefix(
     path: Path,
     n_rows: int,
@@ -695,12 +713,8 @@ def build_pass(
 
                 bg_ot = bg_ol = None
                 if stock_bg_dir is not None:
-                    bg_ot = torch.from_numpy(
-                        np.fromfile(stock_bg_dir / f'turn-{kind}-{layer}.f32', dtype='<f4').reshape(-1, 1536)
-                    ).to(DEVICE)
-                    bg_ol = torch.from_numpy(
-                        np.fromfile(stock_bg_dir / f'gain-{kind}-{layer}.f32', dtype='<f4')
-                    ).to(DEVICE)
+                    bt, bl = _read_background(stock_bg_dir, kind, layer, len(bg_answer_of))
+                    bg_ot, bg_ol = torch.from_numpy(bt).to(DEVICE), torch.from_numpy(bl).to(DEVICE)
 
                 target, orig_m_T, orig_m_L = core.compute_stock_target(
                     position, layer, kind,
@@ -994,6 +1008,19 @@ def _control_measurement(row: dict, key: str) -> int | float | np.floating:
     return value
 
 
+def _predicate(value: object, name: str) -> bool:
+    if not isinstance(value, bool):
+        raise ValueError(f'Expected boolean trace predicate: {name}')
+    return value
+
+
+def _finite_value(value: object, name: str) -> float:
+    if (isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating))
+            or not math.isfinite(value)):
+        raise ValueError(f'Invalid or non-finite trace measurement: {name}')
+    return float(value)
+
+
 def evaluate_wrong_to_correct_trace_stop_signal(
     *,
     step_trace_summary: dict,
@@ -1030,17 +1057,18 @@ def evaluate_wrong_to_correct_trace_stop_signal(
             observation-and-reaction interval from round-2-method.json, allowing single-step nonlinear
             transients to recover without stopping prematurely).
     """
-    dist_to_correct = float(step_trace_summary['mean_distance_to_correct_answer_trace'])
-    dist_to_wrong = float(step_trace_summary['mean_distance_to_original_wrong_trace'])
-    init_dist = float(initial_distance_to_correct_answer_trace)
-    if not (math.isfinite(dist_to_correct) and math.isfinite(dist_to_wrong)):
-        raise ValueError(
-            f'Non-finite trace stop-signal distances: '
-            f'distance_to_correct_answer_trace={dist_to_correct}, '
-            f'distance_to_original_wrong_trace={dist_to_wrong}'
-        )
+    def measurement(key: str) -> float:
+        return _finite_value(step_trace_summary.get(key), key)
 
-    effective_best = min(float(best_distance_to_correct_answer_trace), init_dist)
+    dist_to_correct = measurement('mean_distance_to_correct_answer_trace')
+    dist_to_wrong = measurement('mean_distance_to_original_wrong_trace')
+    init_dist = _finite_value(initial_distance_to_correct_answer_trace, 'initial_distance_to_correct_answer_trace')
+    best = _finite_value(best_distance_to_correct_answer_trace, 'best_distance_to_correct_answer_trace')
+    if best_observed_distance is not None:
+        best_observed_distance = _finite_value(best_observed_distance, 'best_observed_distance')
+    if 'mean_initial_distance_between_wrong_and_correct' in step_trace_summary:
+        measurement('mean_initial_distance_between_wrong_and_correct')
+    effective_best = min(best, init_dist)
     controls = ('control_0a_max_abs_turn', 'control_0a_max_abs_gain')
     turn, gain = (_control_measurement(step_trace_summary, key) for key in controls)
     control_0a_exact = turn == gain == 0.0
@@ -1050,10 +1078,13 @@ def evaluate_wrong_to_correct_trace_stop_signal(
     eligible_progress = bool(control_0a_exact and dist_to_correct < effective_best)
     next_consecutive_without_closer = 0 if step_moved_closer else int(consecutive_steps_without_getting_closer) + 1
 
-    closer_than_wrong = bool(step_trace_summary['wrong_trace_is_closer_to_correct_than_wrong'])
-    reached_resolution = bool(step_trace_summary['wrong_trace_reached_correct_trace_resolution'])
-    true_distance_closed = float(step_trace_summary['mean_true_distance_closed_fraction'])
-    weights_did_not_change = (int(matrices_written) <= 0) or (int(total_changed_values) <= 0) or (not bool(weights_changed))
+    closer_than_wrong = _predicate(step_trace_summary.get('wrong_trace_is_closer_to_correct_than_wrong'),
+                                   'wrong_trace_is_closer_to_correct_than_wrong')
+    reached_resolution = _predicate(step_trace_summary.get('wrong_trace_reached_correct_trace_resolution'),
+                                    'wrong_trace_reached_correct_trace_resolution')
+    true_distance_closed = measurement('mean_true_distance_closed_fraction')
+    _predicate(weights_changed, 'weights_changed')
+    weights_did_not_change = (int(matrices_written) <= 0) or (int(total_changed_values) <= 0) or (not weights_changed)
 
     if control_0a_exact and reached_resolution and closer_than_wrong and (dist_to_correct < init_dist):
         should_stop = True
@@ -1079,16 +1110,16 @@ def evaluate_wrong_to_correct_trace_stop_signal(
         true_distance_closed_fraction=round(true_distance_closed, 6),
         wrong_trace_is_closer_to_correct_than_wrong=closer_than_wrong,
         fraction_of_blocks_closer_to_correct_than_wrong=round(
-            float(step_trace_summary['fraction_of_blocks_closer_to_correct_than_wrong']), 6
+            measurement('fraction_of_blocks_closer_to_correct_than_wrong'), 6
         ),
         fraction_of_diverging_blocks_closer_to_correct_than_wrong=round(
-            float(step_trace_summary['fraction_of_diverging_blocks_closer_to_correct_than_wrong']), 6
+            measurement('fraction_of_diverging_blocks_closer_to_correct_than_wrong'), 6
         ),
         fraction_of_diverging_blocks_inside_correct_resolution=round(
-            float(step_trace_summary['fraction_of_diverging_blocks_inside_correct_resolution']), 6
+            measurement('fraction_of_diverging_blocks_inside_correct_resolution'), 6
         ),
         max_diverging_remaining_gap_over_correct_resolution=round(
-            float(step_trace_summary['max_diverging_remaining_gap_over_correct_resolution']), 6
+            measurement('max_diverging_remaining_gap_over_correct_resolution'), 6
         ),
         wrong_trace_reached_correct_trace_resolution=reached_resolution,
         control_0a_exact=control_0a_exact,
@@ -1227,6 +1258,9 @@ def _evaluate_localized_half0_dirs(
     per_matrix_out: list[dict] | None = None,
 ) -> dict:
     """Evaluate exact Stock-normalized realized Half-0 + training-background localized trace metrics across all 70 merges."""
+    if (stock_bg_dir is None) != (cur_bg_dir is None) or (bg_answer_of is not None and stock_bg_dir is None):
+        raise ValueError('Background requires both Stock and edited directories')
+    bg_rows = len(bg_answer_of) if bg_answer_of is not None else None
     per_mat: list[dict] = []
     for position, layer, kind in order:
         ot = np.fromfile(stock_h0_dir / f'turn-{kind}-{layer}.f32', dtype='<f4').reshape(-1, 1536)
@@ -1235,10 +1269,9 @@ def _evaluate_localized_half0_dirs(
         cl = np.fromfile(cur_h0_dir / f'gain-{kind}-{layer}.f32', dtype='<f4')
         bg_ot = bg_ol = bg_ct = bg_cl = None
         if stock_bg_dir is not None and cur_bg_dir is not None:
-            bg_ot = np.fromfile(stock_bg_dir / f'turn-{kind}-{layer}.f32', dtype='<f4').reshape(-1, 1536)
-            bg_ol = np.fromfile(stock_bg_dir / f'gain-{kind}-{layer}.f32', dtype='<f4')
-            bg_ct = np.fromfile(cur_bg_dir / f'turn-{kind}-{layer}.f32', dtype='<f4').reshape(-1, 1536)
-            bg_cl = np.fromfile(cur_bg_dir / f'gain-{kind}-{layer}.f32', dtype='<f4')
+            bg_ot, bg_ol = _read_background(stock_bg_dir, kind, layer, bg_rows)
+            bg_rows = len(bg_ot)  # Keep the same row count across blocks even without a member map.
+            bg_ct, bg_cl = _read_background(cur_bg_dir, kind, layer, bg_rows)
         m_res = core.evaluate_localized_half0_objective_matrix(
             ot, ol, ct, cl, steps_total, loc_full,
             bg_orig_turn=bg_ot, bg_orig_gain=bg_ol, bg_cur_turn=bg_ct, bg_cur_gain=bg_cl,
@@ -1252,6 +1285,7 @@ def _evaluate_localized_half0_dirs(
         m_res['position'] = int(position)
         m_res['matrix'] = f'{layer}{"a" if kind == "attention" else "f"}'
         per_mat.append(m_res)
+    summary = summarize_localized_trace_blocks(per_mat, loc_full)
     if per_matrix_out is not None:
         per_matrix_out.extend(per_mat)
 
@@ -1306,7 +1340,7 @@ def _evaluate_localized_half0_dirs(
         )
         _atomic_json(save_profile_path, profile_doc)
 
-    return summarize_localized_trace_blocks(per_mat, loc_full)
+    return summary
 
 
 def summarize_localized_trace_blocks(per_mat: list[dict], loc_full: dict) -> dict:
@@ -1320,7 +1354,16 @@ def summarize_localized_trace_blocks(per_mat: list[dict], loc_full: dict) -> dic
     c0 = per_mat[0]
     turn = _control_measurement(c0, 'max_abs_turn_diff')
     gain = _control_measurement(c0, 'max_abs_gain_diff')
-    diverging_tail = [m for m in tail if bool(m['block_has_significant_wrong_correct_divergence'])]
+    if not tail:
+        raise ValueError('Expected an edited trace block after control 0a')
+    for block in tail:
+        for key in ('block_has_significant_wrong_correct_divergence', 'closer_to_correct_than_wrong_trace',
+                    'inside_correct_trace_resolution'):
+            _predicate(block.get(key), key)
+        for key in ('distance_to_correct_answer_trace', 'distance_to_original_wrong_trace',
+                    'initial_distance_between_wrong_and_correct', 'remaining_group_gap_over_correct_resolution'):
+            _finite_value(block.get(key), key)
+    diverging_tail = [m for m in tail if m['block_has_significant_wrong_correct_divergence']]
     checked_tail = diverging_tail if diverging_tail else tail
 
     mean_dist_to_correct = float(np.mean([m['distance_to_correct_answer_trace'] for m in tail]))
@@ -1330,9 +1373,9 @@ def summarize_localized_trace_blocks(per_mat: list[dict], loc_full: dict) -> dic
         1.0 - (mean_dist_to_correct / mean_init_dist) if mean_init_dist > 1e-12 else 0.0
     )
 
-    blocks_closer = sum(1 for m in tail if bool(m['closer_to_correct_than_wrong_trace']))
-    div_blocks_closer = sum(1 for m in checked_tail if bool(m['closer_to_correct_than_wrong_trace']))
-    div_blocks_inside_res = sum(1 for m in checked_tail if bool(m['inside_correct_trace_resolution']))
+    blocks_closer = sum(1 for m in tail if m['closer_to_correct_than_wrong_trace'])
+    div_blocks_closer = sum(1 for m in checked_tail if m['closer_to_correct_than_wrong_trace'])
+    div_blocks_inside_res = sum(1 for m in checked_tail if m['inside_correct_trace_resolution'])
     frac_blocks_closer = float(blocks_closer) / float(max(len(tail), 1))
     frac_div_closer = float(div_blocks_closer) / float(max(len(checked_tail), 1))
     frac_div_inside_res = float(div_blocks_inside_res) / float(max(len(checked_tail), 1))
@@ -1352,7 +1395,7 @@ def summarize_localized_trace_blocks(per_mat: list[dict], loc_full: dict) -> dic
 
     return dict(
         trace_resolution_version=TRACE_RESOLUTION_VERSION,
-        background_preservation_measured=all('background' in m['protected_group_preservation'] for m in tail),
+        background_preservation_measured=all(m.get('background_measured') is True for m in per_mat),
         protected_traces_preserved=(turn == gain == 0.0
                                     and all(m['protected_traces_preserved'] for m in tail)),
         blocks_outside_preservation_count=sum(not m['protected_traces_preserved'] for m in tail),
@@ -1684,12 +1727,8 @@ def build_iterative_localized_passes(
 
                     bg_ot = bg_ol = None
                     if stock_bg_dir is not None:
-                        bg_ot = torch.from_numpy(
-                            np.fromfile(stock_bg_dir / f'turn-{kind}-{layer}.f32', dtype='<f4').reshape(-1, 1536)
-                        ).to(DEVICE)
-                        bg_ol = torch.from_numpy(
-                            np.fromfile(stock_bg_dir / f'gain-{kind}-{layer}.f32', dtype='<f4')
-                        ).to(DEVICE)
+                        bt, bl = _read_background(stock_bg_dir, kind, layer, len(bg_answer_of))
+                        bg_ot, bg_ol = torch.from_numpy(bt).to(DEVICE), torch.from_numpy(bl).to(DEVICE)
 
                     target, orig_m_T, orig_m_L = core.compute_stock_target(
                         position, layer, kind,

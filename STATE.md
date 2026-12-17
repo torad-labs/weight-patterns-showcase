@@ -14,4 +14,4 @@ Never open, stat or traverse `reserved-40b` or `reserved-40-original`. Never run
 
 - **Phase VI is held — do not launch.** The 23 usable sites form one connected component and cannot identify a full head rotation. Require a new independent split, a rank-sufficient design with explicit action on the unobserved complement, and method-owner approval. Next: offline [replay](Makefile), not a model run or transfer claim.
 - See the [science correction](records/retrospectives/2026-12-14-science-erratum.md) for the grouping and rank limits. The [paired ledger](records/retrospectives/2026-12-14-unified-paired-evidence-ledger.md) replays recorded judgments on development panels, not independent confirmation.
-- The [Round 3 audit](records/retrospectives/2026-12-15-round3-organization-and-showcase-audit.md) describes the preceding snapshot. The [edition matrix](EDITION-MATRIX.md) defines what the public verification tier covers.
+- The [Round 4 audit](records/retrospectives/2026-12-15-round4-organization-and-showcase-audit.md) describes the preceding snapshot. The [edition matrix](EDITION-MATRIX.md) defines what the public verification tier covers.
