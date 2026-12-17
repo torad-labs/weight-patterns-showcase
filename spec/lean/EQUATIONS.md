@@ -1,10 +1,10 @@
 # Formal Equations & Lean 4 Specifications of Computational Training & Capability Coupling
 
-**Inventory:** [Source bindings](lean_inventory.json): 12 core files (241 declarations), 38 files overall (440 declarations), 11 pinned witnesses. Counts include private helpers (19 in core). Pinned [Lean 4.36.0](../../lean-toolchain).
+**Inventory:** [Source bindings](lean_inventory.json): 16 core files (334 declarations), 42 files overall (533 declarations), 15 pinned witnesses. Counts include private helpers (81 in core). Pinned [Lean 4.36.0](../../lean-toolchain).
 **Kernel & lexical auditors:** [`lean_spec.py`](../../code/signal-trace/pipeline/research_guard/lean_spec.py) · [`capability_relationships_spec.py`](../../code/signal-trace/pipeline/research_guard/capability_relationships_spec.py) · [`all_lean_specs.py`](../../code/signal-trace/pipeline/research_guard/all_lean_specs.py)  
 **Frozen `ComputationalTraining.lean` normalized SHA-256:** `7d220434ff0d75be6eb2fc9356cc96d67efa00d38cdd0c5f43553b664c51e8f7` (`48` named domain theorems, `77` total theorems/lemmas across Sections `(a)–(j)`)
 
-This document indexes the exact equations formalized and machine-checked across [`spec/lean/`](.) in self-contained core Lean 4 over exact rational arithmetic (`Rat`). Every theorem and lemma is audited directly by Lean's kernel via `#print axioms` (permitting only Lean's standard logic axioms: `propext`, `Classical.choice`, `Quot.sound`), and `11` of the `12` core specifications also execute exact-`Rat` simulation witnesses via `lean --run`.
+This document indexes the exact equations formalized and machine-checked across [`spec/lean/`](.) in self-contained core Lean 4 over exact rational arithmetic (`Rat`). Every theorem and lemma is audited directly by Lean's kernel via `#print axioms` (permitting only Lean's standard logic axioms: `propext`, `Classical.choice`, `Quot.sound`), and `15` of the `16` core specifications also execute exact-`Rat` simulation witnesses via `lean --run`.
 
 ---
 
@@ -21,13 +21,13 @@ PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/c
 ```
 
 ```bash
-# 3. Verify all 38 sources and 11 executable witnesses
+# 3. Verify all 42 sources and 15 executable witnesses
 PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/all_lean_specs.py
 ```
 
 ---
 
-## 1. Master Index of the 12 Core Lean 4 Specifications (`spec/lean/`)
+## 1. Master Index of the 16 Core Lean 4 Specifications (`spec/lean/`)
 
 | Specification File | Theorems / Lemmas | Executable `lean --run` | Core Mathematical Scope |
 | :--- | ---: | :---: | :--- |
@@ -43,6 +43,10 @@ PYTHONPATH=code/signal-trace python3 code/signal-trace/pipeline/research_guard/a
 | [ComposeHub3AndRetainUnblocking.lean](ComposeHub3AndRetainUnblocking.lean) | 4 | Yes | Conditional dose, gain and disjointness comparisons. |
 | [SecondDomainSymbolicPostBank.lean](SecondDomainSymbolicPostBank.lean) | 4 | Yes | Balanced pair identity, not cancellation in 6:12 pooled observations. |
 | [MixedWidthHubAndRotationGate.lean](MixedWidthHubAndRotationGate.lean) | 12 | Yes | Head typing, determinant, anisotropic gain, live bias, rank ambiguity, ridge residual, budget and common prefix. |
+| **[`LowRankReceiverRotations.lean`](LowRankReceiverRotations.lean)** | `10` (`p1–p9`, `p3b`) | Yes | Planar Cayley `SO(2)` orthogonality/det (`p1`), Identity-Extended Low-Rank Subspace Rotation fixing the unobserved complement (`p2`), global `RMSNorm` denominator invariance & isotropic-gain full-`SO(d)` commutation (`p3`, `p3b`), RoPE-planar `SO(2)` commutation (`p4`), skew-bivector PSD Gram kernel (`p5`), Clean-Fisher Cauchy preconditioning (`p6`), orthogonal-plane multi-domain decoupling vs. additive denominator inflation (`p7`), post-bank `0a` & `Bank 13/14` preservation (`p8`), and BF16 zero-angle identity & rounding excess (`p9`). |
+| **[`OrthogonalComplementReceiverRotations.lean`](OrthogonalComplementReceiverRotations.lean)** | `7` (`o1–o7`) | Yes | Overlapping-plane non-commutativity & Domain-1 overwrite (`o1`), general `d`-dimensional orthogonal-complement projector `P_perp = I - u u^T` (`o2`), `so(d)` Lie-algebra closure & Domain-1 annihilation of `A_perp = P_perp A P_perp` (`o3`), general `d`-dimensional Cayley injectivity, norm invariance, pointwise Domain-1 fixation `R_{2,perp} u = u`, and multi-domain commutation (`o4`), projected skew-bivector PSD tangent slope in `so(U_1^perp)` (`o5`), vocabulary-free operational-axis unmasking of cross-problem dead-zone slack (`o6`), and `Hub-3` `0a` & `Bank 13/14` invariance (`o7`). |
+| **[`MultiRankSubspaceAndThreeDomainTower.lean`](MultiRankSubspaceAndThreeDomainTower.lean)** | `7` (`c1–c7`) | Yes | Multi-rank operational subspace capture of cross-family modes beyond rank-1 (`c1`), Clean-Whitened multi-rank operational dead-zone unmasking & nuisance attenuation (`c2`), matched natural-variance objective normalization eliminating cross-term choking (`c3`), direct-sum joint orthogonal-complement projector & dual-domain Lie-algebra annihilation in `so((U_1 ⊕ U_2)^perp)` (`c4`), general `d`-dimensional 3-domain Cayley tower abelian commutation, global norm preservation, and simultaneous zero cross-domain overwrite (`c5`), 4D unprojected 3rd-domain dual-overwrite counterexample (`c6`), and Gemma 4 `Hub-3` `{256, 512, 256}` 3-domain rank budget (`>= 208` / `>= 464` free dims) + isotropic `attn_q_norm` commutation + `0a` & `Bank 13/14` invariance (`c7`). |
+| **[`SameHistoryDampedMultiRankAndRelationalTower.lean`](SameHistoryDampedMultiRankAndRelationalTower.lean)** | `7` (`d1–d7`) | Yes | Cross-wording vs. same-history variance inflation law & deterministic off-manifold dose rejection (`d1`), multi-rank `k_op > 1` operational subspace unlocking same-history-damped descent where rank-1 stalls (`d2`), general `d`-dimensional 3-domain orthogonal-complement tower exact Pythagorean query-drift decomposition (`d3`), closed-form zero-shot cross-domain operational deficit reduction across shared relational eigenplanes (`d4`), zero-answer prompt-end KAR equivariance nullspace projection annihilating role leakage while preserving relational transfer slope (`d5`), `SO(d)` norm invariance vs. additive `RMSNorm` distortion (`d6`), and Gemma 4 `Hub-3` `{256, 512, 256}` 3-domain rank budgets & `0a` / `Bank 13/14` upstream invariance (`d7`). |
 
 Counts in this table exclude private helpers. See the [numerical fixtures](../../code/signal-trace/pipeline/weight_edit/test_postbank_receiver_hub.py) and [measurement limits](../../records/retrospectives/2026-12-14-science-erratum.md).
 

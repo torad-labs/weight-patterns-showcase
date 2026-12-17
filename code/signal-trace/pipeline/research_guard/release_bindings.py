@@ -33,9 +33,9 @@ def check_bindings(root, hashes, bindings, source_bindings):
 
     python = sum(row["record"].endswith(".py") for row in bindings)
     tools = Counter(row["status"] for row in bindings if row["record"].startswith("tools/"))
-    if (len(declarations), python, len(bindings)-python, len(source_bindings)) != (274, 14836, 1011, 26):
+    if (len(declarations), python, len(bindings)-python, len(source_bindings)) != (278, 15053, 1060, 26):
         raise ValueError("December release declaration coverage changed")
-    if tools != {"match": 249, "different bytes": 8, "unavailable": 334}:
+    if tools != {"match": 249, "different bytes": 12, "unavailable": 334}:
         raise ValueError("December release tools coverage changed")
     print(f"{len(bindings):,} implementation bindings ({python:,} Python, {len(bindings)-python:,} other); "
           f"{len(source_bindings)} source bindings; {tools.total()} tools: {dict(tools)}")

@@ -1,0 +1,562 @@
+{
+ "method_step": [
+  5
+ ],
+ "operation": "postbank-rotational-receiver-hub",
+ "run_by": "weight-research peer: Phase VI Mixed-Width Post-Bank Low-Rank Rotational Receiver Hub (postbank-rotational-hub/1, authorized by Marcos 2026-12-15; editing strictly the 3 mixed-width post-bank query receiver matrices blk.23.attn_q.weight [8x256, Bank 13], blk.24.attn_q.weight [8x512, Bank 14], and blk.25.attn_q.weight [8x256, Bank 13] = 12,582,912 BF16 entries while holding 535/538 GGUF tensors, Control C1 0a, and shared KV producers Bank 13/14 byte-exact), derived from Lean 4 LowRankReceiverRotations.lean (14 kernel-audited 0-sorry declarations p1-p9, p3b; 39 Lean files / 454 declarations / 12 witnesses) + MixedWidthHubAndRotationGate.lean and validated on the 3-seed 12.58M-parameter BF16 simulator (simulation_results.json).",
+ "model_sha256": "6a737131362433969a148503c92ef28cf7cf80648ac8ec74af19413a331b575c",
+ "target_source": "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+ "hypothesis": "Replacing unnormalized additive post-bank query updates W_1 = W_0 + Delta W (S5/B3/B4, which stretch per-head query norms ||W_1 h|| / ||W_0 h||, distort input Gram geometry W_1^T W_1 != W_0^T W_0, and lose single-domain physics accuracy 21/30 -> 11-18/30 when composed across domains) with per-head left Identity-Extended Low-Rank Clean-Fisher Bivector Cayley rotations R_h in SO(d_h) (active_rank = 2r <= 8, complement_action = 'identity', LowRankReceiverRotations.lean Theorems p1-p3, p3b, p5-p9) and RoPE-commuting planar SO(2)^(d_h/2) rotations (Theorem p4) under strictly disjoint two-fold splits preserves singular spectra and query norms up to BF16 rounding (max RMSNorm denominator drift < 1.0% vs > 15% for additive), commutes identically (0.0 rms_gain commutator) with Gemma 4 E2B's isotropic attn_q_norm.weight, outperforms the matched-dose Wrong-Head Rotational Null (N1) on strictly unseen Half-1 localized active-step closure and greedy repair, and retains substantially higher multi-domain Physics + Symbolic performance under SO(d_h) group composition R_sym @ R_phys @ W_0 (R4) than matched additive multi-domain composition (A2) while holding 13k/13v/14k/14v/0a bit-identical across all prefixes.",
+ "what_went_wrong_before": "(1) Exploratory post-bank additive Woodbury packets S5 (21/30 Clean-60-v2 H1 [5/16/2], 13/16 adjusted Faraday P2 [8/5/1], 5/24 Symbolic H1) and B3 (15/24 Symbolic H1 [6/9/0], 11/30 Clean-60-v2 H1, 4/16 P2) modified W_Q additively without preserving W_Q^T W_Q or per-head pre-RMSNorm query norms ||q_proj,h||_2, so multi-domain additive composition B4 suffered severe cross-domain denominator/subspace interference (21/30 -> 18/30 Clean, 15/24 -> 11/24 Symbolic) and B3/B4 exhausted a fixed 2-step cap. (2) Rounds 1-4 independent audits proved full-rank SO(d_h) Procrustes rotations are underdetermined on 23-45 observations (MixedWidthHubAndRotationGate.lean twoFreeAxes -> 348x background drift in simulation_results.json), that Layer 24 has head width 512 (not 256), that S5 used vocabulary direction u_vocab = e_plus - e_minus, and that all 23 usable Symbolic Half-0 rows form 1 connected component under (template, square) grouping.",
+ "why_this_direction": "Directly resolves every mathematical and audit boundary before touching native weights: (1) LowRankReceiverRotations.lean Theorems p2-p3 & p9 prove Identity-Extended Subspace Cayley (truncating the skew generator A_h = -A_h^T to top r = 4 conjugate eigenplanes, active_rank = 2r <= 8, and fixing the remaining d_h - 2r = 248 or 504 unobserved dimensions at exact identity) eliminates unobserved-complement rotational ambiguity while Theorem p3b + direct GGUF inspection prove Gemma 4 E2B's attn_q_norm.weight is 100% isotropic on Hub-3 (0.9921875 on 23/25; 1.0234375 on 24 -> exact 0.0 RMSNorm commutator for ALL SO(d_h)!). (2) On the 3-seed real-scale 12.58M-parameter mixed-width {256, 512, 256} BF16 simulator, lowrank_cayley_sod achieved +98.72% D1 unseen, +97.22% D1 kept after D2, +98.31% D2 unseen, and 0.08% RMSNorm denominator drift (vs 509.71% denominator drift on additive_woodbury [6,371x worse] and 1.8799 background drift on fullrank_svd_procrustes [348x worse]). (3) Both Physics Half-0 (5 natural style families -> 8C+8W+8 KAR vs 7C+7W+7 KAR) and the balanced 12-row Symbolic Half-0 sub-manifest (6 vs 6 across all 3 domains, both op_ok signs, and both YES/NO verdicts) form strictly disjoint 2-component splits verified by split_grouped_families with zero vocabulary vectors and open-ended classify_iterative_stop.",
+ "repeating_pattern_check": "(1) Unobserved-complement Procrustes drift (MixedHub.twoFreeAxes): eliminated by Identity-Extended Subspace Cayley (active_rank = 2r <= 8, complement_action = 'identity', verified per head). (2) Vocabulary/token leakage (S5 u_vocab): eliminated by using 100% computation-only localized z_L34 clean-donor directions + 4-mate difference-of-differences leaks + equal-class balanced_fit operational axes (purity_guard.py --strict 0 violations). (3) Connected-component fold leakage (23-row Symbolic manifest & shared donor pools): eliminated by verified 2-component split_grouped_families partitions with hermetically fold-isolated localizers, axes, thresholds, and query covariances. (4) Fixed 2-step exhaustion (B3/B4) & nonfinite control spoofing (Rounds 3-4 audits): eliminated by open-ended classify_iterative_stop with explicit hub.finite checks and live measured 0a Control C1 plus all-prefix audit_installed across 13k, 13v, 14k, 14v, and 0a.",
+ "rule": {
+  "method": "postbank-rotational-hub/1",
+  "objective_mode": "lowrank_cayley_and_rope_planar_vs_additive_and_null_hub3",
+  "tensor_scope": "postbank_hub3_attn_q_only",
+  "hub_layers": [
+   23,
+   24,
+   25
+  ],
+  "top_planes": 4,
+  "ridge_grid": [
+   0.1,
+   1.0,
+   10.0,
+   100.0
+  ],
+  "dose_grid": [
+   0.25,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0
+  ],
+  "iterative": true,
+  "stopping_mode": "wrong_trace_approximated_correct_trace",
+  "protection_terms_enabled": false,
+  "reuse_stock_half0_baseline": true,
+  "stock_half0_reference_baseline": "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "stock_half0_baseline_manifest": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "architecture_json": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+  "computation_only_evaluation": true,
+  "identical_tokens_evaluation": true,
+  "cohort_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "cohort_tokens_source": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "background_anchor_source": "studies/04-round-2-overlap/inputs/clean-60-v2/background-anchor-8.json",
+  "relational_star_manifest": "records/development/2026-12-13-track1d-and-relational-stars/half0_relational_star_manifest.json",
+  "relational_star_manifest_sha256": "b922353661b951614dc42033b8517400e2417e5780478fdbb33532ffcea766e1",
+  "symbolic_half0_manifest": "records/development/2026-12-14-second-domain-symbolic-postbank/symbolic_half0_fit_manifest.json",
+  "symbolic_half0_manifest_sha256": "9cfbd641b97a0ed56e10628534b4ebd88ab3b2748ae4d4e37c26ac7b9f56b7bb",
+  "observable": "Exact 35-layer post-merge normalized hidden state z_L34 and Hub-3 (layers 23, 24, 25) pre-norm pre-RoPE query projections q_proj = W_Q h_in against immutable Stock Bank 13 (d=256) and Bank 14 (d=512) on identical fixed token histories (0-ULP verified against full 35-layer forward).",
+  "objective": "Vocabulary-free computation-only post-bank receiver objective: on Physics Half-0, minimize localized wrong-to-clean-donor matched LOO resolution-tube excess ||max(0, ||z_donor - z_w|| - r_LOO)||^2 + clean Stock drift ||z_c - z_c,0||^2 + 4-mate R-drop invariance leak ||z_10R - z_00R||^2 + A-rise invariance leak ||z_01A - z_00A||^2 + R-rise/A-drop equivariance preservation; on Disjoint-12 Symbolic Half-0, minimize equal-class balanced_fit operational & live-verdict margin deficits + clean margin & prompt-pair invariance preservation normalized strictly in Stock clean-LOO variance units (op_loo_var, tm_loo_var, Lean e2, zero borrowed/guessed constants).",
+  "solver": "7 controlled arms solved via hermetically fold-isolated 2-fold CV over ridge_grid=[0.1, 1.0, 10.0, 100.0] and exact post-BF16 nonlinear Half-0 line search over dose_grid=[0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0]: (R1) Identity-Extended Low-Rank Clean-Fisher Bivector Cayley SO(d_h) (top_planes=4, active_rank<=8, complement_action='identity'); (R2) BRo-JEPA RoPE-commuting planar SO(2)^(d_h/2); (A1) Matched vocabulary-free Additive Woodbury; (N1) Matched-dose Wrong-Head Rotational Null (cyclic head shift +1 mod 8 of R1); (R3) Disjoint-12 Symbolic Low-Rank Cayley SO(d_h); (R4) Pure SO(d_h) group composition R_sym @ R_phys @ W_0; (A2) Matched additive multi-domain composition.",
+  "stopping": "Open-ended classify_iterative_stop (zero arbitrary step cap, explicit hub.finite checks, live measured 0a == 0.0 Control C1): stops strictly on wrong_trace_approximated_correct_trace, exact BF16 fixed point (changed == 0), or stale >= 2 consecutive non-improving causal steps."
+ },
+ "parameters": {
+  "editable_mixed_width_hub_tensors": {
+   "value": 3,
+   "measured_from": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+   "derivation": "Gemma 4 E2B post-bank mixed-width query receiver hub blk.23.attn_q.weight (8x256, Bank 13), blk.24.attn_q.weight (8x512, Bank 14), and blk.25.attn_q.weight (8x256, Bank 13) = 12,582,912 BF16 entries (0.246% of 5.1B parameters), leaving 535/538 GGUF tensors, 0a, and Bank 13/14 byte-exact.",
+   "scales_with": "Post-bank mixed-width query receiver hub (3 layers x 8 heads, head widths {256, 512, 256})."
+  },
+  "isotropic_q_norm_commutation": {
+   "value": "blk.23/25.attn_q_norm.weight == 0.9921875 * 1_256; blk.24.attn_q_norm.weight == 1.0234375 * 1_512 (0.0 spread)",
+   "measured_from": "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+   "derivation": "Direct GGUF f32 measurement shows zero coordinate spread across all 256/512 entries of attn_q_norm.weight on layers 23..25; by LowRankReceiverRotations.lean Theorem p3b, every per-head left rotation R_h in SO(d_h) commutes identically (0.0 rms_gain commutator) with Gemma 4's nonlinear RMSNorm.",
+   "scales_with": "Per-head query RMSNorm gain coordinate spread max(gamma) - min(gamma) == 0."
+  },
+  "active_bivector_planes_and_identity_complement": {
+   "value": "top_planes = 4 (active_rank = 2r <= 8; complement_action = 'identity')",
+   "measured_from": "spec/lean/LowRankReceiverRotations.lean",
+   "derivation": "Truncates each head's Cauchy-preconditioned skew generator A_h = -A_h^T to at most r = 4 conjugate eigenplanes (active_rank = 2r <= 8, matching measured S5/B3 SVD participation ratio PR = 2.9-3.4 capturing 88%-94% of hub update energy while staying bounded below 16-45 task equations) and acts as exact identity I_{d_h - 2r} on the unobserved orthogonal complement (LowRankReceiverRotations.lean Theorems p2, p3, p9; MixedWidthHubAndRotationGate.lean twoFreeAxes).",
+   "scales_with": "Effective task Jacobian participation ratio 2 * ceil(PR) bounded below min(N_tasks, d_h / 2)."
+  },
+  "disjoint_physics_5family_cv_split": {
+   "value": "Fold 0: ['d3', 'd4', 'orig_channel'] (8C + 8W + 8 KAR + 4 Prose) <-> Fold 1: ['d1', 'd2'] (7C + 7W + 7 KAR + 4 Prose)",
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+   "derivation": "Exact 2-component disjoint partition via split_grouped_families over the 5 natural style families of Clean-60-v2 Half 0 (0 shared templates, 0 shared squares, hermetically fold-isolated localizers, donors, LOO radii, and query covariances).",
+   "scales_with": "Disjoint connected components of the (style_family, problem_square) bipartite graph split 50/50."
+  },
+  "disjoint_symbolic_2component_submanifest": {
+   "value": "Fold 0: {'dd3-run-h0-g1','dd3-vol-h0-g1','dd3-ves-h0-g2'} x {'b1y','b1n'} (6 rows, 3 pairs) <-> Fold 1: {'dd3-run-h0-g2','dd3-vol-h0-g2','dd3-ves-h0-g1'} x {'b2y','b2n'} (6 rows, 3 pairs)",
+   "measured_from": "records/development/2026-12-14-second-domain-symbolic-postbank/symbolic_half0_fit_manifest.json",
+   "derivation": "Maximal balanced 12-row 2-component sub-manifest of symbolic_half0_fit_manifest.json verified by split_grouped_families (0 shared templates, 0 shared squares, zero relabeling), with both folds independently covering all 3 entity domains (runners, volumes, vessels), both op_ok classes (+1, -1), and both live verdicts (YES, NO).",
+   "scales_with": "Disjoint (template_group, entity_square) connected components stratified across domains and operational/live polarity classes."
+  },
+  "dimensionless_ridge_grid": {
+   "value": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+   ],
+   "measured_from": "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+   "derivation": "Single-answer curvature-share floor lam >= 1 / N_{W,Half0} = 1/15 (~0.0667) (DeadZoneCvAndRelationalStars.lean Theorems s1-s3), applied identically inside Cauchy-preconditioned so(d_h) Woodbury (LowRankReceiverRotations.lean Theorems p5, p6), RoPE-planar SO(2)^(d_h/2), and matched additive Woodbury.",
+   "scales_with": "Inverse fitting wrong-cohort cardinality 1 / N_{W,fit} and dimensionless trace-normalized Gram ridge."
+  },
+  "post_bf16_nonlinear_dose_grid": {
+   "value": [
+    0.25,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "measured_from": "records/development/2026-12-15-lowrank-rotational-receiver-hub/simulation_results.json",
+   "derivation": "Post-BF16 nonlinear Half-0 objective line search around unit linearized tangent dose 1.0 (2 A q, LowRankReceiverRotations.lean Theorem p5), spanning quarter-step damping (0.25, 0.5) through finite-angle Cayley saturation compensation (1.5..4.0, remaining strictly in SO(d_h) for every real dose by Theorem p1), accepting strictly J(W_cand) < J(W_cur) - 1e-7.",
+   "scales_with": "Ratio between nonlinear RMSNorm/softmax saturation curvature and linearized so(d_h) tangent response."
+  },
+  "norm_epsilon": {
+   "value": 1e-06,
+   "measured_from": "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+   "derivation": "Exact Gemma 4 E2B RMS-norm epsilon from GGUF metadata.",
+   "scales_with": "Fixed model architecture constant."
+  },
+  "consecutive_non_improving_steps_before_stop": {
+   "value": 2,
+   "measured_from": "studies/04-round-2-overlap/round-2-method.json",
+   "derivation": "Minimum 2-step causal observation-and-reaction interval inside classify_iterative_stop (zero arbitrary pass cap).",
+   "scales_with": "Discrete causal step-reaction interval (2 steps)."
+  }
+ },
+ "prediction": {
+  "controls": "(C1) Live measured 0a max-abs difference == 0.0 (finite-checked) on every training step and across all 30 unseen Half-1 identical-token sequences for all 7 arms, plus 0-ULP matched-batch Layer-23 post-bank cache parity (max_abs_err <= 1e-6, 0.0 on GPU 0) and sub-batch cuBLAS float32 relative parity (rel_max_err <= 5e-6) against an independent 35-layer GGUF forward reading blk.34.layer_output_scale.weight == 0.1669921875 directly from ORIGINAL_MODEL. (C2) All-prefix post-install bit audit (hub.audit_installed) on reloaded working/best.gguf passes with ok == True (0 changed bits across 13k, 13v, 14k, 14v, and 0a across all 152 unique active fitting/Prose/KAR-R-A/Symbolic cached prefixes, with positive upstream control registering > 0). (C3) Strictly disjoint 2-fold splits on both Physics Half-0 (8C+8W vs 7C+7W) and Symbolic Disjoint-12 (6 vs 6), det(R_h) == +1, ||R_h^T R_h - I||_F <= 1e-11, even active_rank <= 8 (<= 16 on composed R4) with complement_action == 'identity' across all 24 Hub-3 heads, and zero reserved-40b access.",
+  "expected_observation": "(P1) Rotational norm & spectrum preservation: R1, R2, R3, and composed R4 hold pre-RMSNorm query denominator drift max | ||W_1 h_l|| / ||W_0 h_l|| - 1 | across all 3 mixed-width Hub-3 layers {23 [8x256], 24 [8x512], 25 [8x256]} and all 8 Prose-8 sequences below 1.0% (BF16 rounding floor only) and singular-value spectrum drift orders of magnitude smaller than matched additive A1 and A2. (P2) Causal head specificity & vocabulary-free repair: R1 (Low-Rank Cayley SO(d_h)) outperforms the matched-dose Wrong-Head Rotational Null (N1) on strictly unseen Clean-60-v2 Half-1 localized donor-matched squared-error closure (and external post-run same-card greedy replay outside runs/), while R1 vs R2 directly isolates cross-RoPE-plane routing vs within-RoPE-plane phase rotation under identical isotropic RMSNorm commutation. (P3) Multi-domain SO(d_h) group composition: R4 = R_sym @ R_phys @ W_0 preserves higher joint Physics + Symbolic computational closure (and external post-run 150-prompt paired kept/gained minus lost net gains outside runs/, as postbank_rotational_experiment.py writes strictly the 7 sealed BF16 checkpoints and computation-only result.json) than matched additive multi-domain composition A2.",
+  "failures_only": "Report exact unrounded Half-0 and unseen Half-1 metrics, RMSNorm denominator drift %, spectrum drift, active ranks, stop reasons, and full same-card 150-prompt paired [kept / gained / lost] counts across all 7 arms (R1, R2, A1, N1, R3, R4, A2), explicitly highlighting any regression against Stock, A1, or S5."
+ },
+ "would_weaken_it": "If (a) Wrong-Head Rotational Null N1 matches or beats R1 on unseen Clean-60-v2 Half-1 localized closure and greedy completion (falsifying head-specific receiver rotation), OR (b) R1 and R2 both underperform matched vocabulary-free additive A1 on unseen Half-1 and Faraday P2 despite 0.0 isotropic RMSNorm commutation (showing radial norm stretching or rank > 8 is required for receiver repair), OR (c) composed SO(d_h) rotation R4 suffers as much cross-domain Physics/Symbolic interference as additive composition A2 (showing Physics and Symbolic receiver subspaces overlap non-commutatively on the same active eigenplanes of Hub-3).",
+ "implementation": [
+  {
+   "record": "code/signal-trace/pipeline/acquisition/export_stream_traces.py",
+   "sha256": "268526b4ec00d4d043faa3f4d3f30a0b8669f6c0242db924e77bd5d265201a0d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/acquisition/run_a_observation.py",
+   "sha256": "33990f82d6f22a10bde5f3cd7c8122fb33da606532353ac8ad7d45782ef463be"
+  },
+  {
+   "record": "code/signal-trace/pipeline/native_records/run_declaration.py",
+   "sha256": "0ace65e3f78322a5a52aa21ce515fe2624f4e6d30156934ea51315a8db2a6ffa"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__init__.py",
+   "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/__main__.py",
+   "sha256": "741d2ab3d6b8d868ad44aab81112dd9604e1972b887283da7a0765b8c74190c7"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+   "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/observability/recorder.py",
+   "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+  },
+  {
+   "record": "code/signal-trace/pipeline/paths.py",
+   "sha256": "abf20ca239dbbdddfc19cc01f71a41c3848ab60c6d5a4d48682b691e26aec80d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/lean_spec.py",
+   "sha256": "80774bdd0616fc6299f12ea72411dd32f1160d291f03d671a0a6a88dfb747eb6"
+  },
+  {
+   "record": "code/signal-trace/pipeline/research_guard/purity_guard.py",
+   "sha256": "d73c8c5abe7ef15f7820b1830cc52dbe41b86533a0b3be52b788bc7d70c9baee"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2.py",
+   "sha256": "6a0f398eceb0224de8075f179c6818c0614b36863a9a1dd54c7282283417798e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/a2_pattern.py",
+   "sha256": "39b9c11fd9161029c481557cb206e70aa16c8d15de865febd205139bd1336e6a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+   "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+   "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+   "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+   "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/gemma4_trace_graph.py",
+   "sha256": "62dc15e5c0dccff5ed37db22b3772c3a91242a1d96804a03059c0bf6ff45b3ec"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/harmony_experiment.py",
+   "sha256": "8357b62856773be8badc1840ea1970f41cad8fce3154e3a30589eb8bfa3dc5f2"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/harmony_path.py",
+   "sha256": "9b97945b3d04bb4e9df882dbcc939c2708fa3b47983818c5d86469eb901f2eb9"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+   "sha256": "693720b02d4a303a5ec08c9f10de6ba1cc3429aab14d3beeb0b8cce89ceda811"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_ops.py",
+   "sha256": "3661dada48a372d437c1524778ed44fdf59392b50a04327eef527fc4e2092a08"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+   "sha256": "59f5d12a221ce410ad3c1a10c2b766e5e34d9719133af4987fcaf24e41269bd1"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+   "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+   "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+   "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_experiment.py",
+   "sha256": "3dfb74ede49fc287aee3f5385f696ecfac3b22f22935b656503a03d0cb2bfe72"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_path.py",
+   "sha256": "4dc47e68f0e90c0cbc67bbf2f824e31081e241f6065a3370685cc3da5afface0"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+   "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+   "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+   "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/postbank_receiver_hub.py",
+   "sha256": "f4e00765c2f3935256c7d97ce44e7a8dd998afbc700f0c3304e57c90d8e06f93"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/postbank_rotational_experiment.py",
+   "sha256": "19c6f07310507ed33d8869419f261c3c9f4c9169a2556aa7b9c48b1208de63f0"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+   "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+   "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+   "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+   "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+   "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+   "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+   "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+   "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+   "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+   "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+   "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+   "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+   "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+   "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+   "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+  },
+  {
+   "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+   "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+  },
+  {
+   "record": "records/development/2026-12-13-track1d-and-relational-stars/half0_relational_star_manifest.json",
+   "sha256": "b922353661b951614dc42033b8517400e2417e5780478fdbb33532ffcea766e1"
+  },
+  {
+   "record": "records/development/2026-12-14-second-domain-symbolic-postbank/symbolic_half0_fit_manifest.json",
+   "sha256": "9cfbd641b97a0ed56e10628534b4ebd88ab3b2748ae4d4e37c26ac7b9f56b7bb"
+  },
+  {
+   "record": "records/development/2026-12-15-lowrank-rotational-receiver-hub/simulate_lowrank_receiver_rotation.py",
+   "sha256": "45f8c2208b81da60e13afd9abb7ee83aa5843a6d72ef92b43a28b7fa3339bb07"
+  },
+  {
+   "record": "records/development/2026-12-15-lowrank-rotational-receiver-hub/simulation_results.json",
+   "sha256": "01433309720da6cf606939995fa1b4044312e8e6d54f40af6e054eb7f8f558a1"
+  },
+  {
+   "record": "spec/lean/ComputationalTraining.lean",
+   "sha256": "a2c5a12fdad5892d46e46058098f5fb851935387a6b3d0a7ac9d73b234ae939c"
+  },
+  {
+   "record": "spec/lean/DeadZoneCvAndRelationalStars.lean",
+   "sha256": "2a9dd6789f200df1ae05a8c17bfc1af7e10e4fcced7d1e26642047d9772514c6"
+  },
+  {
+   "record": "spec/lean/EquivariantRelayAndExecution.lean",
+   "sha256": "57df360a0fe33a8806410bb97ea2fbef3a74dbca732594ec134a4552a0dfa451"
+  },
+  {
+   "record": "spec/lean/InfluenceOrganization.lean",
+   "sha256": "8bcafe306753ecb8d0d9328aeb4cbeb6392081d9846a091efeabe27c9e9b1383"
+  },
+  {
+   "record": "spec/lean/LowRankReceiverRotations.lean",
+   "sha256": "383315d18cc0be99a269e3156320428a7b9918db3b29bd5c01e85a4f2409d004"
+  },
+  {
+   "record": "spec/lean/MixedWidthHubAndRotationGate.lean",
+   "sha256": "c1b9fff3c1a45323d82479853421da93b7f8e2657fdc626ada17ea821375094d"
+  },
+  {
+   "record": "spec/lean/StockZeroDzAndReceiverStars.lean",
+   "sha256": "408c52d167c5de7290cc6da5bb084d2bbee446ffaa6ccdff8bdf21db267dac0f"
+  },
+  {
+   "record": "tools/box-image/bin/wp_trace_export.py",
+   "sha256": "b64e6cbac5044a00743f59bff0de42460d50f9e04a1b805a274a8973415f38cc"
+  }
+ ],
+ "inputs": [
+  "studies/04-round-2-overlap/runs/trace-overlap-complete-registered/recurrence.npz",
+  "studies/04-round-2-overlap/runs/sent-overlap/wrong-inputs/tensors.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-cohort.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-observe-tokens.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-emergent-diagnostic.json",
+  "models/gemma4/gemma4-e2b/gguf-bf16-bartowski/google_gemma-4-E2B-it-bf16.gguf",
+  "studies/04-round-2-overlap/runs/io-influence-path-clean60-multipass/baseline",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/clean-60-v2-half0-baseline-sha256.json",
+  "studies/04-round-2-overlap/runs/functional-layout-original/source-records/architecture.json",
+  "studies/04-round-2-overlap/inputs/clean-60-v2/background-anchor-8.json"
+ ],
+ "outputs": [
+  "studies/04-round-2-overlap/runs/postbank-lowrank-rotational-receiver-hub",
+  "studies/04-round-2-overlap/runs/postbank-lowrank-rotational-receiver-hub/checkpoints",
+  "studies/04-round-2-overlap/runs/postbank-lowrank-rotational-receiver-hub/working",
+  "studies/04-round-2-overlap/runs/postbank-lowrank-rotational-receiver-hub/observability",
+  "studies/04-round-2-overlap/runs/postbank-lowrank-rotational-receiver-hub/working/best.gguf",
+  "studies/04-round-2-overlap/runs/postbank-lowrank-rotational-receiver-hub/result.json",
+  "studies/04-round-2-overlap/runs/postbank-lowrank-rotational-receiver-hub/live-progress.json"
+ ],
+ "program": {
+  "record": "code/signal-trace/pipeline/weight_edit/postbank_rotational_experiment.py",
+  "sha256": "19c6f07310507ed33d8869419f261c3c9f4c9169a2556aa7b9c48b1208de63f0"
+ },
+ "observability": {
+  "format": "weight-patterns-observability/1",
+  "entrypoint": "pipeline.weight_edit.postbank_rotational_experiment",
+  "events": "observability/events.jsonl",
+  "sources": [
+   {
+    "record": "code/signal-trace/pipeline/observability/__init__.py",
+    "sha256": "61c1fda4cb688c2aeaefa68bea46be385c474a4ec3b6f91aa98b927312166e28"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/__main__.py",
+    "sha256": "741d2ab3d6b8d868ad44aab81112dd9604e1972b887283da7a0765b8c74190c7"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/instrumentation.py",
+    "sha256": "3e121b25e44f80e29bb01f28e02ae819a3944705d717eee76071ea68724ce56f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/observability/recorder.py",
+    "sha256": "ee44e63a8db720e22541724bd30b431879de20bc735ef78eb6525923559be991"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/bf16_direction.py",
+    "sha256": "79f6a4135806b22fe4ffc89928032ec476f9e34c920e10ba4a084fef13fdc827"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_install.py",
+    "sha256": "982a8c1056599cb37184ddfa74e1971477080e3f9f97c58c4bf8feb99c0a2177"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/functional_reading.py",
+    "sha256": "81110215edac4d5ba61d4cf786ac50a1488b9286d4ef19a58f6f193e07c493cf"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/gap_state.py",
+    "sha256": "7986dedac77faa49ad7aed20945e69c18438edee97c0ab2fa7f1d4ac51db845e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/harmony_experiment.py",
+    "sha256": "8357b62856773be8badc1840ea1970f41cad8fce3154e3a30589eb8bfa3dc5f2"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_experiment.py",
+    "sha256": "693720b02d4a303a5ec08c9f10de6ba1cc3429aab14d3beeb0b8cce89ceda811"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/io_influence_path.py",
+    "sha256": "59f5d12a221ce410ad3c1a10c2b766e5e34d9719133af4987fcaf24e41269bd1"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_functional_step.py",
+    "sha256": "f6f8bbd72e6034d1474c9cbc50dbb770ec53a8cf03bff695039f3d00039c8c55"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse.py",
+    "sha256": "7153107edba6ed9b9b41536f521ce1ffca6bd5652efe285a3e4ed330c51eca7c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/joint_inverse_device.py",
+    "sha256": "5bf646323abc1344edf7f2c7be60add2840a98891898a2553c247bdced598cd4"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_experiment.py",
+    "sha256": "3dfb74ede49fc287aee3f5385f696ecfac3b22f22935b656503a03d0cb2bfe72"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/layerwise_harmony_path.py",
+    "sha256": "4dc47e68f0e90c0cbc67bbf2f824e31081e241f6065a3370685cc3da5afface0"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/model_trace_response.py",
+    "sha256": "58cdd167b0cb1e5b7307d239e955f798ed5d0b4373f0be784edab0a944faeff2"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/native_graph.py",
+    "sha256": "956e42c0fcf9911cec36a512aa77061094eaf944bccaa693e15c11c07128c11a"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/pair_loop.py",
+    "sha256": "b325adf627112d0db50051d2b0ef51051a2aa55e2d7ee3eb42ea52156621b788"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/postbank_receiver_hub.py",
+    "sha256": "f4e00765c2f3935256c7d97ce44e7a8dd998afbc700f0c3304e57c90d8e06f93"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/postbank_rotational_experiment.py",
+    "sha256": "19c6f07310507ed33d8869419f261c3c9f4c9169a2556aa7b9c48b1208de63f0"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/state_tensors.py",
+    "sha256": "db56699e824bf72a5474da5839c25ff12e7397c3ca80a92b0bcc2ade9a74a000"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/trace_gradient.py",
+    "sha256": "3fa643bcbb2aa61f1a1f3b83c923f1ff10494dba3d0b2fdb82377285916ad32d"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_artifact.py",
+    "sha256": "aba25664d1bde0df4a5b26b7cea16de8b1bb04eb63c7f3772f0b99853671e94e"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_correction.py",
+    "sha256": "a0d916efd6c98358b5a7e99bdb4f68b8df8d5634fbbefb442f4e1f6be70a218c"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_pair.py",
+    "sha256": "0606ae5f1c7d0fe63c82729162a10541753befea4e492d1497247db1008e6f85"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference.py",
+    "sha256": "886ed110f646d966fb287afc1eb4f468161a7551ed8d12263db8ae1ed68b04a0"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/turn_reference_run.py",
+    "sha256": "352e8d0e26aae28c04ffdb2fba6e5bc234fffdf0eb10ade73786d307ef54c129"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance.py",
+    "sha256": "02efc72a73d0cb0ce22e85e9a5c8159696d23e9cadebbbff011552ac5ecaf50f"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_reference.py",
+    "sha256": "783e307423127ed98a24a3d9dc191eea55b8ec638bc9192527b27f9e36d767d5"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_chance_run.py",
+    "sha256": "cc1cfe60813e984e4768b040f90f75999e7b9069a5d62cd407acd9e568b04943"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_device_loop.py",
+    "sha256": "8b418b3367f722f4893a26d654528d03702d9b0b6ded07c7b95ed58425e87892"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_gradient_loop.py",
+    "sha256": "73227e88b57c7463c9b01e90780da0d3323bd4ac3e56264a8760a5dc97d502fd"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_loop.py",
+    "sha256": "254013e043947a93f14d5dc46190669e81ed9227ad964648d8e61b4d09dda737"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_recovery.py",
+    "sha256": "1201b794f07cd0c68ed6abdf61e295420f4f0b39221e2812e6de7e0ed4e08b22"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/vector_working_loop.py",
+    "sha256": "76e67dcb7e1de0e986d33c10a3a7ce475a6c495df64cc7061ac107c958bb9116"
+   },
+   {
+    "record": "code/signal-trace/pipeline/weight_edit/working_model.py",
+    "sha256": "19a525690a9506e5c1a9b0925240b0179163ef69110f28618f8a482d75265bd4"
+   }
+  ]
+ },
+ "whole_build_review": {
+  "accepted": true,
+  "status": "accepted_launch_review",
+  "record": "records/retrospectives/2026-12-15-eli-postbank-lowrank-rotational-hub-launch-review.md",
+  "sha256": "3c74cb73183e9cc8f5683b82613980437d0e83a720c343c5204b476222808847"
+ }
+}

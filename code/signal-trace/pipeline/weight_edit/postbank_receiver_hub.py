@@ -160,8 +160,14 @@ def classify_iterative_stop(*, control, closer, resolved, improved_over_initial,
     """Stale counts consecutive misses through this step; a new best resets it.
     Exhaustion describes historical fixed-dose comparisons only, not a training limit.
     """
-    if control != 0 or changed < 0 or stale < 0:
+    if (isinstance(control, bool) or not isinstance(control, (int, float))
+            or not np.isfinite(float(control)) or control != 0
+            or type(changed) is not int or changed < 0
+            or type(stale) is not int or stale < 0):
         raise ValueError("invalid control or counters")
+    if not all(type(flag) is bool for flag in (
+            closer, resolved, improved_over_initial, improved_over_best, exhausted)):
+        raise ValueError("boolean stop predicates required")
     if improved_over_best and not improved_over_initial:
         raise ValueError("best must include the initial observation")
     if closer and resolved and improved_over_initial:
@@ -231,12 +237,18 @@ class RotationPlan:
     rotation: np.ndarray
     side: str = "left"
     frame: str = "pre_norm_pre_rope"
+    active_rank: int | None = None
+    complement_action: str = "unspecified"
 
     def install_proposal(self, architecture, weight):
         block = architecture.hub()[self.layer]
         if (not 0 <= self.head < block.heads or self.frame != "pre_norm_pre_rope"
                 or self.side != "left" or weight.shape != block.shape or self.rank != block.d):
             raise ValueError("unidentified or mistyped rotation")
+        if self.active_rank is not None:
+            if (not 0 <= self.active_rank <= block.d or self.active_rank % 2 != 0
+                    or self.complement_action != "identity"):
+                raise ValueError("low-rank rotation requires even active_rank and identity complement")
         finite(weight)
         original = to_bf16(weight)
         if not np.array_equal(weight,from_bf16(original)):
@@ -250,6 +262,116 @@ class RotationPlan:
                 not np.array_equal(bits[section.stop:],original[section.stop:])):
             raise ValueError("outside-head BF16 bits changed")
         return {f"blk.{self.layer}.attn_q.weight":bits}
+
+
+def subspace_cayley(skew, top_planes=None):
+    """Identity-extended low-rank Cayley map (`LowRankReceiverRotations.p2`).
+
+    Truncates `skew` (`a == -a.T`) to at most `top_planes` conjugate skew eigenplanes
+    (`active_rank = 2r <= d`), solves the `(2r x 2r)` Cayley rotation on the active subspace,
+    and acts as the exact identity `I_{d - 2r}` on the unobserved orthogonal complement.
+    """
+    a = np.asarray(skew,dtype=float)
+    finite(a)
+    if a.ndim != 2 or a.shape[0] != a.shape[1] or not np.allclose(a,-a.T,rtol=0,atol=1e-9):
+        raise ValueError("skew generator required")
+    a = 0.5*(a-a.T)
+    d = len(a)
+    if top_planes is not None and int(top_planes) < 0:
+        raise ValueError("top_planes must be non-negative")
+    u,sv,_ = np.linalg.svd(a,full_matrices=False)
+    limit = d if top_planes is None else min(2*int(top_planes),d)
+    tol = max(d,1)*np.finfo(float).eps*(float(sv[0]) if len(sv) else 0.0)
+    pairs = 0
+    while 2*(pairs+1) <= limit and sv[2*pairs+1] > tol:
+        pairs += 1
+    active_rank = 2*pairs
+    if active_rank == 0:
+        return np.eye(d), 0, np.zeros((d,0)), np.zeros((0,))
+    basis = u[:,:active_rank]
+    sub_skew = 0.5*(basis.T @ a @ basis - (basis.T @ a @ basis).T)
+    eye_r = np.eye(active_rank)
+    rot_r = np.linalg.solve(eye_r-sub_skew,eye_r+sub_skew)
+    rotation = np.eye(d) + basis @ (rot_r-eye_r) @ basis.T
+    check_so(rotation,d)
+    return rotation, active_rank, basis, sv[:active_rank].copy()
+
+
+def planar_cayley(angles):
+    """RoPE-conjugate planar `SO(2)^(d/2)` Cayley rotation (`LowRankReceiverRotations.p1, p4`)."""
+    a = np.asarray(angles,dtype=float)
+    finite(a)
+    if a.ndim != 1 or not len(a):
+        raise ValueError("1D planar angle vector required")
+    half = len(a)
+    denom = 1.0 + a*a
+    c = (1.0 - a*a)/denom
+    s = (2.0 * a)/denom
+    rotation = np.vstack([
+        np.hstack([np.diag(c), -np.diag(s)]),
+        np.hstack([np.diag(s),  np.diag(c)]),
+    ])
+    check_so(rotation,2*half)
+    active_planes = int(np.count_nonzero(np.abs(a) > np.finfo(float).eps))
+    return rotation, 2*active_planes
+
+
+def subspace_rotation_plan(architecture, layer, head, skew, top_planes=None):
+    """Build an installable per-head `SO(d_h)` plan with explicit identity action on the complement."""
+    block = architecture.hub()[layer]
+    if not 0 <= head < block.heads:
+        raise ValueError("invalid head index")
+    rotation,active_rank,_,_ = subspace_cayley(skew,top_planes=top_planes)
+    if rotation.shape != (block.d,block.d):
+        raise ValueError("wrong head geometry")
+    return RotationPlan(layer,head,block.d,rotation,active_rank=active_rank,complement_action="identity")
+
+
+def planar_rotation_plan(architecture, layer, head, angles):
+    """Build an installable RoPE-commuting planar `SO(2)^(d_h/2)` head rotation plan."""
+    block = architecture.hub()[layer]
+    if not 0 <= head < block.heads:
+        raise ValueError("invalid head index")
+    rotation,active_rank = planar_cayley(angles)
+    if rotation.shape != (block.d,block.d):
+        raise ValueError("wrong head geometry")
+    return RotationPlan(layer,head,block.d,rotation,active_rank=active_rank,complement_action="identity")
+
+
+def compose_rotation_plans(second, first, architecture):
+    """Exact `SO(d_h)` group composition `second @ first` on `(layer, head)` (`LowRankReceiverRotations.p7`)."""
+    block = architecture.hub()[first.layer]
+    if (second.layer != first.layer or second.head != first.head
+            or second.side != first.side or second.frame != first.frame
+            or first.rank != block.d or second.rank != block.d):
+        raise ValueError("incompatible rotation plans")
+    check_so(first.rotation,block.d)
+    check_so(second.rotation,block.d)
+    composed = second.rotation @ first.rotation
+    check_so(composed,block.d)
+    sv = np.linalg.svd(composed-np.eye(block.d),compute_uv=False)
+    tol = max(block.d,1)*1e-12
+    raw_active = int(np.count_nonzero(sv > tol))
+    active_rank = min(block.d,raw_active + (raw_active % 2))
+    return RotationPlan(first.layer,first.head,block.d,composed,
+                        side=first.side,frame=first.frame,
+                        active_rank=active_rank,complement_action="identity")
+
+
+def wrong_head_null_plans(plans, architecture, shift=1):
+    """Matched-dose wrong-head rotational null control (`h -> (h + shift) % heads`)."""
+    out = []
+    for p in plans:
+        block = architecture.hub()[p.layer]
+        step = int(shift) % block.heads
+        if step == 0:
+            raise ValueError("wrong_head_null shift must move heads")
+        out.append(RotationPlan(
+            p.layer,(p.head+step)%block.heads,p.rank,p.rotation.copy(),
+            side=p.side,frame=p.frame,
+            active_rank=p.active_rank,complement_action=p.complement_action,
+        ))
+    return out
 
 
 def procrustes(architecture, layer, head, source, target):
@@ -353,4 +475,159 @@ def rotation_diagnostics(plan, architecture, weight):
                 spectrum_drift=float(np.linalg.norm(np.linalg.svd(actual,compute_uv=False)
                                                    -np.linalg.svd(w,compute_uv=False))),
                 changed=int(np.count_nonzero(bits[section]!=to_bf16(w))),
-                reverse_changed=int(np.count_nonzero(restored!=to_bf16(w))))
+                reverse_changed=int(np.count_nonzero(restored!=to_bf16(w))),
+                active_rank=plan.active_rank,
+                complement_action=plan.complement_action)
+
+
+def _validated_psd_covariance(sigma, d):
+    s = np.asarray(sigma,dtype=float)
+    finite(s)
+    if s.shape != (d,d):
+        raise ValueError("invalid covariance shape")
+    tol = max(d,1)*np.finfo(float).eps*max(float(np.linalg.norm(s,ord=np.inf)),1.0)
+    if np.max(np.abs(s-s.T)) > tol:
+        raise ValueError("asymmetric covariance")
+    s = 0.5*(s+s.T)
+    if np.linalg.eigvalsh(s)[0] < -tol:
+        raise ValueError("indefinite covariance")
+    return s
+
+
+def fit_bivector_cayley_gram(factors, contrasts, tasks, targets, train, ridge,
+                             query_covariances=None, top_planes=None, dose=1.0):
+    """Fold-local Clean-Fisher Cauchy-preconditioned Riemannian `so(d_h)` bivector solve (`p2, p5, p6`).
+
+    Each entry of `factors` maps `name -> (g, q)` where `g` (`(N_obs, d_h)`) is upstream sensitivity
+    `dm/dq_proj` and `q` (`(N_obs, d_h)`) is pre-norm query `q_proj = W_h x`. Held-out observations
+    cannot touch covariance estimation, task scaling, or dual weights.
+    """
+    c = np.asarray(contrasts,dtype=float)
+    task = np.asarray(tasks)
+    y = np.asarray(targets,dtype=float)
+    idx = np.asarray(train,dtype=int)
+    finite(c,y,ridge,dose)
+    if (not factors or c.ndim != 2 or task.shape != y.shape or y.shape != (len(c),)
+            or not len(idx) or len(np.unique(idx)) != len(idx)
+            or idx.min() < 0 or idx.max() >= len(c) or ridge <= 0):
+        raise ValueError("invalid task system")
+    held = np.setdiff1d(np.arange(len(c)),idx)
+    used = np.any(c[idx] != 0,axis=0)
+    if np.any(c[held][:,used]) or not np.all(c.any(axis=1)):
+        raise ValueError("shared observation or empty contrast")
+    n_obs = c.shape[1]
+    kernel = np.zeros((n_obs,n_obs),dtype=float)
+    prepared = {}
+    for name,(g,q) in factors.items():
+        g,q = np.asarray(g,dtype=float),np.asarray(q,dtype=float)
+        finite(g,q)
+        if g.ndim != 2 or q.ndim != 2 or g.shape != q.shape or len(q) != n_obs:
+            raise ValueError("factor shape")
+        d_h = q.shape[1]
+        if query_covariances is not None and name in query_covariances:
+            cov = _validated_psd_covariance(query_covariances[name],d_h)
+        else:
+            cov = q[used].T @ q[used] / used.sum()
+        ev,u_q = np.linalg.eigh(cov)
+        ev = np.maximum(ev,0.0)
+        scale = float(np.mean(ev))
+        if scale <= 0:
+            raise ValueError("rank-zero queries")
+        sig_reg = ev + ridge*scale
+        cauchy = 1.0/(sig_reg[:,None]+sig_reg[None,:])
+        g_hat = g @ u_q
+        q_hat = q @ u_q
+        b_raw = g_hat[:,:,None]*q_hat[:,None,:] - q_hat[:,:,None]*g_hat[:,None,:]
+        b_prec = b_raw*cauchy[None,:,:]
+        kernel += 0.5*(b_raw.reshape(n_obs,-1) @ b_prec.reshape(n_obs,-1).T)
+        prepared[name] = (u_q,b_prec)
+    raw = c @ kernel @ c.T
+    scales = {}
+    for k in np.unique(task):
+        group = idx[task[idx]==k]
+        if not len(group) or not (s:=raw.diagonal()[group].mean()) > 0:
+            raise ValueError("unsupported training task")
+        scales[k] = float(s)
+    d_vec = np.array([scales[k]**-.5 for k in task])
+    balanced = (d_vec[:,None]*raw)*d_vec[None,:]
+    fit = balanced[np.ix_(idx,idx)]
+    alpha = np.linalg.solve(fit+ridge*fit.trace()*np.eye(len(idx)),d_vec[idx]*y[idx])
+    weights = c[idx].T @ (d_vec[idx]*alpha)
+    skew = {}
+    rotation = {}
+    active_rank = {}
+    for name,(u_q,b_prec) in prepared.items():
+        a_hat = 0.5*np.tensordot(weights[used],b_prec[used],axes=([0],[0]))
+        a_hat = 0.5*(a_hat-a_hat.T)
+        a_h = u_q @ a_hat @ u_q.T
+        a_h = 0.5*(a_h-a_h.T)
+        skew[name] = a_h
+        rot,ar,_,_ = subspace_cayley(dose*a_h,top_planes=top_planes)
+        rotation[name] = rot
+        active_rank[name] = ar
+    return dict(skew=skew, rotation=rotation, active_rank=active_rank,
+                scales=scales, prediction=balanced[:,idx] @ alpha / d_vec)
+
+
+def fit_rope_planar_gram(factors, contrasts, tasks, targets, train, ridge,
+                         query_covariances=None, dose=1.0):
+    """Fold-local `BRo-JEPA` RoPE-commuting planar `SO(2)^(d_h/2)` solve (`LowRankReceiverRotations.p4`)."""
+    c = np.asarray(contrasts,dtype=float)
+    task = np.asarray(tasks)
+    y = np.asarray(targets,dtype=float)
+    idx = np.asarray(train,dtype=int)
+    finite(c,y,ridge,dose)
+    if (not factors or c.ndim != 2 or task.shape != y.shape or y.shape != (len(c),)
+            or not len(idx) or len(np.unique(idx)) != len(idx)
+            or idx.min() < 0 or idx.max() >= len(c) or ridge <= 0):
+        raise ValueError("invalid task system")
+    held = np.setdiff1d(np.arange(len(c)),idx)
+    used = np.any(c[idx] != 0,axis=0)
+    if np.any(c[held][:,used]) or not np.all(c.any(axis=1)):
+        raise ValueError("shared observation or empty contrast")
+    n_obs = c.shape[1]
+    kernel = np.zeros((n_obs,n_obs),dtype=float)
+    prepared = {}
+    for name,(g,q) in factors.items():
+        g,q = np.asarray(g,dtype=float),np.asarray(q,dtype=float)
+        finite(g,q)
+        if g.ndim != 2 or q.ndim != 2 or g.shape != q.shape or len(q) != n_obs or q.shape[1] % 2 != 0:
+            raise ValueError("factor shape")
+        d_h = q.shape[1]
+        half = d_h // 2
+        if query_covariances is not None and name in query_covariances:
+            cov = _validated_psd_covariance(query_covariances[name],d_h)
+            diag_cov = np.maximum(np.diag(cov),0.0)
+        else:
+            diag_cov = np.mean(q[used]**2,axis=0)
+        scale = float(np.mean(diag_cov))
+        if scale <= 0:
+            raise ValueError("rank-zero queries")
+        e_plane = diag_cov[:half] + diag_cov[half:] + 2.0*ridge*scale
+        b_raw = 2.0*(g[:,half:]*q[:,:half] - g[:,:half]*q[:,half:])
+        b_prec = b_raw / e_plane[None,:]
+        kernel += b_raw @ b_prec.T
+        prepared[name] = b_prec
+    raw = c @ kernel @ c.T
+    scales = {}
+    for k in np.unique(task):
+        group = idx[task[idx]==k]
+        if not len(group) or not (s:=raw.diagonal()[group].mean()) > 0:
+            raise ValueError("unsupported training task")
+        scales[k] = float(s)
+    d_vec = np.array([scales[k]**-.5 for k in task])
+    balanced = (d_vec[:,None]*raw)*d_vec[None,:]
+    fit = balanced[np.ix_(idx,idx)]
+    alpha = np.linalg.solve(fit+ridge*fit.trace()*np.eye(len(idx)),d_vec[idx]*y[idx])
+    weights = c[idx].T @ (d_vec[idx]*alpha)
+    angles = {}
+    rotation = {}
+    active_rank = {}
+    for name,b_prec in prepared.items():
+        ang = dose*(weights[used] @ b_prec[used])
+        angles[name] = ang
+        rot,ar = planar_cayley(ang)
+        rotation[name] = rot
+        active_rank[name] = ar
+    return dict(angles=angles, rotation=rotation, active_rank=active_rank,
+                scales=scales, prediction=balanced[:,idx] @ alpha / d_vec)

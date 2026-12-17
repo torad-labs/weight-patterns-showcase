@@ -44,6 +44,10 @@ CORE_SPECS = (
     "spec/lean/DualFourMateAndThreeMatrixHub.lean",
     "spec/lean/ComposeHub3AndRetainUnblocking.lean",
     "spec/lean/SecondDomainSymbolicPostBank.lean",
+    "spec/lean/LowRankReceiverRotations.lean",
+    "spec/lean/OrthogonalComplementReceiverRotations.lean",
+    "spec/lean/MultiRankSubspaceAndThreeDomainTower.lean",
+    "spec/lean/SameHistoryDampedMultiRankAndRelationalTower.lean",
 )
 
 
@@ -86,8 +90,8 @@ def inventory(root):
 
 def discover_lean_files(root: Path) -> list[Path]:
     records = inventory(root)
-    if len(records) != 38 or not set(CORE_SPECS) <= records.keys():
-        raise ValueError("expected all 38 proofs including the 12 core specifications")
+    if len(records) != 42 or not set(CORE_SPECS) <= records.keys():
+        raise ValueError("expected all 42 proofs including the 16 core specifications")
     allowed = ("spec/lean/", "records/development/", "studies/04-round-2-overlap/runs/")
     files = []
     for rel, entry in records.items():
